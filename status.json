@@ -1,118 +1,123 @@
 {
   "schema_version": 1,
-  "last_run_at": "2026-12-14T12:59:06Z",
-  "last_run_url": "https://github.com/ibetyourvegan/dev-tech-digest/actions/runs/49288318959",
+  "last_run_at": "2026-12-14T13:05:39Z",
+  "last_run_url": "https://github.com/ibetyourvegan/dev-tech-digest/actions/runs/49291798980",
   "schedule": "hourly",
   "counts": {
     "videos": 23,
-    "ok": 7,
-    "pending": 16,
+    "ok": 9,
+    "pending": 14,
     "failed": 0
   },
   "youtube": {
     "state": "ok",
-    "source": "rss",
+    "source": "api",
     "message": null
   },
   "llm": {
-    "state": "ok",
-    "message": null,
+    "state": "rate_limited",
+    "message": "The AI service asked us to slow down. The remaining summaries will be written on the next run.",
     "model": "gemini-3.8-flash",
     "day": "2026-12-14",
-    "requests_today": 14,
-    "video_seconds_today": 14400
+    "requests_today": 24,
+    "video_seconds_today": 23484
   },
   "channels": [
     {
       "id": "UCsBjURrPoezykLs9EqgamOA",
       "name": "Fireship",
       "state": "ok",
-      "source": "rss",
+      "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-14T12:48:21Z",
+      "last_checked_at": "2026-12-14T12:59:49Z",
       "new_videos": 0
     },
     {
       "id": "UCawZsQWqfGSbCI5yjkdVkTA",
       "name": "Matthew Berman",
       "state": "ok",
-      "source": "rss",
+      "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-14T12:48:21Z",
+      "last_checked_at": "2026-12-14T12:59:49Z",
       "new_videos": 0
     },
     {
       "id": "UCNJ1Ymd5yFuUPtn21xtRbbw",
       "name": "AI Explained",
       "state": "ok",
-      "source": "rss",
+      "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-14T12:48:22Z",
+      "last_checked_at": "2026-12-14T12:59:49Z",
       "new_videos": 0
     },
     {
       "id": "UC_x36zCEGilGpB1m-V4gmjg",
       "name": "IndyDevDan",
       "state": "ok",
-      "source": "rss",
+      "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-14T12:48:22Z",
+      "last_checked_at": "2026-12-14T12:59:49Z",
       "new_videos": 0
     },
     {
       "id": "UCMwVTLZIRRUyyVrkjDpn4pA",
       "name": "Cole Medin",
       "state": "ok",
-      "source": "rss",
+      "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-14T12:48:23Z",
+      "last_checked_at": "2026-12-14T12:59:50Z",
       "new_videos": 0
     },
     {
       "id": "UC55ODQSvARtgSyc8ThfiepQ",
       "name": "Sam Witteveen",
       "state": "ok",
-      "source": "rss",
+      "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-14T12:48:23Z",
+      "last_checked_at": "2026-12-14T12:59:50Z",
       "new_videos": 0
     },
     {
       "id": "UCrDwWp7EBBv4NwvScIpBDOA",
       "name": "Anthropic",
       "state": "ok",
-      "source": "rss",
+      "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-14T12:48:23Z",
+      "last_checked_at": "2026-12-14T12:59:50Z",
       "new_videos": 0
     },
     {
       "id": "UC0m81bQuthaQZmFbXEY9QSw",
       "name": "AICodeKing",
       "state": "ok",
-      "source": "rss",
+      "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-14T12:48:23Z",
+      "last_checked_at": "2026-12-14T12:59:50Z",
       "new_videos": 0
     },
     {
       "id": "UCs5Y5_7XK8HLDX0SLNwkd3w",
       "name": "Visual Studio Code",
       "state": "ok",
-      "source": "rss",
+      "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-14T12:48:24Z",
+      "last_checked_at": "2026-12-14T12:59:50Z",
       "new_videos": 0
     },
     {
       "id": "UC3QIolTSR29ba4_u15vtEUQ",
       "name": "Cloudflare Developers",
       "state": "ok",
-      "source": "rss",
+      "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-14T12:48:24Z",
+      "last_checked_at": "2026-12-14T12:59:51Z",
       "new_videos": 0
     }
   ],
-  "notices": []
+  "notices": [
+    {
+      "level": "warning",
+      "text": "The AI service asked us to slow down. The remaining summaries will be written on the next run."
+    }
+  ]
 }
