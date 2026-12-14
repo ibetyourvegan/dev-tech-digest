@@ -77,23 +77,28 @@ def load_env_file(path: str | Path = ".env") -> None:
     """Put the KEY=VALUE lines of a local .env file into the environment, for local runs.
 
     Only `python -m digest.run` calls this, so tests and GitHub Actions are not affected.
-    Blank lines, # comments and lines without "=" are ignored. One pair of matching quotes around
-    a value is removed, and an empty value is skipped. A variable that is already set in the
-    environment wins. A missing file is fine. Kept this small on purpose: no extra dependency.
+    Blank lines, # comments and lines without "=" are ignored, and a leading "export " is
+    dropped. A value in quotes is the text between the quotes; without quotes, a comment after
+    the value (" # ...") is not part of it. An empty value is skipped. A variable that already
+    has a value in the environment wins. A missing file is fine. Kept this small on purpose: no
+    extra dependency.
     """
     path = Path(path)
     if not path.is_file():
         return
     for line in path.read_text(encoding="utf-8").splitlines():
-        line = line.strip()
+        line = line.strip().removeprefix("export ")
         if not line or line.startswith("#") or "=" not in line:
             continue
         name, value = line.split("=", 1)
         name, value = name.strip(), value.strip()
-        if len(value) >= 2 and value[0] == value[-1] and value[0] in ("'", '"'):
-            value = value[1:-1]
-        if name and value:
-            os.environ.setdefault(name, value)
+        closing_quote = value.find(value[0], 1) if value[:1] in ("'", '"') else -1
+        if closing_quote > 0:
+            value = value[1:closing_quote]
+        else:
+            value = value.split(" #", 1)[0].strip()
+        if name and value and not os.environ.get(name):
+            os.environ[name] = value
 
 
 def load_settings(env: Mapping[str, str] | None = None) -> Settings:

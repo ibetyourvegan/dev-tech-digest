@@ -90,10 +90,14 @@ def test_settings_bad_number(value):
 
 
 def test_load_env_file(tmp_path, monkeypatch):
-    names = ("DT_PLAIN", "DT_SPACED", "DT_DOUBLE", "DT_SINGLE", "DT_EMPTY", "DT_QUOTED_EMPTY", "DT_SET", "DT_HASH")
+    names = (
+        "DT_PLAIN", "DT_SPACED", "DT_DOUBLE", "DT_SINGLE", "DT_EMPTY", "DT_QUOTED_EMPTY", "DT_SET", "DT_HASH",
+        "DT_EXPORTED", "DT_COMMENTED", "DT_QUOTED_HASH", "DT_BLANK_IN_SHELL",
+    )
     for name in names:
         monkeypatch.delenv(name, raising=False)
     monkeypatch.setenv("DT_SET", "from the shell")
+    monkeypatch.setenv("DT_BLANK_IN_SHELL", "")
     env_file = tmp_path / ".env"
     env_file.write_text(
         "# a comment\n"
@@ -106,6 +110,10 @@ def test_load_env_file(tmp_path, monkeypatch):
         'DT_QUOTED_EMPTY=""\n'
         "DT_SET=from the file\n"
         "DT_HASH=a#b\n"
+        "export DT_EXPORTED=exported\n"
+        "DT_COMMENTED=model-a,model-b # the two models\n"
+        'DT_QUOTED_HASH="a # b" # a comment after the quotes\n'
+        "DT_BLANK_IN_SHELL=from the file\n"
         "a line without an equals sign\n",
         encoding="utf-8",
     )
@@ -117,6 +125,10 @@ def test_load_env_file(tmp_path, monkeypatch):
     assert "DT_EMPTY" not in os.environ and "DT_QUOTED_EMPTY" not in os.environ
     assert os.environ["DT_SET"] == "from the shell"  # a variable already set wins
     assert os.environ["DT_HASH"] == "a#b"
+    assert os.environ["DT_EXPORTED"] == "exported"
+    assert os.environ["DT_COMMENTED"] == "model-a,model-b"  # the comment is not part of the value
+    assert os.environ["DT_QUOTED_HASH"] == "a # b"
+    assert os.environ["DT_BLANK_IN_SHELL"] == "from the file"  # an empty variable counts as unset
     for name in names:
         monkeypatch.delenv(name, raising=False)  # load_env_file wrote to the real environment
 
