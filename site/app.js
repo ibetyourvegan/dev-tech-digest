@@ -39,7 +39,6 @@ function applyTheme() {
   }
 }
 applyTheme();
-if (read("focus") === "on") document.documentElement.classList.add("quiet");
 
 // Only text and validated URLs cross the boundary from JSON to the page.
 function text(value) {
@@ -546,7 +545,7 @@ function message(title, copy, label, action) {
   box.append(mascot, el("h2", "", title), el("p", "", copy));
   if (action) box.append(button(label, "primary", action));
   // A missing feed should never lock a reader out of removing their own information.
-  if (!state.videos.length && read("profile")) {
+  if (!state.videos.length && read("profile") && typeof deleteProfile === "function") {
     const remove = button("Delete profile", "delete", deleteProfile);
     remove.id = "forget-profile";
     box.append(remove);
@@ -643,7 +642,6 @@ async function load() {
   $("focus-mode").hidden = false;
   document.querySelector(".toolbar").hidden = false;
   filterFeed();
-  if (read("focus") === "on" && state.shown.length) startFocus(false);
   brief.then(data => {
     renderDaily(data);
     $("daily").hidden = !state.daily || !state.showBrief || Boolean(state.focus);
@@ -681,9 +679,35 @@ function bindControls() {
   });
 }
 
+// The five deferred files define these. One of them can fail to arrive (a dropped request, a
+// content blocker, an old cached copy next to new files), and then the page would wait forever.
+const required = ["bindDiscovery", "prepareFilters", "filterFeed", "updateCounts", "changeView", "resetFilters",
+  "choose", "metrics", "renderDaily", "bindPlayer", "validTime", "keyPoints", "pointList", "momentButton",
+  "localMatches", "prepareProfile", "deleteProfile", "forget", "startFocus", "exitFocus"];
+
+function incomplete() {
+  const missing = required.filter(name => typeof window[name] !== "function");
+  if (!missing.length) return false;
+  console.warn("Dev Tech Digest: part of the page did not load.", missing);
+  $("feed").setAttribute("aria-busy", "false");
+  $("health").textContent = "Status unavailable";
+  $("status").classList.add("warning");
+  message("The digest could not load", "The page did not load completely. Check your connection and try again.",
+    "Try again", () => location.reload());
+  return true;
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   applyTheme();
-  bindControls();
+  if (incomplete()) return;
+  // Focus mode lasts for one page load. Earlier versions stored it, so remove what they left.
+  forget("focus");
+  // A control that cannot be set up must not keep the list from loading.
+  try {
+    bindControls();
+  } catch (error) {
+    console.warn("Dev Tech Digest: a control could not be set up.", error);
+  }
   load();
   setInterval(() => {
     if ($("status").disabled) return; // still loading

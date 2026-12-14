@@ -220,15 +220,20 @@ function renderPersonal(moveFocus = false, editing = false) {
 
 // The API and page can be one run apart. Never play a moment from a different
 // summary revision, even if an old answer still refers to a current video ID.
+// "complete" is false when a moment the answer gave no longer matches the summary.
 function currentPicks(answer) {
   const picks = [];
   for (const item of list(answer?.picks)) {
     const video = state.videos.find(v => v.id === item.id && ready(v));
     if (!video) continue;
     const points = keyPoints(video);
-    const moments = list(item.moments).slice(0, 3).map(moment =>
+    const given = list(item.moments).slice(0, 3);
+    const moments = given.map(moment =>
       points.find(p => p.t === moment.t && text(p.text) === text(moment.text))).filter(Boolean);
-    picks.push({ video, moments, why: text(item.why) });
+    // Moments arrive in key point order. Show them in time order, untimed ones last.
+    const at = moment => Number.isFinite(moment.t) ? moment.t : Infinity;
+    moments.sort((a, b) => at(a) - at(b));
+    picks.push({ video, moments, why: text(item.why), complete: moments.length === given.length });
   }
   return picks;
 }
@@ -237,12 +242,13 @@ function answerPanel(answer) {
   const content = el("div", "answer");
   const stamp = (answer.cached ? "Cached briefing" : "AI briefing") + " · " + date(answer.generated_at, true);
   content.append(el("p", "muted", stamp));
-  if (Date.parse(answer.data_as_of) < Date.parse(state.updated)) {
+  // Every run refreshes view counts and the list date, so only a lost pick or moment makes an answer outdated.
+  const picks = currentPicks(answer);
+  if (picks.length < answer.picks.length || picks.some(pick => !pick.complete)) {
     content.append(el("p", "caution", "Newer digest available. These picks use data from " +
       date(answer.data_as_of, true) + "."));
   }
   content.append(el("h3", "", text(answer.headline)));
-  const picks = currentPicks(answer);
   if (picks.length < answer.picks.length) {
     content.append(el("p", "notice", "A pick is no longer available in this digest."));
   }

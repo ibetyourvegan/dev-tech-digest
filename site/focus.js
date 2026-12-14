@@ -6,8 +6,7 @@ function focusQueue() {
   const pool = personal ? state.videos : state.shown;
   const preferPicks = personal || (state.showBrief && state.order === "newest");
   const matches = localMatches(pool, state.profile);
-  const recent = Date.parse(state.answer?.data_as_of) >= Date.parse(state.updated);
-  const picks = recent && !state.problem ? currentPicks(state.answer) : [];
+  const picks = state.problem ? [] : currentPicks(state.answer);
   const videos = preferPicks ? [...picks.map(p => p.video), ...matches.map(m => m.video)] : [];
   for (const video of pool) if (ready(video)) videos.push(video);
   if (!videos.length) videos.push(...pool);
@@ -26,7 +25,6 @@ function startFocus(moveFocus) {
   const items = focusQueue();
   if (!items.length) return;
   state.focus = { index: 0, items };
-  store("focus", "on");
   document.documentElement.classList.add("focusing");
   $("exit-focus").hidden = false;
   $("focus-mode").setAttribute("aria-pressed", "true");
@@ -36,7 +34,6 @@ function startFocus(moveFocus) {
 
 function exitFocus() {
   state.focus = null;
-  store("focus", "off");
   document.documentElement.classList.remove("focusing");
   $("exit-focus").hidden = true;
   $("focus-mode").setAttribute("aria-pressed", "false");
