@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-14T15:22:12Z",
+  "updated_at": "2026-12-14T15:46:06Z",
   "videos": [
     {
       "id": "Cnm1S_POLoI",
@@ -50,10 +50,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 600,
-        "likes": 36,
-        "comments": 7,
-        "as_of": "2026-12-14T15:22:10Z"
+        "views": 705,
+        "likes": 44,
+        "comments": 10,
+        "as_of": "2026-12-14T15:42:28Z"
       }
     },
     {
@@ -111,10 +111,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 496,
-        "likes": 57,
-        "comments": 7,
-        "as_of": "2026-12-14T15:22:10Z"
+        "views": 583,
+        "likes": 65,
+        "comments": 9,
+        "as_of": "2026-12-14T15:42:28Z"
       }
     },
     {
@@ -173,10 +173,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1597,
+        "views": 1740,
         "likes": 24,
         "comments": 3,
-        "as_of": "2026-12-14T15:22:11Z"
+        "as_of": "2026-12-14T15:42:29Z"
       }
     },
     {
@@ -237,10 +237,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 274134,
-        "likes": 5291,
-        "comments": 1235,
-        "as_of": "2026-12-14T15:22:10Z"
+        "views": 278019,
+        "likes": 5338,
+        "comments": 1241,
+        "as_of": "2026-12-14T15:42:28Z"
       }
     },
     {
@@ -295,10 +295,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 18045,
-        "likes": 310,
+        "views": 18167,
+        "likes": 311,
         "comments": 39,
-        "as_of": "2026-12-14T15:22:10Z"
+        "as_of": "2026-12-14T15:42:28Z"
       }
     },
     {
@@ -358,10 +358,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 6446,
-        "likes": 152,
+        "views": 6457,
+        "likes": 153,
         "comments": 18,
-        "as_of": "2026-12-14T15:22:11Z"
+        "as_of": "2026-12-14T15:42:29Z"
       }
     },
     {
@@ -425,10 +425,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 6932,
+        "views": 6947,
         "likes": 103,
         "comments": 21,
-        "as_of": "2026-12-14T15:22:11Z"
+        "as_of": "2026-12-14T15:42:29Z"
       }
     },
     {
@@ -443,18 +443,57 @@
       "description": "Try Greptile AI code reviewer and new PR Inbox here 👉 https://greptile.com/go/berman/deploy Thanks to Greptile for sponsoring this video! 🎮 Try the demos Railcraft (model trains) — https://holy-finch-5hep.here.now/ Afterlight (3D anime shooter) — https://afterlight-relay-07.matthewberman.chatgpt.site/ Pieceful (3D jigsaw puzzles) — https://pieceful-jigsaws.matthewberman.chatgpt.site/ Powderline (skiing and snowboarding) — https://powderline-silver-basin.matthewberman.chatgpt.site/ Periapsis (black hole flight) — https://open-kernel-cw6m.here.now/#cockpit Starflag (space adventure) — https://starflag-astral-frontier.matthewberman.chatgpt.site/ Relativity (impossible architecture) — https://relativity-in-stone.matthewberman.chatgpt.site/ Stillwater Voyage (sailing) — https://stillwater-voyage.matthewberman.chatgpt.site/ Stillwater Fishing — https://stillwater-fishing.matthewberman.chatgpt.site/ Spring Street After Dark (subway diorama) — https://spring-street-after-dark.matthewberman.chatgpt.site/ 🎬 Scarlet, my free, open-source AI video editor https://github.com/Forward-Future/scarlet Join My Newsletter for Regular AI Updates 👇🏼 https://forwardfuture.com My Links 🔗 👉🏻 X: https://x.com/matthewberman 👉🏻 Forward Future X: https://x.com/forwardfuture 👉🏻 Instagram: https://www.instagram.com/matthewberman_ai 👉🏻 Discord: https://discord.gg/u7wTTGWhuJ 👉🏻 Spotify: https://open.spotify.com/show/6dBxDwxtHl1hpqHhfoXmy8 Media/Sponsorship Inquiries ✅ https://bit.ly/44TC45V",
       "source": "rss",
       "first_seen_at": "2026-12-14T12:21:45Z",
-      "summary_status": "pending",
-      "summary_mode": null,
-      "status_reason": "llm_error",
-      "status_detail": "The AI service had a problem with this video. It will try again on the next run.",
-      "attempts": 2,
-      "last_attempt_at": "2026-12-14T13:49:44Z",
-      "summary": null,
+      "summary_status": "ok",
+      "summary_mode": "video",
+      "status_reason": null,
+      "status_detail": null,
+      "attempts": 3,
+      "last_attempt_at": "2026-12-14T15:42:30Z",
+      "summary": {
+        "tldr": "OpenAI's Astra 6.3 model outperforms previous versions across coding and reasoning benchmarks while maintaining lower API pricing and adding video and audio understanding.",
+        "key_points": [
+          {
+            "text": "Astra 6.3 provides 3x higher rate limits compared to earlier versions of the model.",
+            "t": 201
+          },
+          {
+            "text": "The model achieved 67.3% on Terminal-Bench 4.1, beating Claude Fable 5.2 while costing a tenth of the price.",
+            "t": 2102
+          },
+          {
+            "text": "Astra 6.3 pricing remains at $8 per million input tokens and $40 per million output tokens.",
+            "t": null
+          },
+          {
+            "text": "New features include persistent mode for extended tasks and native audio and video understanding.",
+            "t": null
+          }
+        ],
+        "tools": [
+          "Astra 6.3",
+          "Claude Fable 5.2",
+          "Gemini 4 Neon",
+          "Opus 5.5",
+          "Railcraft",
+          "Afterlight",
+          "Pieceful",
+          "Powderline",
+          "Periapsis",
+          "Starflag",
+          "Relativity",
+          "Stillwater Voyage"
+        ],
+        "topic": "AI models",
+        "watch_if": "Watch if you want to evaluate OpenAI's Astra 6.3 across coding, benchmarks, and creative browser game demos.",
+        "model": "gemini-3.5-flash-lite",
+        "created_at": "2026-12-14T15:42:30Z",
+        "coverage": null
+      },
       "stats": {
-        "views": 248164,
-        "likes": 3978,
+        "views": 248435,
+        "likes": 3981,
         "comments": 553,
-        "as_of": "2026-12-14T15:22:10Z"
+        "as_of": "2026-12-14T15:42:28Z"
       }
     },
     {
@@ -469,18 +508,47 @@
       "description": "Prepare for post-quantum authentication on the web by learning how Merkle Tree Certificates keep TLS handshakes small. Christopher Patton, Senior Research Engineer at Cloudflare, explains why replacing ECDSA and RSA with ML-DSA makes handshakes too big, then shows how certificate transparency logs, Merkle trees and inclusion proofs let a handshake carry one proof instead of several signatures, with results from an experiment run with Chrome. If you run servers, work at a certificate authority or manage an internal PKI, this covers the threat to server authentication, how MTCs work, deployment status and what to do now, including supporting multiple certificates at once. Recorded at Cloudflare Connect 2026. Relevant links Official session and full transcript: https://www.cloudflare.com/connect/2026/session/merkle-tree-certificates-and-the-next-phase-of-the-webpki Christopher Patton: https://www.cloudflare.com/connect/speakers/2457275 Post-quantum security on Cloudflare Post-quantum cryptography: https://developers.cloudflare.com/ssl/post-quantum-cryptography/ SSL/TLS: https://developers.cloudflare.com/ssl/ More about Cloudflare Build and deploy on Cloudflare's global network: https://www.cloudflare.com/ Developer docs: https://developers.cloudflare.com/ Create a free account: https://dash.cloudflare.com/sign-up Join us at Cloudflare Connect 2027: https://www.cloudflare.com/connect/#2027 Follow Cloudflare Developers X: https://x.com/CloudflareDev Discord: https://discord.cloudflare.com Chapters 00:00 Introduction: post-quantum and the WebPKI 01:24 TLS certificates and server authentication 02:51 Certificate authorities and the WebPKI 03:27 The quantum threat to ECDSA and RSA 04:13 Why ML-DSA is hard: signature size 05:49 Protocol engineering: Merkle Tree Certificates 06:38 Certificate transparency and Merkle trees 08:46 Issuing by logging and inclusion proofs 10:47 Stale clients and standalone certificates 11:43 Experiment results with Chrome 12:15 Deployment status and next steps 13:07 What it means for Cloudflare customers 14:16 Support multiple certificates at once",
       "source": "rss",
       "first_seen_at": "2026-12-14T12:21:48Z",
-      "summary_status": "pending",
-      "summary_mode": null,
-      "status_reason": "llm_error",
-      "status_detail": "The AI service had a problem with this video. It will try again on the next run.",
-      "attempts": 2,
-      "last_attempt_at": "2026-12-14T13:49:44Z",
-      "summary": null,
+      "summary_status": "ok",
+      "summary_mode": "video",
+      "status_reason": null,
+      "status_detail": null,
+      "attempts": 3,
+      "last_attempt_at": "2026-12-14T15:42:30Z",
+      "summary": {
+        "tldr": "Merkle Tree Certificates use certificate transparency logs to reduce post-quantum ML-DSA signature overhead in TLS handshakes.",
+        "key_points": [
+          {
+            "text": "Post-quantum ML-DSA signatures are 2.4 KB, which creates a noticeable latency hit when added to TLS handshakes.",
+            "t": 436
+          },
+          {
+            "text": "Merkle Tree Certificates use certificate transparency append-only logs and binary trees to keep handshake size down.",
+            "t": 745
+          },
+          {
+            "text": "Clients verify an inclusion proof of less than 1 KB instead of multiple large signatures.",
+            "t": null
+          },
+          {
+            "text": "Chrome and Cloudflare feasibility tests showed about 2 percent client fallback rates when using MTCs.",
+            "t": null
+          }
+        ],
+        "tools": [
+          "Chrome",
+          "Cloudflare Tunnel"
+        ],
+        "topic": "Dev tooling",
+        "watch_if": "Watch if you manage servers, certificate authorities, or internal PKIs and need to prepare for post-quantum authentication.",
+        "model": "gemini-3.5-flash-lite",
+        "created_at": "2026-12-14T15:42:30Z",
+        "coverage": null
+      },
       "stats": {
-        "views": 816,
+        "views": 830,
         "likes": 12,
         "comments": 1,
-        "as_of": "2026-12-14T15:22:12Z"
+        "as_of": "2026-12-14T15:42:29Z"
       }
     },
     {
@@ -540,10 +608,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 2509,
+        "views": 2554,
         "likes": 45,
         "comments": 2,
-        "as_of": "2026-12-14T15:22:12Z"
+        "as_of": "2026-12-14T15:42:29Z"
       }
     },
     {
@@ -602,10 +670,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 20562,
-        "likes": 340,
+        "views": 20727,
+        "likes": 343,
         "comments": 21,
-        "as_of": "2026-12-14T15:22:12Z"
+        "as_of": "2026-12-14T15:42:29Z"
       }
     },
     {
@@ -665,10 +733,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 17345,
-        "likes": 260,
+        "views": 17392,
+        "likes": 261,
         "comments": 38,
-        "as_of": "2026-12-14T15:22:10Z"
+        "as_of": "2026-12-14T15:42:28Z"
       }
     },
     {
@@ -725,10 +793,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1529784,
-        "likes": 15762,
+        "views": 1531706,
+        "likes": 15776,
         "comments": 597,
-        "as_of": "2026-12-14T15:22:09Z"
+        "as_of": "2026-12-14T15:42:27Z"
       }
     },
     {
@@ -779,10 +847,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 33824,
+        "views": 33857,
         "likes": 547,
         "comments": 67,
-        "as_of": "2026-12-14T15:22:11Z"
+        "as_of": "2026-12-14T15:42:29Z"
       }
     },
     {
@@ -836,10 +904,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 56319,
-        "likes": 958,
+        "views": 56360,
+        "likes": 959,
         "comments": 63,
-        "as_of": "2026-12-14T15:22:11Z"
+        "as_of": "2026-12-14T15:42:29Z"
       }
     },
     {
@@ -894,10 +962,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 28491,
+        "views": 28554,
         "likes": 285,
         "comments": 6,
-        "as_of": "2026-12-14T15:22:11Z"
+        "as_of": "2026-12-14T15:42:29Z"
       }
     },
     {
@@ -955,10 +1023,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 220951,
+        "views": 221025,
         "likes": 2886,
         "comments": 499,
-        "as_of": "2026-12-14T15:22:10Z"
+        "as_of": "2026-12-14T15:42:28Z"
       }
     },
     {
@@ -1017,7 +1085,7 @@
         "views": 17779,
         "likes": 217,
         "comments": 25,
-        "as_of": "2026-12-14T15:22:10Z"
+        "as_of": "2026-12-14T15:42:28Z"
       }
     },
     {
@@ -1032,18 +1100,49 @@
       "description": "Paper gives your coding agent a design canvas built on real HTML and CSS. Try it: https://paper.design/?utm_source=youtube&utm_medium=sponsor&utm_campaign=fireship&utm_content=fireship-2 Anthropic mathematician Levent Alpoge says he and Claude just solved eight more famous math problems, including the abc conjecture and the Skolem problem. Let's dive in. Want more Fireship? 🗞️ Newsletter: https://bytes.dev 🧠 Courses: https://fireship.dev",
       "source": "rss",
       "first_seen_at": "2026-12-14T12:21:45Z",
-      "summary_status": "pending",
-      "summary_mode": null,
-      "status_reason": "not_started",
-      "status_detail": "Summary queued. It will be written on the next run.",
-      "attempts": 0,
-      "last_attempt_at": "2026-12-14T13:09:42Z",
-      "summary": null,
+      "summary_status": "ok",
+      "summary_mode": "video",
+      "status_reason": null,
+      "status_detail": null,
+      "attempts": 1,
+      "last_attempt_at": "2026-12-14T15:42:30Z",
+      "summary": {
+        "tldr": "Mathematician Levent Alpoge used Claude to prove eight famous math problems, releasing 41 Lean proof files containing the word sorry.",
+        "key_points": [
+          {
+            "text": "Levent Alpoge used Claude to prove the Generalized Riemann Hypothesis, releasing 175,187 lines of Lean proof across 175,187 files.",
+            "t": 101
+          },
+          {
+            "text": "Alpoge published eight additional math proofs, including the abc conjecture, effective Roth, effective Mordell, and the Skolem problem.",
+            "t": 210
+          },
+          {
+            "text": "Alpoge's Lean files use the sorry tactic as a temporary placeholder, telling the compiler to assume the proofs are true.",
+            "t": null
+          }
+        ],
+        "tools": [
+          "Lean",
+          "Claude",
+          "Paper",
+          "Claude Code",
+          "Ramp",
+          "Lovable",
+          "Linear",
+          "Zed"
+        ],
+        "topic": "AI coding tools",
+        "watch_if": "Watch if you want to know how mathematician Levent Alpoge used AI to tackle complex number theory problems.",
+        "model": "gemini-3.5-flash-lite",
+        "created_at": "2026-12-14T15:42:30Z",
+        "coverage": null
+      },
       "stats": {
-        "views": 1278354,
-        "likes": 14932,
+        "views": 1278735,
+        "likes": 14936,
         "comments": 870,
-        "as_of": "2026-12-14T15:22:09Z"
+        "as_of": "2026-12-14T15:42:27Z"
       }
     },
     {
@@ -1108,7 +1207,7 @@
         "views": 14811,
         "likes": 166,
         "comments": 7,
-        "as_of": "2026-12-14T15:22:11Z"
+        "as_of": "2026-12-14T15:42:29Z"
       }
     },
     {
@@ -1172,10 +1271,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 83047,
+        "views": 83108,
         "likes": 1445,
         "comments": 69,
-        "as_of": "2026-12-14T15:22:10Z"
+        "as_of": "2026-12-14T15:42:28Z"
       }
     },
     {
@@ -1231,7 +1330,7 @@
         "views": 24624,
         "likes": 301,
         "comments": 54,
-        "as_of": "2026-12-14T15:22:10Z"
+        "as_of": "2026-12-14T15:42:28Z"
       }
     },
     {
@@ -1293,10 +1392,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1186289,
-        "likes": 16600,
+        "views": 1186439,
+        "likes": 16601,
         "comments": 1002,
-        "as_of": "2026-12-14T15:22:09Z"
+        "as_of": "2026-12-14T15:42:27Z"
       }
     },
     {
@@ -1358,10 +1457,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 138566,
-        "likes": 2255,
+        "views": 138601,
+        "likes": 2257,
         "comments": 389,
-        "as_of": "2026-12-14T15:22:10Z"
+        "as_of": "2026-12-14T15:42:28Z"
       }
     },
     {
@@ -1420,10 +1519,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 125260,
+        "views": 125310,
         "likes": 1267,
         "comments": 281,
-        "as_of": "2026-12-14T15:22:10Z"
+        "as_of": "2026-12-14T15:42:28Z"
       }
     }
   ]
