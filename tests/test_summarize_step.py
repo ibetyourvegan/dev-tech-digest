@@ -157,15 +157,19 @@ def test_success_stores_contract_shape():
 
 
 @pytest.mark.parametrize(
-    "duration, fps, end",
-    [(600, 1.0, None), (601, 0.5, None), (1800, 0.5, None), (1801, 0.2, None), (3600, 0.2, None), (5400, 0.2, 3600), (None, 0.2, None)],
+    "duration, fps, end, coverage",
+    [
+        (600, 1.0, None, None), (601, 0.5, None, None), (1800, 0.5, None, None), (1801, 0.2, None, None),
+        (3600, 0.2, None, None), (5400, 0.2, 3600, {"end_seconds": 3600}),
+        (None, 0.2, 3600, None),  # unknown length: cut too, but nothing is known to be cut, so no coverage
+    ],
 )
-def test_fps_and_clipping_by_duration(duration, fps, end):
+def test_fps_and_clipping_by_duration(duration, fps, end, coverage):
     videos = [video(1, duration=duration)]
     fake = Fake(answer())
     summarize_pending(videos, settings(), None, NOW, fake)
     assert (fake.calls[0]["fps"], fake.calls[0]["end"]) == (fps, end)
-    assert videos[0].summary.coverage == ({"end_seconds": end} if end else None)
+    assert videos[0].summary.coverage == coverage
 
 
 def test_per_run_cap_and_newest_first():
@@ -948,3 +952,47 @@ def test_validation_keeps_five_points_and_trims_watch_if():
     summary = clean(answer(key_points=points, watch_if="  Watch if   you ship agents. "))
     assert len(summary.key_points) == 5 and summary.watch_if == "Watch if you ship agents."
     assert clean(answer(watch_if="")).watch_if is None
+
+
+def test_unknown_length_drops_a_timestamp_past_the_cut():
+    points = [{"text": "a", "timestamp_seconds": 10}, {"text": "b", "timestamp_seconds": 4000}, {"text": "c", "timestamp_seconds": 3600}]
+    videos = [video(1, duration=None)]
+    fake = Fake(answer(key_points=points))
+    summarize_pending(videos, settings(), None, NOW, fake)
+    assert fake.calls[0]["end"] == 3600
+    assert [p.t for p in videos[0].summary.key_points] == [10, None, 3600]
+    assert videos[0].summary.coverage is None
+
+
+def test_long_tldr_or_key_point_makes_the_answer_unusable():
+    assert step.MAX_TLDR_CHARS == 400 and step.MAX_POINT_CHARS == 300
+    clean(answer(tldr="x" * 400))
+    with pytest.raises(ValueError, match="tldr"):
+        clean(answer(tldr="x" * 401))
+    points = answer()["key_points"]
+    points[1] = {"text": "y" * 301, "timestamp_seconds": 70}
+    with pytest.raises(ValueError, match="key point"):
+        clean(answer(key_points=points))
+    points[1] = {"text": "y" * 300, "timestamp_seconds": 70}
+    assert len(clean(answer(key_points=points)).key_points[1].text) == 300
+
+
+def test_long_watch_if_and_tool_names_are_dropped():
+    assert step.MAX_WATCH_IF_CHARS == 240 and step.MAX_TOOL_CHARS == 60
+    assert clean(answer(watch_if="w" * 241)).watch_if is None
+    assert clean(answer(watch_if="w" * 240)).watch_if == "w" * 240
+    assert clean(answer(tools=["t" * 61, "t" * 60, "Cursor"])).tools == ["t" * 60, "Cursor"]
+
+
+def test_key_points_are_put_in_video_order_when_every_point_has_a_timestamp():
+    times = [98, 499, 444, 834, 952]
+    points = [{"text": f"p{t}", "timestamp_seconds": t} for t in times]
+    summary = clean(answer(key_points=points), time_limit=None)
+    assert [p.t for p in summary.key_points] == [98, 444, 499, 834, 952]
+    same = [{"text": name, "timestamp_seconds": 5} for name in ("first", "second", "third")]
+    assert [p.text for p in clean(answer(key_points=same)).key_points] == ["first", "second", "third"]  # stable
+
+
+def test_key_points_keep_their_order_when_a_timestamp_is_missing():
+    points = [{"text": "a", "timestamp_seconds": 499}, {"text": "b", "timestamp_seconds": None}, {"text": "c", "timestamp_seconds": 98}]
+    assert [p.text for p in clean(answer(key_points=points), time_limit=None).key_points] == ["a", "b", "c"]

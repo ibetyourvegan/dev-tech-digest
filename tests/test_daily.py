@@ -1,10 +1,12 @@
 import json
+
+import pytest
 from datetime import datetime, timezone
 
 from digest.models import KeyPoint, Summary
 from digest.summarize import gemini
 from digest.summarize.budget import DailyBudget
-from digest.summarize.daily import update_daily
+from digest.summarize.daily import clean_daily, update_daily
 from test_summarize_step import Fake, settings, video
 
 NOW = datetime(2026, 12, 14, 12, 0, tzinfo=timezone.utc)
@@ -126,3 +128,19 @@ def test_skips_a_model_the_step_skipped_for_this_run(tmp_path):
     update_daily(tmp_path, [summarized(1), summarized(2)], settings(), spent, ["vid00000001"], NOW, fake, skip_models=["model-a"])
     assert [c["model"] for c in fake.calls] == ["model-b"]
     assert spent.models_off == {} and (tmp_path / "daily.json").exists()
+
+
+def test_clean_daily_needs_a_text_headline_of_sane_length():
+    bullets = ["One.", "Two.", "Three."]
+    with pytest.raises(ValueError):
+        clean_daily({"headline": {"text": "nested"}, "bullets": bullets})
+    with pytest.raises(ValueError):
+        clean_daily({"headline": "h" * 201, "bullets": bullets})
+    assert clean_daily({"headline": "h" * 200, "bullets": bullets})[0] == "h" * 200
+
+
+def test_clean_daily_drops_long_bullets_before_counting():
+    long = "b" * 301
+    assert clean_daily({"headline": "H", "bullets": ["One.", long, "Two.", "Three."]}) == ("H", ["One.", "Two.", "Three."])
+    with pytest.raises(ValueError):
+        clean_daily({"headline": "H", "bullets": ["One.", long, "Two."]})

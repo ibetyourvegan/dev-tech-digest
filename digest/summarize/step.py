@@ -52,6 +52,14 @@ REWRITE_RESERVE_SECONDS = 3 * 3600  # of today's video budget, kept free for new
 MIN_DESCRIPTION_CHARS = 200  # shorter descriptions are too thin to summarize from
 MAX_TOOLS = 12
 GENERIC_TOOLS = {"ai", "llm", "api", "gpt", "the cloud"}
+# Length caps for the answer. The prompt asks for at most 30 words (tldr) and 22 words (a key
+# point); the longest real answers so far were 224, 165, 145 and 31 characters. Text far past
+# these caps is not a summary any more, so a long tldr or key point makes the answer unusable,
+# while a long watch_if or tool name is only dropped.
+MAX_TLDR_CHARS = 400
+MAX_POINT_CHARS = 300
+MAX_WATCH_IF_CHARS = 240
+MAX_TOOL_CHARS = 60
 
 # One short sentence per waiting reason, written for a visitor of the page.
 DETAILS = {
@@ -342,7 +350,7 @@ class SummarizeRun:
                     time_limit=end_offset or video.duration_seconds,
                     model=model,
                     created_at=self.now,
-                    coverage={"end_seconds": end_offset} if end_offset else None,
+                    coverage=self.coverage(video, end_offset),
                 )
             except ValueError as error:
                 raise gemini.GeminiError(gemini.BAD_OUTPUT, f"Answer failed our checks: {error}") from None
@@ -366,10 +374,23 @@ class SummarizeRun:
         return self.clients[model]
 
     def end_offset(self, video: Video) -> int | None:
-        """For a video longer than MAX_VIDEO_MINUTES, only the first part is sent."""
+        """For a video longer than MAX_VIDEO_MINUTES, only the first part is sent.
+
+        A video of unknown length (from the public feed) is cut at the same limit, because it may
+        be hours long. The API accepts an end offset past the end of a video (measured), so a
+        short video is not harmed by it.
+        """
         limit = self.settings.max_video_minutes * 60
-        if video.duration_seconds is not None and video.duration_seconds > limit:
+        if video.duration_seconds is None or video.duration_seconds > limit:
             return limit
+        return None
+
+    @staticmethod
+    def coverage(video: Video, end_offset: int | None) -> dict | None:
+        """Stored only when the video is known to be longer than what was sent. For a video of
+        unknown length we do not know that anything was cut, so nothing is stored."""
+        if end_offset and video.duration_seconds is not None:
+            return {"end_seconds": end_offset}
         return None
 
     # ---- what each failure means ----------------------------------------------------
@@ -637,14 +658,28 @@ def clean_summary(data: dict, *, time_limit: int | None, model: str, created_at:
     tldr = _text(data.get("tldr"))
     if not tldr:
         raise ValueError("tldr is empty")
+    if len(tldr) > MAX_TLDR_CHARS:
+        raise ValueError(f"tldr has {len(tldr)} characters, at most {MAX_TLDR_CHARS} allowed")
 
     key_points = []
     raw_points = data.get("key_points")
     for item in raw_points if isinstance(raw_points, list) else []:
         if isinstance(item, dict) and _text(item.get("text")):
-            key_points.append(KeyPoint(text=_text(item["text"]), t=_timestamp(item.get("timestamp_seconds"), time_limit)))
+            text = _text(item["text"])
+            if len(text) > MAX_POINT_CHARS:
+                raise ValueError(f"a key point has {len(text)} characters, at most {MAX_POINT_CHARS} allowed")
+            key_points.append(KeyPoint(text=text, t=_timestamp(item.get("timestamp_seconds"), time_limit)))
     if len(key_points) < 3:
         raise ValueError(f"{len(key_points)} usable key points, need 3 to 5")
+    key_points = key_points[:5]
+    # The schema asks for the order the points appear, but real answers break it; the page links
+    # each point to its moment, so they are put in video order when every point has a timestamp.
+    if all(point.t is not None for point in key_points):
+        key_points.sort(key=lambda point: point.t)
+
+    watch_if = _text(data.get("watch_if"))
+    if len(watch_if) > MAX_WATCH_IF_CHARS:
+        watch_if = ""
 
     topic = _text(data.get("topic"))
     if topic not in prompt.TOPICS:
@@ -652,10 +687,10 @@ def clean_summary(data: dict, *, time_limit: int | None, model: str, created_at:
 
     return Summary(
         tldr=tldr,
-        key_points=key_points[:5],
+        key_points=key_points,
         tools=clean_tools(data.get("tools")),
         topic=topic,
-        watch_if=_text(data.get("watch_if")) or None,
+        watch_if=watch_if or None,
         model=model,
         created_at=created_at,
         coverage=coverage,
@@ -663,13 +698,14 @@ def clean_summary(data: dict, *, time_limit: int | None, model: str, created_at:
 
 
 def clean_tools(tools) -> list[str]:
-    """Strip, drop generic words and duplicates (ignoring case), keep at most MAX_TOOLS."""
+    """Strip, drop generic words, names longer than MAX_TOOL_CHARS and duplicates (ignoring
+    case), keep at most MAX_TOOLS."""
     cleaned: list[str] = []
     seen: set[str] = set()
     for tool in tools if isinstance(tools, list) else []:
         name = _text(tool)
         key = name.lower()
-        if not name or key in GENERIC_TOOLS or key in seen:
+        if not name or len(name) > MAX_TOOL_CHARS or key in GENERIC_TOOLS or key in seen:
             continue
         seen.add(key)
         cleaned.append(name)

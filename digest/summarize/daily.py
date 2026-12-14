@@ -28,6 +28,10 @@ log = logging.getLogger(__name__)
 DAILY_FILE = "daily.json"
 DAYS_KEPT = 14
 MIN_VIDEOS_PER_DAY = 2
+# The prompt asks for at most 16 words (headline) and 24 words (a bullet); text far past these
+# caps is not an overview any more.
+MAX_HEADLINE_CHARS = 200
+MAX_BULLET_CHARS = 300
 
 DAILY_SCHEMA = {
     "type": "object",
@@ -163,10 +167,16 @@ def build_daily_prompt(day: str, videos: list[Video]) -> str:
 
 
 def clean_daily(data: dict) -> tuple[str, list[str]]:
-    """Check the answer: a headline and 3 to 5 non-empty bullets. Raises ValueError otherwise."""
-    headline = " ".join(str(data.get("headline") or "").split())
+    """Check the answer: a headline of at most MAX_HEADLINE_CHARS and 3 to 5 non-empty bullets.
+    Bullets longer than MAX_BULLET_CHARS are dropped. Raises ValueError otherwise."""
+    if not isinstance(data.get("headline"), str):
+        raise ValueError("the daily headline must be text")
+    headline = " ".join(data["headline"].split())
+    if len(headline) > MAX_HEADLINE_CHARS:
+        raise ValueError(f"the daily headline has {len(headline)} characters, at most {MAX_HEADLINE_CHARS} allowed")
     raw_bullets = data.get("bullets") if isinstance(data.get("bullets"), list) else []
     bullets = [" ".join(item.split()) for item in raw_bullets if isinstance(item, str) and item.strip()]
+    bullets = [bullet for bullet in bullets if len(bullet) <= MAX_BULLET_CHARS]
     if not headline or len(bullets) < 3:
         raise ValueError("the daily answer needs a headline and at least 3 bullets")
     return headline, bullets[:5]
