@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-14T13:46:56Z",
+  "updated_at": "2026-12-14T13:48:48Z",
   "videos": [
     {
       "id": "OeacfIbkaP8",
@@ -598,8 +598,8 @@
       "first_seen_at": "2026-12-14T12:21:48Z",
       "summary_status": "pending",
       "summary_mode": null,
-      "status_reason": "rate_limited",
-      "status_detail": "The AI service asked us to slow down. The summary will be written on the next run.",
+      "status_reason": "not_started",
+      "status_detail": "Summary queued. It will be written on the next run.",
       "attempts": 0,
       "last_attempt_at": "2026-12-14T12:59:51Z",
       "summary": null
@@ -693,8 +693,8 @@
       "first_seen_at": "2026-12-14T12:21:45Z",
       "summary_status": "pending",
       "summary_mode": null,
-      "status_reason": "rate_limited",
-      "status_detail": "The AI service asked us to slow down. The summary will be written on the next run.",
+      "status_reason": "not_started",
+      "status_detail": "Summary queued. It will be written on the next run.",
       "attempts": 0,
       "last_attempt_at": "2026-12-14T13:09:42Z",
       "summary": null
@@ -711,13 +711,52 @@
       "description": "See Copilot Fusion in action in VS Code, and use Compare Models to evaluate its results alongside other models. 🔗 Learn more about how Fusion was built, and how it ranked first on the Artificial Analysis Coding Agent Index: https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost 📲 Follow VS Code: Instagram: https://www.instagram.com/vscode/ X: https://x.com/code Bluesky: https://bsky.app/profile/vscode.dev LinkedIn: https://aka.ms/VSCode/LinkedIn GitHub: https://github.com/microsoft/vscode #vscode #copilotfusion",
       "source": "rss",
       "first_seen_at": "2026-12-14T12:21:48Z",
-      "summary_status": "pending",
-      "summary_mode": null,
-      "status_reason": "not_started",
-      "status_detail": "Summary queued. It will be written on the next run.",
-      "attempts": 0,
-      "last_attempt_at": null,
-      "summary": null
+      "summary_status": "ok",
+      "summary_mode": "video",
+      "status_reason": null,
+      "status_detail": null,
+      "attempts": 1,
+      "last_attempt_at": "2026-12-14T13:47:34Z",
+      "summary": {
+        "tldr": "Copilot Fusion ranks first on the Coding Agent Index with a score of 60 and 71 percent on Terminal-Bench 4.1.",
+        "key_points": [
+          {
+            "text": "Copilot Fusion achieved a score of 60 on the Coding Agent Index and 71 percent on Terminal-Bench 4.1.",
+            "t": 3
+          },
+          {
+            "text": "Copilot Fusion costs 4.13 dollars per task and uses 7.7 million tokens, roughly a third of Claude Opus 5.5.",
+            "t": 16
+          },
+          {
+            "text": "Cascade execution pattern uses an efficient model to draft changes, a judge to review, and an escalated model when needed.",
+            "t": 37
+          },
+          {
+            "text": "Compare Models runs multiple models in parallel in separate Git worktrees, allowing a judge model to pick the winner.",
+            "t": 53
+          }
+        ],
+        "tools": [
+          "Copilot Fusion",
+          "GitHub Copilot CLI",
+          "Gemini 4 Neon",
+          "Claude Fable 5.2",
+          "Devin Fusion",
+          "Claude Opus 5.5",
+          "Claude Code",
+          "Claude Haiku 5.5",
+          "Claude Sonnet 5.5",
+          "GPT-6.1 Terra",
+          "Grok 4.7",
+          "MAI-Code-1.1-Flash"
+        ],
+        "topic": "AI coding tools",
+        "watch_if": "Watch if you want to see how Copilot Fusion coordinates multiple models and compares outputs in VS Code.",
+        "model": "gemini-3.5-flash-lite",
+        "created_at": "2026-12-14T13:47:34Z",
+        "coverage": null
+      }
     },
     {
       "id": "8YHbaulLXAM",
@@ -731,13 +770,54 @@
       "description": "IBM just released two new Granite Docling models (2B and 500M) that turn a page image into a structured document. In the video I look at what’s new, then test both against the old Granite Docling on equations, handwriting, pictures and my own 110-page benchmark, to see whether the small one is good enough for your RAG pipeline. Granite Docling V2 2B: https://huggingface.co/ibm-granite/granite-docling-v2-2b Granite Docling V2 500M: https://huggingface.co/ibm-granite/granite-docling-v2-500m Demo Space: https://huggingface.co/spaces/ibm-granite/granite-docling-v2-playground Granite Docling collection: https://huggingface.co/collections/ibm-granite/granite-docling-682b8c766a565487bcb3ca00 IBM blog on Hugging Face: https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models Tech report: https://arxiv.org/abs/2611.37727 Docling (GitHub): https://github.com/docling-project/docling Docling docs: https://docling-project.github.io/docling/ 2nd Channel: https://www.youtube.com/channel/UCUF7WtR4JpVbQqcQGrLeADw Twitter: https://x.com/Sam_Witteveen 🕵️ Interested in building LLM Agents? Fill out the form below Building LLM Agents Form: https://drp.li/dIMes 👨‍💻Github: https://github.com/samwit/llm-tutorials ⏱️Time Stamps: 0:00 Intro 1:05 IBM’s Granite Docling V2 3:57 Two models: 2B and 500M 5:20 IBM’s benchmark numbers 5:50 Why the 500M is the interesting 6:40 Tile router and multi-token prediction 10:00 Demo: three models side by side 13:22 My own benchmark 14:54 Should you switch? 15:40 Takeaways",
       "source": "rss",
       "first_seen_at": "2026-12-14T12:21:47Z",
-      "summary_status": "pending",
-      "summary_mode": null,
-      "status_reason": "not_started",
-      "status_detail": "Summary queued. It will be written on the next run.",
-      "attempts": 0,
-      "last_attempt_at": null,
-      "summary": null
+      "summary_status": "ok",
+      "summary_mode": "video",
+      "status_reason": null,
+      "status_detail": null,
+      "attempts": 1,
+      "last_attempt_at": "2026-12-14T13:47:34Z",
+      "summary": {
+        "tldr": "IBM released Granite Docling V2 in 2B and 500M parameter sizes, turning document page images into structured DocLang markup in a single pass.",
+        "key_points": [
+          {
+            "text": "Granite Docling V2 comes in 2B and 500M parameter models, both open under Apache 2.0 and available on Hugging Face.",
+            "t": 419
+          },
+          {
+            "text": "The 500M model uses a density router to dynamically switch between 64 and 256 vision tokens per page tile based on content complexity.",
+            "t": 643
+          },
+          {
+            "text": "On IBM's pooled evaluation across 20,502 pages, the 2B model scored 95.8 and the 500M model scored 94.0.",
+            "t": 521
+          },
+          {
+            "text": "Task prompts allow restricting the output to specific elements like tables or formulas by wrapping the target in square brackets.",
+            "t": null
+          },
+          {
+            "text": "On an H100 GPU, the 500M model processes about 18.5 pages per second compared to 10.1 pages per second for the 2B model.",
+            "t": 606
+          }
+        ],
+        "tools": [
+          "Granite Docling V2",
+          "DocLang",
+          "DocTags",
+          "docling-core",
+          "vLLM",
+          "Hugging Face",
+          "Google Colab",
+          "Kaggle",
+          "PyPDF",
+          "TableFormer"
+        ],
+        "topic": "AI models",
+        "watch_if": "Watch if you want to evaluate IBM's Docling V2 vision-language models for document parsing in RAG pipelines.",
+        "model": "gemini-3.5-flash-lite",
+        "created_at": "2026-12-14T13:47:34Z",
+        "coverage": null
+      }
     },
     {
       "id": "-K91f75tYjU",
@@ -751,13 +831,43 @@
       "description": "With every new model, part of your Claude Code setup turns into dead weight, and some of it can even make your agent worse! Anthropic just added a harness audit to Claude Code that finds exactly that and helps you fix it. Here I show you why it's so important and how it works! ~~~~~~~~~~~~~~~~~~~~~~~~~~ - Sonar's Remediation Agent (SonarQube Cloud is free for private projects up to 50K lines of code): https://fandf.co/4AfmCkn ~~~~~~~~~~~~~~~~~~~~~~~~~~ - The full AI Software Factory bootcamp is available in Dynamous: https://dynamous.ai/ai-software-factory-bootcamp - My ablate-ai-layer skill (test what the audit finds): https://github.com/coleam00/skills/tree/main/.claude/skills/ablate-ai-layer - Claude Code changelog (/claude-api harness-audit): https://code.claude.com/docs/en/changelog ~~~~~~~~~~~~~~~~~~~~~~~~~~ 0:00 Your AI Layer Has Dead Weight 0:58 Most of Your Setup Is a Bet 2:32 Different Models Need Different Harnesses 3:26 Ablate Your AI Layer 4:40 Sponsor: Sonar 5:45 How the Harness Audit Works 6:51 Auditing a Real AI Layer 8:20 What It Found 10:23 What It Kept 10:53 Where I Push Back 11:44 Run It on Your Own Setup! ~~~~~~~~~~~~~~~~~~~~~~~~~~ Join me as I push the limits of what is possible with AI. I'll be uploading videos weekly - at least every Wednesday at 7:00 PM CDT!",
       "source": "rss",
       "first_seen_at": "2026-12-14T12:21:46Z",
-      "summary_status": "pending",
-      "summary_mode": null,
-      "status_reason": "not_started",
-      "status_detail": "Summary queued. It will be written on the next run.",
-      "attempts": 0,
-      "last_attempt_at": null,
-      "summary": null
+      "summary_status": "ok",
+      "summary_mode": "video",
+      "status_reason": null,
+      "status_detail": null,
+      "attempts": 1,
+      "last_attempt_at": "2026-12-14T13:47:34Z",
+      "summary": {
+        "tldr": "New LLMs render parts of your AI layer dead weight; run the new harness audit skill in Claude Code to find and remove obsolete configurations.",
+        "key_points": [
+          {
+            "text": "Every rule, skill, and subagent in your coding assistant setup encodes an assumption that the model cannot do something on its own.",
+            "t": 100
+          },
+          {
+            "text": "Anthropic added the harness-audit skill to Claude Code to help audit and clean up outdated AI layer scaffolding.",
+            "t": 37
+          },
+          {
+            "text": "The audit categorizes setup components into four buckets: things the model now does on its own, retune targets, measurements, and project-specific knowledge.",
+            "t": 596
+          },
+          {
+            "text": "Running the audit on a real codebase returned around 20 findings, identifying redundant prompts and out-of-date model versions.",
+            "t": 738
+          }
+        ],
+        "tools": [
+          "Claude Code",
+          "Sonar",
+          "SonarQube Cloud"
+        ],
+        "topic": "AI coding tools",
+        "watch_if": "Watch if you use Claude Code and want to clean up outdated rules, skills, and subagents as newer models release.",
+        "model": "gemini-3.5-flash-lite",
+        "created_at": "2026-12-14T13:47:34Z",
+        "coverage": null
+      }
     },
     {
       "id": "ICptdNWO4S0",
@@ -771,13 +881,52 @@
       "description": "Start a free 14-day CodeRabbit Triage trial, no credit card required: https://coderabbit.link/fireship-013 Taylor Otwell spent 15 years defending PHP, then rebuilt Laravel in Rust in 2 months. Let's dive in. Want more Fireship? 🗞️ Newsletter: https://bytes.dev 🧠 Courses: https://fireship.dev",
       "source": "rss",
       "first_seen_at": "2026-12-14T12:21:45Z",
-      "summary_status": "pending",
-      "summary_mode": null,
-      "status_reason": "not_started",
-      "status_detail": "Summary queued. It will be written on the next run.",
-      "attempts": 0,
-      "last_attempt_at": null,
-      "summary": null
+      "summary_status": "ok",
+      "summary_mode": "video",
+      "status_reason": null,
+      "status_detail": null,
+      "attempts": 1,
+      "last_attempt_at": "2026-12-14T13:47:34Z",
+      "summary": {
+        "tldr": "Taylor Otwell built Laravel Rust, delivering 18x higher throughput than Laravel PHP under identical workloads, sparking a broader trend of developer tooling rewrites in Rust.",
+        "key_points": [
+          {
+            "text": "Laravel Rust achieved 1,774 requests per second in benchmarks, compared to 97 requests per second for Laravel PHP.",
+            "t": 152
+          },
+          {
+            "text": "Laravel PHP burned 52 percent more CPU than Laravel Rust during benchmark tests at 50 requests per second.",
+            "t": 224
+          },
+          {
+            "text": "Cold builds on Rust take about 3 minutes, compared to 27 seconds for PHP and 37 seconds for Django.",
+            "t": 239
+          },
+          {
+            "text": "Python projects like UV and Ruff, JavaScript tools like Vite and Next.js, and Tailwind CSS have all adopted Rust components.",
+            "t": 316
+          }
+        ],
+        "tools": [
+          "Laravel Rust",
+          "Laravel PHP",
+          "Rocket",
+          "Beego",
+          "Laravel Go",
+          "Rails",
+          "Django",
+          "FrankenPHP",
+          "UV",
+          "Ruff",
+          "Vite",
+          "Next.js"
+        ],
+        "topic": "Dev tooling",
+        "watch_if": "Watch if you want to understand the performance tradeoffs and migration trends of rewriting major backend frameworks in Rust.",
+        "model": "gemini-3.5-flash-lite",
+        "created_at": "2026-12-14T13:47:34Z",
+        "coverage": null
+      }
     },
     {
       "id": "S402tNrNeg4",
@@ -791,13 +940,52 @@
       "description": "Frontier models are now being paused at the discretion of the NSA, while labs debate the best mechanisms for ensuring humans control the future. From Anthropic’s proposal and Dario’s new essay, to OpenAI’s bold move and TheInformation leaks. Plus, of course, the internal model results that say how unpredictable the near future might be... https://www.patreon.com/AIExplained/posts/crucial-curve-in-176463479 AI Insiders ($9!): https://www.patreon.com/AIExplained Chapters: 00:00 - Introduction 03:54 - A cap on superintelligence? 10:04 - can perplexity be gamed? 12:19 - No wall 16:42 - superintelligence moment vs permanent condition 19:48 - Four Models of Threat Axios - The NSA's secret scramble to slow down AI: https://www.axios.com/2026/12/06/ai-encryption-nsa-slow-down-models Reuters - US NSA weighing restrictions on AI-powered cryptography work: https://www.reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06/ The Information - OpenAI walls off cryptography research: https://www.theinformation.com/articles/openai-tells-researchers-steer-clear-cryptography-breaking-math OpenAI - People must remain in control of the future: https://openai.com/index/people-must-remain-in-control-of-the-future/ Sam Altman on a16z - Why the future is getting harder to predict: https://www.youtube.com/watch?v=oXqDllZfe5g OpenAI - Perplexity and Intelligence: https://openai.com/index/perplexity-and-intelligence/ Anthropic - Measuring model capabilities for pacing the frontier: https://www.anthropic.com/research/measuring-capabilities-pacing-frontier The Guardian - Jared Kaplan on allowing AI to train itself: https://www.theguardian.com/technology/ng-interactive/2025/dec/02/jared-kaplan-artificial-intelligence-train-itself Dario Amodei - We Must Pace the Frontier, Part 2: https://darioamodei.com/post/we-must-pace-the-frontier-part-2 Dario Amodei - The Adolescence of Technology: https://darioamodei.com/essay/the-adolescence-of-technology Anthropic - Interpretability team priorities update: https://transformer-circuits.pub/2026/priorities-update/index.html Anthropic - Containing AI agents with honeytokens: https://www.anthropic.com/research/honeytokens Sam McCandlish on compute below 1e26 FLOPs: https://x.com/Sam_McCandlish/status/2128885908955160845 Sam McCandlish on pretraining loss and ECI: https://x.com/Sam_McCandlish/status/2129273805088673983 Kshitij Sachan on pacing outputs: https://x.com/SachanKshitij/status/2128943098671866037 Jackson Kernion on data and algorithms over compute: https://x.com/JacksonKernion/status/2128904296884523303 Arnaud Autef on distillation and the 1e26 figure: https://x.com/arnaud_autef/status/2128919995124265391 Boaz Barak - Human empowerment in a few fake graphs: https://x.com/boazbaraktcs/status/2124884201283485934 Shaya Zarkesh - Why I quit Anthropic: https://x.com/shaya_zarkesh/status/2127832540467933197 Ege Erdil - What is the plan?: https://x.com/EgeErdil2/status/2129706443196780727 Joshua Achiam on d",
       "source": "rss",
       "first_seen_at": "2026-12-14T12:21:46Z",
-      "summary_status": "pending",
-      "summary_mode": null,
-      "status_reason": "not_started",
-      "status_detail": "Summary queued. It will be written on the next run.",
-      "attempts": 0,
-      "last_attempt_at": null,
-      "summary": null
+      "summary_status": "ok",
+      "summary_mode": "video",
+      "status_reason": null,
+      "status_detail": null,
+      "attempts": 1,
+      "last_attempt_at": "2026-12-14T13:47:34Z",
+      "summary": {
+        "tldr": "Major AI labs have paused sensitive cryptography research and are debating capability caps to slow frontier AI progress amid NSA scrutiny.",
+        "key_points": [
+          {
+            "text": "OpenAI, Anthropic, and Google have paused or restricted sensitive cryptography research due to NSA pressure.",
+            "t": 36
+          },
+          {
+            "text": "OpenAI proposed a cap on superintelligence capability relative to humanity to ensure human control.",
+            "t": 403
+          },
+          {
+            "text": "Anthropic chief scientist Jared Kaplan published a post detailing flaws in using log perplexity as a pacing metric.",
+            "t": 702
+          },
+          {
+            "text": "Anthropic CEO Dario Amodei proposed a 60 to 90 day waiting period where the latest models cannot train subsequent versions.",
+            "t": 841
+          },
+          {
+            "text": "The video breaks down four threat models of AI including offense-dominant domains like novel bioweapons and defense-dominant domains like cryptography.",
+            "t": null
+          }
+        ],
+        "tools": [
+          "GPT-3.5",
+          "GPT-4",
+          "Claude 2",
+          "Claude 3",
+          "Claude 3.5",
+          "GPT-5",
+          "Opus 4.5",
+          "Fable 5.2"
+        ],
+        "topic": "AI models",
+        "watch_if": "Watch if you want a detailed breakdown of recent AI lab policy proposals, capability caps, and government intervention regarding frontier models.",
+        "model": "gemini-3.5-flash-lite",
+        "created_at": "2026-12-14T13:47:34Z",
+        "coverage": null
+      }
     },
     {
       "id": "NiFJ-ooQJIo",
@@ -811,13 +999,49 @@
       "description": "I spent $26,000 on an M5 Ultra 512GB Mac Studio and the token math says I'm COOKED. 28 years to pay it back with one agent. So why am I buying ANOTHER one? Because ZDR is a promise. It is not ownership. 🔥 Every prompt you send to a model provider ships your business IP, your proprietary algos, your home lab, and your private life to someone else's server. Local AI ends that. This is the beginning of owning your intelligence. ✅ LEVEL UP YOUR ENGINEERING • Infinite Agentic Engineering: https://agenticengineer.com/infinite-agentic-engineering?y=NiFJ-ooQJIo • Tiny Software Factories: https://agenticengineer.com/infinite-agentic-engineering?y=NiFJ-ooQJIo 🎥 VIDEO RESOURCES • 2027 Predictions For Engineers: https://youtu.be/qZ2tkItN5Us • oMLX: https://omlx.ai/ • My Local LLMs (Deepseek): https://huggingface.co/mlx-community/DeepSeek-V4.1-Flash-1017-oQ4e-mtp • My Local LLMs (Qwen3.8-Flash-Next): https://huggingface.co/Jundot/Qwen3.8-Flash-Next-oQ4e-mtp • My Local LLMs (Qwen4-35b-A3B): https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e-mtp • My Local Decision Model (clef-flash-4bit): https://huggingface.co/mlx-community/clef-flash-4bit ⚡ PERFORMANCE: 512GB unified memory, 80 GPU cores, 36 CPU cores, 8TB SSD. On Qwen 3.8 27B MLX, the M5 Ultra Mac Studio prefills 2.5x faster than my M5 Max MacBook Pro. But raw tokens per second is NOT where this machine wins. The real Mac Studio M5 Ultra benchmarks story is context and agent count: 10 local AI coding agents in parallel, each pushing a 250K context window. That's 2.5 million tokens in flight on one desk. Qwen 3.8 Flash Next hits 180 tokens per second live, DeepSeek V4.1 Flash becomes my workhorse model, Inkling 2 Mini runs at 98 tokens per second, and the clef-flash-4bit decision model fires 100 calls in 4.1 seconds. 💰 COST: Electricity is basically the only running cost now. Roughly $4/month idle, about $17/month running one model 24/7, and around $45/month maxed out. The opportunity cost is the painful part: $26K buys 1.6B Fable tokens, 3.2B Claude Opus 5.5 tokens, or 293B hosted Qwen 3.8 Flash Next tokens. To pay this off I need 143B DeepSeek tokens. One agent: 28 years. Ten agents running around the clock: 4.3 years. On raw token math alone, this is NOT a good enough reason to buy. BTW, I filmed this ONE DAY before qwen4-35b-A3B came out, subscribe so you don't miss my performance benchmark on the m5 mac studio. 🧱 THE LIMITS: You really get about 480GB to play with, so you can't load Flash Next and DeepSeek at the same time, and 25+ agent swarms won't fit. Open-weight LLMs still trail frontier labs by roughly 2x on intelligence. I still use frontier models for the hardest work. Local does not replace them. 🔐 OWNERSHIP: This is what the cost calculators aren't pricing in. Where are my traces? In a Pi coding agent sessions file and on my oMLX inference server, on hardware I own. My own DeepSeek, my own Qwen 3.8 and Qwen 4, my own decision models. Free tokens on my own Apple Silicon. Every week more of",
       "source": "rss",
       "first_seen_at": "2026-12-14T12:21:46Z",
-      "summary_status": "pending",
-      "summary_mode": null,
-      "status_reason": "not_started",
-      "status_detail": "Summary queued. It will be written on the next run.",
-      "attempts": 0,
-      "last_attempt_at": null,
-      "summary": null
+      "summary_status": "ok",
+      "summary_mode": "video",
+      "status_reason": null,
+      "status_detail": null,
+      "attempts": 1,
+      "last_attempt_at": "2026-12-14T13:47:34Z",
+      "summary": {
+        "tldr": "Owning a $26,000 M5 Ultra Mac Studio with 512GB RAM for local AI agents guarantees data privacy and full control over intellectual property.",
+        "key_points": [
+          {
+            "text": "The M5 Ultra Mac Studio features 512GB unified memory, 80 GPU cores, 36 CPU cores, and an 8TB SSD, costing $25,081.",
+            "t": 234
+          },
+          {
+            "text": "On a Qwen3.8-27B model, the M5 Ultra prefills prompts 2.5x faster than the M5 Max MacBook Pro.",
+            "t": 319
+          },
+          {
+            "text": "Running 10 parallel coding agents with large context windows demonstrates local compute scaling superior to hosted APIs.",
+            "t": 726
+          },
+          {
+            "text": "Idle power draw for the M5 Ultra Mac Studio sits at 7.1W, scaling up to 45W per month under continuous heavy load.",
+            "t": 1739
+          },
+          {
+            "text": "Token math yields a 28-year payback period for one agent, which drops to 4.3 years with 10 parallel agents running continuously.",
+            "t": null
+          }
+        ],
+        "tools": [
+          "Mac Studio",
+          "MacBook Pro",
+          "Mac mini",
+          "oMLX",
+          "just"
+        ],
+        "topic": "Dev tooling",
+        "watch_if": "Watch if you are evaluating local hardware investments for running parallel AI coding agents and LLMs.",
+        "model": "gemini-3.5-flash-lite",
+        "created_at": "2026-12-14T13:47:34Z",
+        "coverage": null
+      }
     }
   ]
 }
