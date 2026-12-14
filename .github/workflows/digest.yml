@@ -56,7 +56,9 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
-        run: python -m digest.run --data-dir _data
+        # A push only needs to publish the new code or page quickly, so it skips the slow
+        # summarize step. The hourly schedule and manual runs do the full job.
+        run: python -m digest.run --data-dir _data ${{ github.event_name == 'push' && '--no-summarize' || '' }}
 
       - name: Save the data
         working-directory: _data
