@@ -8,14 +8,15 @@ Rules (see the README, "How fetching works"):
 - A channel that fails on both paths is reported as an error; the other channels carry on.
 
 View counts come along with the fetch on both paths. refresh_stats then updates the stored videos
-the fetch did not cover, which only the API can do.
+the fetch did not cover, which only the API can do. refresh_channel_info reads the channels' names
+and profile pictures, which also only the API has (the feed carries no channel picture).
 """
 
 import logging
 from dataclasses import dataclass, field
 
 from digest.config import Settings
-from digest.models import Channel, Stats, Video
+from digest.models import Channel, ChannelInfo, Stats, Video
 from digest.timeutil import format_time, utc_now
 from digest.youtube import FetchError, api, make_session, rss
 
@@ -117,3 +118,34 @@ def refresh_stats(video_ids: list[str], settings: Settings, session, api_problem
         log.exception("View count refresh crashed; the videos not reached keep their earlier numbers")
     log.info("View counts read for %d of %d stored videos", len(fresh), len(video_ids))
     return fresh
+
+
+def refresh_channel_info(
+    channels: list[Channel], settings: Settings, session, api_problem: str | None
+) -> tuple[dict[str, ChannelInfo], bool]:
+    """Read the name and profile picture of every tracked channel, 50 per API call (1 quota unit each).
+
+    Returns (what was read, whether a call failed). Without a key, or when the fetch already found
+    the quota used up or the key rejected, no call is made: the stored pictures stay as they are.
+    A failure stops here and keeps what was read so far; it never fails the run, and the caller
+    keeps the stored entry of every channel it did not read.
+    """
+    if settings.youtube_api_key is None or not channels:
+        return {}, False
+    if api_problem is not None:
+        log.info("Channel pictures not refreshed: the YouTube API is not usable in this run (%s)", api_problem)
+        return {}, False
+    fresh: dict[str, ChannelInfo] = {}
+    try:
+        for start in range(0, len(channels), api.IDS_PER_CALL):
+            batch = channels[start:start + api.IDS_PER_CALL]
+            fresh.update(api.fetch_channel_info(session, batch, settings.youtube_api_key, settings.http_timeout_seconds))
+    except FetchError as error:
+        log.warning("Channel picture refresh failed (%s); the stored pictures are kept", error)
+        return fresh, True
+    except Exception:  # a bug or a surprise payload must not cost the run its new videos
+        log.exception("Channel picture refresh crashed; the stored pictures are kept")
+        return fresh, True
+    with_picture = sum(1 for info in fresh.values() if info.avatar_url)
+    log.info("Channel pictures read for %d of %d channels", with_picture, len(channels))
+    return fresh, False

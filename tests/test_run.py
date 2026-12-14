@@ -376,3 +376,121 @@ def test_feed_run_updates_numbers_of_stored_videos_still_in_the_feed(tmp_path, c
     first = read(data_dir, "videos.json")["videos"][0]["stats"]
     # Views and likes from the feed; the feed has no comment count, so the earlier one stays.
     assert first == {"views": 1504318, "likes": 15616, "comments": 5, "as_of": "2026-12-14T12:00:00Z"}
+
+
+# Channel names and pictures: the optional "channels" field of videos.json.
+CHANNELS_URL = f"{API_BASE}/channels"
+STORED_PICTURE = {"name": "Fireship (stored)", "avatar_url": "https://yt3.ggpht.com/stored=s88-c-k-c0x00ffffff-no-rj"}
+FRESH_PICTURE = {
+    "name": "Fireship",
+    "avatar_url": next(
+        item["snippet"]["thumbnails"]["default"]["url"]
+        for item in fixture_json("api_channels.json")["items"] if item["id"] == GOOD
+    ),
+}
+REMOVED = "UCrrrrrrrrrrrrrrrrrrrrrr"  # in the store, no longer in channels.yaml
+REMOVED_PICTURE = {"name": "Removed", "avatar_url": "https://yt3.ggpht.com/removed=s88-c-k-c0x00ffffff-no-rj"}
+
+
+def seed_channels(tmp_path, channels: dict, removed_video: bool = False) -> None:
+    """Add a "channels" field (and optionally an old video of REMOVED) to the seeded store."""
+    path = tmp_path / "data" / "videos.json"
+    document = json.loads(path.read_text(encoding="utf-8"))
+    document["channels"] = channels
+    if removed_video:
+        old = dict(document["videos"][0], id="REMOVEDVID1", channel_id=REMOVED, published_at="2026-12-02T08:00:00Z")
+        document["videos"].append(old)
+    path.write_text(json.dumps(document), encoding="utf-8")
+
+
+def picture_calls(session) -> list[dict]:
+    return [params for url, params in session.calls if url == CHANNELS_URL]
+
+
+def test_run_without_key_makes_no_picture_call_and_keeps_the_stored_pictures(tmp_path, clean_env):
+    seed_store(tmp_path, {"STOREDVID01": EARLIER})
+    seed_channels(tmp_path, {GOOD: STORED_PICTURE})
+    session = feed_session()
+    code, data_dir = run_main(tmp_path, [GOOD], session)  # a full run, RSS only
+    assert code == 0
+    assert picture_calls(session) == []
+    assert read(data_dir, "videos.json")["channels"] == {GOOD: STORED_PICTURE}
+    assert run_module.PICTURES_NOT_REFRESHED not in [n["text"] for n in read(data_dir, "status.json")["notices"]]
+
+
+def test_run_without_key_and_without_pictures_writes_no_channels_field(tmp_path, clean_env):
+    code, data_dir = run_main(tmp_path, [GOOD], feed_session(), ["--no-summarize"])
+    assert code == 0 and "channels" not in read(data_dir, "videos.json")
+
+
+def test_push_run_with_key_refreshes_the_pictures_in_one_call(tmp_path, clean_env):
+    clean_env.setenv("YOUTUBE_API_KEY", "test-key-not-real")
+    seed_store(tmp_path, {"STOREDVID01": EARLIER})
+    seed_channels(tmp_path, {GOOD: STORED_PICTURE})
+    session = api_session(FakeResponse(200, fixture_json("api_video_stats.json")))
+    session.add(CHANNELS_URL, None, None, FakeResponse(200, fixture_json("api_channels.json")))
+    code, data_dir = run_main(tmp_path, [GOOD], session, ["--no-summarize"])
+    assert code == 0
+    assert read(data_dir, "videos.json")["channels"] == {GOOD: FRESH_PICTURE}
+    assert [(params["part"], params["id"]) for params in picture_calls(session)] == [("snippet", GOOD)]
+    status = read(data_dir, "status.json")
+    assert status["youtube"]["state"] == "ok"
+    assert run_module.PICTURES_NOT_REFRESHED not in [n["text"] for n in status["notices"]]
+
+
+@pytest.mark.parametrize(
+    "answer", [FakeResponse(403, fixture_json("api_error_quota.json")), FakeResponse(500, b""), FakeResponse(200, b"<html>")]
+)
+def test_failed_picture_call_keeps_the_stored_pictures_and_says_so(tmp_path, clean_env, answer):
+    clean_env.setenv("YOUTUBE_API_KEY", "test-key-not-real")
+    seed_store(tmp_path, {"STOREDVID01": EARLIER})
+    seed_channels(tmp_path, {GOOD: STORED_PICTURE})
+    session = api_session(FakeResponse(200, fixture_json("api_video_stats.json")))
+    session.add(CHANNELS_URL, None, None, answer)
+    code, data_dir = run_main(tmp_path, [GOOD], session, ["--no-summarize"])
+    assert code == 0
+    assert read(data_dir, "videos.json")["channels"] == {GOOD: STORED_PICTURE}
+    assert stats_by_id(data_dir)["STOREDVID01"]["views"] == 1528760  # the rest of the run went on
+    status = read(data_dir, "status.json")
+    assert status["youtube"] == {"state": "ok", "source": "api", "message": None}  # no new status state
+    assert {"level": "info", "text": run_module.PICTURES_NOT_REFRESHED} in status["notices"]
+
+
+def test_channel_missing_from_the_answer_keeps_its_stored_picture(tmp_path, clean_env):
+    clean_env.setenv("YOUTUBE_API_KEY", "test-key-not-real")
+    seed_store(tmp_path, {"STOREDVID01": EARLIER})
+    seed_channels(tmp_path, {GOOD: STORED_PICTURE})
+    session = api_session(FakeResponse(200, fixture_json("api_video_stats.json")))
+    session.add(CHANNELS_URL, None, None, FakeResponse(200, {"items": []}))
+    code, data_dir = run_main(tmp_path, [GOOD], session, ["--no-summarize"])
+    assert code == 0 and read(data_dir, "videos.json")["channels"] == {GOOD: STORED_PICTURE}
+
+
+def test_no_picture_call_when_the_fetch_found_the_quota_used_up(tmp_path, clean_env):
+    clean_env.setenv("YOUTUBE_API_KEY", "test-key-not-real")
+    seed_store(tmp_path, {"STOREDVID01": EARLIER})
+    seed_channels(tmp_path, {GOOD: STORED_PICTURE})
+    session = FakeSession().add(f"{API_BASE}/playlistItems", None, None, FakeResponse(403, fixture_json("api_error_quota.json")))
+    session.add(FEED_URL, "playlist_id", "UULF" + GOOD[2:], FakeResponse(200, fixture_bytes("feed_fireship.xml")))
+    code, data_dir = run_main(tmp_path, [GOOD], session, ["--no-summarize"])
+    assert code == 0
+    assert picture_calls(session) == []
+    assert read(data_dir, "videos.json")["channels"] == {GOOD: STORED_PICTURE}
+    notices = [n["text"] for n in read(data_dir, "status.json")["notices"]]
+    assert any("quota" in text for text in notices) and run_module.PICTURES_NOT_REFRESHED not in notices
+
+
+def test_removed_channel_keeps_its_picture_while_one_of_its_videos_is_stored(tmp_path, clean_env):
+    seed_store(tmp_path, {"STOREDVID01": EARLIER})
+    unknown = "UCuuuuuuuuuuuuuuuuuuuuuu"  # removed earlier, its last video already gone
+    seed_channels(tmp_path, {GOOD: STORED_PICTURE, REMOVED: REMOVED_PICTURE, unknown: REMOVED_PICTURE}, removed_video=True)
+    code, data_dir = run_main(tmp_path, [GOOD], feed_session(), ["--no-summarize"])
+    assert code == 0
+    assert read(data_dir, "videos.json")["channels"] == {GOOD: STORED_PICTURE, REMOVED: REMOVED_PICTURE}
+
+    # Its last video is now cut by MAX_VIDEOS_KEPT (it is the oldest), so its picture goes too.
+    clean_env.setenv("MAX_VIDEOS_KEPT", "2")
+    code, data_dir = run_main(tmp_path, [GOOD], feed_session(), ["--no-summarize"])
+    document = read(data_dir, "videos.json")
+    assert code == 0 and REMOVED not in {video["channel_id"] for video in document["videos"]}
+    assert document["channels"] == {GOOD: STORED_PICTURE}

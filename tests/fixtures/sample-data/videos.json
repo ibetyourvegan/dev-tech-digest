@@ -661,5 +661,26 @@
         "coverage": null
       }
     }
-  ]
+  ],
+  "channels": {
+    "UCsBjURrPoezykLs9EqgamOA": {
+      "name": "Fireship",
+      "avatar_url": "https://yt3.ggpht.com/3fPNbkf_xPyCleq77ZhcxyeorY97NtMHVNUbaAON_RBDH9ydL4hJkjxC8x_4mpuopkB8oI7Ct6Y=s88-c-k-c0x00ffffff-no-rj"
+    },
+    "UCawZsQWqfGSbCI5yjkdVkTA": {
+      "name": "Matthew Berman",
+      "avatar_url": "https://yt3.ggpht.com/1X83USLZjNCWy21jOEP9rhsLujx6airwI-ANVsBhWMoErFuUkbx6-tDBjM-OAaIwxDv8MoUlHUk=s88-c-k-c0x00ffffff-no-rj"
+    },
+    "UCNJ1Ymd5yFuUPtn21xtRbbw": {
+      "name": "AI Explained",
+      "avatar_url": "https://yt3.ggpht.com/GFuvgO3IZvs5XkYOxyLoWQto2lyY6-7Ob-7sfZRyoann4eBgvBMxuGgSVU1cvBgRCgAn41St7g=s88-c-k-c0x00ffffff-no-rj"
+    },
+    "UC55ODQSvARtgSyc8ThfiepQ": {
+      "name": "Sam Witteveen",
+      "avatar_url": "https://yt3.ggpht.com/e_RPj4GPULtytcX-hBDLfczyrnig7FRdICa8BjtvaR1GRUs4BlaXBghqrUipqgjkyOdSpu1IJA=s88-c-k-c0x00ffffff-no-rj"
+    },
+    "UC_x36zCEGilGpB1m-V4gmjg": {
+      "name": "IndyDevDan"
+    }
+  }
 }

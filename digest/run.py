@@ -1,7 +1,8 @@
 """Entry point: python -m digest.run --data-dir PATH [--channels PATH] [--no-summarize]
 
 One run, top to bottom: load settings and channels, load the store, fetch, merge,
-summarize (and refresh daily.json), refresh view counts, save videos.json, write status.json.
+summarize (and refresh daily.json), refresh view counts and channel pictures, save videos.json,
+write status.json.
 
 Exit code 0 means the run completed, even if some channels failed or the LLM was unavailable:
 those are expected limits and are reported in status.json for the page to show.
@@ -17,17 +18,18 @@ from pathlib import Path
 
 from digest import store
 from digest.config import ConfigError, Settings, load_channels, load_env_file, load_settings
-from digest.models import Video
+from digest.models import Channel, ChannelInfo, Video
 from digest.summarize.budget import DailyBudget
 from digest.summarize.daily import update_daily
 from digest.summarize.step import MESSAGES, summarize_pending
 from digest.timeutil import format_time, utc_now
 from digest.youtube import make_session
-from digest.youtube.fetch import FetchReport, fetch_all, refresh_stats
+from digest.youtube.fetch import FetchReport, fetch_all, refresh_channel_info, refresh_stats
 
 log = logging.getLogger("digest.run")
 
 SCHEDULE = "hourly"
+PICTURES_NOT_REFRESHED = "Channel pictures could not be refreshed in this run, so the ones shown are from an earlier run."
 
 
 def parse_args(argv: list[str] | None) -> argparse.Namespace:
@@ -54,6 +56,7 @@ def run(data_dir: Path, channels_path: Path, no_summarize: bool, session=None) -
     settings = load_settings()
     channels = load_channels(channels_path)
     stored = store.load_videos(data_dir)
+    stored_channels = store.load_channel_info(data_dir)  # names and pictures, kept when the API is not used
     previous_status = store.load_status(data_dir)  # carries today's LLM request count over
     log.info("Loaded %d channels and %d stored videos", len(channels), len(stored))
 
@@ -81,9 +84,16 @@ def run(data_dir: Path, channels_path: Path, no_summarize: bool, session=None) -
     # Summaries: updates the pending videos in place and returns the `llm` block for status.json.
     llm_status = summarize_step(merged.videos, settings, previous_status, data_dir, no_summarize, now)
     refresh_view_counts(merged.videos, fetched, settings, session, report.api_problem)
+    channel_info, pictures_failed = refresh_channel_pictures(
+        stored_channels, channels, merged.videos, settings, session, report.api_problem
+    )
 
-    saved = store.save_videos(data_dir, merged.videos, now=utc_now(), max_kept=settings.max_videos_kept)
-    status = build_status(report, settings, saved, new_per_channel, llm_status, utc_now())
+    saved = store.save_videos(
+        data_dir, merged.videos, now=utc_now(), max_kept=settings.max_videos_kept, channels=channel_info
+    )
+    status = build_status(
+        report, settings, saved, new_per_channel, llm_status, utc_now(), pictures_failed=pictures_failed
+    )
     store.write_json_atomic(data_dir / store.STATUS_FILE, status)
 
     ok_channels = sum(1 for result in report.results if result.state == "ok")
@@ -139,6 +149,26 @@ def refresh_view_counts(
     store.apply_stats(kept, refresh_stats(to_read, settings, session, api_problem))
 
 
+def refresh_channel_pictures(
+    stored: dict[str, ChannelInfo],
+    channels: list[Channel],
+    videos: list[Video],
+    settings: Settings,
+    session,
+    api_problem: str | None,
+) -> tuple[dict[str, ChannelInfo], bool]:
+    """The channel names and pictures to write, and whether reading them failed in this run.
+
+    Runs on every run (--no-summarize too), like the view counts. Without a key or after a failed
+    call the stored entries stay. A channel removed from channels.yaml keeps its entry while one
+    of its videos is still kept, so its cards keep their picture until they leave the page.
+    """
+    fresh, failed = refresh_channel_info(channels, settings, session, api_problem)
+    kept = store.sort_and_trim(videos, settings.max_videos_kept)  # the videos save_videos will write
+    keep_ids = {channel.id for channel in channels} | {video.channel_id for video in kept}
+    return store.update_channel_info(stored, fresh, keep_ids), failed
+
+
 def skipped_llm_status(settings: Settings, previous_status: dict, videos: list[Video], now: datetime) -> dict:
     """The `llm` block for a run that asked no model.
 
@@ -163,6 +193,8 @@ def build_status(
     new_per_channel: dict[str, int],
     llm_status: dict,
     now: datetime,
+    *,
+    pictures_failed: bool = False,
 ) -> dict:
     """The status.json document the page uses to explain how fresh and complete the data is."""
     youtube = _youtube_status(report, settings)
@@ -191,7 +223,7 @@ def build_status(
             }
             for result in report.results
         ],
-        "notices": _notices(report, youtube, llm_status, settings.gemini_models),
+        "notices": _notices(report, youtube, llm_status, settings.gemini_models, pictures_failed=pictures_failed),
     }
 
 
@@ -219,7 +251,9 @@ def _youtube_status(report: FetchReport, settings: Settings) -> dict:
     return {"state": "degraded", "source": source, "message": message}
 
 
-def _notices(report: FetchReport, youtube: dict, llm_status: dict, ladder: tuple[str, ...] = ()) -> list[dict]:
+def _notices(
+    report: FetchReport, youtube: dict, llm_status: dict, ladder: tuple[str, ...] = (), *, pictures_failed: bool = False
+) -> list[dict]:
     """Short, plain-English notes for the visitor, one per degraded condition."""
     notices = []
     if youtube["state"] == "error":
@@ -232,6 +266,9 @@ def _notices(report: FetchReport, youtube: dict, llm_status: dict, ladder: tuple
         for result in report.results:
             if result.state == "error":
                 notices.append({"level": "warning", "text": f"{result.name}: {result.message}"})
+    if pictures_failed:
+        # "info": the videos are complete, only the small channel pictures may be out of date.
+        notices.append({"level": "info", "text": PICTURES_NOT_REFRESHED})
     if llm_status.get("state") not in (None, "ok") and llm_status.get("message"):
         notices.append({"level": "warning", "text": llm_status["message"]})
     models_off = llm_status.get("models_off") or {}

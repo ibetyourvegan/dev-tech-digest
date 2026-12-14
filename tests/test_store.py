@@ -5,7 +5,7 @@ from datetime import datetime, timedelta, timezone
 import pytest
 
 from digest import store
-from digest.models import KeyPoint, Stats, Summary, Video, new_video, parse_count
+from digest.models import ChannelInfo, KeyPoint, Stats, Summary, Video, new_video, parse_count
 from digest.timeutil import format_time
 
 NOW = datetime(2026, 12, 14, 12, 0, tzinfo=timezone.utc)
@@ -285,3 +285,62 @@ def test_apply_stats_leaves_missing_videos_alone():
     fresh = Stats(views=7, likes=1, comments=0, as_of=NEWER)
     store.apply_stats([kept, gone], {"kept": fresh, "other": fresh})
     assert (kept.stats, gone.stats) == (fresh, OLD)
+
+
+# Channel names and pictures, the optional "channels" field of videos.json.
+AVATAR_A = "https://yt3.ggpht.com/aaaa=s88-c-k-c0x00ffffff-no-rj"
+AVATAR_B = "https://yt3.ggpht.com/bbbb=s88-c-k-c0x00ffffff-no-rj"
+
+
+def test_channel_info_round_trip(tmp_path):
+    channels = {CH_A: ChannelInfo("Channel A", AVATAR_A), CH_B: ChannelInfo("Channel B")}
+    store.save_videos(tmp_path, [make("v1", 1)], now=NOW, max_kept=10, channels=channels)
+    document = json.loads((tmp_path / "videos.json").read_text(encoding="utf-8"))
+    assert document["schema_version"] == 1
+    assert document["channels"] == {
+        CH_A: {"name": "Channel A", "avatar_url": AVATAR_A},
+        CH_B: {"name": "Channel B"},  # no usable picture: written without avatar_url
+    }
+    assert store.load_channel_info(tmp_path) == channels
+    assert [v.id for v in store.load_videos(tmp_path)] == ["v1"]
+
+
+def test_old_data_without_channels_loads_and_saves_without_the_field(tmp_path):
+    (tmp_path / "videos.json").write_text(
+        json.dumps({"schema_version": 1, "videos": [make("v1", 1).to_dict()]}), encoding="utf-8"
+    )
+    assert [v.id for v in store.load_videos(tmp_path)] == ["v1"]
+    assert store.load_channel_info(tmp_path) == {}
+    store.save_videos(tmp_path, store.load_videos(tmp_path), now=NOW, max_kept=10, channels={})
+    assert "channels" not in json.loads((tmp_path / "videos.json").read_text(encoding="utf-8"))
+    assert store.load_channel_info(tmp_path / "missing") == {}  # first run
+
+
+@pytest.mark.parametrize("field", [None, [], "x", 7])
+def test_channels_field_of_the_wrong_type_is_ignored(tmp_path, field):
+    document = {"schema_version": 1, "videos": [make("v1", 1).to_dict()], "channels": field}
+    (tmp_path / "videos.json").write_text(json.dumps(document), encoding="utf-8")
+    assert len(store.load_videos(tmp_path)) == 1
+    assert store.load_channel_info(tmp_path) == {}
+
+
+def test_damaged_channel_entries_are_dropped_not_fatal(tmp_path):
+    document = {"schema_version": 1, "videos": [], "channels": {
+        CH_A: {"name": "Channel A", "avatar_url": "https://example.com/x.jpg"},  # off host: picture dropped
+        CH_B: {"avatar_url": AVATAR_B},  # no name: entry dropped
+        "UCcccccccccccccccccccccc": "not an entry",
+        "UCdddddddddddddddddddddd": {"name": "Channel D", "avatar_url": AVATAR_B},
+    }}
+    (tmp_path / "videos.json").write_text(json.dumps(document), encoding="utf-8")
+    assert store.load_channel_info(tmp_path) == {
+        CH_A: ChannelInfo("Channel A"),
+        "UCdddddddddddddddddddddd": ChannelInfo("Channel D", AVATAR_B),
+    }
+
+
+def test_update_channel_info_replaces_keeps_and_prunes():
+    stored = {CH_A: ChannelInfo("Old A", AVATAR_A), CH_B: ChannelInfo("B", AVATAR_B), "UCgone": ChannelInfo("Gone", AVATAR_A)}
+    fresh = {CH_A: ChannelInfo("New A")}  # a fresh answer without a usable picture wins too
+    updated = store.update_channel_info(stored, fresh, keep_ids={CH_A, CH_B})
+    assert updated == {CH_A: ChannelInfo("New A"), CH_B: ChannelInfo("B", AVATAR_B)}  # B was not read: kept
+    assert store.update_channel_info(stored, {}, keep_ids=set()) == {}

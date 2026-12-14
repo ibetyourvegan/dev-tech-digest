@@ -1,7 +1,7 @@
 import pytest
 
 from conftest import FakeResponse, FakeSession, fixture_json
-from digest.models import Channel, Stats
+from digest.models import Channel, ChannelInfo, Stats
 from digest.youtube.api import (
     API_BASE,
     ApiError,
@@ -9,7 +9,9 @@ from digest.youtube.api import (
     QuotaExceeded,
     _best_thumbnail,
     fetch_channel,
+    fetch_channel_info,
     fetch_stats,
+    parse_channel_info,
     parse_videos,
 )
 
@@ -168,3 +170,84 @@ def test_fetch_stats_quota_error():
 def test_fetch_stats_odd_items_do_not_crash():
     body = {"items": [None, {"id": 7, "statistics": {"viewCount": "1"}}, {"id": "X", "statistics": "nope"}, {"id": "Y"}]}
     assert fetch_stats(stats_session(FakeResponse(200, body)), ["X", "Y"], KEY, 5, SEEN) == {}
+
+
+# Channel names and pictures (channels.list). The fixture is a trimmed copy of a real answer.
+CHANNELS = f"{API_BASE}/channels"
+SAM = Channel("UC55ODQSvARtgSyc8ThfiepQ", "Sam W (from channels.yaml)")
+ANTHROPIC = Channel("UCrDwWp7EBBv4NwvScIpBDOA", "Anthropic")
+NOT_IN_ANSWER = Channel("UCcccccccccccccccccccccc", "Gone Channel")
+SAM_AVATAR = (
+    "https://yt3.ggpht.com/e_RPj4GPULtytcX-hBDLfczyrnig7FRdICa8BjtvaR1GRUs4BlaXBghqrUipqgjkyOdSpu1IJA"
+    "=s88-c-k-c0x00ffffff-no-rj"
+)
+
+
+def test_parse_channel_info_on_a_real_answer():
+    found = parse_channel_info(fixture_json("api_channels.json"), [FIRESHIP, SAM, ANTHROPIC])
+    assert set(found) == {FIRESHIP.id, SAM.id, ANTHROPIC.id}  # the answer order differs from ours: matched by id
+    assert found[SAM.id] == ChannelInfo(name="Sam Witteveen", avatar_url=SAM_AVATAR)  # YouTube's name wins
+    for info in found.values():
+        assert info.avatar_url.startswith("https://yt3.ggpht.com/") and "=s88-" in info.avatar_url  # the 88 x 88 size
+
+
+def test_channel_missing_from_the_answer_is_missing_from_the_result():
+    found = parse_channel_info(fixture_json("api_channels.json"), [SAM, NOT_IN_ANSWER])
+    assert set(found) == {SAM.id}  # the caller keeps whatever it stored for the missing one
+    # A channel in the answer that we did not ask about is ignored too.
+    assert FIRESHIP.id not in found
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "https://example.com/avatar.jpg",
+        "http://yt3.ggpht.com/plain-http.jpg",
+        "https://yt3.ggpht.com.evil.example/x.jpg",
+        "javascript:alert(1)",
+        "https://yt3.ggpht.com/has space.jpg",
+        "",
+        None,
+        42,
+    ],
+)
+def test_picture_not_on_the_youtube_image_host_is_dropped(url):
+    data = fixture_json("api_channels.json")
+    sam = next(item for item in data["items"] if item["id"] == SAM.id)
+    sam["snippet"]["thumbnails"]["default"]["url"] = url
+    info = parse_channel_info(data, [SAM])[SAM.id]
+    assert info == ChannelInfo(name="Sam Witteveen", avatar_url=None)
+    assert info.to_dict() == {"name": "Sam Witteveen"}  # written without avatar_url
+
+
+def test_channel_without_title_or_thumbnails_falls_back_to_the_config_name():
+    body = {"items": [{"id": SAM.id, "snippet": {"title": "  "}}, {"id": ANTHROPIC.id}]}
+    found = parse_channel_info(body, [SAM, ANTHROPIC])
+    assert found == {SAM.id: ChannelInfo(SAM.name), ANTHROPIC.id: ChannelInfo("Anthropic")}
+
+
+def test_parse_channel_info_odd_items_do_not_crash():
+    body = {"items": [None, 7, {"id": 5}, {"id": SAM.id, "snippet": "nope"}, {"id": ANTHROPIC.id, "snippet": {"thumbnails": {"default": "x"}}}]}
+    found = parse_channel_info(body, [SAM, ANTHROPIC])
+    assert found == {SAM.id: ChannelInfo(SAM.name), ANTHROPIC.id: ChannelInfo("Anthropic")}
+    assert parse_channel_info({}, [SAM]) == {}  # no "items": every channel missing
+    with pytest.raises(ApiError):
+        parse_channel_info({"items": "not a list"}, [SAM])
+
+
+def test_fetch_channel_info_is_one_call_for_all_channels():
+    session = FakeSession().add(CHANNELS, None, None, FakeResponse(200, fixture_json("api_channels.json")))
+    found = fetch_channel_info(session, [FIRESHIP, SAM, ANTHROPIC], KEY, 5)
+    assert len(found) == 3
+    ((url, params),) = session.calls
+    assert url == CHANNELS and params["part"] == "snippet" and params["maxResults"] == 50
+    assert params["id"] == f"{FIRESHIP.id},{SAM.id},{ANTHROPIC.id}"
+
+
+def test_fetch_channel_info_errors():
+    quota = FakeSession().add(CHANNELS, None, None, FakeResponse(403, fixture_json("api_error_quota.json")))
+    with pytest.raises(QuotaExceeded):
+        fetch_channel_info(quota, [SAM], KEY, 5)
+    for answer in (FakeResponse(500, b""), FakeResponse(200, b"<html>")):
+        with pytest.raises(ApiError):
+            fetch_channel_info(FakeSession().add(CHANNELS, None, None, answer), [SAM], KEY, 5)

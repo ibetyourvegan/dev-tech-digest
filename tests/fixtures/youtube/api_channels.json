@@ -1,0 +1,108 @@
+{
+  "kind": "youtube#channelListResponse",
+  "etag": "LtdLJSYDExUvRKb0OTSEzywJD1A",
+  "pageInfo": {
+    "totalResults": 3,
+    "resultsPerPage": 50
+  },
+  "items": [
+    {
+      "kind": "youtube#channel",
+      "etag": "tHBlY6m7RKBod7z2YrI-IK8Em1s",
+      "id": "UCsBjURrPoezykLs9EqgamOA",
+      "snippet": {
+        "title": "Fireship",
+        "description": "High-intensity ⚡ code tutorials and tech news to help you sh",
+        "customUrl": "@fireship",
+        "publishedAt": "2017-04-07T18:17:23Z",
+        "thumbnails": {
+          "default": {
+            "url": "https://yt3.ggpht.com/3fPNbkf_xPyCleq77ZhcxyeorY97NtMHVNUbaAON_RBDH9ydL4hJkjxC8x_4mpuopkB8oI7Ct6Y=s88-c-k-c0x00ffffff-no-rj",
+            "width": 88,
+            "height": 88
+          },
+          "medium": {
+            "url": "https://yt3.ggpht.com/3fPNbkf_xPyCleq77ZhcxyeorY97NtMHVNUbaAON_RBDH9ydL4hJkjxC8x_4mpuopkB8oI7Ct6Y=s240-c-k-c0x00ffffff-no-rj",
+            "width": 240,
+            "height": 240
+          },
+          "high": {
+            "url": "https://yt3.ggpht.com/3fPNbkf_xPyCleq77ZhcxyeorY97NtMHVNUbaAON_RBDH9ydL4hJkjxC8x_4mpuopkB8oI7Ct6Y=s800-c-k-c0x00ffffff-no-rj",
+            "width": 800,
+            "height": 800
+          }
+        },
+        "localized": {
+          "title": "Fireship",
+          "description": "High-intensity ⚡ code tutorials and tech news to help you sh"
+        },
+        "country": "US"
+      }
+    },
+    {
+      "kind": "youtube#channel",
+      "etag": "3ss4mN0buUUMCbBt4jzgAASgd1U",
+      "id": "UC55ODQSvARtgSyc8ThfiepQ",
+      "snippet": {
+        "title": "Sam Witteveen",
+        "description": "HI my name is Sam Witteveen, I have worked with Deep Learnin",
+        "customUrl": "@samwitteveenai",
+        "publishedAt": "2022-06-02T10:42:54.120282Z",
+        "thumbnails": {
+          "default": {
+            "url": "https://yt3.ggpht.com/e_RPj4GPULtytcX-hBDLfczyrnig7FRdICa8BjtvaR1GRUs4BlaXBghqrUipqgjkyOdSpu1IJA=s88-c-k-c0x00ffffff-no-rj",
+            "width": 88,
+            "height": 88
+          },
+          "medium": {
+            "url": "https://yt3.ggpht.com/e_RPj4GPULtytcX-hBDLfczyrnig7FRdICa8BjtvaR1GRUs4BlaXBghqrUipqgjkyOdSpu1IJA=s240-c-k-c0x00ffffff-no-rj",
+            "width": 240,
+            "height": 240
+          },
+          "high": {
+            "url": "https://yt3.ggpht.com/e_RPj4GPULtytcX-hBDLfczyrnig7FRdICa8BjtvaR1GRUs4BlaXBghqrUipqgjkyOdSpu1IJA=s800-c-k-c0x00ffffff-no-rj",
+            "width": 800,
+            "height": 800
+          }
+        },
+        "localized": {
+          "title": "Sam Witteveen",
+          "description": "HI my name is Sam Witteveen, I have worked with Deep Learnin"
+        }
+      }
+    },
+    {
+      "kind": "youtube#channel",
+      "etag": "ydMMiTC0JrAgo5TYB0whjrh8LhI",
+      "id": "UCrDwWp7EBBv4NwvScIpBDOA",
+      "snippet": {
+        "title": "Anthropic",
+        "description": "We’re an AI safety and research company. Talk to our AI assi",
+        "customUrl": "@anthropic-ai",
+        "publishedAt": "2023-06-15T22:02:43.974424Z",
+        "thumbnails": {
+          "default": {
+            "url": "https://yt3.ggpht.com/ux-GXUpB4PkI-qXVOpj9gGEiCkytT0Q78ka4srlxOm_Y3m1gEh5qy8Vu6vTjGSDztMT0NybtC7I=s88-c-k-c0x00ffffff-no-rj",
+            "width": 88,
+            "height": 88
+          },
+          "medium": {
+            "url": "https://yt3.ggpht.com/ux-GXUpB4PkI-qXVOpj9gGEiCkytT0Q78ka4srlxOm_Y3m1gEh5qy8Vu6vTjGSDztMT0NybtC7I=s240-c-k-c0x00ffffff-no-rj",
+            "width": 240,
+            "height": 240
+          },
+          "high": {
+            "url": "https://yt3.ggpht.com/ux-GXUpB4PkI-qXVOpj9gGEiCkytT0Q78ka4srlxOm_Y3m1gEh5qy8Vu6vTjGSDztMT0NybtC7I=s800-c-k-c0x00ffffff-no-rj",
+            "width": 800,
+            "height": 800
+          }
+        },
+        "localized": {
+          "title": "Anthropic",
+          "description": "We’re an AI safety and research company. Talk to our AI assi"
+        },
+        "country": "US"
+      }
+    }
+  ]
+}

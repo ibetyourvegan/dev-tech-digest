@@ -16,7 +16,7 @@ from dataclasses import dataclass, field, replace
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from digest.models import Stats, Video, thumbnail_rank
+from digest.models import ChannelInfo, Stats, Video, thumbnail_rank
 from digest.timeutil import format_time, parse_time
 
 log = logging.getLogger(__name__)
@@ -51,6 +51,44 @@ def load_videos(data_dir: str | Path) -> list[Video]:
             f"{path} is corrupt ({type(error).__name__}: {error}). "
             "Refusing to overwrite it; fix or remove the file and run again."
         ) from None
+
+
+def load_channel_info(data_dir: str | Path) -> dict[str, ChannelInfo]:
+    """The channel names and pictures stored in videos.json, keyed by channel id.
+
+    The "channels" field is optional (older files and runs without an API key have none), so a
+    missing, unreadable or damaged field gives an empty or shorter map, never an error: the
+    videos are what matters, and the next run with an API key writes the pictures again.
+    Call it after load_videos, which already refuses a corrupt file.
+    """
+    path = Path(data_dir) / VIDEOS_FILE
+    if not path.exists():
+        return {}
+    try:
+        stored = json.loads(path.read_text(encoding="utf-8")).get("channels")
+    except (OSError, ValueError, AttributeError):
+        return {}
+    if not isinstance(stored, dict):
+        return {}
+    found: dict[str, ChannelInfo] = {}
+    for channel_id, entry in stored.items():
+        info = ChannelInfo.from_dict(entry)
+        if info is not None:
+            found[channel_id] = info
+    return found
+
+
+def update_channel_info(
+    stored: dict[str, ChannelInfo], fresh: dict[str, ChannelInfo], keep_ids: set[str]
+) -> dict[str, ChannelInfo]:
+    """Freshly read entries replace stored ones; a channel this run did not read keeps its entry.
+
+    keep_ids are the channels the page can still show: the tracked ones and every channel with
+    a video in the store. An entry outside them belongs to a removed channel whose last video
+    is gone, so it is dropped.
+    """
+    combined = {**stored, **fresh}
+    return {channel_id: combined[channel_id] for channel_id in sorted(combined) if channel_id in keep_ids}
 
 
 def load_status(data_dir: str | Path) -> dict:
@@ -166,14 +204,27 @@ def sort_and_trim(videos: list[Video], max_kept: int) -> list[Video]:
     return ordered[:max_kept]
 
 
-def save_videos(data_dir: str | Path, videos: list[Video], *, now: datetime, max_kept: int) -> list[Video]:
-    """Write videos.json atomically and return the list that was written."""
+def save_videos(
+    data_dir: str | Path,
+    videos: list[Video],
+    *,
+    now: datetime,
+    max_kept: int,
+    channels: dict[str, ChannelInfo] | None = None,
+) -> list[Video]:
+    """Write videos.json atomically and return the list that was written.
+
+    "channels" is an optional field: it is left out when there is nothing to write, and the page
+    and the API server work without it.
+    """
     kept = sort_and_trim(videos, max_kept)
     document = {
         "schema_version": SCHEMA_VERSION,
         "updated_at": format_time(now),
         "videos": [video.to_dict() for video in kept],
     }
+    if channels:
+        document["channels"] = {channel_id: info.to_dict() for channel_id, info in channels.items()}
     write_json_atomic(Path(data_dir) / VIDEOS_FILE, document)
     return kept
 

@@ -5,18 +5,21 @@ then videos.list for title, description, thumbnails, duration and view counts. C
 feed this adds the video length, which the summarize step uses to stay inside its limits.
 
 fetch_stats reads the view counts of up to 50 stored videos in one videos.list call, 1 unit.
+
+fetch_channel_info reads the name and profile picture of up to 50 channels in one channels.list
+call, 1 unit. With up to 50 channels in channels.yaml that is one call per run.
 """
 
 import requests
 
-from digest.models import Channel, Stats, Video, make_stats, new_video
+from digest.models import Channel, ChannelInfo, Stats, Video, make_stats, new_video, safe_avatar_url
 from digest.timeutil import normalize_time, parse_duration
 from digest.youtube import FetchError, http_get
 from digest.youtube.rss import long_form_playlist_id
 
 API_BASE = "https://www.googleapis.com/youtube/v3"
 MAX_RESULTS = 15
-IDS_PER_CALL = 50  # the most ids videos.list accepts in one call
+IDS_PER_CALL = 50  # the most ids videos.list and channels.list accept in one call
 
 QUOTA_REASONS = {"quotaExceeded", "dailyLimitExceeded", "rateLimitExceeded", "userRateLimitExceeded"}
 KEY_REASONS = {"forbidden", "keyInvalid", "accessNotConfigured"}
@@ -92,6 +95,46 @@ def stats_from_api(statistics, as_of: str) -> Stats | None:
     if not isinstance(statistics, dict):
         return None
     return make_stats(statistics.get("viewCount"), statistics.get("likeCount"), statistics.get("commentCount"), as_of)
+
+
+def fetch_channel_info(
+    session, channels: list[Channel], api_key: str, timeout: float
+) -> dict[str, ChannelInfo]:
+    """Name and profile picture of up to 50 channels in one call. Raises QuotaExceeded, InvalidKey or ApiError."""
+    batch = channels[:IDS_PER_CALL]
+    params = {
+        "part": "snippet",
+        "id": ",".join(channel.id for channel in batch),
+        "maxResults": IDS_PER_CALL,
+        "key": api_key,
+    }
+    return parse_channel_info(_get_json(session, f"{API_BASE}/channels", params, timeout), batch)
+
+
+def parse_channel_info(data: dict, channels: list[Channel]) -> dict[str, ChannelInfo]:
+    """Channel id -> ChannelInfo from a channels.list reply, for the channels we asked about.
+
+    A channel missing from the answer (deleted, or a wrong id) is missing from the result, so the
+    caller keeps what it stored before. The picture is the "default" size (88 x 88, enough for a
+    small round avatar) and is kept only on YouTube's image host (see safe_avatar_url).
+    """
+    items = data.get("items", [])
+    if not isinstance(items, list):
+        raise ApiError("the YouTube API sent an unexpected reply")
+    asked = {channel.id: channel for channel in channels}
+    found: dict[str, ChannelInfo] = {}
+    for item in items:
+        if not isinstance(item, dict) or item.get("id") not in asked:
+            continue
+        snippet = item.get("snippet") if isinstance(item.get("snippet"), dict) else {}
+        title = snippet.get("title") if isinstance(snippet.get("title"), str) else ""
+        thumbnails = snippet.get("thumbnails") if isinstance(snippet.get("thumbnails"), dict) else {}
+        default = thumbnails.get("default") if isinstance(thumbnails.get("default"), dict) else {}
+        found[item["id"]] = ChannelInfo(
+            name=title.strip() or asked[item["id"]].name,  # channels.yaml has a name for every channel
+            avatar_url=safe_avatar_url(default.get("url")),
+        )
+    return found
 
 
 def _playlist_video_ids(session, playlist_id: str, api_key: str, timeout: float) -> list[str]:

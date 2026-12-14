@@ -19,6 +19,45 @@ class Channel:
     name: str
 
 
+# Channel pictures are only stored when they come from YouTube's own image host. The page puts the
+# URL straight into an <img>, so anything else (another host, a "javascript:" value, a typo in a
+# future API answer) is dropped and the page shows its fallback instead.
+AVATAR_HOST_PREFIX = "https://yt3.ggpht.com/"
+
+
+def safe_avatar_url(url) -> str | None:
+    """The URL if it is a picture on YouTube's image host, otherwise None."""
+    if isinstance(url, str) and url.startswith(AVATAR_HOST_PREFIX) and not any(c.isspace() for c in url):
+        return url
+    return None
+
+
+@dataclass
+class ChannelInfo:
+    """What the page shows about a channel next to its videos: its name and profile picture.
+
+    Stored under "channels" in videos.json, keyed by channel id. A channel without a usable
+    picture is written without "avatar_url", so the page knows to show its fallback.
+    """
+
+    name: str
+    avatar_url: str | None = None
+
+    def to_dict(self) -> dict:
+        data = {"name": self.name}
+        if self.avatar_url:
+            data["avatar_url"] = self.avatar_url
+        return data
+
+    @classmethod
+    def from_dict(cls, data) -> "ChannelInfo | None":
+        """Read a stored entry back. A damaged entry is dropped rather than failing the store:
+        the next run with an API key writes it again."""
+        if not isinstance(data, dict) or not isinstance(data.get("name"), str) or not data["name"].strip():
+            return None
+        return cls(name=data["name"], avatar_url=safe_avatar_url(data.get("avatar_url")))
+
+
 @dataclass
 class KeyPoint:
     """One key point of a summary. `t` is seconds into the video, or None if unknown."""
