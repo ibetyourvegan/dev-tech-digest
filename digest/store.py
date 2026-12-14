@@ -1,0 +1,157 @@
+"""videos.json is the pipeline's only memory: load it, merge new videos in, save it safely.
+
+Because a video id that is already stored is skipped, a video is never fetched for details
+twice and never summarized twice.
+"""
+
+import json
+import os
+import tempfile
+from dataclasses import dataclass, field
+from datetime import datetime, timedelta
+from pathlib import Path
+
+from digest.models import Video
+from digest.timeutil import format_time, parse_time
+
+SCHEMA_VERSION = 1
+VIDEOS_FILE = "videos.json"
+STATUS_FILE = "status.json"
+
+
+class StoreError(Exception):
+    """videos.json exists but cannot be read. The run stops so the last good file is kept."""
+
+
+@dataclass
+class MergeResult:
+    videos: list[Video]
+    added: list[Video] = field(default_factory=list)
+    enriched: int = 0  # stored feed videos that got their duration from the API
+
+
+def load_videos(data_dir: str | Path) -> list[Video]:
+    """Load the stored videos. A missing folder or file is a normal first run."""
+    path = Path(data_dir) / VIDEOS_FILE
+    if not path.exists():
+        return []
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return [Video.from_dict(item) for item in data["videos"]]
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
+        raise StoreError(
+            f"{path} is corrupt ({type(error).__name__}: {error}). "
+            "Refusing to overwrite it; fix or remove the file and run again."
+        ) from None
+
+
+def merge(
+    stored: list[Video],
+    fetched: list[Video],
+    *,
+    now: datetime,
+    lookback_days: int,
+    backfill_per_channel: int,
+) -> MergeResult:
+    """Add freshly fetched videos to the stored ones.
+
+    - An id that is already stored is skipped (its duration may be filled in, see below).
+    - Videos published more than lookback_days ago are skipped.
+    - A channel with no stored videos yet gets only its backfill_per_channel newest videos,
+      so adding a channel does not flood the page (or the LLM quota) with old uploads.
+    - For a channel we already know, videos older than its oldest stored video are skipped.
+      Without this, the videos the backfill cap left out would sneak in on the next run.
+    """
+    by_id = {video.id: video for video in stored}
+    result = MergeResult(videos=list(stored))
+    cutoff = now - timedelta(days=lookback_days)
+
+    oldest_stored: dict[str, datetime] = {}
+    for video in stored:
+        published = parse_time(video.published_at)
+        if video.channel_id not in oldest_stored or published < oldest_stored[video.channel_id]:
+            oldest_stored[video.channel_id] = published
+
+    candidates: dict[str, list[Video]] = {}
+    for video in fetched:
+        existing = by_id.get(video.id)
+        if existing is not None:
+            if existing.duration_seconds is None and video.duration_seconds is not None:
+                existing.duration_seconds = video.duration_seconds
+                result.enriched += 1
+            continue
+        published = parse_time(video.published_at)
+        if published < cutoff:
+            continue
+        known_from = oldest_stored.get(video.channel_id)
+        if known_from is not None and published < known_from:
+            continue
+        channel_videos = candidates.setdefault(video.channel_id, [])
+        if all(other.id != video.id for other in channel_videos):
+            channel_videos.append(video)
+
+    for channel_id, channel_videos in candidates.items():
+        channel_videos.sort(key=lambda video: video.published_at, reverse=True)
+        if channel_id not in oldest_stored:
+            channel_videos = channel_videos[:backfill_per_channel]
+        result.added.extend(channel_videos)
+        result.videos.extend(channel_videos)
+    return result
+
+
+def sort_and_trim(videos: list[Video], max_kept: int) -> list[Video]:
+    """Newest published first, cut to the newest max_kept."""
+    ordered = sorted(videos, key=lambda video: video.published_at, reverse=True)
+    return ordered[:max_kept]
+
+
+def save_videos(data_dir: str | Path, videos: list[Video], *, now: datetime, max_kept: int) -> list[Video]:
+    """Write videos.json atomically and return the list that was written."""
+    kept = sort_and_trim(videos, max_kept)
+    document = {
+        "schema_version": SCHEMA_VERSION,
+        "updated_at": format_time(now),
+        "videos": [video.to_dict() for video in kept],
+    }
+    write_json_atomic(Path(data_dir) / VIDEOS_FILE, document)
+    return kept
+
+
+def write_json_atomic(path: Path, document: dict) -> None:
+    """Write to a temp file in the same folder, then rename over the target.
+
+    A crash halfway leaves the old file untouched, so the page never reads half a file.
+    """
+    path.parent.mkdir(parents=True, exist_ok=True)
+    handle, temp_name = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.", suffix=".tmp")
+    try:
+        with os.fdopen(handle, "w", encoding="utf-8") as temp_file:
+            json.dump(document, temp_file, indent=2, ensure_ascii=False)
+            temp_file.write("\n")
+        os.chmod(temp_name, 0o644)  # mkstemp makes the file private; the page must be able to read it
+        os.replace(temp_name, path)
+    except BaseException:
+        if os.path.exists(temp_name):
+            os.unlink(temp_name)
+        raise
+
+
+def pending_videos(videos: list[Video]) -> list[Video]:
+    """Videos that still need a summary, in the order the summarize step should try them.
+
+    Least recently attempted first (never attempted comes first of all), so one stubborn video
+    cannot block the queue; among equals, the newest video first.
+    """
+    pending = [video for video in videos if video.summary_status == "pending"]
+    pending.sort(key=lambda video: video.published_at, reverse=True)
+    pending.sort(key=lambda video: video.last_attempt_at or "")  # stable: keeps newest-first among ties
+    return pending
+
+
+def replace_video(videos: list[Video], updated: Video) -> None:
+    """Put an updated copy of a video back into the list, in the same position."""
+    for index, video in enumerate(videos):
+        if video.id == updated.id:
+            videos[index] = updated
+            return
+    raise KeyError(f"video {updated.id} is not in the store")

@@ -1,0 +1,168 @@
+import json
+import os
+from datetime import datetime, timedelta, timezone
+
+import pytest
+
+from digest import store
+from digest.models import KeyPoint, Summary, Video, new_video
+from digest.timeutil import format_time
+
+NOW = datetime(2026, 12, 14, 12, 0, tzinfo=timezone.utc)
+CH_A = "UCaaaaaaaaaaaaaaaaaaaaaa"
+CH_B = "UCbbbbbbbbbbbbbbbbbbbbbb"
+
+
+def make(video_id: str, days_ago: float, channel_id: str = CH_A, duration: int | None = None, source: str = "rss") -> Video:
+    return new_video(
+        video_id=video_id,
+        title=f"Video {video_id}",
+        channel_id=channel_id,
+        channel_name="Some channel",
+        published_at=format_time(NOW - timedelta(days=days_ago)),
+        thumbnail_url=None,
+        duration_seconds=duration,
+        description="d",
+        source=source,
+        seen_at=format_time(NOW),
+    )
+
+
+def do_merge(stored, fetched, lookback=7, backfill=3):
+    return store.merge(stored, fetched, now=NOW, lookback_days=lookback, backfill_per_channel=backfill)
+
+
+def test_new_channel_gets_only_backfill_newest():
+    fetched = [make(f"v{i}", days_ago=i) for i in range(6)]
+    result = do_merge([], fetched)
+    assert [v.id for v in result.added] == ["v0", "v1", "v2"]
+
+
+def test_second_run_adds_nothing_new():
+    """The videos the backfill cap left out must not sneak in on the next run."""
+    fetched = [make(f"v{i}", days_ago=i) for i in range(6)]
+    first = do_merge([], fetched)
+    second = do_merge(first.videos, [make(f"v{i}", days_ago=i) for i in range(6)])
+    assert second.added == []
+    assert len(second.videos) == 3
+
+
+def test_known_channel_gets_every_new_upload():
+    stored = [make("old1", days_ago=2)]
+    fetched = [make("new1", days_ago=0.5), make("new2", days_ago=1), make("new3", days_ago=1.5), make("new4", days_ago=1.8), make("old1", days_ago=2)]
+    result = do_merge(stored, fetched)
+    assert sorted(v.id for v in result.added) == ["new1", "new2", "new3", "new4"]
+
+
+def test_dedupe_existing_and_within_batch():
+    stored = [make("same", days_ago=1)]
+    stored[0].summary_status = "ok"
+    result = do_merge(stored, [make("same", days_ago=1), make("twice", days_ago=0.5), make("twice", days_ago=0.5)])
+    assert [v.id for v in result.added] == ["twice"]
+    assert result.videos[0].summary_status == "ok"  # stored copy untouched
+
+
+def test_lookback_skips_old_videos():
+    result = do_merge([], [make("fresh", days_ago=6.9), make("stale", days_ago=7.1)])
+    assert [v.id for v in result.added] == ["fresh"]
+
+
+def test_duration_enrichment_keeps_everything_else():
+    stored = [make("vid", days_ago=1)]
+    stored[0].summary_status = "ok"
+    stored[0].title = "Stored title"
+    fetched = [make("vid", days_ago=1, duration=600, source="api")]
+    fetched[0].title = "API title"
+    result = do_merge(stored, fetched)
+    assert result.enriched == 1 and result.added == []
+    video = result.videos[0]
+    assert video.duration_seconds == 600
+    assert (video.title, video.source, video.summary_status) == ("Stored title", "rss", "ok")
+
+
+def test_enrichment_does_not_overwrite_known_duration():
+    stored = [make("vid", days_ago=1, duration=100)]
+    result = do_merge(stored, [make("vid", days_ago=1, duration=999)])
+    assert result.videos[0].duration_seconds == 100 and result.enriched == 0
+
+
+def test_save_is_sorted_cut_and_pretty(tmp_path):
+    videos = [make("b", 2), make("a", 1), make("c", 3), make("d", 4)]
+    kept = store.save_videos(tmp_path, videos, now=NOW, max_kept=3)
+    assert [v.id for v in kept] == ["a", "b", "c"]
+    text = (tmp_path / "videos.json").read_text(encoding="utf-8")
+    assert text.endswith("}\n")
+    assert text.startswith('{\n  "schema_version": 1,')
+    data = json.loads(text)
+    assert data["updated_at"] == "2026-12-14T12:00:00Z"
+    assert [v["id"] for v in data["videos"]] == ["a", "b", "c"]
+    assert [p.name for p in tmp_path.iterdir()] == ["videos.json"]  # no temp file left behind
+
+
+def test_save_keeps_unicode_readable(tmp_path):
+    video = make("u", 1)
+    video.title = "Café 🚀"
+    store.save_videos(tmp_path, [video], now=NOW, max_kept=10)
+    assert "Café 🚀" in (tmp_path / "videos.json").read_text(encoding="utf-8")
+
+
+def test_atomic_write_keeps_old_file_on_failure(tmp_path, monkeypatch):
+    target = tmp_path / "videos.json"
+    target.write_text('{"old": true}\n', encoding="utf-8")
+
+    def broken_replace(src, dst):
+        raise OSError("disk full")
+
+    monkeypatch.setattr(os, "replace", broken_replace)
+    with pytest.raises(OSError):
+        store.write_json_atomic(target, {"new": True})
+    assert target.read_text(encoding="utf-8") == '{"old": true}\n'
+    assert [p.name for p in tmp_path.iterdir()] == ["videos.json"]
+
+
+def test_round_trip_with_summary(tmp_path):
+    video = make("s", 1, duration=90)
+    video.summary_status = "ok"
+    video.summary = Summary(
+        tldr="One line.", key_points=[KeyPoint("Point", 12), KeyPoint("Other")], tools=["Claude"],
+        topic="AI models", model="gemini-x", created_at="2026-12-14T12:00:00Z",
+    )
+    store.save_videos(tmp_path, [video], now=NOW, max_kept=10)
+    loaded = store.load_videos(tmp_path)
+    assert loaded == [video]
+
+
+def test_missing_folder_is_first_run(tmp_path):
+    assert store.load_videos(tmp_path / "does-not-exist") == []
+
+
+@pytest.mark.parametrize("content", ["{not json", "", '{"videos": [{"id": "x"}]}', "[]"])
+def test_corrupt_file_is_refused(tmp_path, content):
+    (tmp_path / "videos.json").write_text(content, encoding="utf-8")
+    with pytest.raises(store.StoreError, match="Refusing to overwrite"):
+        store.load_videos(tmp_path)
+
+
+def test_pending_queue_order():
+    never_new = make("never_new", 0.5)
+    never_old = make("never_old", 3)
+    tried_long_ago = make("tried_long_ago", 0.2)
+    tried_long_ago.last_attempt_at = "2026-12-14T08:00:00Z"
+    tried_recently = make("tried_recently", 0.1)
+    tried_recently.last_attempt_at = "2026-12-14T11:00:00Z"
+    done = make("done", 0.05)
+    done.summary_status = "ok"
+    failed = make("failed", 0.05)
+    failed.summary_status = "failed"
+    queue = store.pending_videos([tried_recently, never_old, done, tried_long_ago, never_new, failed])
+    assert [v.id for v in queue] == ["never_new", "never_old", "tried_long_ago", "tried_recently"]
+
+
+def test_replace_video_in_place():
+    videos = [make("a", 1), make("b", 2)]
+    updated = make("b", 2)
+    updated.summary_status = "failed"
+    store.replace_video(videos, updated)
+    assert videos[1] is updated
+    with pytest.raises(KeyError):
+        store.replace_video(videos, make("zzz", 1))
