@@ -4,11 +4,13 @@ from types import SimpleNamespace
 
 import pytest
 
-from conftest import FakeResponse, FakeSession, fixture_bytes
+from conftest import FakeResponse, FakeSession, fixture_bytes, fixture_json
 from digest import run as run_module
 from digest.config import Settings
 from digest.summarize import gemini, step
 from digest.summarize.gemini import GeminiError
+from digest.youtube import fetch as fetch_module
+from digest.youtube.api import API_BASE
 from digest.youtube.rss import FEED_URL
 from test_summarize_step import Fake, answer
 
@@ -21,6 +23,7 @@ NOW = datetime(2026, 12, 14, 12, 0, tzinfo=timezone.utc)
 def frozen_now(monkeypatch):
     """Keep "now" next to the fixture dates so the lookback window always keeps them."""
     monkeypatch.setattr(run_module, "utc_now", lambda: NOW)
+    monkeypatch.setattr(fetch_module, "utc_now", lambda: NOW)
 
 
 def channels_file(tmp_path, ids):
@@ -56,8 +59,9 @@ def test_full_run_writes_both_files_with_contract_shape(tmp_path, clean_env):
     assert set(videos["videos"][0]) == {
         "id", "url", "title", "channel_id", "channel_name", "published_at", "thumbnail_url", "duration_seconds",
         "description", "source", "first_seen_at", "summary_status", "summary_mode", "status_reason",
-        "status_detail", "attempts", "last_attempt_at", "summary",
+        "status_detail", "attempts", "last_attempt_at", "summary", "stats",
     }
+    assert videos["videos"][0]["stats"] == {"views": 1504318, "likes": 15616, "comments": None, "as_of": "2026-12-14T12:00:00Z"}
 
     status = read(data_dir, "status.json")
     assert set(status) == {"schema_version", "last_run_at", "last_run_url", "schedule", "counts", "youtube", "llm", "channels", "notices"}
@@ -280,3 +284,95 @@ def test_daily_digest_is_skipped_when_the_step_ran_out_of_time(tmp_path, monkeyp
         monkeypatch.setattr(run_module, "summarize_pending", lambda *args: report)
         run_module.summarize_step([], Settings(gemini_api_key="k"), {}, tmp_path, False, NOW)
     assert calls == [{"skip_models": ["model-a"]}]  # only the run that had time left
+
+
+EARLIER = {"views": 100, "likes": 10, "comments": 5, "as_of": "2026-12-14T09:00:00Z"}
+
+
+def seed_store(tmp_path, stats_by_id: dict) -> None:
+    """A store from an earlier run: videos the channel no longer lists among its newest uploads."""
+    data_dir = tmp_path / "data"
+    data_dir.mkdir()
+    records = []
+    for number, (video_id, stats) in enumerate(stats_by_id.items()):
+        record = {
+            "id": video_id, "url": f"https://www.youtube.com/watch?v={video_id}", "title": f"Stored {video_id}",
+            "channel_id": GOOD, "channel_name": "Fireship", "published_at": f"2026-12-1{number}T08:00:00Z",
+            "thumbnail_url": f"https://i.ytimg.com/vi/{video_id}/hqdefault.jpg", "duration_seconds": 600,
+            "description": "", "source": "api", "first_seen_at": "2026-12-10T09:00:00Z",
+            "summary_status": "pending", "summary_mode": None, "status_reason": "not_started",
+            "status_detail": "Summary queued. It will be written on the next run.", "attempts": 0,
+            "last_attempt_at": None, "summary": None,
+        }
+        if stats is not None:
+            record["stats"] = stats  # a record without the key is an old one, from before view counts
+        records.append(record)
+    (data_dir / "videos.json").write_text(json.dumps({"schema_version": 1, "videos": records}), encoding="utf-8")
+
+
+def api_session(stats_answer) -> FakeSession:
+    session = FakeSession()
+    session.add(f"{API_BASE}/playlistItems", "playlistId", "UULF" + GOOD[2:], FakeResponse(200, fixture_json("api_playlist_items.json")))
+    session.add(f"{API_BASE}/videos", "part", "snippet,contentDetails,statistics", FakeResponse(200, fixture_json("api_videos.json")))
+    session.add(f"{API_BASE}/videos", "part", "statistics", stats_answer)
+    return session
+
+
+def stats_by_id(data_dir) -> dict:
+    return {video["id"]: video["stats"] for video in read(data_dir, "videos.json")["videos"]}
+
+
+def test_no_summarize_run_refreshes_every_stored_video(tmp_path, clean_env):
+    clean_env.setenv("YOUTUBE_API_KEY", "test-key-not-real")
+    seed_store(tmp_path, {"STOREDVID01": EARLIER, "STOREDVID02": None, "STOREDVID04": EARLIER})
+    session = api_session(FakeResponse(200, fixture_json("api_video_stats.json")))
+    code, data_dir = run_main(tmp_path, [GOOD], session, ["--no-summarize"])
+    assert code == 0
+    stats = stats_by_id(data_dir)
+    assert stats["STOREDVID01"] == {"views": 1528760, "likes": 40211, "comments": 2310, "as_of": "2026-12-14T12:00:00Z"}
+    assert stats["STOREDVID02"] == {"views": 9050, "likes": None, "comments": None, "as_of": "2026-12-14T12:00:00Z"}
+    assert stats["STOREDVID04"] == EARLIER  # missing from the answer (deleted or private): kept as it was
+    assert stats["AAAAAAAAAA1"]["views"] == 24621  # new video: numbers from the details call
+    # One refresh call, for the stored videos only: the new ones cost no extra quota.
+    refresh_calls = [params for _, params in session.calls if params.get("part") == "statistics"]
+    assert [params["id"] for params in refresh_calls] == ["STOREDVID04,STOREDVID02,STOREDVID01"]
+    assert read(data_dir, "status.json")["youtube"]["state"] == "ok"
+
+
+@pytest.mark.parametrize(
+    "answer", [FakeResponse(403, fixture_json("api_error_quota.json")), FakeResponse(500, b""), FakeResponse(200, b"<html>")]
+)
+def test_failed_refresh_keeps_old_numbers_and_does_not_degrade_the_run(tmp_path, clean_env, answer):
+    clean_env.setenv("YOUTUBE_API_KEY", "test-key-not-real")
+    seed_store(tmp_path, {"STOREDVID01": EARLIER, "STOREDVID02": None})
+    code, data_dir = run_main(tmp_path, [GOOD], api_session(answer), ["--no-summarize"])
+    assert code == 0
+    stats = stats_by_id(data_dir)
+    assert (stats["STOREDVID01"], stats["STOREDVID02"]) == (EARLIER, None)
+    status = read(data_dir, "status.json")
+    assert status["youtube"] == {"state": "ok", "source": "api", "message": None}
+    assert not any("count" in notice["text"] for notice in status["notices"])
+
+
+def test_videos_cut_by_max_kept_are_not_refreshed(tmp_path, clean_env):
+    clean_env.setenv("YOUTUBE_API_KEY", "test-key-not-real")
+    clean_env.setenv("MAX_VIDEOS_KEPT", "3")
+    seed_store(tmp_path, {"STOREDVID01": EARLIER, "STOREDVID02": EARLIER, "STOREDVID04": EARLIER})
+    session = api_session(FakeResponse(200, fixture_json("api_video_stats.json")))
+    code, data_dir = run_main(tmp_path, [GOOD], session, ["--no-summarize"])
+    assert code == 0
+    refresh_calls = [params for _, params in session.calls if params.get("part") == "statistics"]
+    assert [params["id"] for params in refresh_calls] == ["STOREDVID04"]  # the newest stored one; two new videos fill the rest
+
+
+def test_feed_run_updates_numbers_of_stored_videos_still_in_the_feed(tmp_path, clean_env):
+    run_main(tmp_path, [GOOD], feed_session(), ["--no-summarize"])
+    path = tmp_path / "data" / "videos.json"
+    document = read(tmp_path / "data", "videos.json")
+    document["videos"][0]["stats"] = EARLIER
+    path.write_text(json.dumps(document), encoding="utf-8")
+    code, data_dir = run_main(tmp_path, [GOOD], feed_session(), ["--no-summarize"])
+    assert code == 0
+    first = read(data_dir, "videos.json")["videos"][0]["stats"]
+    # Views and likes from the feed; the feed has no comment count, so the earlier one stays.
+    assert first == {"views": 1504318, "likes": 15616, "comments": 5, "as_of": "2026-12-14T12:00:00Z"}

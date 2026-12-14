@@ -1,7 +1,7 @@
 """Entry point: python -m digest.run --data-dir PATH [--channels PATH] [--no-summarize]
 
 One run, top to bottom: load settings and channels, load the store, fetch, merge,
-summarize (and refresh daily.json), save videos.json, write status.json.
+summarize (and refresh daily.json), refresh view counts, save videos.json, write status.json.
 
 Exit code 0 means the run completed, even if some channels failed or the LLM was unavailable:
 those are expected limits and are reported in status.json for the page to show.
@@ -22,7 +22,8 @@ from digest.summarize.budget import DailyBudget
 from digest.summarize.daily import update_daily
 from digest.summarize.step import MESSAGES, summarize_pending
 from digest.timeutil import format_time, utc_now
-from digest.youtube.fetch import FetchReport, fetch_all
+from digest.youtube import make_session
+from digest.youtube.fetch import FetchReport, fetch_all, refresh_stats
 
 log = logging.getLogger("digest.run")
 
@@ -56,6 +57,7 @@ def run(data_dir: Path, channels_path: Path, no_summarize: bool, session=None) -
     previous_status = store.load_status(data_dir)  # carries today's LLM request count over
     log.info("Loaded %d channels and %d stored videos", len(channels), len(stored))
 
+    session = session or make_session()  # shared by the fetch and the view count refresh
     report = fetch_all(channels, settings, session=session)
     now = utc_now()
     fetched = [video for result in report.results for video in result.videos]
@@ -78,6 +80,7 @@ def run(data_dir: Path, channels_path: Path, no_summarize: bool, session=None) -
 
     # Summaries: updates the pending videos in place and returns the `llm` block for status.json.
     llm_status = summarize_step(merged.videos, settings, previous_status, data_dir, no_summarize, now)
+    refresh_view_counts(merged.videos, fetched, settings, session, report.api_problem)
 
     saved = store.save_videos(data_dir, merged.videos, now=utc_now(), max_kept=settings.max_videos_kept)
     status = build_status(report, settings, saved, new_per_channel, llm_status, utc_now())
@@ -119,6 +122,21 @@ def summarize_step(
             skip_models=report.skipped_models,
         )
     return report.status_block()  # after the daily call, so its request is counted too
+
+
+def refresh_view_counts(
+    videos: list[Video], fetched: list[Video], settings: Settings, session, api_problem: str | None
+) -> None:
+    """Update the numbers of every video the store keeps, on every run (--no-summarize too).
+
+    It runs after the summaries so the numbers are as fresh as possible when the file is written.
+    Videos the API listed in this run already got their numbers in the same call, for free, and
+    videos about to be cut by MAX_VIDEOS_KEPT are not worth a quota unit.
+    """
+    read_in_fetch = {video.id for video in fetched if video.source == "api" and video.stats is not None}
+    kept = store.sort_and_trim(videos, settings.max_videos_kept)
+    to_read = [video.id for video in kept if video.id not in read_in_fetch]
+    store.apply_stats(kept, refresh_stats(to_read, settings, session, api_problem))
 
 
 def skipped_llm_status(settings: Settings, previous_status: dict, videos: list[Video], now: datetime) -> dict:

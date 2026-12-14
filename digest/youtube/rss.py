@@ -1,13 +1,14 @@
 """Public channel feed (no API key needed).
 
 A feed lists the 15 newest entries. It carries no video length, so duration_seconds stays None.
+It does carry a view count and a like count, but no comment count.
 We ask for the long-form uploads playlist (UULF...) first, which leaves out Shorts and live
 streams. Some channels have no such playlist; then the plain channel feed is used.
 """
 
 import xml.etree.ElementTree as ET
 
-from digest.models import Channel, Video, new_video
+from digest.models import Channel, Stats, Video, make_stats, new_video
 from digest.timeutil import normalize_time
 from digest.youtube import FetchError, http_get
 
@@ -77,4 +78,31 @@ def _parse_entry(entry: ET.Element, channel: Channel, feed_author: str, seen_at:
         description=entry.findtext("media:group/media:description", default="", namespaces=NS),
         source="rss",
         seen_at=seen_at,
+        stats=_entry_stats(entry, seen_at),
     )
+
+
+def _entry_stats(entry: ET.Element, as_of: str) -> Stats | None:
+    """Views from media:statistics, likes from media:starRating. The feed has no comment count."""
+    community = entry.find("media:group/media:community", NS)
+    if community is None:
+        return None
+    statistics = community.find("media:statistics", NS)
+    views = statistics.get("views") if statistics is not None else None
+    return make_stats(views, _feed_likes(community.find("media:starRating", NS)), None, as_of)
+
+
+def _feed_likes(rating: ET.Element | None) -> str | None:
+    """The star rating count, but only when it can be a like count.
+
+    The feed rates every video with likes a full 5 of 5, which only adds up when dislikes are not
+    counted: then the count is the number of likes. Any other average (for example 0 when likes
+    are hidden) means we cannot tell what the count is, so it is not used.
+    """
+    if rating is None:
+        return None
+    try:
+        full_marks = float(rating.get("average", "")) == float(rating.get("max", ""))
+    except ValueError:
+        return None
+    return rating.get("count") if full_marks else None

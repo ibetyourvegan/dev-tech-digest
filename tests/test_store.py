@@ -5,7 +5,7 @@ from datetime import datetime, timedelta, timezone
 import pytest
 
 from digest import store
-from digest.models import KeyPoint, Summary, Video, new_video
+from digest.models import KeyPoint, Stats, Summary, Video, new_video, parse_count
 from digest.timeutil import format_time
 
 NOW = datetime(2026, 12, 14, 12, 0, tzinfo=timezone.utc)
@@ -206,3 +206,82 @@ def test_same_id_from_two_channels_is_stored_once():
     result = do_merge([], [first, second, make("own", 2, channel_id=CH_B)])
     assert [v.id for v in result.added] == ["shared", "own"]
     assert result.added[0] is first  # the first one wins
+
+
+OLD = Stats(views=100, likes=10, comments=5, as_of="2026-12-14T10:00:00Z")
+NEWER = "2026-12-14T11:00:00Z"
+
+
+def test_old_record_without_stats_loads_and_round_trips(tmp_path):
+    record = make("old", 1).to_dict()
+    del record["stats"]  # written before view counts existed
+    (tmp_path / "videos.json").write_text(json.dumps({"schema_version": 1, "videos": [record]}), encoding="utf-8")
+    loaded = store.load_videos(tmp_path)
+    assert loaded[0].stats is None
+    store.save_videos(tmp_path, loaded, now=NOW, max_kept=10)
+    saved = json.loads((tmp_path / "videos.json").read_text(encoding="utf-8"))["videos"][0]
+    assert saved == {**record, "stats": None}
+    assert store.load_videos(tmp_path) == loaded
+
+
+def test_round_trip_with_stats(tmp_path):
+    video = make("s", 1)
+    video.stats = Stats(views=24621, likes=None, comments=97, as_of="2026-12-14T11:59:00Z")
+    store.save_videos(tmp_path, [video], now=NOW, max_kept=10)
+    saved = json.loads((tmp_path / "videos.json").read_text(encoding="utf-8"))["videos"][0]
+    assert saved["stats"] == {"views": 24621, "likes": None, "comments": 97, "as_of": "2026-12-14T11:59:00Z"}
+    assert store.load_videos(tmp_path) == [video]
+
+
+@pytest.mark.parametrize("stats", ["nope", [], {"views": "x", "as_of": NEWER}, {"views": 5}, {"views": -1, "as_of": NEWER}])
+def test_damaged_stats_are_dropped_not_fatal(tmp_path, stats):
+    record = {**make("d", 1).to_dict(), "stats": stats}
+    (tmp_path / "videos.json").write_text(json.dumps({"videos": [record]}), encoding="utf-8")
+    assert store.load_videos(tmp_path)[0].stats is None
+
+
+@pytest.mark.parametrize(
+    "raw, expected",
+    [
+        ("24621", 24621), (" 812 ", 812), ("0", 0), (97, 97), ("999999999999", 999999999999),
+        (None, None), ("", None), ("-5", None), (-5, None), ("12abc", None), ("1.5", None), (1.5, None),
+        ("1e6", None), ("\u00b2", None), ("1" * 13, None), ("9" * 5000, None), (True, None), ({}, None),
+    ],
+)
+def test_parse_count(raw, expected):
+    assert parse_count(raw) == expected
+
+
+def test_fetched_numbers_replace_stored_ones_and_nothing_else_changes():
+    stored = [make("vid", days_ago=1, source="api")]
+    stored[0].stats = OLD
+    before = stored[0].to_dict()
+    fetched = [make("vid", days_ago=1, source="api")]
+    fetched[0].stats = Stats(views=150, likes=None, comments=6, as_of=NEWER)  # likes hidden since
+    result = do_merge(stored, fetched)
+    after = result.videos[0].to_dict()
+    assert result.videos[0].stats == fetched[0].stats
+    assert {key for key in before if before[key] != after[key]} == {"stats"}
+
+
+def test_feed_numbers_keep_the_stored_comment_count():
+    stored = [make("vid", days_ago=1, source="api")]
+    stored[0].stats = OLD
+    fetched = [make("vid", days_ago=1, source="rss")]
+    fetched[0].stats = Stats(views=150, likes=12, comments=None, as_of=NEWER)
+    result = do_merge(stored, fetched)
+    assert result.videos[0].stats == Stats(views=150, likes=12, comments=5, as_of=NEWER)
+
+
+def test_fetch_without_numbers_keeps_the_stored_ones():
+    stored = [make("vid", days_ago=1)]
+    stored[0].stats = OLD
+    assert do_merge(stored, [make("vid", days_ago=1)]).videos[0].stats == OLD
+
+
+def test_apply_stats_leaves_missing_videos_alone():
+    kept, gone = make("kept", 1), make("gone", 2)
+    gone.stats = OLD
+    fresh = Stats(views=7, likes=1, comments=0, as_of=NEWER)
+    store.apply_stats([kept, gone], {"kept": fresh, "other": fresh})
+    assert (kept.stats, gone.stats) == (fresh, OLD)

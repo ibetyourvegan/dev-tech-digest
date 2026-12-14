@@ -2,7 +2,7 @@ import pytest
 import requests
 
 from conftest import FakeResponse, FakeSession, fixture_bytes
-from digest.models import Channel
+from digest.models import Channel, Stats
 from digest.youtube import FetchError
 from digest.youtube.rss import FEED_URL, fetch_feed, parse_feed
 
@@ -93,3 +93,54 @@ def test_two_timeouts_raise_fetch_error():
     with pytest.raises(FetchError, match="in time"):
         fetch_feed(session, FIRESHIP, 5, SEEN)
     assert len(session.calls) == 2
+
+
+FEED_HEAD = (
+    '<feed xmlns="http://www.w3.org/2005/Atom" xmlns:yt="http://www.youtube.com/xml/schemas/2015" '
+    'xmlns:media="http://search.yahoo.com/mrss/"><entry><yt:videoId>ABCDEFGHIJK</yt:videoId>'
+    "<title>T</title><published>2026-12-14T00:00:00+00:00</published><media:group>"
+)
+
+
+def entry_stats(community: str):
+    xml = f"{FEED_HEAD}{community}</media:group></entry></feed>"
+    return parse_feed(xml.encode(), FIRESHIP, SEEN)[0][0].stats
+
+
+def test_real_feed_carries_views_and_likes_but_no_comments():
+    videos, _ = parse_feed(fixture_bytes("feed_fireship.xml"), FIRESHIP, SEEN)
+    assert [v.stats for v in videos] == [
+        Stats(views=1504318, likes=15616, comments=None, as_of=SEEN),
+        Stats(views=1275151, likes=14910, comments=None, as_of=SEEN),
+        Stats(views=1184579, likes=16576, comments=None, as_of=SEEN),
+    ]
+
+
+@pytest.mark.parametrize(
+    "community, expected",
+    [
+        ("", None),  # no media:community at all
+        ("<media:community/>", None),
+        ('<media:community><media:starRating count="9" average="5.00" max="5"/></media:community>', None),
+        ('<media:community><media:statistics views="abc"/></media:community>', None),
+        ('<media:community><media:statistics views="-3"/></media:community>', None),
+        ('<media:community><media:statistics views="40"/></media:community>', Stats(40, None, None, SEEN)),
+        (  # likes hidden: the feed shows no 5 of 5 average, so the count means nothing
+            '<media:community><media:starRating count="0" average="0.00" min="1" max="5"/>'
+            '<media:statistics views="40"/></media:community>',
+            Stats(40, None, None, SEEN),
+        ),
+        (
+            '<media:community><media:starRating count="7" average="x" max="5"/>'
+            '<media:statistics views="40"/></media:community>',
+            Stats(40, None, None, SEEN),
+        ),
+        (
+            '<media:community><media:starRating count="many" average="5.00" max="5"/>'
+            '<media:statistics views="40"/></media:community>',
+            Stats(40, None, None, SEEN),
+        ),
+    ],
+)
+def test_feed_numbers_are_used_only_when_they_make_sense(community, expected):
+    assert entry_stats(community) == expected

@@ -2,18 +2,18 @@
 
 Because a video id that is already stored is never added again, a video is never summarized
 twice. Its freshly fetched details are only used to fill in a missing duration or a sharper
-thumbnail (see _enrich).
+thumbnail, and to bring its view counts up to date (see _enrich and apply_stats).
 """
 
 import json
 import logging
 import os
 import tempfile
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from digest.models import Video, thumbnail_rank
+from digest.models import Stats, Video, thumbnail_rank
 from digest.timeutil import format_time, parse_time
 
 log = logging.getLogger(__name__)
@@ -127,13 +127,34 @@ def _enrich(existing: Video, fetched: Video, result: MergeResult) -> None:
 
     The feed has no duration and only a 480x360 thumbnail; the API has the duration and,
     for most videos, a sharper thumbnail. A thumbnail is only ever replaced by a larger one.
+    View counts are always taken when the fetch had them: they are newer than the stored ones.
     """
+    if fetched.stats is not None:
+        existing.stats = _newer_stats(existing.stats, fetched.stats, from_feed=fetched.source == "rss")
     if existing.duration_seconds is None and fetched.duration_seconds is not None:
         existing.duration_seconds = fetched.duration_seconds
         result.enriched += 1
     if thumbnail_rank(fetched.thumbnail_url) > thumbnail_rank(existing.thumbnail_url):
         existing.thumbnail_url = fetched.thumbnail_url
         result.thumbnails_upgraded += 1
+
+
+def _newer_stats(old: Stats | None, new: Stats, *, from_feed: bool) -> Stats:
+    """The feed never carries a comment count, so a feed update keeps the one the API gave earlier
+    instead of blanking it until the API is back."""
+    if from_feed and old is not None and new.comments is None:
+        return replace(new, comments=old.comments)
+    return new
+
+
+def apply_stats(videos: list[Video], fresh: dict[str, Stats]) -> None:
+    """Put freshly read numbers on the stored videos.
+
+    A video missing from `fresh` (deleted, private, or its batch failed) keeps the numbers it had.
+    """
+    for video in videos:
+        if video.id in fresh:
+            video.stats = fresh[video.id]
 
 
 def sort_and_trim(videos: list[Video], max_kept: int) -> list[Video]:

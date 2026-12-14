@@ -1,7 +1,7 @@
 import pytest
 
 from conftest import FakeResponse, FakeSession, fixture_json
-from digest.models import Channel
+from digest.models import Channel, Stats
 from digest.youtube.api import (
     API_BASE,
     ApiError,
@@ -9,6 +9,7 @@ from digest.youtube.api import (
     QuotaExceeded,
     _best_thumbnail,
     fetch_channel,
+    fetch_stats,
     parse_videos,
 )
 
@@ -72,7 +73,7 @@ def test_fetch_channel_makes_two_calls_with_expected_params():
     assert len(videos) == 2
     (url1, params1), (url2, params2) = session.calls
     assert url1 == PLAYLIST and params1["part"] == "contentDetails" and params1["maxResults"] == 15
-    assert url2 == VIDEOS and params2["part"] == "snippet,contentDetails"
+    assert url2 == VIDEOS and params2["part"] == "snippet,contentDetails,statistics"
     assert params2["id"] == "AAAAAAAAAA1,AAAAAAAAAA2,LIVELIVELI3,UPCOMINGUP4"
 
 
@@ -118,3 +119,52 @@ def test_empty_playlist_needs_no_second_call():
     session = api_session(uulf=FakeResponse(200, {"items": []}))
     assert fetch_channel(session, FIRESHIP, KEY, 5, SEEN) == ([], None)
     assert len(session.calls) == 1
+
+
+def test_new_videos_get_their_numbers_from_the_details_call():
+    videos, _ = parse_videos(fixture_json("api_videos.json"), FIRESHIP, SEEN)
+    assert videos[0].stats == Stats(views=24621, likes=812, comments=97, as_of=SEEN)
+
+
+def test_hidden_likes_and_disabled_comments_are_none():
+    videos, _ = parse_videos(fixture_json("api_videos.json"), FIRESHIP, SEEN)
+    assert videos[1].stats == Stats(views=444, likes=None, comments=None, as_of=SEEN)
+
+
+def test_video_without_statistics_has_no_stats_but_is_kept():
+    data = fixture_json("api_videos.json")
+    del data["items"][0]["statistics"]
+    videos, _ = parse_videos(data, FIRESHIP, SEEN)
+    assert videos[0].id == "AAAAAAAAAA1" and videos[0].stats is None
+
+
+def stats_session(answer) -> FakeSession:
+    return FakeSession().add(VIDEOS, "part", "statistics", answer)
+
+
+def test_fetch_stats_reads_one_batch_and_skips_what_it_cannot_use():
+    session = stats_session(FakeResponse(200, fixture_json("api_video_stats.json")))
+    ids = ["STOREDVID01", "STOREDVID02", "STOREDVID03", "STOREDVID04"]
+    found = fetch_stats(session, ids, KEY, 5, SEEN)
+    assert found == {
+        "STOREDVID01": Stats(views=1528760, likes=40211, comments=2310, as_of=SEEN),
+        "STOREDVID02": Stats(views=9050, likes=None, comments=None, as_of=SEEN),  # likes hidden, comments off
+    }  # STOREDVID03 has a negative view count, STOREDVID04 was deleted: both left out
+    ((url, params),) = session.calls
+    assert url == VIDEOS and params["part"] == "statistics" and params["id"] == ",".join(ids)
+
+
+@pytest.mark.parametrize("body", [{"items": "not a list"}, b"<html>"])
+def test_fetch_stats_bad_payload_is_api_error(body):
+    with pytest.raises(ApiError):
+        fetch_stats(stats_session(FakeResponse(200, body)), ["STOREDVID01"], KEY, 5, SEEN)
+
+
+def test_fetch_stats_quota_error():
+    with pytest.raises(QuotaExceeded):
+        fetch_stats(stats_session(FakeResponse(403, fixture_json("api_error_quota.json"))), ["STOREDVID01"], KEY, 5, SEEN)
+
+
+def test_fetch_stats_odd_items_do_not_crash():
+    body = {"items": [None, {"id": 7, "statistics": {"viewCount": "1"}}, {"id": "X", "statistics": "nope"}, {"id": "Y"}]}
+    assert fetch_stats(stats_session(FakeResponse(200, body)), ["X", "Y"], KEY, 5, SEEN) == {}

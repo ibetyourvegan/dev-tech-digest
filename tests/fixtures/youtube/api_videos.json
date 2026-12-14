@@ -19,7 +19,8 @@
         "channelTitle": "Fireship",
         "liveBroadcastContent": "none"
       },
-      "contentDetails": {"duration": "PT1H2M3S", "dimension": "2d", "definition": "hd", "caption": "true"}
+      "contentDetails": {"duration": "PT1H2M3S", "dimension": "2d", "definition": "hd", "caption": "true"},
+      "statistics": {"viewCount": "24621", "likeCount": "812", "favoriteCount": "0", "commentCount": "97"}
     },
     {
       "kind": "youtube#video",
@@ -36,7 +37,8 @@
         "channelTitle": "Fireship",
         "liveBroadcastContent": "none"
       },
-      "contentDetails": {"duration": "PT45S"}
+      "contentDetails": {"duration": "PT45S"},
+      "statistics": {"viewCount": "444", "favoriteCount": "0"}
     },
     {
       "kind": "youtube#video",

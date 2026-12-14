@@ -1,10 +1,14 @@
+from datetime import datetime, timezone
+
+import pytest
 import requests
 
 from conftest import FakeResponse, FakeSession, fixture_bytes, fixture_json
 from digest.config import Settings
-from digest.models import Channel
+from digest.models import Channel, Stats
+from digest.youtube import fetch as fetch_module
 from digest.youtube.api import API_BASE
-from digest.youtube.fetch import fetch_all
+from digest.youtube.fetch import fetch_all, refresh_stats
 from digest.youtube.rss import FEED_URL
 
 A = Channel("UCsBjURrPoezykLs9EqgamOA", "Channel A")
@@ -105,3 +109,74 @@ def test_api_and_feed_both_failing_reports_both():
     report = fetch_all([A], Settings(youtube_api_key="k"), session=session)
     result = report.results[0]
     assert result.state == "error" and "API failed" in result.message and "feed" in result.message
+
+
+NOW_TEXT = "2026-12-14T12:00:00Z"
+STATS_FIXTURE = FakeResponse(200, fixture_json("api_video_stats.json"))
+
+
+def stats_session(*answers):
+    return FakeSession().add(f"{API_BASE}/videos", "part", "statistics", list(answers))
+
+
+def refresh(ids, session, key="k", api_problem=None):
+    return refresh_stats(ids, Settings(youtube_api_key=key), session, api_problem)
+
+
+def test_refresh_without_key_makes_no_call():
+    session = FakeSession()
+    assert refresh(["STOREDVID01"], session, key=None) == {}
+    assert session.calls == []
+
+
+def test_refresh_reads_numbers_with_the_pipeline_clock(monkeypatch):
+    monkeypatch.setattr(fetch_module, "utc_now", lambda: datetime(2026, 12, 14, 12, 0, tzinfo=timezone.utc))
+    fresh = refresh(["STOREDVID01", "STOREDVID02", "STOREDVID03", "STOREDVID04"], stats_session(STATS_FIXTURE))
+    assert fresh["STOREDVID01"] == Stats(views=1528760, likes=40211, comments=2310, as_of=NOW_TEXT)
+    assert set(fresh) == {"STOREDVID01", "STOREDVID02"}  # a bad count and a deleted video get nothing
+
+
+def test_refresh_asks_fifty_ids_per_call():
+    ids = [f"VIDEO{n:06d}" for n in range(101)]
+    session = stats_session(FakeResponse(200, {"items": []}))
+    refresh(ids, session)
+    assert [len(params["id"].split(",")) for _, params in session.calls] == [50, 50, 1]
+    assert [params["id"].split(",") for _, params in session.calls] == [ids[:50], ids[50:100], ids[100:]]
+
+
+def test_refresh_failure_keeps_what_was_read_and_logs_one_line(caplog):
+    ids = [f"VIDEO{n:06d}" for n in range(60)]
+    first = FakeResponse(200, {"items": [{"id": "VIDEO000001", "statistics": {"viewCount": "5"}}]})
+    session = stats_session(first, FakeResponse(403, fixture_json("api_error_quota.json")))
+    fresh = refresh(ids, session)
+    assert list(fresh) == ["VIDEO000001"]
+    assert len(session.calls) == 2
+    assert [r.levelname for r in caplog.records if "refresh" in r.getMessage()] == ["WARNING"]
+
+
+@pytest.mark.parametrize("answer", [requests.ConnectionError("down"), FakeResponse(200, b"<html>")])
+def test_refresh_network_or_payload_failure_returns_nothing(answer):
+    assert refresh(["STOREDVID01"], stats_session(answer)) == {}
+
+
+def test_refresh_crash_is_contained(monkeypatch):
+    def explode(*args, **kwargs):
+        raise KeyError("surprise")
+
+    monkeypatch.setattr(fetch_module.api, "parse_stats", explode)
+    assert refresh(["STOREDVID01"], stats_session(STATS_FIXTURE)) == {}
+
+
+@pytest.mark.parametrize("problem", ["quota", "invalid_key"])
+def test_refresh_skipped_when_the_api_already_failed_in_this_run(problem):
+    session = FakeSession()
+    assert refresh(["STOREDVID01"], session, api_problem=problem) == {}
+    assert session.calls == []
+
+
+def test_api_fetch_brings_numbers_for_listed_videos():
+    session = FakeSession()
+    api_for(session, A, FakeResponse(200, fixture_json("api_playlist_items.json")))
+    with_videos_endpoint(session)
+    report = fetch_all([A], Settings(youtube_api_key="k"), session=session)
+    assert [v.stats.views for v in report.results[0].videos] == [24621, 444]

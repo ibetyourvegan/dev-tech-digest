@@ -1,19 +1,22 @@
 """YouTube Data API v3 path (needs YOUTUBE_API_KEY).
 
 Per channel it makes two calls, 1 quota unit each: playlistItems.list for the newest upload ids,
-then videos.list for title, description, thumbnails and duration. Compared with the feed this
-adds the video length, which the summarize step uses to stay inside its limits.
+then videos.list for title, description, thumbnails, duration and view counts. Compared with the
+feed this adds the video length, which the summarize step uses to stay inside its limits.
+
+fetch_stats reads the view counts of up to 50 stored videos in one videos.list call, 1 unit.
 """
 
 import requests
 
-from digest.models import Channel, Video, new_video
+from digest.models import Channel, Stats, Video, make_stats, new_video
 from digest.timeutil import normalize_time, parse_duration
 from digest.youtube import FetchError, http_get
 from digest.youtube.rss import long_form_playlist_id
 
 API_BASE = "https://www.googleapis.com/youtube/v3"
 MAX_RESULTS = 15
+IDS_PER_CALL = 50  # the most ids videos.list accepts in one call
 
 QUOTA_REASONS = {"quotaExceeded", "dailyLimitExceeded", "rateLimitExceeded", "userRateLimitExceeded"}
 KEY_REASONS = {"forbidden", "keyInvalid", "accessNotConfigured"}
@@ -54,9 +57,41 @@ def fetch_channel(
     if not ids:
         return [], None
 
-    params = {"part": "snippet,contentDetails", "id": ",".join(ids[:50]), "key": api_key}
+    # "statistics" in the same call costs no extra quota: videos.list is 1 unit whatever the parts.
+    params = {"part": "snippet,contentDetails,statistics", "id": ",".join(ids[:IDS_PER_CALL]), "key": api_key}
     data = _get_json(session, f"{API_BASE}/videos", params, timeout)
     return parse_videos(data, channel, seen_at)
+
+
+def fetch_stats(session, video_ids: list[str], api_key: str, timeout: float, as_of: str) -> dict[str, Stats]:
+    """Current numbers for up to 50 ids in one call. Raises QuotaExceeded, InvalidKey or ApiError.
+
+    A deleted or private video is simply missing from the answer, so it is missing from the result.
+    """
+    params = {"part": "statistics", "id": ",".join(video_ids[:IDS_PER_CALL]), "key": api_key}
+    return parse_stats(_get_json(session, f"{API_BASE}/videos", params, timeout), as_of)
+
+
+def parse_stats(data: dict, as_of: str) -> dict[str, Stats]:
+    """Video id -> Stats from a videos.list reply. Items without a usable view count are left out."""
+    items = data.get("items", [])
+    if not isinstance(items, list):
+        raise ApiError("the YouTube API sent an unexpected reply")
+    found: dict[str, Stats] = {}
+    for item in items:
+        if not isinstance(item, dict) or not isinstance(item.get("id"), str):
+            continue
+        stats = stats_from_api(item.get("statistics"), as_of)
+        if stats is not None:
+            found[item["id"]] = stats
+    return found
+
+
+def stats_from_api(statistics, as_of: str) -> Stats | None:
+    """The API leaves likeCount out when likes are hidden and commentCount out when comments are off."""
+    if not isinstance(statistics, dict):
+        return None
+    return make_stats(statistics.get("viewCount"), statistics.get("likeCount"), statistics.get("commentCount"), as_of)
 
 
 def _playlist_video_ids(session, playlist_id: str, api_key: str, timeout: float) -> list[str]:
@@ -134,6 +169,7 @@ def parse_videos(data: dict, channel: Channel, seen_at: str) -> tuple[list[Video
                 description=snippet.get("description"),
                 source="api",
                 seen_at=seen_at,
+                stats=stats_from_api(item.get("statistics"), seen_at),
             )
         )
     return videos, channel_name

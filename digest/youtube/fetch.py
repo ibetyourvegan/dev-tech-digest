@@ -6,13 +6,16 @@ Rules (see the README, "How fetching works"):
   uses the feed, and the run is reported as degraded.
 - Any other API error for one channel: try the feed for that channel only.
 - A channel that fails on both paths is reported as an error; the other channels carry on.
+
+View counts come along with the fetch on both paths. refresh_stats then updates the stored videos
+the fetch did not cover, which only the API can do.
 """
 
 import logging
 from dataclasses import dataclass, field
 
 from digest.config import Settings
-from digest.models import Channel, Video
+from digest.models import Channel, Stats, Video
 from digest.timeutil import format_time, utc_now
 from digest.youtube import FetchError, api, make_session, rss
 
@@ -88,3 +91,29 @@ def _fetch_from_feed(session, channel: Channel, settings: Settings, checked_at: 
     if api_note:
         message = f"Could not be checked: the API failed ({api_note}) and so did the feed ({reason})."
     return ChannelResult(channel, "error", None, message, checked_at)
+
+
+def refresh_stats(video_ids: list[str], settings: Settings, session, api_problem: str | None) -> dict[str, Stats]:
+    """Read the current numbers of these videos, 50 ids per API call (1 quota unit each).
+
+    Without a key there is nothing to do: the feed numbers came with the fetch. A failure stops
+    the refresh, logs one line and returns what was read so far, so the other videos keep their
+    earlier numbers. It never degrades the run: slightly old counts are not worth a warning.
+    """
+    if settings.youtube_api_key is None or not video_ids:
+        return {}
+    if api_problem is not None:
+        log.info("View counts not refreshed: the YouTube API is not usable in this run (%s)", api_problem)
+        return {}
+    as_of = format_time(utc_now())
+    fresh: dict[str, Stats] = {}
+    try:
+        for start in range(0, len(video_ids), api.IDS_PER_CALL):
+            batch = video_ids[start:start + api.IDS_PER_CALL]
+            fresh.update(api.fetch_stats(session, batch, settings.youtube_api_key, settings.http_timeout_seconds, as_of))
+    except FetchError as error:
+        log.warning("View count refresh stopped (%s); the videos not reached keep their earlier numbers", error)
+    except Exception:  # a bug or a surprise payload must not cost the run its new videos
+        log.exception("View count refresh crashed; the videos not reached keep their earlier numbers")
+    log.info("View counts read for %d of %d stored videos", len(fresh), len(video_ids))
+    return fresh

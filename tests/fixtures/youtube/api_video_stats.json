@@ -1,0 +1,22 @@
+{
+  "kind": "youtube#videoListResponse",
+  "etag": "hand-written-fixture",
+  "items": [
+    {
+      "kind": "youtube#video",
+      "id": "STOREDVID01",
+      "statistics": {"viewCount": "1528760", "likeCount": "40211", "favoriteCount": "0", "commentCount": "2310"}
+    },
+    {
+      "kind": "youtube#video",
+      "id": "STOREDVID02",
+      "statistics": {"viewCount": "9050", "favoriteCount": "0"}
+    },
+    {
+      "kind": "youtube#video",
+      "id": "STOREDVID03",
+      "statistics": {"viewCount": "-5", "likeCount": "3", "favoriteCount": "0", "commentCount": "1"}
+    }
+  ],
+  "pageInfo": {"totalResults": 3, "resultsPerPage": 3}
+}

@@ -4,6 +4,7 @@ The field names match the JSON data contract that the page reads, so to_dict() o
 written to videos.json as it is.
 """
 
+import re
 from dataclasses import dataclass, field
 
 DESCRIPTION_LIMIT = 3000
@@ -72,6 +73,54 @@ class Summary:
         )
 
 
+# A count is plain ASCII digits. Twelve digits is far above any real YouTube count (the record is
+# in the billions), so anything longer is a broken payload, not a number to show.
+_COUNT_RE = re.compile(r"^[0-9]{1,12}$")
+
+
+def parse_count(value) -> int | None:
+    """A view, like or comment count as the source sent it (the API sends strings).
+
+    Anything that is not a whole number of 0 or more becomes None, because a missing number is
+    better than a wrong one.
+    """
+    if isinstance(value, int):
+        value = str(value)  # a bool becomes "True" here and is refused below, as it should be
+    if not isinstance(value, str) or not _COUNT_RE.match(value.strip()):
+        return None
+    return int(value.strip())
+
+
+@dataclass
+class Stats:
+    """How a video is doing when we last looked. Uploaders can hide likes and turn comments off,
+    so those two may be None; views are always there, otherwise there is no Stats at all."""
+
+    views: int
+    likes: int | None
+    comments: int | None
+    as_of: str
+
+    def to_dict(self) -> dict:
+        return {"views": self.views, "likes": self.likes, "comments": self.comments, "as_of": self.as_of}
+
+    @classmethod
+    def from_dict(cls, data) -> "Stats | None":
+        """Read stored numbers back. Old records have none, and a damaged entry is dropped
+        rather than failing the whole store over a number the next run refreshes anyway."""
+        if not isinstance(data, dict) or not isinstance(data.get("as_of"), str):
+            return None
+        return make_stats(data.get("views"), data.get("likes"), data.get("comments"), data["as_of"])
+
+
+def make_stats(views, likes, comments, as_of: str) -> Stats | None:
+    """Build Stats from raw values. Without a usable view count there is nothing to sort by: None."""
+    view_count = parse_count(views)
+    if view_count is None:
+        return None
+    return Stats(views=view_count, likes=parse_count(likes), comments=parse_count(comments), as_of=as_of)
+
+
 @dataclass
 class Video:
     """One video in the store. New videos start as a pending summary (see new_video)."""
@@ -94,6 +143,7 @@ class Video:
     attempts: int = 0
     last_attempt_at: str | None = None
     summary: Summary | None = field(default=None)
+    stats: Stats | None = None
 
     def to_dict(self) -> dict:
         return {
@@ -115,6 +165,7 @@ class Video:
             "attempts": self.attempts,
             "last_attempt_at": self.last_attempt_at,
             "summary": self.summary.to_dict() if self.summary else None,
+            "stats": self.stats.to_dict() if self.stats else None,
         }
 
     @classmethod
@@ -139,6 +190,7 @@ class Video:
             attempts=data.get("attempts", 0),
             last_attempt_at=data.get("last_attempt_at"),
             summary=Summary.from_dict(summary) if summary else None,
+            stats=Stats.from_dict(data.get("stats")),
         )
 
 
@@ -181,6 +233,7 @@ def new_video(
     description: str | None,
     source: str,
     seen_at: str,
+    stats: Stats | None = None,
 ) -> Video:
     """Build a freshly fetched video in the "summary queued" state."""
     return Video(
@@ -195,4 +248,5 @@ def new_video(
         description=clean_description(description),
         source=source,
         first_seen_at=seen_at,
+        stats=stats,
     )
