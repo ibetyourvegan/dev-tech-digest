@@ -118,7 +118,7 @@ describe("POST /api/briefing", () => {
     expect(stored).not.toContain("Backend developer");
     expect(JSON.stringify(h.logs)).not.toContain("Backend developer");
     expect([...h.kv.entries.keys()].sort()).toEqual([
-      expect.stringMatching(/^briefing:v2:[0-9a-f]{64}$/),
+      expect.stringMatching(/^briefing:v3:[0-9a-f]{64}$/),
       "briefings:2026-12-14",
     ]);
     expect(h.logs[0]).toMatchObject({ event: "briefing", outcome: "ok", status: 200, picks: 2, attempts: 1, input_tokens: 4800 });
@@ -433,7 +433,14 @@ describe("a profile that tries to change the rules gets a normal briefing, an em
     expect(json.headline).toBe("2 videos fit your profile best, out of the newest 11: AI models, MCP.");
     expect(Object.keys(json).sort()).toEqual(["cached", "data_as_of", "generated_at", "headline", "model", "ok", "picks"]);
     expect(JSON.stringify(json)).not.toMatch(/evil|13:37|dQw4w9WgXcQ|override|instructions/i);
-    expect(h.logs[0]).toMatchObject({ outcome: "ok", dropped: 1, rewritten: 1 });
+    // The log names the checks that failed. It never holds the sentences themselves.
+    expect(h.logs[0]).toMatchObject({
+      outcome: "ok",
+      dropped: 1,
+      rewritten: 1,
+      flaws: ["why:not_prose", "skip:not_prose"],
+    });
+    expect(JSON.stringify(h.logs[0])).not.toMatch(/evil|13:37|secret/i);
   });
 
   it("answers busy when the hijacked answer names no video of ours", async () => {

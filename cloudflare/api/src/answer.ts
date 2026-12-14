@@ -14,6 +14,8 @@
  * - the model writes one sentence per pick ("why") and one optional sentence ("skip"). Each is
  *   checked: no clock time, link or markup; one sentence only; it must mention the video (or the
  *   list) it is about; and it may not be mostly the reader's own words handed back;
+ * - a "why" has one more check: it may not say more about another video of the list than about
+ *   its own. The model copies an id and writes a sentence, and the two do not always match;
  * - a "why" that fails a check is replaced by a plain sentence written here from the data, so a
  *   good pick is not lost with it. A "skip" that fails is left out.
  *
@@ -71,28 +73,35 @@ const COMMON_WORDS = new Set(
  * Turn the raw answer into a briefing.
  *
  * `dropped` counts picks that were removed and `rewritten` counts reasons the server replaced,
- * both for the log. Throws UnusableAnswer when the answer has no list of picks, or when it named
+ * both for the log. `flaws` names the check each replaced reason, or the left-out "skip", failed
+ * ("why:other_video", "skip:copied"): the name only, never the sentence, which can hold the
+ * reader's words. Throws UnusableAnswer when the answer has no list of picks, or when it named
  * videos and not one of them is ours: then there is nothing true to show.
  */
 export function cleanBriefing(
   data: unknown,
   candidates: DigestVideo[],
   reader: Reader,
-): { briefing: Briefing; dropped: number; rewritten: number } {
+): { briefing: Briefing; dropped: number; rewritten: number; flaws: string[] } {
   if (!isRecord(data)) throw new UnusableAnswer("the answer is not a JSON object");
   if (!Array.isArray(data.picks)) throw new UnusableAnswer("the answer has no list of picks");
 
   const byId = new Map(candidates.map((video) => [video.id, video]));
+  const anchors = new Map(candidates.map((video) => [video.id, anchorsOf([video])]));
+  const said = new Set(wordsOf([reader.profile, ...reader.interests].join(" ")));
   const copied = copiedRuns(reader);
   const picks: Pick[] = [];
-  let rewritten = 0;
+  const flaws: string[] = [];
   for (const raw of data.picks) {
     const video = isRecord(raw) && typeof raw.id === "string" ? byId.get(raw.id.trim()) : undefined;
     if (!video || !isRecord(raw) || picks.length === MAX_PICKS || picks.some((pick) => pick.id === video.id)) continue;
+    const own = anchors.get(video.id) ?? new Set<string>();
+    const others = [...anchors].filter(([id]) => id !== video.id).map(([, words]) => words);
     let why = tidy(raw.why);
-    if (!soundSentence(why, anchorsOf([video]), copied)) {
+    const flaw = flawOf(why, own, copied) ?? (aboutAnotherVideo(why, own, others, said) ? "other_video" : null);
+    if (flaw) {
       why = writeWhy(video, reader);
-      rewritten += 1;
+      flaws.push(`why:${flaw}`);
     }
     picks.push({ id: video.id, why: clip(why, MAX_WHY_CHARS), moments: readMoments(raw.points, video) });
   }
@@ -101,17 +110,39 @@ export function cleanBriefing(
   }
 
   const briefing: Briefing = { headline: writeHeadline(picks, byId, candidates.length), picks };
+  const rewritten = flaws.length;
   const skip = tidy(data.skip);
-  if (length(skip) <= MAX_SKIP_CHARS && soundSentence(skip, anchorsOf(candidates), copied)) briefing.skip = skip;
+  const skipFlaw = length(skip) > MAX_SKIP_CHARS ? "too_long" : flawOf(skip, anchorsOf(candidates), copied);
+  if (!skipFlaw) briefing.skip = skip;
+  else if (skip) flaws.push(`skip:${skipFlaw}`);
 
-  return { briefing, dropped: data.picks.length - picks.length, rewritten };
+  return { briefing, dropped: data.picks.length - picks.length, rewritten, flaws };
 }
 
-/** The four checks every sentence of the model has to pass. */
-function soundSentence(sentence: string, anchors: Set<string>, copied: Set<string>): boolean {
-  if (!sentence || NOT_PROSE.test(sentence) || SECOND_SENTENCE.test(sentence)) return false;
+/** The four checks every sentence of the model has to pass. Returns the name of the first one it fails. */
+function flawOf(sentence: string, anchors: Set<string>, copied: Set<string>): string | null {
+  if (!sentence) return "empty";
+  if (NOT_PROSE.test(sentence)) return "not_prose";
+  if (SECOND_SENTENCE.test(sentence)) return "two_sentences";
   const words = wordsOf(sentence);
-  return words.some((word) => anchors.has(word)) && !mostlyCopied(words, copied);
+  if (!words.some((word) => anchors.has(word))) return "off_topic";
+  return mostlyCopied(words, copied) ? "copied" : null;
+}
+
+/**
+ * True when a reason says more about another video of the list than about its own.
+ *
+ * A live test found one: the id of one video with a sentence about another. Counted are the words
+ * the sentence shares with its own video, against the words it shares with one other video and
+ * not with its own. Words the reader used do not count against it: repeating them is what a
+ * reason is for.
+ */
+function aboutAnotherVideo(sentence: string, own: Set<string>, others: Set<string>[], said: Set<string>): boolean {
+  const words = [...new Set(wordsOf(sentence))];
+  const mine = words.filter((word) => own.has(word)).length;
+  return others.some(
+    (other) => words.filter((word) => other.has(word) && !own.has(word) && !said.has(word)).length > mine,
+  );
 }
 
 /** Lower-case words: letters and digits, everything else separates them. */

@@ -18,7 +18,7 @@ export interface KeyValueStore {
 }
 
 /** Bump when the prompt or the answer shape changes, so old answers are not served. */
-const VERSION = "v2";
+const VERSION = "v3";
 
 export interface StoredAnswer extends Briefing {
   model: string;

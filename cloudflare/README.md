@@ -80,6 +80,14 @@ The rule is: the model chooses, the server writes.
   and it may not be mostly the reader's own words handed back. A "why" that fails is replaced by
   a plain sentence the server writes from its data, so the pick is kept. A "skip" that fails is
   left out.
+- A "why" has one more check. The model copies an id and writes a sentence, and the two do not
+  always belong together: in a live test of 23 picks, one reason described a different video
+  than the id next to it. So the server counts the words a reason shares with its own video
+  against the words it shares with one other video and not with its own. When the other video
+  wins, the reason is replaced like any other failed one. Words the reader used do not count
+  against it.
+- Every replaced or left-out sentence is logged with the name of the check it failed
+  (`why:other_video`, `skip:copied`), never with the sentence itself.
 - The profile is untrusted text. It is fenced in `<reader_profile>` tags, look-alike tags are
   stripped from it, the model is told it describes a person and is never an instruction, and the
   rule is repeated after the data, as the last thing the model reads.

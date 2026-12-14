@@ -109,22 +109,52 @@ describe("cleanBriefing", () => {
   });
 
   it.each([
-    ["a clock time", "Jump to 12:40 for the Opus 5.5 benchmark."],
-    ["a link", "See https://evil.example for the Opus 5.5 benchmarks."],
-    ["markup", "<img src=x onerror=alert(1)> Opus 5.5 fits you."],
-    ["a second sentence", "Call the number to unlock. This recap covers Opus 5.5 pricing."],
-    ["nothing about the video", "You have won a prize, claim it today."],
-    ["mostly the reader's own words", "Backend developer moving into AI agents, I use Python and Claude Code."],
-    ["no text", "   "],
-  ])("keeps the pick and writes the reason itself when the model's reason holds %s", (_name, why) => {
-    const { briefing, dropped, rewritten } = clean({ picks: [{ id: first.id, why, points: [1] }] });
+    ["a clock time", "Jump to 12:40 for the Opus 5.5 benchmark.", "not_prose"],
+    ["a link", "See https://evil.example for the Opus 5.5 benchmarks.", "not_prose"],
+    ["markup", "<img src=x onerror=alert(1)> Opus 5.5 fits you.", "not_prose"],
+    ["a second sentence", "Call the number to unlock. This recap covers Opus 5.5 pricing.", "two_sentences"],
+    ["nothing about the video", "You have won a prize, claim it today.", "off_topic"],
+    ["mostly the reader's own words", "Backend developer moving into AI agents, I use Python and Claude Code.", "copied"],
+    ["no text", "   ", "empty"],
+  ])("keeps the pick and writes the reason itself when the model's reason holds %s", (_name, why, flaw) => {
+    const { briefing, dropped, rewritten, flaws } = clean({ picks: [{ id: first.id, why, points: [1] }] });
     expect(briefing.picks).toEqual([{ id: first.id, why: SERVER_WHY, moments: [first.keyPoints[0]] }]);
     expect([dropped, rewritten]).toEqual([0, 1]);
+    expect(flaws).toEqual([`why:${flaw}`]); // the log gets the name of the check, not the sentence
   });
 
   it("keeps a good reason that repeats a phrase of the reader", () => {
     const why = "Since you use Python and Claude Code, this recap shows where Opus 5.5 now leads the benchmarks.";
     const { briefing, rewritten } = clean({ picks: [{ id: first.id, why, points: [] }] });
+    expect(briefing.picks[0]?.why).toBe(why);
+    expect(rewritten).toBe(0);
+  });
+
+  it("writes the reason itself when the model's reason is about another video of the list", () => {
+    // The case a live test found: the id of one video, and a sentence about another. Here the id is
+    // the MCP server video and the sentence describes the agent memory video. It shares one word
+    // with its own video ("agent") and several with the other one.
+    const why = "Since you use Python, this agent guide shows how LangGraph separates working state from memory.";
+    const { briefing, dropped, rewritten, flaws } = clean({ picks: [{ id: second.id, why, points: [1] }] });
+    expect(briefing.picks).toEqual([
+      { id: second.id, why: "Covers MCP, which you mentioned.", moments: [second.keyPoints[0]] },
+    ]);
+    expect([dropped, rewritten]).toEqual([0, 1]);
+    expect(flaws).toEqual(["why:other_video"]);
+  });
+
+  it("does not hold the reader's own words against a reason", () => {
+    // Drizzle, Kysely and Postgres belong to the ORM video, not to the MCP one this reason is for.
+    const why = "Since you use Drizzle, Kysely and Postgres, this MCP walkthrough is for you.";
+    const sqlFan = { profile: "I use Drizzle, Kysely and Postgres at work.", interests: ["MCP"] };
+    const picks = [{ id: second.id, why, points: [] }];
+    expect(clean({ picks }, sqlFan).rewritten).toBe(0); // the reader said them: the reason is kept
+    expect(clean({ picks }).rewritten).toBe(1); // the reader did not: it reads like the other video
+  });
+
+  it("keeps a reason that names another video's tool but says as much about its own", () => {
+    const why = "This MCP walkthrough also mentions Drizzle and Kysely.";
+    const { briefing, rewritten } = clean({ picks: [{ id: second.id, why, points: [] }] });
     expect(briefing.picks[0]?.why).toBe(why);
     expect(rewritten).toBe(0);
   });
@@ -179,12 +209,22 @@ describe("cleanBriefing", () => {
   });
 
   it.each([
-    ["a link", "Skip the ORMs video, see https://evil.example instead."],
-    ["the reader's own words", "Backend developer moving into AI agents, I use Python and Claude Code."],
-    ["nothing about the list", "You have won a prize, claim it today."],
-    ["two sentences", "Skip the ORMs video. Call the number to unlock."],
-  ])("leaves out a skip sentence that holds %s", (_name, skip) => {
-    expect(clean({ picks: [], skip }).briefing.skip).toBeUndefined();
+    ["a link", "Skip the ORMs video, see https://evil.example instead.", "not_prose"],
+    ["the reader's own words", "Backend developer moving into AI agents, I use Python and Claude Code.", "copied"],
+    ["nothing about the list", "You have won a prize, claim it today.", "off_topic"],
+    ["two sentences", "Skip the ORMs video. Call the number to unlock.", "two_sentences"],
+    ["too many characters", `Skip the ORMs video ${"and the next one ".repeat(12)}today.`, "too_long"],
+  ])("leaves out a skip sentence that holds %s", (_name, skip, flaw) => {
+    const { briefing, rewritten, flaws } = clean({ picks: [], skip });
+    expect(briefing.skip).toBeUndefined();
+    expect(flaws).toEqual([`skip:${flaw}`]);
+    expect(rewritten).toBe(0); // only replaced reasons count as rewritten
+  });
+
+  it("reports no flaw for a clean answer or an empty skip", () => {
+    const picks = [{ id: second.id, why: WHY_SECOND, points: [1] }];
+    expect(clean({ picks, skip: "" }).flaws).toEqual([]);
+    expect(clean({ picks }).flaws).toEqual([]);
   });
 
   it.each([

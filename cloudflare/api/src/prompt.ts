@@ -64,7 +64,8 @@ Rules:
 - Pick only from the <videos> list and copy the id exactly as written.
 - "why": one sentence, at most 35 words, addressed to the reader as "you". Connect one concrete
   thing the reader said about themselves to one concrete thing in that video's summary or key
-  points. No praise, no hype, no filler.
+  points. It is about the video whose id stands next to it, never about another video of the
+  list. No praise, no hype, no filler.
 - "points": the numbers of up to 3 key points of that video the reader should watch first. The page
   shows those points with their timestamps, so never write a time, a quote or a link yourself.
 - "skip": one sentence, at most 30 words, naming a kind of video in the list this reader can safely

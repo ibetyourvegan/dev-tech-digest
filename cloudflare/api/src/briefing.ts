@@ -170,9 +170,10 @@ async function generate(
       const usage = readUsage(raw);
       line.input_tokens = usage.input;
       line.output_tokens = usage.output;
-      const { briefing, dropped, rewritten } = cleanBriefing(extractAnswer(raw), candidates, reader);
+      const { briefing, dropped, rewritten, flaws } = cleanBriefing(extractAnswer(raw), candidates, reader);
       line.dropped = dropped;
       line.rewritten = rewritten;
+      if (flaws.length > 0) line.flaws = flaws; // which check failed, never the sentence
       return { briefing };
     } catch (error) {
       if (error instanceof ModelError && error.kind !== "rejected") return { failed: error.kind };
