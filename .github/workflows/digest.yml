@@ -29,12 +29,10 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Job 1: run the pipeline, save the data, hand the page folder to job 2.
   digest:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - name: Check out the code
         uses: actions/checkout@v7
@@ -84,6 +82,15 @@ jobs:
         with:
           path: _site
 
+  # Job 2: publish what job 1 built. It only starts when job 1 succeeded.
+  publish:
+    needs: digest
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - name: Publish to GitHub Pages
         id: deploy
         uses: actions/deploy-pages@v5
