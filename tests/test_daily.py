@@ -118,3 +118,11 @@ def test_config_error_stops_the_ladder_and_stops_at_the_budget(tmp_path):
     update_daily(tmp_path, [summarized(1), summarized(2)], settings(), spent, ["vid00000001"], NOW, fake)
     assert len(fake.calls) == 1 and spent.requests_today == 60
     assert not (tmp_path / "daily.json").exists()
+
+
+def test_skips_a_model_the_step_skipped_for_this_run(tmp_path):
+    spent = budget()
+    fake = Fake(DAILY_ANSWER)
+    update_daily(tmp_path, [summarized(1), summarized(2)], settings(), spent, ["vid00000001"], NOW, fake, skip_models=["model-a"])
+    assert [c["model"] for c in fake.calls] == ["model-b"]
+    assert spent.models_off == {} and (tmp_path / "daily.json").exists()

@@ -3,8 +3,11 @@
 Why it is cheap and safe: it is one text-only call that sees only the summaries we already
 stored (TL;DRs, topics, tools), never the videos, so it cannot add facts the summaries do not
 have. It runs only when the day got a new summary. It uses the same model ladder as the
-summaries (GEMINI_MODELS, best first) and skips the models switched off for today. It is
-optional: any failure is logged and ignored, and it never changes the run's LLM status.
+summaries (GEMINI_MODELS, best first) and skips the models switched off for today, and the
+models the summarize step skipped for the rest of this run. It is optional: any failure is
+logged and ignored, and it never changes the state or message of the run's LLM status. It does
+share the daily budget with the summaries: its request is counted, and a model whose day is
+used up (or that cannot be used with our key) is switched off for the day, as in the step.
 """
 
 import json
@@ -58,15 +61,19 @@ def update_daily(
     new_summary_ids: list[str],
     now: datetime,
     client_factory: Callable[[str, str], object] | None = None,
+    skip_models: list[str] | tuple[str, ...] = (),
 ) -> None:
-    """Write or refresh today's entry in daily.json. Never raises."""
+    """Write or refresh today's entry in daily.json. Never raises.
+
+    skip_models: models the summarize step skipped for the rest of this run (busy right now).
+    """
     try:
-        _update(data_dir, videos, settings, budget, set(new_summary_ids), now, client_factory)
+        _update(data_dir, videos, settings, budget, set(new_summary_ids), now, client_factory, skip_models)
     except Exception as error:  # optional block: whatever goes wrong, the run carries on
         log.warning("Daily digest skipped: %s: %s", type(error).__name__, error)
 
 
-def _update(data_dir, videos, settings, budget, new_ids, now, client_factory) -> None:
+def _update(data_dir, videos, settings, budget, new_ids, now, client_factory, skip_models=()) -> None:
     if not settings.gemini_api_key:
         return
     day, day_videos = newest_day(videos)
@@ -82,7 +89,9 @@ def _update(data_dir, videos, settings, budget, new_ids, now, client_factory) ->
         log.info("Daily digest skipped: our daily AI budget is used up")
         return
 
-    model, headline, bullets, usage = ask_ladder(build_daily_prompt(day, day_videos), settings, budget, client_factory)
+    model, headline, bullets, usage = ask_ladder(
+        build_daily_prompt(day, day_videos), settings, budget, client_factory, skip_models
+    )
     entry = {
         "date": day,
         "headline": headline,
@@ -99,15 +108,16 @@ def _update(data_dir, videos, settings, budget, new_ids, now, client_factory) ->
     )
 
 
-def ask_ladder(daily_prompt: str, settings: Settings, budget: DailyBudget, client_factory) -> tuple:
+def ask_ladder(daily_prompt: str, settings: Settings, budget: DailyBudget, client_factory, skip_models=()) -> tuple:
     """Ask the models in ladder order and return (model, headline, bullets, usage) of the first
     usable answer. A model whose day is used up is switched off for today, as in the summary step.
+    A model in skip_models is skipped like a switched-off one.
     Raises the last failure when no model answered, so the caller logs why the block was skipped.
     """
     client_factory = client_factory or step.make_client
     last_error: Exception = RuntimeError("no model could be asked")
     for model in settings.gemini_models:
-        if budget.is_off(model):
+        if budget.is_off(model) or model in skip_models:
             continue
         if not budget.may_request():
             break

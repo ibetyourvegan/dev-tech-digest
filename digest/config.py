@@ -43,7 +43,9 @@ class Settings:
     max_video_hours_per_day: int = 7  # the free tier caps YouTube input at 8 hours a day
     max_video_minutes: int = 60  # longer videos: only the first part is sent
     max_attempts: int = 6  # failed attempts before a video is marked failed
-    max_summarize_minutes: int = 12  # the step stops starting new videos after this, so the job is never killed
+    # The step starts no new video after this. It keeps the job well inside its 45 minute limit,
+    # but it is not a guarantee: a request already sent can still take up to its own timeout.
+    max_summarize_minutes: int = 12
 
 
 def _read_int(env: Mapping[str, str], name: str, default: int, minimum: int) -> int:

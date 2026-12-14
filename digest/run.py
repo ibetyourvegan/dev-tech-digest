@@ -110,19 +110,32 @@ def summarize_step(
         log.info("Summaries skipped (--no-summarize)")
         return skipped_llm_status(settings, previous_status, videos, now)
     report = summarize_pending(videos, settings, previous_status, now)
-    update_daily(data_dir, videos, settings, report.budget, report.summarized_ids, now)
+    if report.out_of_time:
+        # The run's time for summaries is used: the daily digest waits for the next run.
+        log.info("Daily digest skipped: the summarize step used its time budget")
+    else:
+        update_daily(
+            data_dir, videos, settings, report.budget, report.summarized_ids, now,
+            skip_models=report.skipped_models,
+        )
     return report.status_block()  # after the daily call, so its request is counted too
 
 
 def skipped_llm_status(settings: Settings, previous_status: dict, videos: list[Video], now: datetime) -> dict:
-    has_key = settings.gemini_api_key is not None
+    """The `llm` block for a run that asked no model.
+
+    Such a run learns nothing new about the AI service, so the last run's verdict (for example
+    "rate_limited") stays while it is from the same quota day. Without a key it is "no_api_key".
+    """
     budget = DailyBudget.for_today(previous_status, videos, settings, now)
-    return {
-        "state": "ok" if has_key else "no_api_key",
-        "message": None if has_key else MESSAGES["no_api_key"],
-        "model": None,
-        **budget.status_fields(),
-    }
+    if settings.gemini_api_key is None:
+        return {"state": "no_api_key", "message": MESSAGES["no_api_key"], "model": None, **budget.status_fields()}
+    state, message, model = "ok", None, None
+    llm = previous_status.get("llm") if isinstance(previous_status, dict) else None
+    if isinstance(llm, dict) and llm.get("day") == budget.day:
+        if isinstance(llm.get("state"), str) and llm["state"] != "no_api_key":
+            state, message, model = llm["state"], llm.get("message"), llm.get("model")
+    return {"state": state, "message": message, "model": model, **budget.status_fields()}
 
 
 def build_status(
@@ -210,7 +223,8 @@ def _notices(report: FetchReport, youtube: dict, llm_status: dict, ladder: tuple
         names = sorted(models_off, key=lambda model: ladder.index(model) if model in ladder else len(ladder))
         used_up = [model for model in names if models_off[model] == "daily_quota"]
         unusable = [model for model in names if models_off[model] == "model_unavailable"]
-        if used_up:
+        # "The next model in line" is only true while a model of the ladder is still on.
+        if used_up and any(model not in models_off for model in ladder):
             their = "its" if len(used_up) == 1 else "their"
             verb = "has" if len(used_up) == 1 else "have"
             notices.append({"level": "info", "text": (
@@ -218,9 +232,10 @@ def _notices(report: FetchReport, youtube: dict, llm_status: dict, ladder: tuple
                 "writes the summaries. The quota resets at midnight US Pacific time."
             )})
         if unusable:
-            was, it = ("was", "it") if len(unusable) == 1 else ("were", "them")
+            # For visitors, so no instruction for the operator here: that hint is in the run log.
+            it_is = "it is" if len(unusable) == 1 else "they are"
             notices.append({"level": "warning", "text": (
-                f"{_join(unusable)} cannot be used with this API key and {was} skipped. Remove {it} from GEMINI_MODELS."
+                f"{_join(unusable)} cannot be used with our API key, so {it_is} skipped."
             )})
     return notices
 

@@ -100,6 +100,10 @@ class LlmReport:
     deferred: int = 0
     failed: int = 0
     summarized_ids: list[str] = field(default_factory=list)  # new summaries only, not rewrites
+    # For the daily digest that runs after the step: it must not ask a model the step skipped
+    # for the rest of this run, and it is not asked at all when the step used up the run's time.
+    skipped_models: list[str] = field(default_factory=list)  # sorted
+    out_of_time: bool = False
 
     def status_block(self) -> dict:
         return {"state": self.state, "message": self.message, "model": self.model, **self.budget.status_fields()}
@@ -138,7 +142,8 @@ def summarize_pending(
         log.exception("Summaries stopped early because of an unexpected error")
         report.state = "error"
         report.message = MESSAGES["unexpected"]
-        return report
+    report.skipped_models = sorted(step.skipped_this_run)
+    report.out_of_time = step.out_of_time()
     log.info(
         "Summaries: %d written, %d rewritten, %d waiting, %d failed, state=%s, %d requests today",
         report.summarized, report.rewritten, report.deferred, report.failed, report.state,

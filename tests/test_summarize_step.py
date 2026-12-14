@@ -470,6 +470,12 @@ def test_one_pending_video_and_every_model_busy_or_slow_reports_an_error():
         assert report.state == "error" and report.message == step.MESSAGES["server"]
 
 
+def test_report_names_the_models_skipped_for_this_run(no_sleep):
+    fake = Fake(by_model={"model-a": [error(gemini.RATE_LIMITED), error(gemini.RATE_LIMITED)], "model-b": [answer()]})
+    report = summarize_pending([video(1)], settings(), None, NOW, fake)
+    assert report.skipped_models == ["model-a"] and report.out_of_time is False
+
+
 # ---- time budget per run ---------------------------------------------------------------------
 
 
@@ -498,6 +504,7 @@ def test_time_budget_stops_before_the_next_video(monkeypatch):
     assert [v.summary_status for v in videos] == ["pending", "ok", "ok"]
     assert stale.status_reason == "not_started" and stale.attempts == 0
     assert report.state == "ok"
+    assert report.out_of_time is True  # so run.py does not start the daily digest
 
 
 def test_walk_starts_no_other_model_when_the_time_is_used(monkeypatch):

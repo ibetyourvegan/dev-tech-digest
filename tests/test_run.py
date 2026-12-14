@@ -6,6 +6,7 @@ import pytest
 
 from conftest import FakeResponse, FakeSession, fixture_bytes
 from digest import run as run_module
+from digest.config import Settings
 from digest.summarize import gemini, step
 from digest.summarize.gemini import GeminiError
 from digest.youtube.rss import FEED_URL
@@ -198,7 +199,7 @@ def test_model_notices_for_one_and_several_models():
     one = notices_for({"state": "ok", "models_off": {"gemini-3.8-flash": "daily_quota", "gemini-4-argon": "model_unavailable"}})
     assert one == [
         {"level": "info", "text": "gemini-3.8-flash has used up its free quota for today, so the next model in line writes the summaries. The quota resets at midnight US Pacific time."},
-        {"level": "warning", "text": "gemini-4-argon cannot be used with this API key and was skipped. Remove it from GEMINI_MODELS."},
+        {"level": "warning", "text": "gemini-4-argon cannot be used with our API key, so it is skipped."},
     ]
     ladder = ("gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite")
     several = notices_for({"state": "ok", "models_off": {
@@ -207,9 +208,12 @@ def test_model_notices_for_one_and_several_models():
     }}, ladder)
     assert several == [
         {"level": "info", "text": "gemini-4-hydrogen and gemini-3.8-flash have used up their free quota for today, so the next model in line writes the summaries. The quota resets at midnight US Pacific time."},
-        {"level": "warning", "text": "a and b cannot be used with this API key and were skipped. Remove them from GEMINI_MODELS."},
+        {"level": "warning", "text": "a and b cannot be used with our API key, so they are skipped."},
     ]
-    three = notices_for({"state": "ok", "models_off": {"model-c": "daily_quota", "model-a": "daily_quota", "model-b": "daily_quota"}})
+    three = notices_for(
+        {"state": "ok", "models_off": {"model-c": "daily_quota", "model-a": "daily_quota", "model-b": "daily_quota"}},
+        ("model-a", "model-b", "model-c", "model-d"),  # model-d is still on: it is the next model in line
+    )
     assert three[0]["text"].startswith("model-a, model-b and model-c have used up their free quota")
 
 
@@ -218,3 +222,61 @@ def test_no_model_notice_when_every_model_is_out_or_none_is():
     assert out == [{"level": "warning", "text": "Every model is out."}]
     assert notices_for({"state": "ok", "models_off": {}}) == []
     assert notices_for({"state": "ok"}) == []
+
+
+def test_no_next_model_notice_when_every_ladder_model_is_off():
+    all_off = notices_for({"state": "ok", "models_off": {"model-a": "daily_quota", "model-b": "daily_quota", "model-c": "model_unavailable"}})
+    assert not any("next model in line" in n["text"] for n in all_off)
+    assert all_off == [{"level": "warning", "text": "model-c cannot be used with our API key, so it is skipped."}]
+    one_left = notices_for({"state": "ok", "models_off": {"model-a": "daily_quota", "model-b": "daily_quota"}})
+    assert len(one_left) == 1 and "next model in line" in one_left[0]["text"]
+
+
+def write_previous_status(tmp_path, llm):
+    data_dir = tmp_path / "data"
+    data_dir.mkdir(exist_ok=True)
+    (data_dir / "status.json").write_text(json.dumps({"llm": llm}), encoding="utf-8")
+
+
+RATE_LIMITED_LLM = {
+    "state": "rate_limited", "message": step.MESSAGES["rate_limited"], "model": "model-b",
+    "day": "2026-12-14", "requests_today": 7, "video_seconds_today": 0, "models_off": {},
+}
+
+
+def test_push_run_keeps_the_last_verdict_of_the_same_quota_day(tmp_path, clean_env):
+    clean_env.setenv("GEMINI_API_KEY", "test-key")
+    write_previous_status(tmp_path, RATE_LIMITED_LLM)
+    code, data_dir = run_main(tmp_path, [GOOD], feed_session(), ["--no-summarize"])
+    llm = read(data_dir, "status.json")["llm"]
+    assert code == 0
+    assert (llm["state"], llm["message"], llm["model"], llm["requests_today"]) == (
+        "rate_limited", step.MESSAGES["rate_limited"], "model-b", 7,
+    )
+
+
+def test_push_run_after_an_earlier_quota_day_is_ok(tmp_path, clean_env):
+    clean_env.setenv("GEMINI_API_KEY", "test-key")
+    write_previous_status(tmp_path, {**RATE_LIMITED_LLM, "day": "2026-12-13"})
+    code, data_dir = run_main(tmp_path, [GOOD], feed_session(), ["--no-summarize"])
+    llm = read(data_dir, "status.json")["llm"]
+    assert (llm["state"], llm["message"], llm["model"], llm["requests_today"]) == ("ok", None, None, 0)
+
+
+def test_push_run_with_a_key_after_a_run_without_one_is_ok(tmp_path, clean_env):
+    clean_env.setenv("GEMINI_API_KEY", "test-key")
+    write_previous_status(tmp_path, {**RATE_LIMITED_LLM, "state": "no_api_key", "message": step.MESSAGES["no_api_key"]})
+    code, data_dir = run_main(tmp_path, [GOOD], feed_session(), ["--no-summarize"])
+    llm = read(data_dir, "status.json")["llm"]
+    assert (llm["state"], llm["message"], llm["model"]) == ("ok", None, None)
+
+
+def test_daily_digest_is_skipped_when_the_step_ran_out_of_time(tmp_path, monkeypatch):
+    budget = SimpleNamespace(status_fields=lambda: {})
+    calls = []
+    monkeypatch.setattr(run_module, "update_daily", lambda *args, **kwargs: calls.append(kwargs))
+    for out_of_time in (True, False):
+        report = step.LlmReport(budget=budget, skipped_models=["model-a"], out_of_time=out_of_time)
+        monkeypatch.setattr(run_module, "summarize_pending", lambda *args: report)
+        run_module.summarize_step([], Settings(gemini_api_key="k"), {}, tmp_path, False, NOW)
+    assert calls == [{"skip_models": ["model-a"]}]  # only the run that had time left
