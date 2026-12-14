@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-14T14:49:06Z",
+  "updated_at": "2026-12-14T15:22:12Z",
   "videos": [
     {
       "id": "Cnm1S_POLoI",
@@ -48,6 +48,12 @@
         "model": "gemini-3.5-flash-lite",
         "created_at": "2026-12-14T14:41:25Z",
         "coverage": null
+      },
+      "stats": {
+        "views": 600,
+        "likes": 36,
+        "comments": 7,
+        "as_of": "2026-12-14T15:22:10Z"
       }
     },
     {
@@ -103,6 +109,12 @@
         "model": "gemini-3.5-flash-lite",
         "created_at": "2026-12-14T14:41:25Z",
         "coverage": null
+      },
+      "stats": {
+        "views": 496,
+        "likes": 57,
+        "comments": 7,
+        "as_of": "2026-12-14T15:22:10Z"
       }
     },
     {
@@ -159,6 +171,12 @@
         "model": "gemini-3.8-flash",
         "created_at": "2026-12-14T12:36:35Z",
         "coverage": null
+      },
+      "stats": {
+        "views": 1597,
+        "likes": 24,
+        "comments": 3,
+        "as_of": "2026-12-14T15:22:11Z"
       }
     },
     {
@@ -217,6 +235,12 @@
         "model": "gemini-3.8-flash",
         "created_at": "2026-12-14T12:36:35Z",
         "coverage": null
+      },
+      "stats": {
+        "views": 274134,
+        "likes": 5291,
+        "comments": 1235,
+        "as_of": "2026-12-14T15:22:10Z"
       }
     },
     {
@@ -269,6 +293,12 @@
         "model": "gemini-3.8-flash",
         "created_at": "2026-12-14T12:36:35Z",
         "coverage": null
+      },
+      "stats": {
+        "views": 18045,
+        "likes": 310,
+        "comments": 39,
+        "as_of": "2026-12-14T15:22:10Z"
       }
     },
     {
@@ -326,6 +356,12 @@
         "model": "gemini-3.8-flash",
         "created_at": "2026-12-14T12:48:24Z",
         "coverage": null
+      },
+      "stats": {
+        "views": 6446,
+        "likes": 152,
+        "comments": 18,
+        "as_of": "2026-12-14T15:22:11Z"
       }
     },
     {
@@ -387,6 +423,12 @@
         "model": "gemini-3.8-flash",
         "created_at": "2026-12-14T12:48:24Z",
         "coverage": null
+      },
+      "stats": {
+        "views": 6932,
+        "likes": 103,
+        "comments": 21,
+        "as_of": "2026-12-14T15:22:11Z"
       }
     },
     {
@@ -407,7 +449,13 @@
       "status_detail": "The AI service had a problem with this video. It will try again on the next run.",
       "attempts": 2,
       "last_attempt_at": "2026-12-14T13:49:44Z",
-      "summary": null
+      "summary": null,
+      "stats": {
+        "views": 248164,
+        "likes": 3978,
+        "comments": 553,
+        "as_of": "2026-12-14T15:22:10Z"
+      }
     },
     {
       "id": "hBGsBT2uOt8",
@@ -427,7 +475,13 @@
       "status_detail": "The AI service had a problem with this video. It will try again on the next run.",
       "attempts": 2,
       "last_attempt_at": "2026-12-14T13:49:44Z",
-      "summary": null
+      "summary": null,
+      "stats": {
+        "views": 816,
+        "likes": 12,
+        "comments": 1,
+        "as_of": "2026-12-14T15:22:12Z"
+      }
     },
     {
       "id": "Y-wctd3xpk4",
@@ -484,6 +538,12 @@
         "model": "gemini-3.8-flash",
         "created_at": "2026-12-14T12:48:24Z",
         "coverage": null
+      },
+      "stats": {
+        "views": 2509,
+        "likes": 45,
+        "comments": 2,
+        "as_of": "2026-12-14T15:22:12Z"
       }
     },
     {
@@ -540,6 +600,12 @@
         "model": "gemini-3.8-flash",
         "created_at": "2026-12-14T12:48:24Z",
         "coverage": null
+      },
+      "stats": {
+        "views": 20562,
+        "likes": 340,
+        "comments": 21,
+        "as_of": "2026-12-14T15:22:12Z"
       }
     },
     {
@@ -597,6 +663,12 @@
         "model": "gemini-3.5-flash-lite",
         "created_at": "2026-12-14T14:41:25Z",
         "coverage": null
+      },
+      "stats": {
+        "views": 17345,
+        "likes": 260,
+        "comments": 38,
+        "as_of": "2026-12-14T15:22:10Z"
       }
     },
     {
@@ -651,6 +723,12 @@
         "model": "gemini-3.8-flash",
         "created_at": "2026-12-14T12:59:51Z",
         "coverage": null
+      },
+      "stats": {
+        "views": 1529784,
+        "likes": 15762,
+        "comments": 597,
+        "as_of": "2026-12-14T15:22:09Z"
       }
     },
     {
@@ -699,6 +777,12 @@
         "model": "gemini-3.5-flash-lite",
         "created_at": "2026-12-14T14:41:25Z",
         "coverage": null
+      },
+      "stats": {
+        "views": 33824,
+        "likes": 547,
+        "comments": 67,
+        "as_of": "2026-12-14T15:22:11Z"
       }
     },
     {
@@ -750,6 +834,12 @@
         "model": "gemini-3.8-flash",
         "created_at": "2026-12-14T12:59:51Z",
         "coverage": null
+      },
+      "stats": {
+        "views": 56319,
+        "likes": 958,
+        "comments": 63,
+        "as_of": "2026-12-14T15:22:11Z"
       }
     },
     {
@@ -802,6 +892,12 @@
         "model": "gemini-3.5-flash-lite",
         "created_at": "2026-12-14T14:41:25Z",
         "coverage": null
+      },
+      "stats": {
+        "views": 28491,
+        "likes": 285,
+        "comments": 6,
+        "as_of": "2026-12-14T15:22:11Z"
       }
     },
     {
@@ -857,6 +953,12 @@
         "model": "gemini-3.8-flash",
         "created_at": "2026-12-14T13:09:42Z",
         "coverage": null
+      },
+      "stats": {
+        "views": 220951,
+        "likes": 2886,
+        "comments": 499,
+        "as_of": "2026-12-14T15:22:10Z"
       }
     },
     {
@@ -910,6 +1012,12 @@
         "model": "gemini-3.5-flash-lite",
         "created_at": "2026-12-14T14:41:25Z",
         "coverage": null
+      },
+      "stats": {
+        "views": 17779,
+        "likes": 217,
+        "comments": 25,
+        "as_of": "2026-12-14T15:22:10Z"
       }
     },
     {
@@ -930,7 +1038,13 @@
       "status_detail": "Summary queued. It will be written on the next run.",
       "attempts": 0,
       "last_attempt_at": "2026-12-14T13:09:42Z",
-      "summary": null
+      "summary": null,
+      "stats": {
+        "views": 1278354,
+        "likes": 14932,
+        "comments": 870,
+        "as_of": "2026-12-14T15:22:09Z"
+      }
     },
     {
       "id": "sOkQjbNHvxM",
@@ -989,6 +1103,12 @@
         "model": "gemini-3.5-flash-lite",
         "created_at": "2026-12-14T13:47:34Z",
         "coverage": null
+      },
+      "stats": {
+        "views": 14811,
+        "likes": 166,
+        "comments": 7,
+        "as_of": "2026-12-14T15:22:11Z"
       }
     },
     {
@@ -1050,6 +1170,12 @@
         "model": "gemini-3.5-flash-lite",
         "created_at": "2026-12-14T13:47:34Z",
         "coverage": null
+      },
+      "stats": {
+        "views": 83047,
+        "likes": 1445,
+        "comments": 69,
+        "as_of": "2026-12-14T15:22:10Z"
       }
     },
     {
@@ -1100,6 +1226,12 @@
         "model": "gemini-3.5-flash-lite",
         "created_at": "2026-12-14T13:47:34Z",
         "coverage": null
+      },
+      "stats": {
+        "views": 24624,
+        "likes": 301,
+        "comments": 54,
+        "as_of": "2026-12-14T15:22:10Z"
       }
     },
     {
@@ -1159,6 +1291,12 @@
         "model": "gemini-3.5-flash-lite",
         "created_at": "2026-12-14T13:47:34Z",
         "coverage": null
+      },
+      "stats": {
+        "views": 1186289,
+        "likes": 16600,
+        "comments": 1002,
+        "as_of": "2026-12-14T15:22:09Z"
       }
     },
     {
@@ -1218,6 +1356,12 @@
         "model": "gemini-3.5-flash-lite",
         "created_at": "2026-12-14T13:47:34Z",
         "coverage": null
+      },
+      "stats": {
+        "views": 138566,
+        "likes": 2255,
+        "comments": 389,
+        "as_of": "2026-12-14T15:22:10Z"
       }
     },
     {
@@ -1274,6 +1418,12 @@
         "model": "gemini-3.5-flash-lite",
         "created_at": "2026-12-14T13:47:34Z",
         "coverage": null
+      },
+      "stats": {
+        "views": 125260,
+        "likes": 1267,
+        "comments": 281,
+        "as_of": "2026-12-14T15:22:10Z"
       }
     }
   ]
