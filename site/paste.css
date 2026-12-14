@@ -1,0 +1,180 @@
+/* One action beside the list controls. The number of rows stays the same. */
+#paste-url {
+  flex: none;
+  padding: 0 8px;
+  min-width: 115px;
+  background: var(--soft);
+  border-color: transparent;
+  color: var(--accent-ink);
+  font-weight: 600;
+  white-space: nowrap;
+}
+#paste-url .icon { width: 18px; height: 18px; stroke-width: 2; }
+#paste-url:hover { border-color: var(--accent); }
+@media (min-width: 1081px) {
+  search:has(#paste-url:not([hidden])) { max-width: 590px; }
+}
+@media (min-width: 1081px) and (max-width: 1210px) {
+  search:has(#paste-url:not([hidden])) :is(kbd, .order .sort) { display: none; }
+}
+@media (max-width: 690px) {
+  #paste-url { min-width: 98px; gap: 4px; padding: 0 6px; font-size: .805rem; }
+  #paste-url .icon { width: 16px; }
+}
+@media (max-width: 440px) {
+  search:has(#paste-url:not([hidden])) { gap: 6px; }
+  search:has(#paste-url:not([hidden])) #filters { padding-inline: 8px; }
+  search:has(#paste-url:not([hidden])) .search { padding-inline: 8px 5px; gap: 4px; }
+  search:has(#paste-url:not([hidden])) .search .icon { width: 16px; }
+  search:has(#paste-url:not([hidden])) .order {
+    max-width: 92px;
+    padding: 0 20px 0 5px;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.12;
+  }
+  search:has(#paste-url:not([hidden])) .order .caret { right: 3px; }
+}
+@media (max-width: 374px) {
+  #paste-url { min-width: 74px; padding: 0 6px; font-size: .79rem; }
+  #paste-url .icon { display: none; }
+}
+@media (max-width: 350px) {
+  search:has(#paste-url:not([hidden])) .search .icon { display: none; }
+  search:has(#paste-url:not([hidden])) .search { padding-inline: 6px; }
+}
+
+/* Anchor the form, so an answer grows down from the field without moving it. */
+#paste {
+  --inset: clamp(12px, 12dvh, 132px);
+  --pad: 28px;
+  width: min(840px, 100% - 36px);
+  max-width: none;
+  margin: var(--inset) auto 0;
+  max-height: calc(100dvh - var(--inset) - 24px);
+  scroll-padding-top: 100px;
+}
+#paste .report-header {
+  justify-content: flex-start;
+  padding: 22px calc(var(--pad) - 8px) 20px var(--pad);
+  gap: 15px;
+  background: linear-gradient(110deg, var(--soft), var(--tint) 75%);
+  border-color: var(--soft);
+}
+.satellite { width: 48px; flex: none; }
+#paste-title { font-size: 1.45rem; line-height: 1.25; text-wrap: balance; }
+#paste-limit { margin-top: 3px; text-wrap: pretty; }
+#close-paste { margin-left: auto; }
+#paste-form { padding: 22px var(--pad); }
+.paste-entry, .paste-field, #paste-privacy, .paste-line, #paste-result h3, .elapsed {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.paste-field {
+  height: 46px;
+  min-width: 0;
+  flex: 1;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 0 4px 0 13px;
+  color: var(--muted);
+}
+.paste-field:focus-within { outline: 2px solid var(--accent); border-color: transparent; }
+.paste-field:has([aria-invalid]) { outline-color: var(--red); border-color: var(--red); }
+#video-url { min-width: 0; width: 100%; height: 100%; outline: none; color: var(--headline); font-size: 1rem; }
+#video-url::placeholder { opacity: 1; color: var(--muted); }
+#clear-url .icon { width: 17px; }
+#summarize {
+  width: 160px;
+  min-height: 46px;
+  padding: 8px;
+  border-radius: 9px;
+  color: var(--paper);
+  background: var(--accent);
+  font-weight: 600;
+}
+#summarize:hover { background: var(--accent-ink); }
+#summarize[aria-disabled=true] { background: var(--chip); color: var(--muted); cursor: default; }
+#paste-privacy { margin-top: 11px; gap: 7px; align-items: flex-start; text-wrap: balance; }
+#paste-privacy .icon { width: 16px; }
+#paste-result:not(:empty) { border-top: 1px solid var(--line); padding: 20px var(--pad) 24px; }
+#paste-result h3 { font-size: 1.075rem; line-height: 1.3; letter-spacing: -.015em; gap: 8px; }
+#paste-result .paste-ready { color: var(--accent-ink); font-size: .94rem; }
+.paste-ready .icon { width: 18px; stroke-width: 2.4; }
+.paste-note h3 .icon { color: var(--amber); }
+.paste-note p { margin-top: 6px; }
+.paste-note .text-button { margin-top: 8px; }
+.paste-line { justify-content: space-between; }
+.elapsed {
+  flex: none;
+  gap: 6px;
+  padding: 5px 9px;
+  font: bold .87rem/1.35 var(--mono);
+  color: var(--accent-ink);
+  background: var(--soft);
+  border-radius: 7px;
+}
+#paste .video { padding: 16px 0 0; border: 0; gap: 9px 20px; }
+#paste .meta { grid-column-end: -1; }
+#paste .video h2 { font-size: 1.25rem; }
+#paste .tools { width: 100%; }
+#paste .tools::before { display: none; }
+#paste .tool { min-height: 0; }
+#paste .tool:hover { color: var(--body); background: var(--chip); }
+#paste .metrics { gap: 5px 12px; }
+.elapsed .icon { width: 16px; height: 16px; }
+
+@media (max-width: 690px) {
+  #paste {
+    --pad: 16px;
+    --inset: clamp(8px, 5dvh, 40px);
+    width: calc(100% - 24px);
+    max-height: calc(100dvh - var(--inset) - 12px);
+    border-radius: 14px;
+    scroll-padding-top: 116px;
+  }
+  #paste .report-header {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 6px 9px;
+    padding-block: 16px 14px;
+    align-items: center;
+  }
+  #paste .report-header > div { display: contents; }
+  #paste-title { font-size: 1.1rem; }
+  .satellite { width: 32px; }
+  #close-paste { grid-area: 1 / 3; margin-block: -8px; align-self: start; }
+  #paste-limit { grid-column: 1 / -1; margin: 0 8px 0 0; font-size: .875rem; line-height: 1.4; }
+  #paste-form { padding-block: 16px; }
+  #paste-privacy { font-size: .825rem; margin-top: 9px; }
+  #paste-result:not(:empty) { padding-block: 16px 20px; }
+  #paste-result h3 { font-size: 1rem; }
+  #paste .video { gap: 9px 12px; padding-top: 12px; }
+  #paste .video h2 { font-size: 1.075rem; }
+  #paste .meta { margin-right: 0; }
+  #paste .expanded { padding: 12px; }
+  #paste .points li { gap: 8px; }
+}
+@media (max-width: 620px) {
+  .waiting p:first-of-type { min-height: 3em; }
+}
+@media (max-width: 540px) {
+  .paste-entry { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .paste-field { padding-left: 10px; gap: 6px; }
+  #video-url::placeholder { font-size: .91rem; }
+  #summarize { width: 100%; min-height: 44px; }
+}
+@media (max-width: 374px) {
+  .waiting p:first-of-type { min-height: 4.5em; }
+  #paste { --pad: 13px; width: calc(100% - 16px); }
+  #paste-title { font-size: 1rem; }
+  .satellite { width: 27px; }
+  .paste-field > .icon { display: none; }
+  #paste .video h2 { font-size: 1rem; }
+}
+@media (max-height: 570px) {
+  #paste { --inset: 10px; }
+  #paste .report-header { position: static; }
+  #paste { scroll-padding-top: 10px; }
+}

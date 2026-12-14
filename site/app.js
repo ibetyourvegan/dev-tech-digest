@@ -255,6 +255,11 @@ function publicationTime(value) {
   return ms;
 }
 
+function preparePublication(video) {
+  video.publishedTime = publicationTime(video.published_at);
+  if (!Number.isFinite(video.publishedTime)) video.published_at = "";
+}
+
 function publicationDate(video) {
   const stamp = el("span", "published");
   const published = el("time");
@@ -312,29 +317,30 @@ function refreshAges() {
   if (document.hidden) return;
   const now = Date.now();
   let next = now < state.listTime ? state.listTime : Infinity;
-  for (const video of state.videos) {
-    const age = videoAge(video.publishedTime, now);
+  function update(row, published) {
+    const age = videoAge(published, now);
     if (age) next = Math.min(next, age.next);
-    else if (video.publishedTime > now) next = Math.min(next, video.publishedTime);
-    const row = state.rows.get(video);
+    else if (published > now) next = Math.min(next, published);
     if (row) showAge(row, age);
   }
-  for (const row of document.querySelectorAll(".personal .video")) {
-    showAge(row, videoAge(Date.parse(row.querySelector("time").dateTime), now));
+  for (const video of state.videos) update(state.rows.get(video), video.publishedTime);
+  for (const row of document.querySelectorAll(".personal .video, #paste[open] .video")) {
+    update(row, Date.parse(row.querySelector("time").dateTime));
   }
   // Uploads can cross a boundary between status ticks. One timer covers the whole list.
   if (next <= now + MINUTE) state.ageTimer = setTimeout(refreshAges, next - Date.now());
 }
 
-function meta(video) {
+function meta(video, standalone) {
   const group = el("div", "meta");
   const labels = el("span", "labels");
   group.append(byline(video, labels));
   if (ready(video)) {
     const topic = text(video.summary.topic);
     if (topics.includes(topic)) {
-      const tag = button(topic, "tag topic-" + topics.indexOf(topic), () => choose("topic", topic));
-      tag.title = "Filter by " + topic;
+      const style = "tag topic-" + topics.indexOf(topic);
+      const tag = standalone ? el("span", style, topic) : button(topic, style, () => choose("topic", topic));
+      if (!standalone) tag.title = "Filter by " + topic;
       labels.append(tag);
     }
   } else {
@@ -347,7 +353,8 @@ function meta(video) {
   return group;
 }
 
-function card(video) {
+// A single URL result has no place in Saved and no list to filter.
+function card(video, standalone = false) {
   const url = youtube(video);
   const article = el("article", "video");
   // Keep each channel's avatar and fallback art consistent across filter changes.
@@ -357,11 +364,13 @@ function card(video) {
   title.append(link(url, text(video.title)));
   const media = el("div", "media");
   media.append(thumbnail(video, url));
-  article.append(media, meta(video), bookmark(video), title);
+  article.append(media, meta(video, standalone));
+  if (!standalone) article.append(bookmark(video));
+  article.append(title);
   const stats = metrics(video);
   if (stats) media.append(stats);
   const body = el("div", "body");
-  if (ready(video)) renderSummary(body, video);
+  if (ready(video)) renderSummary(body, video, standalone);
   else renderWaiting(body, video);
   article.append(body);
   return article;
@@ -387,7 +396,7 @@ function coverageNote(video) {
   return notes.join(" · ");
 }
 
-function renderSummary(body, video) {
+function renderSummary(body, video, standalone) {
   const s = video.summary;
   const note = coverageNote(video);
   if (note) body.append(el("p", "caution", note));
@@ -416,20 +425,21 @@ function renderSummary(body, video) {
   actions.append(details);
   if (first) actions.append(momentButton(video, first, points, "quick-play"));
   const tools = list(s.tools).map(text).filter(Boolean);
-  if (tools.length) actions.append(toolList(tools));
+  if (tools.length) actions.append(toolList(tools, standalone));
   body.append(actions);
 }
 
-function toolList(tools) {
+function toolList(tools, standalone) {
   const group = el("div", "tools");
   group.setAttribute("role", "group");
   group.setAttribute("aria-label", "Tools mentioned");
   for (const name of tools) {
-    const tool = button(name, "tool", () => choose("tool", name));
-    tool.title = "Filter by " + name;
+    const tool = standalone ? el("span", "tool", name) : button(name, "tool", () => choose("tool", name));
+    if (!standalone) tool.title = "Filter by " + name;
     group.append(tool);
   }
-  if (tools.length > 3) {
+  if (standalone) group.classList.add("full");
+  else if (tools.length > 3) {
     const more = button("+" + (tools.length - 3), "tool more", () => {
       group.classList.add("full");
       group.children[3].focus();
@@ -751,8 +761,7 @@ async function load() {
     return;
   }
   for (const v of state.videos) {
-    v.publishedTime = publicationTime(v.published_at);
-    if (!Number.isFinite(v.publishedTime)) v.published_at = "";
+    preparePublication(v);
     v.search = searchText(v);
   }
   state.videos.sort((a, b) => (b.publishedTime || 0) - (a.publishedTime || 0));
@@ -780,6 +789,7 @@ async function reload() {
 function bindControls() {
   bindDiscovery();
   bindPlayer();
+  bindPaste();
   $("focus-mode").addEventListener("click", () => startFocus(true));
   $("exit-focus").addEventListener("click", exitFocus);
 
@@ -799,11 +809,11 @@ function bindControls() {
   });
 }
 
-// The five deferred files define these. One of them can fail to arrive (a dropped request, a
+// The deferred files define these. One of them can fail to arrive (a dropped request, a
 // content blocker, an old cached copy next to new files), and then the page would wait forever.
 const required = ["bindDiscovery", "prepareFilters", "filterFeed", "updateCounts", "changeView", "resetFilters",
   "choose", "metrics", "renderDaily", "bindPlayer", "validTime", "keyPoints", "pointList", "momentButton",
-  "localMatches", "prepareProfile", "deleteProfile", "forget", "startFocus", "exitFocus"];
+  "localMatches", "prepareProfile", "deleteProfile", "forget", "startFocus", "exitFocus", "bindPaste"];
 
 function incomplete() {
   const missing = required.filter(name => typeof window[name] !== "function");

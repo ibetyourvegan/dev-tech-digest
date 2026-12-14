@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./discovery.css">
   <link rel="stylesheet" href="./personal.css">
+  <link rel="stylesheet" href="./paste.css">
   <!-- Apply the reader's theme before the first paint. -->
   <script src="./app.js"></script>
   <script defer src="./discovery.js"></script>
@@ -19,6 +20,7 @@
   <script defer src="./matches.js"></script>
   <script defer src="./personal.js"></script>
   <script defer src="./focus.js"></script>
+  <script defer src="./paste.js"></script>
 </head>
 <body>
   <a href="#feed" class="skip">Skip to videos</a>
@@ -97,6 +99,10 @@
             <select id="order" aria-label="Sort videos by"><option value="newest">Newest</option></select>
             <svg class="icon caret" aria-hidden="true" viewBox="0 0 24 24"><use href="./icons.svg#down"/></svg>
           </label>
+          <button type="button" class="field" id="paste-url" aria-haspopup="dialog" aria-controls="paste" hidden>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="./icons.svg#link"/></svg>
+            <span>Paste URL</span>
+          </button>
         </search>
       </div>
     </div>
@@ -117,6 +123,42 @@
     <span>AI summaries can contain mistakes. Check the original video for context.</span>
     <a href="#top">Back to top ↑</a>
   </footer>
+
+  <dialog id="paste" aria-labelledby="paste-title">
+    <div class="report-header">
+      <svg class="satellite" aria-hidden="true" viewBox="0 0 32 28"><use href="./icons.svg#satellite"/></svg>
+      <div>
+        <h2 id="paste-title">Summarize a YouTube video</h2>
+        <p id="paste-limit"></p>
+      </div>
+      <button class="icon-button" id="close-paste" type="button" aria-label="Close video summary">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="./icons.svg#close"/></svg>
+      </button>
+    </div>
+    <form id="paste-form" autocomplete="off">
+      <div class="paste-entry">
+        <div class="paste-field">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="./icons.svg#link"/></svg>
+          <input id="video-url" type="text" inputmode="url" enterkeyhint="go" autocapitalize="off" spellcheck="false"
+            aria-label="YouTube URL or video ID" placeholder="Paste a YouTube URL or video ID"
+            aria-describedby="paste-limit paste-privacy" autofocus>
+          <button type="button" id="clear-url" class="icon-button" aria-label="Clear video link" hidden>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="./icons.svg#close"/></svg>
+          </button>
+        </div>
+        <button type="submit" id="summarize">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="./icons.svg#spark"/></svg>
+          <span>Summarize</span>
+        </button>
+      </div>
+      <p class="muted" id="paste-privacy">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="./icons.svg#info"/></svg>
+        We send only the video ID. It can appear in a public log.
+      </p>
+    </form>
+    <div id="paste-result"></div>
+    <p class="sr" id="paste-status" role="status" aria-atomic="true"></p>
+  </dialog>
 
   <dialog id="report" aria-labelledby="report-title">
     <div class="report-header">
