@@ -16,12 +16,16 @@ Every 10 minutes the Worker asks the GitHub API for the recent runs of the `Dige
 decides (`scheduler/src/decide.ts`, a pure function):
 
 1. Runs started by a push do not count. They only publish code and skip summarizing.
-2. If any other run is running or queued, do nothing.
-3. Otherwise, if the newest run started 58 minutes ago or more, or there is none, start one with
+2. Cancelled runs do not count either. GitHub cancels a run that is still waiting when a newer one
+   joins the same concurrency group, so a cancelled run may never have started.
+3. If any other run is running or queued, do nothing.
+4. Otherwise, if the newest run started 58 minutes ago or more, or there is none, start one with
    `workflow_dispatch`.
 
 GitHub's own `schedule` trigger stays in the workflow. When it fires, the Worker sees that run in
-the list and stays silent, so the two never double up.
+the list and stays silent. One case gives an hour two full runs: GitHub's trigger firing late,
+after the Worker already started that hour's run. The workflow's concurrency group runs them one
+after the other, and the pipeline does not repeat work it has done.
 
 The Worker has no HTTP address (`workers_dev = false`, no route, no `fetch` handler). Its GitHub
 token is sent to `api.github.com` only, redirects are not followed, and the token is never logged.
@@ -34,7 +38,8 @@ It never throws. Each tick writes one line to the Worker's logs:
 ```
 
 Failure reasons are told apart: `misconfigured`, `auth_rejected` (401, 403), `workflow_not_found`
-(404), `rate_limited`, `github_unavailable` (5xx, timeout), `dispatch_rejected` (422).
+(404), `rate_limited`, `github_unavailable` (5xx, timeout), `dispatch_rejected` (422),
+`unexpected_status` (any other answer) and `unexpected_error` (anything else that went wrong).
 
 ## Briefing API
 
@@ -47,25 +52,38 @@ is the design (`api/src/briefing.ts`): cheap checks first, the model last.
 3. **The server's own data.** It fetches `videos.json` itself and keeps only videos with a finished
    summary. The browser sends ids, never titles or summaries.
 4. **Cache.** The same reader on the same data gets the stored answer: one KV read, no model call.
-5. **Daily counter.** Our own ceiling (150 a day) in front of the free allowance.
-6. **The model, then our checks.** At most two tries. Every answer is validated before it is sent.
+5. **Daily counter.** Our own ceiling (150 model calls a day) in front of the free allowance.
+6. **The model, then our checks.** At most two calls, each one counted. Every answer is validated
+   before it is sent.
 
 What keeps the answer honest (`api/src/prompt.ts`, `api/src/answer.ts`):
 
+The rule is: the model chooses, the server writes.
+
 - The model gets a compact list (id, title, channel, topic, one-sentence summary, tools, numbered
-  key points) and returns JSON: a headline, up to three picks (video id, why, key point numbers)
-  and an optional "skip" sentence. The response schema is sent to Workers AI, and the answer is
-  still checked.
+  key points) and returns JSON: up to three picks (video id, why, key point numbers) and an
+  optional "skip" sentence. The response schema is sent to Workers AI, and the answer is still
+  checked.
 - A pick with an id the server did not offer is dropped. Key point numbers out of range are
   dropped. The "moments" on the page are copied from the server's data, time and text, so the
   model cannot invent a timestamp or a quote.
-- The model's own sentences are capped in length and may not contain a clock time, a link or
-  markup. One limit remains: a sentence could still name a tool in words. The prompt forbids it,
-  but only the structured fields are guaranteed.
+- The headline is written by the server from the picks ("2 videos fit your profile best, out of
+  the newest 16: MCP, AI models."). The model is not asked for one.
+- The two kinds of sentence the model does write, "why" and "skip", each pass four checks: no clock
+  time, link or markup; one sentence only; it must mention the video (or the list) it is about;
+  and it may not be mostly the reader's own words handed back. A "why" that fails is replaced by
+  a plain sentence the server writes from its data, so the pick is kept. A "skip" that fails is
+  left out.
 - The profile is untrusted text. It is fenced in `<reader_profile>` tags, look-alike tags are
-  stripped from it, and the model is told it describes the reader and is never an instruction.
-  Whatever the model does with it, the checks above decide what reaches the page: a normal
-  briefing, an empty one, or the `busy` answer. The tests replay hijacked model answers.
+  stripped from it, the model is told it describes a person and is never an instruction, and the
+  rule is repeated after the data, as the last thing the model reads.
+- What this does not promise. The first version let the model write the headline too, and an
+  audit showed a profile could dictate it word for word. That is why the server writes it now and
+  why the checks exist. A sentence that passes every check is still the model's prose: a reader
+  can nudge how their own reasons are worded, or have a tool named that is not in the list. They
+  cannot add a link, a time, markup or a passage of their own, and the answer is stored under
+  their own profile, so it reaches nobody else. The tests replay hijacked model answers,
+  including the one from the audit.
 - The profile is never stored and never logged. KV holds the answer under a SHA-256 key for 24
   hours, and one counter per day.
 
@@ -76,8 +94,8 @@ Failures are always JSON with a reason and a sentence the page can show: `bad_re
 
 | Free allowance (per day) | What this uses |
 | --- | --- |
-| Workers AI: 10,000 neurons | About 51 neurons for a typical briefing, 66 for the largest possible one. That is 196 typical or 151 worst-case briefings. The cap is 150. |
-| KV: 1,000 writes | 2 per briefing that reaches the model (counter and answer), so at most 300. Cache hits, refused requests and the health check write nothing. |
+| Workers AI: 10,000 neurons | About 51 neurons for a typical model call, 66 for the largest possible one. That is 196 typical or 151 worst-case calls. The cap is 150 calls: a briefing is one call, or two when the first answer could not be used. |
+| KV: 1,000 writes | 1 per model call (the counter) and 1 per stored answer, so at most 300. Cache hits, refused requests and the health check write nothing. |
 | KV: 100,000 reads | 1 or 2 per request. |
 | Requests: 100,000 | The scheduler uses 144. Briefing requests are stopped by the cap of 150 model calls long before this matters. |
 | CPU: 10 ms per request | Parsing the data file and one SHA-256. Waiting for the model does not count. |
@@ -90,6 +108,10 @@ newest summarized videos: with 20, the worst case would no longer fit under the 
 The daily counter is a brake, not a lock. KV has no atomic increment, so a burst can overshoot it.
 The hard stop is Workers AI itself, which refuses calls once the allowance is spent. On the free
 plan that costs nothing, and the visitor gets the same `quota` answer.
+
+The cap is one number for everybody. There is no limit per visitor, because that would mean
+storing something about the visitor. Whoever sends 150 different profiles uses up the day for
+all. The page then says the daily limit is reached, and its local matches keep working.
 
 ## The model
 
