@@ -34,8 +34,11 @@ export interface Digest {
 
 export class DigestUnavailable extends Error {}
 
-// The same caps the pipeline applies when it stores a summary (digest/summarize/step.py).
-// Repeated here so a damaged data file cannot blow up the prompt, and with it the neuron budget.
+// Size caps for everything that goes into the prompt. The summary fields (TL;DR, key points,
+// tool names) use the numbers the pipeline applies when it stores a summary
+// (digest/summarize/step.py). The title has its own cap here, and so do the channel and the
+// topic further down, because the pipeline does not cap those. Together they make sure a damaged
+// data file cannot blow up the prompt, and with it the neuron budget.
 const MAX_TITLE_CHARS = 200;
 const MAX_TLDR_CHARS = 400;
 const MAX_POINT_CHARS = 300;

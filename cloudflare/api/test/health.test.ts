@@ -24,7 +24,7 @@ describe("GET /api/health", () => {
   });
 
   it("counts the briefings that reached the model", async () => {
-    const h = harness({ ai: new FakeAi(chatResult({ headline: "Nothing fits closely.", picks: [], skip: "" })) });
+    const h = harness({ ai: new FakeAi(chatResult({ picks: [], skip: "" })) });
     await handleBriefing(briefingRequest({ profile: PROFILE }), h.service, h.waitUntil);
     await handleBriefing(briefingRequest({ profile: PROFILE }), h.service, h.waitUntil); // a cache hit
 

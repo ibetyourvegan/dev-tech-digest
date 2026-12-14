@@ -1,8 +1,8 @@
 /**
  * The per-day ceiling of model calls: our own brake in front of the free Workers AI allowance.
  *
- * One KV key per UTC day (the allowance resets at 00:00 UTC) holds the number of briefings that
- * reached the model. KV has no atomic increment and is eventually consistent, so two requests
+ * One KV key per UTC day (the allowance resets at 00:00 UTC) holds the number of model calls
+ * made that day. KV has no atomic increment and is eventually consistent, so two requests
  * at the same moment can both read the same number. To narrow that gap, this instance of the
  * Worker also remembers the highest number it has seen and never counts below it.
  *
@@ -15,9 +15,9 @@ import type { KeyValueStore } from "./cache";
 import { COUNTER_TTL_SECONDS } from "./limits";
 
 export interface DailyCounter {
-  /** Briefings that reached the model today, as far as this instance knows. */
+  /** Model calls made today, as far as this instance knows. */
   used(now: Date): Promise<number>;
-  /** Count one more briefing. False when the day's cap is reached: do not call the model. */
+  /** Count one more model call. False when the day's cap is reached: do not call the model. */
   reserve(now: Date): Promise<boolean>;
   /** Workers AI said the allowance is gone: close the day, so later requests stop at the counter. */
   close(now: Date): Promise<void>;

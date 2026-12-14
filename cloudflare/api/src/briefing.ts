@@ -8,7 +8,7 @@
  *   3. the server's own data           the visitor sends ids, never content
  *   4. the answer cache                a repeat costs one KV read and no model call
  *   5. the daily counter               our own brake in front of the free allowance
- *   6. the model, checked              at most two tries, and every answer is validated
+ *   6. the model, checked              at most two calls, each one counted and validated
  *
  * Every failure has one planned answer: bad_request, quota, busy or unavailable, always as JSON
  * with a sentence the page can show. The function never throws, and the reader's profile is
@@ -42,7 +42,7 @@ export async function handleBriefing(request: Request, service: Service, waitUnt
     // A bug of ours or a KV outage must still end in a JSON answer the page understands.
     line.outcome = "unavailable";
     line.detail = error instanceof Error ? `unexpected ${error.name}` : "unexpected error";
-    response = failure("unavailable", MESSAGES.setup, cors);
+    response = failure("unavailable", MESSAGES.trouble, cors);
   }
   service.log({ ...line, status: response.status, ms: Date.now() - started });
   return response;
@@ -108,13 +108,14 @@ async function answer(
     return json(success(stored, true, digest.asOf), 200, cors);
   }
 
-  // 5. The daily counter. Counted before the call: a failed call has used neurons too.
+  // 5. The daily counter. Every model call is counted, before it is made: a failed call has
+  //    used neurons too.
   const now = service.now();
   if (!(await service.counter.reserve(now))) return refuse("quota", MESSAGES.quota, "daily_cap");
 
   // 6. The model.
   const prompt = buildBriefingPrompt(asked, candidates, olderSaved, now.toISOString().slice(0, 10));
-  const result = await generate(service, prompt, candidates, line, asked.profile);
+  const result = await generate(service, prompt, candidates, line, asked);
   if ("failed" in result) {
     if (result.failed === "quota") {
       await service.counter.close(now);
@@ -142,13 +143,16 @@ type Generated = { briefing: Briefing } | { failed: "quota" | "config" | "capaci
  * model refused (a schema it cannot follow). It asks for plain JSON instead, because the prompt
  * describes the shape too. A spent allowance, a busy model or a timeout is not retried: the
  * same call would fail the same way and the visitor is waiting.
+ *
+ * The second try is a second model call, so it takes its own place in the daily counter. When
+ * the day has none left, the visitor gets the quota answer.
  */
 async function generate(
   service: Service,
   prompt: string,
   candidates: DigestVideo[],
   line: Record<string, unknown>,
-  profile: string,
+  reader: BriefingRequest,
 ): Promise<Generated> {
   const messages = [
     { role: "system" as const, content: SYSTEM_INSTRUCTION },
@@ -158,6 +162,7 @@ async function generate(
   const started = Date.now();
 
   for (const [index, schema] of schemas.entries()) {
+    if (index > 0 && !(await service.counter.reserve(service.now()))) return { failed: "quota" };
     line.attempts = index + 1;
     const timeLeft = MODEL_TIMEOUT_MS - (Date.now() - started);
     try {
@@ -165,14 +170,15 @@ async function generate(
       const usage = readUsage(raw);
       line.input_tokens = usage.input;
       line.output_tokens = usage.output;
-      const { briefing, dropped } = cleanBriefing(extractAnswer(raw), candidates);
+      const { briefing, dropped, rewritten } = cleanBriefing(extractAnswer(raw), candidates, reader);
       line.dropped = dropped;
+      line.rewritten = rewritten;
       return { briefing };
     } catch (error) {
       if (error instanceof ModelError && error.kind !== "rejected") return { failed: error.kind };
       if (!(error instanceof ModelError) && !(error instanceof UnusableAnswer)) throw error;
       // Kept for the log, unless the error text repeats what the reader wrote.
-      line.first_failure ??= safeForLog(error.message, profile);
+      line.first_failure ??= safeForLog(error.message, [reader.profile, ...reader.interests].join(" "));
     }
     if (Date.now() - started > RETRY_WINDOW_MS) break;
   }

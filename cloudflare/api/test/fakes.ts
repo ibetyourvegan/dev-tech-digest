@@ -27,8 +27,10 @@ export class FakeKv implements KeyValueStore {
   reads = 0;
   writes = 0;
   failWrites = false;
+  failReads = false;
 
   async get(key: string): Promise<string | null> {
+    if (this.failReads) throw new Error("KV GET failed: 500 Internal Server Error");
     this.reads += 1;
     return this.entries.get(key) ?? null;
   }

@@ -17,7 +17,7 @@ const keyOf = (asked: BriefingRequest, saved: string[] = [], stamp = STAMP, mode
 describe("cacheKey", () => {
   it("is a hash: the reader's words are not in it", async () => {
     const key = await keyOf(request());
-    expect(key).toMatch(/^briefing:v1:[0-9a-f]{64}$/);
+    expect(key).toMatch(/^briefing:v2:[0-9a-f]{64}$/);
     expect(key).not.toContain("Backend");
   });
 

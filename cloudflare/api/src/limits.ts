@@ -39,10 +39,11 @@ export const MAX_MOMENTS = 3;
  *            the longest answer allowed (400 tokens)                                  11 neurons
  *                                                                                    66 neurons
  *
- * 10,000 / 51 = 196 typical briefings a day, 10,000 / 66 = 151 worst-case ones. So the cap of
- * 150 below holds even if every briefing of a day is the largest possible one. 16 videos are four
- * to five days of the digest at its real pace (25 videos in the first 7 days), which is what
- * "new for me" means on this page. With 20 videos the worst case would no longer fit (136 a day).
+ * 10,000 / 51 = 196 typical model calls a day, 10,000 / 66 = 151 worst-case ones. The daily
+ * counter counts model calls, not briefings (a briefing is one call, or two when the first answer
+ * could not be used), so the cap of 150 below holds even if every call of a day is the largest
+ * possible one. With 20 videos the worst case would no longer fit (136 a day). The pace of the
+ * ten channels is not measured yet: the first day's 25 videos were the backfill of a week.
  */
 export const MAX_PROMPT_VIDEOS = 16;
 /** Upper bound for the answer. A real answer is 150 to 250 tokens. */
@@ -65,8 +66,8 @@ export const CACHE_TTL_SECONDS = 24 * 60 * 60;
 /** The counter of a day is deleted by KV two days later. */
 export const COUNTER_TTL_SECONDS = 2 * 24 * 60 * 60;
 /**
- * A briefing that reaches the model costs 2 KV writes: the counter and the stored answer.
- * A cache hit, a refused request and the health check cost none. With the default cap of 150
- * that is at most 300 of the 1,000 free writes a day.
+ * The most model calls in one UTC day. Each call costs one KV write for the counter, and each
+ * answer that is stored costs one more. A cache hit, a refused request and the health check
+ * cost none. With the default cap of 150 that is at most 300 of the 1,000 free writes a day.
  */
 export const DEFAULT_MAX_BRIEFINGS_PER_DAY = 150;

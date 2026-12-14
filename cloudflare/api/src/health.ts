@@ -26,6 +26,6 @@ export async function handleHealth(request: Request, service: Service): Promise<
       cors,
     );
   } catch {
-    return failure("unavailable", MESSAGES.setup, cors); // KV could not be read
+    return failure("unavailable", MESSAGES.trouble, cors); // KV could not be read
   }
 }

@@ -10,6 +10,7 @@ export const MESSAGES = {
   busy: "The AI model is busy right now. Try again in a minute.",
   no_data: "The briefing cannot read the digest data right now. Try again in a few minutes.",
   setup: "The briefing service is not set up correctly. A person has to fix its configuration.",
+  trouble: "The briefing is unavailable right now. Try again in a few minutes.",
   too_large: "The request is too large. Shorten your profile and try again.",
   not_json: "Send the request as JSON (Content-Type: application/json).",
   method: "This address only answers POST requests.",
