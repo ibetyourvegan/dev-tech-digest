@@ -1,0 +1,220 @@
+"""Entry point: python -m digest.run --data-dir PATH [--channels PATH] [--no-summarize]
+
+One run, top to bottom: load settings and channels, load the store, fetch, merge,
+summarize (when available), save videos.json, write status.json.
+
+Exit code 0 means the run completed, even if some channels failed or the LLM was unavailable:
+those are expected limits and are reported in status.json for the page to show.
+Exit code 1 means our own fault: bad config, corrupt store, or an unexpected exception.
+"""
+
+import argparse
+import importlib
+import importlib.util
+import logging
+import os
+import sys
+from datetime import datetime
+from pathlib import Path
+
+from digest import store
+from digest.config import ConfigError, Settings, load_channels, load_settings
+from digest.models import Video
+from digest.timeutil import format_time, quota_day, utc_now
+from digest.youtube.fetch import FetchReport, fetch_all
+
+log = logging.getLogger("digest.run")
+
+SCHEDULE = "hourly"
+
+
+def parse_args(argv: list[str] | None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(prog="python -m digest.run", description="Fetch, summarize and store new videos.")
+    parser.add_argument("--data-dir", default="_data", help="folder for videos.json and status.json")
+    parser.add_argument("--channels", default="channels.yaml", help="channel list (YAML)")
+    parser.add_argument("--no-summarize", action="store_true", help="fetch and store only")
+    return parser.parse_args(argv)
+
+
+def main(argv: list[str] | None = None, session=None) -> int:
+    args = parse_args(argv)
+    try:
+        return run(Path(args.data_dir), Path(args.channels), args.no_summarize, session)
+    except (ConfigError, store.StoreError) as error:
+        log.error("%s", error)
+        return 1
+    except Exception:
+        log.exception("Run failed with an unexpected error")
+        return 1
+
+
+def run(data_dir: Path, channels_path: Path, no_summarize: bool, session=None) -> int:
+    settings = load_settings()
+    channels = load_channels(channels_path)
+    stored = store.load_videos(data_dir)
+    log.info("Loaded %d channels and %d stored videos", len(channels), len(stored))
+
+    report = fetch_all(channels, settings, session=session)
+    now = utc_now()
+    fetched = [video for result in report.results for video in result.videos]
+    merged = store.merge(
+        stored,
+        fetched,
+        now=now,
+        lookback_days=settings.lookback_days,
+        backfill_per_channel=settings.backfill_per_channel,
+    )
+    new_per_channel = _count_by_channel(merged.added)
+    for result in report.results:
+        if result.state == "ok":
+            log.info(
+                "%-24s ok    via %-3s  %2d listed, %d new",
+                result.name, result.source, len(result.videos), new_per_channel.get(result.channel.id, 0),
+            )
+        else:
+            log.warning("%-24s ERROR %s", result.name, result.message)
+
+    # The summarize step plugs in here. It updates the pending videos in place.
+    llm_status = summarize_step(merged.videos, settings, no_summarize, now)
+
+    saved = store.save_videos(data_dir, merged.videos, now=utc_now(), max_kept=settings.max_videos_kept)
+    status = build_status(report, settings, saved, new_per_channel, llm_status, utc_now())
+    store.write_json_atomic(data_dir / store.STATUS_FILE, status)
+
+    ok_channels = sum(1 for result in report.results if result.state == "ok")
+    log.info(
+        "Done: %d/%d channels ok, %d new videos, %d durations filled in, %d videos stored, youtube=%s",
+        ok_channels, len(report.results), len(merged.added), merged.enriched, len(saved), status["youtube"]["state"],
+    )
+    return 0
+
+
+def summarize_step(videos: list[Video], settings: Settings, no_summarize: bool, now: datetime) -> dict:
+    """Run the summarize step if it exists and is wanted; return the `llm` block for status.json.
+
+    The step lives in digest/summarize/ and is expected to expose run(videos, settings, now) -> dict.
+    When it is skipped, pending videos are left exactly as they are.
+    """
+    if no_summarize:
+        log.info("Summaries skipped (--no-summarize)")
+        return skipped_llm_status(settings, now)
+    if importlib.util.find_spec("digest.summarize") is None:
+        log.info("Summaries skipped (the summarize step is not installed yet)")
+        return skipped_llm_status(settings, now)
+    summarize = importlib.import_module("digest.summarize")
+    return summarize.run(videos, settings, now)
+
+
+def skipped_llm_status(settings: Settings, now: datetime) -> dict:
+    has_key = settings.gemini_api_key is not None
+    return {
+        "state": "ok" if has_key else "no_api_key",
+        "message": None if has_key else "No Gemini API key is set, so new videos wait for a summary.",
+        "model": None,
+        "day": quota_day(now),
+        "requests_today": 0,
+        "video_seconds_today": 0,
+    }
+
+
+def build_status(
+    report: FetchReport,
+    settings: Settings,
+    videos: list[Video],
+    new_per_channel: dict[str, int],
+    llm_status: dict,
+    now: datetime,
+) -> dict:
+    """The status.json document the page uses to explain how fresh and complete the data is."""
+    youtube = _youtube_status(report, settings)
+    return {
+        "schema_version": store.SCHEMA_VERSION,
+        "last_run_at": format_time(now),
+        "last_run_url": _run_url(),
+        "schedule": SCHEDULE,
+        "counts": {
+            "videos": len(videos),
+            "ok": sum(1 for video in videos if video.summary_status == "ok"),
+            "pending": sum(1 for video in videos if video.summary_status == "pending"),
+            "failed": sum(1 for video in videos if video.summary_status == "failed"),
+        },
+        "youtube": youtube,
+        "llm": llm_status,
+        "channels": [
+            {
+                "id": result.channel.id,
+                "name": result.name,
+                "state": result.state,
+                "source": result.source,
+                "message": result.message,
+                "last_checked_at": result.last_checked_at,
+                "new_videos": new_per_channel.get(result.channel.id, 0),
+            }
+            for result in report.results
+        ],
+        "notices": _notices(report, youtube, llm_status),
+    }
+
+
+def _youtube_status(report: FetchReport, settings: Settings) -> dict:
+    ok = [result for result in report.results if result.state == "ok"]
+    failed = len(report.results) - len(ok)
+    sources = {result.source for result in ok}
+    if sources == {"api", "rss"}:
+        source = "mixed"
+    elif sources:
+        source = sources.pop()
+    else:
+        source = "api" if settings.youtube_api_key else "rss"
+
+    if not ok:
+        return {"state": "error", "source": source, "message": "No channel could be checked in this run."}
+    if report.api_problem == "quota":
+        message = "The YouTube API quota is used up, so the public channel feeds are in use."
+    elif report.api_problem == "invalid_key":
+        message = "The YouTube API key was rejected, so the public channel feeds are in use."
+    elif failed:
+        message = f"{failed} of {len(report.results)} channels could not be checked in this run."
+    else:
+        return {"state": "ok", "source": source, "message": None}
+    return {"state": "degraded", "source": source, "message": message}
+
+
+def _notices(report: FetchReport, youtube: dict, llm_status: dict) -> list[dict]:
+    """Short, plain-English notes for the visitor, one per degraded condition."""
+    notices = []
+    if youtube["state"] == "error":
+        notices.append({"level": "error", "text": "No channel could be checked in this run. The videos shown are from earlier runs."})
+    if report.api_problem == "quota":
+        notices.append({"level": "warning", "text": "The YouTube API quota ran out, so this run used the public channel feeds. Video lengths may be missing until it resets."})
+    if report.api_problem == "invalid_key":
+        notices.append({"level": "warning", "text": "The YouTube API key was rejected, so this run used the public channel feeds."})
+    if youtube["state"] != "error":
+        for result in report.results:
+            if result.state == "error":
+                notices.append({"level": "warning", "text": f"{result.name}: {result.message}"})
+    if llm_status.get("state") not in (None, "ok") and llm_status.get("message"):
+        notices.append({"level": "warning", "text": llm_status["message"]})
+    return notices
+
+
+def _run_url() -> str | None:
+    """Link to the GitHub Actions run, when we are inside one."""
+    server = os.environ.get("GITHUB_SERVER_URL")
+    repository = os.environ.get("GITHUB_REPOSITORY")
+    run_id = os.environ.get("GITHUB_RUN_ID")
+    if server and repository and run_id:
+        return f"{server}/{repository}/actions/runs/{run_id}"
+    return None
+
+
+def _count_by_channel(videos: list[Video]) -> dict[str, int]:
+    counts: dict[str, int] = {}
+    for video in videos:
+        counts[video.channel_id] = counts.get(video.channel_id, 0) + 1
+    return counts
+
+
+if __name__ == "__main__":
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s", datefmt="%H:%M:%S")
+    sys.exit(main())
