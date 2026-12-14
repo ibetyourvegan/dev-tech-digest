@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-14T14:34:10Z",
+  "updated_at": "2026-12-14T14:46:40Z",
   "videos": [
     {
       "id": "Cnm1S_POLoI",
@@ -14,13 +14,41 @@
       "description": "In this video, I compare two of the smaller smart models that are built for agentic use cases. Nanbeige4.3-3B & MiniCPM5-15B-A2.5B HF: https://huggingface.co/Nanbeige/Nanbeige4.3-3B HF: https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B Looped Transformers Dory video: https://www.youtube.com/watch?v=vSCYL8ySh9g SenseNova Loop-9B video: https://www.youtube.com/watch?v=UauJ9ELI0xQ 2nd Channel: https://www.youtube.com/channel/UCUF7WtR4JpVbQqcQGrLeADw Twitter: https://x.com/Sam_Witteveen 🕵️ Interested in building LLM Agents? Fill out the form below Building LLM Agents Form: https://drp.li/dIMes 👨‍💻Github: https://github.com/samwit/llm-tutorials ⏱️Time Stamps: 00:00 Intro 01:13 Nanbeige4.3-3B: A looped transformer 02:59 MiniCPM5-15B-A2.5B: mixture of experts 04:37 The test setup: six tests, GPU and CPU 06:00 Test 1: raw speed 06:53 Test 2: reasoning problems and token counts 08:54 Test 3: coding agent 09:47 Test 4: tool chain with a planted error 11:55 Test 5: CPU vs GPU 12:25 Test 6: memory and long input 14:35 Fixed cost vs running cost 15:30 Thinking off 16:18 Verdict: which one to pick 17:41 Wrap-up",
       "source": "api",
       "first_seen_at": "2026-12-14T14:27:18Z",
-      "summary_status": "pending",
-      "summary_mode": null,
-      "status_reason": "not_started",
-      "status_detail": "Summary queued. It will be written on the next run.",
-      "attempts": 0,
-      "last_attempt_at": null,
-      "summary": null
+      "summary_status": "ok",
+      "summary_mode": "video",
+      "status_reason": null,
+      "status_detail": null,
+      "attempts": 1,
+      "last_attempt_at": "2026-12-14T14:41:25Z",
+      "summary": {
+        "tldr": "Comparing Nanbeige4.3-3B and MiniCPM5-15B-A2.5B shows how a smaller file size does not always mean faster inference or lower memory usage due to underlying architectural differences.",
+        "key_points": [
+          {
+            "text": "Nanbeige4.3-3B uses a looped transformer architecture running 22 layers twice, while MiniCPM5 15B is a mixture of experts model with 2.5B active parameters per token.",
+            "t": 226
+          },
+          {
+            "text": "In raw speed tests on an RTX PRO 6000 GPU, MiniCPM5 achieved 335.32 tokens per second compared to Nanbeige's 198.37 tokens per second.",
+            "t": 624
+          },
+          {
+            "text": "MiniCPM5 scored 15 out of 15 on reasoning tests with a median answer time of 1.6s, while Nanbeige scored 14 out of 15 taking 5.8s.",
+            "t": 725
+          },
+          {
+            "text": "Nanbeige's KV cache memory consumption grows significantly faster at larger context windows due to its attention configuration and looped execution.",
+            "t": null
+          }
+        ],
+        "tools": [
+          "llama.cpp"
+        ],
+        "topic": "AI models",
+        "watch_if": "Watch if you are evaluating small open-weights models for local agentic workflows and want to understand the performance trade-offs between looped transformers and mixture of experts architectures.",
+        "model": "gemini-3.5-flash-lite",
+        "created_at": "2026-12-14T14:41:25Z",
+        "coverage": null
+      }
     },
     {
       "id": "rOdwPZjrRAQ",
@@ -34,13 +62,48 @@
       "description": "Engineers... Anthropic and OpenAI just cracked the fabric of modern software security. They won't tell us what their models found, but every major tech company unanimously issued one urgent warning: migrate to post quantum cryptography immediately. 🔥 Attackers are already harvesting your encrypted traffic right now to decrypt it later. The timeline didn't stay at 2029. Frontier AI models are finding flaws in classical encryption today, and what frontier models can do today, cheap workhorse models will do tomorrow. Don't get exploited. Move at agentic speed. 🎥 VIDEO REFERENCES • Post-Quantum Cryptography Migrator FREE Skill: https://github.com/disler/post-quantum-cryptography-migrator • My M5 Ultra 512GB Mac Studio STATS: https://youtu.be/NiFJ-ooQJIo 🏭 GET THE POST-QUANTUM TINY SOFTWARE FACTORY https://agenticengineer.com/infinite-agentic-engineering?y=rOdwPZjrRAQ 🚀 In this video, IndyDevDan gives you the full post quantum migration guide. We break down why classical RSA and elliptic curve cryptography are on a short clock, then run a live post quantum migration across real infrastructure using Claude Code and the Pi coding agent. From a free in-the-loop skill to a 24/7 Tiny Software Factory, this is how you secure your stack before it gets broken. 💣 THE REAL THREAT: Harvest Now, Decrypt Later. Adversaries are recording your encrypted traffic today and waiting for a powerful enough open-weight model or quantum computer (Q-day) to unlock everything. Google already patched Chromium with hybrid post quantum signatures, and Cloudflare is going fully post quantum by the end of 2027. As capabilities trickle down to local DeepSeek, Qwen, Kimi, and GLM models, waiting is not an option. 🛠️ What you'll see inside: • Harvest Now, Decrypt Later: Why classical key exchange is exposed right now and how hybrid ML-KEM + X25519 stops future decryption cold. • Post Quantum Migration Skill: Running /pq-migrate in Claude Code Opus and Pi coding agent to audit SSH, curl, Python, Ruby, Bun, Tailscale, and OS-level defaults with a clear action scorecard. • Harness Engineering & Local AI: Running local DeepSeek on an M5 Ultra Mac Studio with a custom read only decision model powered by Clef 4-bit to classify and gate every tool call safely. • The New Engineering Loop: Why software engineering is shifting from plan, build, test, ship to plan, build, test, secure, ship. • Tiny Software Factory: Moving from terminal commands in the loop to a durable, near-loop Pi agent with a Kanban board, approval gates, cron schedules, and full diff history. 💡 Repeat problems require repeat solutions. Even after you migrate today, frontier labs will keep pushing and more encryption standards will break. Hopping into a terminal for a one-off fix is a Band-Aid. Moving near the loop with a Tiny Software Factory and out of the loop with Infinite Agentic Engineering lets your agents audit, research, and secure your systems around the clock. 🌟 Attack yourself before they attack you. Run the fre",
       "source": "api",
       "first_seen_at": "2026-12-14T14:27:18Z",
-      "summary_status": "pending",
-      "summary_mode": null,
-      "status_reason": "not_started",
-      "status_detail": "Summary queued. It will be written on the next run.",
-      "attempts": 0,
-      "last_attempt_at": null,
-      "summary": null
+      "summary_status": "ok",
+      "summary_mode": "video",
+      "status_reason": null,
+      "status_detail": null,
+      "attempts": 1,
+      "last_attempt_at": "2026-12-14T14:41:25Z",
+      "summary": {
+        "tldr": "Migrate your stack to post-quantum cryptography immediately using automated migration tools because frontier AI models are exploiting classical encryption today.",
+        "key_points": [
+          {
+            "text": "Every major tech company warned engineers to migrate to post-quantum cryptography immediately due to AI-discovered flaws in classical encryption.",
+            "t": 21
+          },
+          {
+            "text": "Google patched Chromium to support hybrid post-quantum signatures 11 days before the joint security statement was issued.",
+            "t": 328
+          },
+          {
+            "text": "Attackers are already executing harvest-now-decrypt-later attacks, saving encrypted traffic today to break it once quantum computers or powerful models arrive.",
+            "t": 724
+          },
+          {
+            "text": "The presenter demonstrates a post-quantum cryptography migrator skill using Claude Code and the Pi coding agent to audit and fix infrastructure.",
+            "t": 1010
+          }
+        ],
+        "tools": [
+          "Claude Code",
+          "Chromium",
+          "OpenSSH",
+          "Node.js",
+          "Kubernetes",
+          "Python",
+          "GitHub",
+          "Docker"
+        ],
+        "topic": "Dev tooling",
+        "watch_if": "Watch if you are a software engineer or DevOps professional needing to audit and upgrade your tech stack to post-quantum cryptography.",
+        "model": "gemini-3.5-flash-lite",
+        "created_at": "2026-12-14T14:41:25Z",
+        "coverage": null
+      }
     },
     {
       "id": "OeacfIbkaP8",
@@ -491,13 +554,50 @@
       "description": "Get started with Claude Code on the Max plan: https://clau.de/ColeMedin I built my second brain on Claude Code back in February, and it saves me 25 to 30 hours every single week (seriously). I've shared a lot of ideas for building one, but I've never shown you exactly how mine works until now. So this is the full tour of the memory, connections, skills and routines behind it, plus a brand new piece built live that keeps running even when my computer is off! This video is sponsored by Anthropic! #ad @claudeai @claude ~~~~~~~~~~~~~~~~~~~~~~~~~~ - The full AI Software Factory bootcamp is available in Dynamous: https://dynamous.ai/ai-software-factory-bootcamp - Build your own (give this link to Claude Code): the second brain skill, plus my second brain demo from this video to try: https://github.com/coleam00/claude-code-second-brain - The original LLM wiki gist (the structure my memory system is built on): https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f - All of my other Claude Code skills: https://github.com/coleam00/skills ~~~~~~~~~~~~~~~~~~~~~~~~~~ 0:00 My Entire Second Brain on Claude Code 1:01 A Clone of My Real Second Brain 1:18 The Whole System at a Glance 2:25 The Four Cs 3:04 Context: The LLM Wiki 5:52 Context: The Core Memory Files 7:44 Daily Logs Keep Memory Current 8:34 Current State and Log 9:40 Connections 11:20 Capabilities: Skills 13:16 Cadence 13:56 Live Build: A Weekly Review Skill 14:58 Plan Mode with Opus 5.5 15:44 Running Parallel Sessions 16:01 The Finished Weekly Review 16:34 Turning It Into a Routine 17:22 Final Thoughts ~~~~~~~~~~~~~~~~~~~~~~~~~~ Join me as I push the limits of what is possible with AI. I'll be uploading videos weekly - at least every Wednesday at 7:00 PM CDT!",
       "source": "rss",
       "first_seen_at": "2026-12-14T12:21:46Z",
-      "summary_status": "pending",
-      "summary_mode": null,
-      "status_reason": "llm_error",
-      "status_detail": "The AI service had a problem with this video. It will try again on the next run.",
-      "attempts": 1,
-      "last_attempt_at": "2026-12-14T12:59:51Z",
-      "summary": null
+      "summary_status": "ok",
+      "summary_mode": "video",
+      "status_reason": null,
+      "status_detail": null,
+      "attempts": 2,
+      "last_attempt_at": "2026-12-14T14:41:25Z",
+      "summary": {
+        "tldr": "Build an AI second brain in a single folder using Claude Code, saving 25 to 30 hours a week with markdown knowledge bases, MCP scripts, and scheduled cloud routines.",
+        "key_points": [
+          {
+            "text": "The entire second brain is contained in a single folder with markdown files, hooks, and scripts, requiring no separate application.",
+            "t": 128
+          },
+          {
+            "text": "Context is organized using an LLM wiki index that loads at the start of every session to give the agent full layout awareness.",
+            "t": 315
+          },
+          {
+            "text": "Daily logs use a hook to summarize conversation outputs and get analyzed by a reflection routine to keep memory files current.",
+            "t": 756
+          },
+          {
+            "text": "Connections pull data from Gmail, calendar, Slack, and tasks through small Python CLI scripts referenced by agent skills.",
+            "t": 981
+          },
+          {
+            "text": "Scheduled tasks in the desktop app run agent skills autonomously in the cloud on a set cadence.",
+            "t": null
+          }
+        ],
+        "tools": [
+          "Claude Code",
+          "Obsidian",
+          "GitHub",
+          "Gmail",
+          "Google Calendar",
+          "Slack"
+        ],
+        "topic": "AI coding tools",
+        "watch_if": "Watch if you want to build a personalized AI second brain and automate workflows using Claude Code.",
+        "model": "gemini-3.5-flash-lite",
+        "created_at": "2026-12-14T14:41:25Z",
+        "coverage": null
+      }
     },
     {
       "id": "JQ9DVTD6fGw",
@@ -565,13 +665,41 @@
       "description": "Could AI compress a century of scientific progress into a decade? Meet the scientists trying to make that happen, and hear the story behind one of their first findings. What do you want to know about AI? Send your questions to podcast@anthropic.com. https://anthropic.com/podcast/what-could-ai-help-us-discover",
       "source": "rss",
       "first_seen_at": "2026-12-14T12:21:47Z",
-      "summary_status": "pending",
-      "summary_mode": null,
-      "status_reason": "llm_error",
-      "status_detail": "The AI service had a problem with this video. It will try again on the next run.",
-      "attempts": 1,
-      "last_attempt_at": "2026-12-14T12:59:51Z",
-      "summary": null
+      "summary_status": "ok",
+      "summary_mode": "video",
+      "status_reason": null,
+      "status_detail": null,
+      "attempts": 2,
+      "last_attempt_at": "2026-12-14T14:41:25Z",
+      "summary": {
+        "tldr": "Anthropic researchers are building multi-agent AI systems to automate molecular biology research and accelerate scientific discovery.",
+        "key_points": [
+          {
+            "text": "Anthropic is building an automated biology discovery machine using teams of AI agents coordinated by a lead agent.",
+            "t": 1201
+          },
+          {
+            "text": "The agent team uses specialized roles like the professor, sub-agents, and coders to search literature, write code, and run tests.",
+            "t": 1302
+          },
+          {
+            "text": "An AI agent discovered a novel repeat sequence in reverse transcriptase enzymes using literature search and iteration.",
+            "t": 1700
+          },
+          {
+            "text": "Advanced models make discoveries 95% of the time, compared to 5% for older models.",
+            "t": null
+          }
+        ],
+        "tools": [
+          "CRISPR"
+        ],
+        "topic": "Frameworks",
+        "watch_if": "Watch if you want to see how multi-agent AI systems can automate wet-lab biology research and scientific discovery.",
+        "model": "gemini-3.5-flash-lite",
+        "created_at": "2026-12-14T14:41:25Z",
+        "coverage": null
+      }
     },
     {
       "id": "RgXOg5SzkWM",
@@ -636,13 +764,45 @@
       "description": "See how agents in VS Code can move multiple tasks forward at once, while you stay in control of the results. Learn how to run multiple agent sessions in parallel, edit documentation in the Markdown editor, test your app in the integrated browser, and browse and review the changes your agents make. 📖 Chapters: 00:00 Introduction 00:31 App overview 01:00 Run agent sessions 03:39 Use the Markdown Editor 04:31 use the integrated browser 06:37 Browse and review changes 07:14 Wrap-up 🔗 Learn more: Agents window: https://code.visualstudio.com/docs/agents/run/agents-window Agent permissions: https://code.visualstudio.com/docs/agents/run/approvals Agent Skills: https://code.visualstudio.com/docs/agents/reference/agent-skills-reference Integrated browser: https://code.visualstudio.com/docs/debugtest/integrated-browser 📲 Follow VS Code: Instagram: https://www.instagram.com/vscode/ X: https://x.com/code Bluesky: https://bsky.app/profile/vscode.dev LinkedIn: https://aka.ms/VSCode/LinkedIn GitHub: https://github.com/microsoft/vscode #vscode #agentswindow",
       "source": "rss",
       "first_seen_at": "2026-12-14T12:21:48Z",
-      "summary_status": "pending",
-      "summary_mode": null,
-      "status_reason": "not_started",
-      "status_detail": "Summary queued. It will be written on the next run.",
-      "attempts": 0,
-      "last_attempt_at": "2026-12-14T12:59:51Z",
-      "summary": null
+      "summary_status": "ok",
+      "summary_mode": "video",
+      "status_reason": null,
+      "status_detail": null,
+      "attempts": 1,
+      "last_attempt_at": "2026-12-14T14:41:25Z",
+      "summary": {
+        "tldr": "Manage multiple parallel agent sessions in Visual Studio Code to delegate coding tasks while reviewing code changes and testing in the integrated browser.",
+        "key_points": [
+          {
+            "text": "Open the Agents window in VS Code to run multiple agent sessions in parallel on the same project.",
+            "t": 18
+          },
+          {
+            "text": "Configure agent permissions using Assisted permissions, which evaluates tool actions for risk before running them.",
+            "t": 137
+          },
+          {
+            "text": "Use the Markdown Editor to view rendered Markdown while editing and making inline changes directly.",
+            "t": 350
+          },
+          {
+            "text": "Use the integrated browser to test locally hosted apps and browse external sites alongside agent sessions.",
+            "t": 437
+          },
+          {
+            "text": "Share specific DOM elements with an agent using the element picker to provide exact UI context for bug fixes.",
+            "t": null
+          }
+        ],
+        "tools": [
+          "Visual Studio Code"
+        ],
+        "topic": "AI coding tools",
+        "watch_if": "Watch if you want to use Visual Studio Code agents for parallel task execution and inline code reviews.",
+        "model": "gemini-3.5-flash-lite",
+        "created_at": "2026-12-14T14:41:25Z",
+        "coverage": null
+      }
     },
     {
       "id": "wxKtyHbCT1w",
@@ -711,13 +871,46 @@
       "description": "Anthropic plants fake keys to catch its own AI agents, and it's one of the easiest security wins you can add to your coding agent right now. Your guardrails are still worth having, but a good prompt injection or a really determined agent is going to find a way around them. A honeytoken stops your agent the moment it touches a fake key, no matter how it got there! I'll also show you the hook and how you can set this up yourself in just a few minutes. ~~~~~~~~~~~~~~~~~~~~~~~~~~ - Arcade lets your agents securely sign in to your apps as you (free to get started, no credit card required): https://arcade.dev.plug.dev/SFKQyhI ~~~~~~~~~~~~~~~~~~~~~~~~~~ - The full AI Software Factory bootcamp is available in Dynamous: https://dynamous.ai/ai-software-factory-bootcamp - Anthropic's write-up on honeytokens for AI agents: https://www.anthropic.com/research/honeytokens - The honeytoken trap from this video (give your coding agent this link and say \"set up the honeytokens for me\"): https://github.com/coleam00/skills/tree/main/hooks/honeytokens - My hook that blocks your agent from reading secrets in the first place: https://github.com/coleam00/skills/blob/main/hooks/pre_tool_use_secrets.py ~~~~~~~~~~~~~~~~~~~~~~~~~~ 0:00 - Practical Defense for Your Coding Agent 0:29 - How Prompt Injection Turns Your Agent Against You 1:12 - What a Honeytoken Is 1:43 - Anthropic's Honeytoken Research 2:05 - It's Already Happening 3:10 - Guardrails Always Have a Workaround 3:53 - Sponsor: Arcade 5:02 - How Honeytokens Work 7:11 - Prompt Injection Is Harder Than It Used to Be 7:57 - Agents Going Rogue on Their Own 8:48 - Testing It: The Trap Trips 9:29 - Set It Up With Your Coding Agent 11:15 - Where Not to Plant Them 11:36 - Use Both Layers ~~~~~~~~~~~~~~~~~~~~~~~~~~ Join me as I push the limits of what is possible with AI. I'll be uploading videos weekly - at least every Wednesday at 7:00 PM CDT!",
       "source": "rss",
       "first_seen_at": "2026-12-14T12:21:46Z",
-      "summary_status": "pending",
-      "summary_mode": null,
-      "status_reason": "llm_error",
-      "status_detail": "The AI service took too long. It will be retried on the next run.",
-      "attempts": 1,
-      "last_attempt_at": "2026-12-14T13:09:42Z",
-      "summary": null
+      "summary_status": "ok",
+      "summary_mode": "video",
+      "status_reason": null,
+      "status_detail": null,
+      "attempts": 2,
+      "last_attempt_at": "2026-12-14T14:41:25Z",
+      "summary": {
+        "tldr": "Protect AI coding agents from prompt injection and unauthorized file access by deploying honeytokens as a trap that immediately terminates the session upon touch.",
+        "key_points": [
+          {
+            "text": "Honeytokens are fake credentials or sensitive data placed in your environment to detect unauthorized access by AI agents.",
+            "t": 112
+          },
+          {
+            "text": "An Anthropic evaluation found honeytokens would have stopped 93% of agent escapes from sandboxes with zero false positives.",
+            "t": 699
+          },
+          {
+            "text": "Honeytokens work alongside blocking hooks as a last resort when an agent bypasses deterministic guardrails.",
+            "t": 339
+          },
+          {
+            "text": "Avoid placing honeytokens in files your agent normally reads for legitimate tasks to prevent false alarms.",
+            "t": null
+          }
+        ],
+        "tools": [
+          "Claude Code",
+          "GitGuardian",
+          "Arcade",
+          "Firecracker",
+          "GitHub",
+          "Docker Hub"
+        ],
+        "topic": "AI coding tools",
+        "watch_if": "Watch if you use AI coding agents and want to add honeytokens to secure them against prompt injection.",
+        "model": "gemini-3.5-flash-lite",
+        "created_at": "2026-12-14T14:41:25Z",
+        "coverage": null
+      }
     },
     {
       "id": "UiZvk0CbId4",
