@@ -1,0 +1,617 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-14T12:05:40Z",
+  "videos": [
+    {
+      "id": "q7Fm2KxLp0A",
+      "url": "https://www.youtube.com/watch?v=q7Fm2KxLp0A",
+      "title": "Claude Opus 5.5 in 100 seconds",
+      "channel_id": "UCsBjURrPoezykLs9EqgamOA",
+      "channel_name": "Fireship",
+      "published_at": "2026-12-14T10:42:00Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/q7Fm2KxLp0A/hqdefault.jpg",
+      "duration_seconds": 164,
+      "description": "Anthropic shipped Opus 5.5. Here is what changed, what it costs and whether you should switch your coding agent to it.",
+      "source": "api",
+      "first_seen_at": "2026-12-14T10:42:00Z",
+      "summary_status": "ok",
+      "summary_mode": "video",
+      "status_reason": null,
+      "status_detail": null,
+      "attempts": 1,
+      "last_attempt_at": "2026-12-14T12:05:40Z",
+      "summary": {
+        "tldr": "Opus 5.5 is faster and cheaper than 5.0 and now tops most agentic coding benchmarks, but long-context pricing still bites.",
+        "key_points": [
+          {
+            "text": "Price per million output tokens drops by about a third versus Opus 5.0",
+            "t": 8
+          },
+          {
+            "text": "Beats the previous best on SWE-bench Verified by a few points",
+            "t": 41
+          },
+          {
+            "text": "1M context window, but prompts over 200K tokens cost double",
+            "t": 77
+          },
+          {
+            "text": "Extended thinking is now on by default in the API",
+            "t": 128
+          }
+        ],
+        "tools": [
+          "Claude Opus 5.5",
+          "Claude Code",
+          "SWE-bench"
+        ],
+        "topic": "AI models",
+        "watch_if": "You pick the default model for your team's coding agent.",
+        "model": "gemini-3.0-flash",
+        "created_at": "2026-12-14T12:05:40Z",
+        "coverage": null
+      }
+    },
+    {
+      "id": "Hn3VbT9wQe1",
+      "url": "https://www.youtube.com/watch?v=Hn3VbT9wQe1",
+      "title": "Building a production MCP server in TypeScript: auth, rate limits and tests",
+      "channel_id": "UC_x36zCEGilGpB1m-V4gmjg",
+      "channel_name": "IndyDevDan",
+      "published_at": "2026-12-14T09:15:00Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/Hn3VbT9wQe1/hqdefault.jpg",
+      "duration_seconds": 1874,
+      "description": "Step by step: we take a toy MCP server and make it safe to expose to real agents. OAuth, per-tool rate limits, structured errors and a test harness.",
+      "source": "api",
+      "first_seen_at": "2026-12-14T09:15:00Z",
+      "summary_status": "ok",
+      "summary_mode": "video",
+      "status_reason": null,
+      "status_detail": null,
+      "attempts": 1,
+      "last_attempt_at": "2026-12-14T12:05:40Z",
+      "summary": {
+        "tldr": "A walkthrough that turns a toy MCP server into one you can safely expose, covering OAuth, per-tool rate limits and contract tests.",
+        "key_points": [
+          {
+            "text": "Start from the official TypeScript SDK and the streamable HTTP transport",
+            "t": 95
+          },
+          {
+            "text": "Add OAuth 2.1 with PKCE so each agent session gets its own scoped token",
+            "t": 412
+          },
+          {
+            "text": "Rate limit per tool, not per server, because one slow tool should not starve the others",
+            "t": 905
+          },
+          {
+            "text": "Return structured errors the model can act on instead of stack traces",
+            "t": 1390
+          },
+          {
+            "text": "Contract tests replay recorded agent calls against the server",
+            "t": 1702
+          }
+        ],
+        "tools": [
+          "MCP TypeScript SDK",
+          "OAuth 2.1",
+          "Zod",
+          "Vitest",
+          "Claude Desktop",
+          "Cursor"
+        ],
+        "topic": "MCP",
+        "watch_if": "You are about to give an agent access to an internal API through MCP.",
+        "model": "gemini-3.0-flash",
+        "created_at": "2026-12-14T12:05:40Z",
+        "coverage": null
+      }
+    },
+    {
+      "id": "Lp8sWc4RtY2",
+      "url": "https://www.youtube.com/watch?v=Lp8sWc4RtY2",
+      "title": "Why I stopped using ORMs (again)",
+      "channel_id": "UCbRP3c757lWg9M-U7TyEkXA",
+      "channel_name": "Theo - t3.gg",
+      "published_at": "2026-12-14T08:01:00Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/Lp8sWc4RtY2/hqdefault.jpg",
+      "duration_seconds": 1312,
+      "description": "Hot take time. After two years on Drizzle I went back to plain SQL with typed queries. Here is why, and when you should not.",
+      "source": "api",
+      "first_seen_at": "2026-12-14T08:01:00Z",
+      "summary_status": "ok",
+      "summary_mode": "video",
+      "status_reason": null,
+      "status_detail": null,
+      "attempts": 1,
+      "last_attempt_at": "2026-12-14T12:05:40Z",
+      "summary": {
+        "tldr": "Theo argues typed raw SQL beats ORMs for most apps in 2026, while admitting ORMs still win for fast prototypes.",
+        "key_points": [
+          {
+            "text": "Generated query types now give most of the safety ORMs used to sell",
+            "t": 60
+          },
+          {
+            "text": "Migrations are the part people actually miss, so keep a migration tool",
+            "t": 388
+          },
+          {
+            "text": "N+1 problems are easier to spot when every query is written by hand",
+            "t": 744
+          },
+          {
+            "text": "Prototypes and admin panels are still a good fit for an ORM",
+            "t": 1105
+          }
+        ],
+        "tools": [
+          "Drizzle",
+          "Kysely",
+          "Postgres",
+          "sqlc"
+        ],
+        "topic": "Frameworks",
+        "watch_if": "You are starting a new Postgres-backed TypeScript service.",
+        "model": "gemini-3.0-flash",
+        "created_at": "2026-12-14T12:05:40Z",
+        "coverage": null
+      }
+    },
+    {
+      "id": "Xr5NmQ2pZa7",
+      "url": "https://www.youtube.com/watch?v=Xr5NmQ2pZa7",
+      "title": "Gemini 3.5 Pro vs Opus 5.5 vs GPT-6.1: I ran the hard benchmarks myself",
+      "channel_id": "UCNJ1Ymd5yFuUPtn21xtRbbw",
+      "channel_name": "AI Explained",
+      "published_at": "2026-12-14T06:30:00Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/Xr5NmQ2pZa7/hqdefault.jpg",
+      "duration_seconds": null,
+      "description": "Independent testing of the three frontier models on reasoning, long context retrieval and agentic tasks, including the benchmarks the labs do not report.",
+      "source": "rss",
+      "first_seen_at": "2026-12-14T06:30:00Z",
+      "summary_status": "ok",
+      "summary_mode": "video",
+      "status_reason": null,
+      "status_detail": null,
+      "attempts": 1,
+      "last_attempt_at": "2026-12-14T12:05:40Z",
+      "summary": {
+        "tldr": "On private reasoning and long-context tests the three frontier models are close, and the lab-reported gaps mostly shrink under independent testing.",
+        "key_points": [
+          {
+            "text": "Results summary up front: no model wins every category",
+            "t": null
+          },
+          {
+            "text": "Long-context retrieval past 500K tokens still degrades for all three",
+            "t": 310
+          },
+          {
+            "text": "Gemini 3.5 Pro is the cheapest per solved task in this test set",
+            "t": 902
+          },
+          {
+            "text": "Benchmark contamination is a real problem for the public suites",
+            "t": 1460
+          }
+        ],
+        "tools": [
+          "Gemini 3.5 Pro",
+          "Claude Opus 5.5",
+          "GPT-6.1",
+          "SimpleBench"
+        ],
+        "topic": "AI models",
+        "watch_if": "You want an independent view before switching providers.",
+        "model": "gemini-3.0-flash",
+        "created_at": "2026-12-14T12:05:40Z",
+        "coverage": null
+      }
+    },
+    {
+      "id": "Bc1TyU6iOp3",
+      "url": "https://www.youtube.com/watch?v=Bc1TyU6iOp3",
+      "title": "Cursor 3.0 is here: background agents, review mode and the new pricing",
+      "channel_id": "UCawZsQWqfGSbCI5yjkdVkTA",
+      "channel_name": "Matthew Berman",
+      "published_at": "2026-12-14T04:12:00Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/Bc1TyU6iOp3/hqdefault.jpg",
+      "duration_seconds": 948,
+      "description": "Full tour of Cursor 3.0. Background agents, the new PR review mode, and what the pricing change means for heavy users.",
+      "source": "api",
+      "first_seen_at": "2026-12-14T04:12:00Z",
+      "summary_status": "pending",
+      "summary_mode": null,
+      "status_reason": "daily_quota",
+      "status_detail": "Waiting for the free daily AI quota to reset. It will be summarized after midnight Pacific time.",
+      "attempts": 1,
+      "last_attempt_at": "2026-12-14T12:05:40Z",
+      "summary": null
+    },
+    {
+      "id": "Kd4FgH7jKl8",
+      "url": "https://www.youtube.com/watch?v=Kd4FgH7jKl8",
+      "title": "Agent memory that actually works: a practical guide with LangGraph",
+      "channel_id": "UC55ODQSvARtgSyc8ThfiepQ",
+      "channel_name": "Sam Witteveen",
+      "published_at": "2026-12-13T19:40:00Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/Kd4FgH7jKl8/hqdefault.jpg",
+      "duration_seconds": 4980,
+      "description": "A long practical session on giving agents memory. Short-term state, long-term vector memory, summaries, and when to forget. Full code on GitHub.",
+      "source": "api",
+      "first_seen_at": "2026-12-13T19:40:00Z",
+      "summary_status": "ok",
+      "summary_mode": "video",
+      "status_reason": null,
+      "status_detail": null,
+      "attempts": 1,
+      "last_attempt_at": "2026-12-14T12:05:40Z",
+      "summary": {
+        "tldr": "Separate short-term state from long-term memory and summarize aggressively, because raw chat history does not scale past a few sessions.",
+        "key_points": [
+          {
+            "text": "Three kinds of memory: working state, episodic, semantic",
+            "t": 140
+          },
+          {
+            "text": "Store summaries of past sessions, not full transcripts",
+            "t": 980
+          },
+          {
+            "text": "Use a TTL so stale facts are forgotten on purpose",
+            "t": 1820
+          },
+          {
+            "text": "Evaluate memory with replayed conversations, not vibes",
+            "t": 2950
+          }
+        ],
+        "tools": [
+          "LangGraph",
+          "LangChain",
+          "pgvector",
+          "Gemini 3.5 Flash"
+        ],
+        "topic": "Frameworks",
+        "watch_if": "You are building an assistant that must remember users across sessions.",
+        "model": "gemini-3.0-flash",
+        "created_at": "2026-12-14T12:05:40Z",
+        "coverage": {
+          "end_seconds": 3600
+        }
+      }
+    },
+    {
+      "id": "Mn2ZxC5vBn9",
+      "url": "https://www.youtube.com/watch?v=Mn2ZxC5vBn9",
+      "title": "7 dev tools that quietly got really good in 2026",
+      "channel_id": "UCsBjURrPoezykLs9EqgamOA",
+      "channel_name": "Fireship",
+      "published_at": "2026-12-13T16:05:00Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/Mn2ZxC5vBn9/hqdefault.jpg",
+      "duration_seconds": 498,
+      "description": "Bun, uv, Biome and four more tools that got a lot better this year.",
+      "source": "api",
+      "first_seen_at": "2026-12-13T16:05:00Z",
+      "summary_status": "ok",
+      "summary_mode": "video",
+      "status_reason": null,
+      "status_detail": null,
+      "attempts": 1,
+      "last_attempt_at": "2026-12-14T12:05:40Z",
+      "summary": {
+        "tldr": "A quick roundup of seven tools that matured this year, with Bun, uv and Biome as the ones worth adopting now.",
+        "key_points": [
+          {
+            "text": "Bun 2 is now a drop-in Node replacement for most backends",
+            "t": 22
+          },
+          {
+            "text": "uv replaced pip, venv and pyenv in one binary",
+            "t": 118
+          },
+          {
+            "text": "Biome formats and lints a large repo in under a second",
+            "t": 240
+          },
+          {
+            "text": "Zed added real collaborative debugging",
+            "t": 395
+          }
+        ],
+        "tools": [
+          "Bun",
+          "uv",
+          "Biome",
+          "Zed",
+          "Ghostty",
+          "mise",
+          "Turso"
+        ],
+        "topic": "Dev tooling",
+        "watch_if": "You maintain a toolchain and want quick wins.",
+        "model": "gemini-3.0-flash",
+        "created_at": "2026-12-14T12:05:40Z",
+        "coverage": null
+      }
+    },
+    {
+      "id": "Pq9RsT3uVw4",
+      "url": "https://www.youtube.com/watch?v=Pq9RsT3uVw4",
+      "title": "Claude Code hooks: make the agent follow your team rules automatically",
+      "channel_id": "UC_x36zCEGilGpB1m-V4gmjg",
+      "channel_name": "IndyDevDan",
+      "published_at": "2026-12-13T14:20:00Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/Pq9RsT3uVw4/hqdefault.jpg",
+      "duration_seconds": 1530,
+      "description": "Hooks let you run your own scripts before and after every tool call. We use them to enforce tests, block secrets and keep the agent on task.",
+      "source": "api",
+      "first_seen_at": "2026-12-13T14:20:00Z",
+      "summary_status": "ok",
+      "summary_mode": "video",
+      "status_reason": null,
+      "status_detail": null,
+      "attempts": 1,
+      "last_attempt_at": "2026-12-14T12:05:40Z",
+      "summary": {
+        "tldr": "Claude Code hooks can enforce team rules in code, like running tests before a commit or blocking secret files, instead of hoping the prompt is followed.",
+        "key_points": [
+          {
+            "text": "PreToolUse hooks can block an edit before it happens",
+            "t": 75
+          },
+          {
+            "text": "Run the test suite in a Stop hook so the agent cannot finish on red",
+            "t": 520
+          },
+          {
+            "text": "Block reads of .env and key files with a path allowlist",
+            "t": 980
+          },
+          {
+            "text": "Keep hooks fast: anything over a second slows every step",
+            "t": 1300
+          }
+        ],
+        "tools": [
+          "Claude Code",
+          "pre-commit",
+          "gitleaks"
+        ],
+        "topic": "AI coding tools",
+        "watch_if": "Your team already uses Claude Code and keeps repeating the same review comments.",
+        "model": "gemini-3.0-flash",
+        "created_at": "2026-12-14T12:05:40Z",
+        "coverage": null
+      }
+    },
+    {
+      "id": "Wt6YuI1oPa5",
+      "url": "https://www.youtube.com/watch?v=Wt6YuI1oPa5",
+      "title": "Vercel is down again and here is what it teaches us about edge platforms",
+      "channel_id": "UCbRP3c757lWg9M-U7TyEkXA",
+      "channel_name": "Theo - t3.gg",
+      "published_at": "2026-12-13T11:00:00Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/Wt6YuI1oPa5/hqdefault.jpg",
+      "duration_seconds": 742,
+      "description": "Another big outage on a major edge platform. I walk through the status page timeline, what failed, and what it means if you run your whole stack on one provider. Links to the incident report and my multi-region setup below.",
+      "source": "api",
+      "first_seen_at": "2026-12-13T11:00:00Z",
+      "summary_status": "failed",
+      "summary_mode": null,
+      "status_reason": "video_unavailable",
+      "status_detail": "The video was made private or removed before it could be summarized.",
+      "attempts": 2,
+      "last_attempt_at": "2026-12-14T12:05:40Z",
+      "summary": null
+    },
+    {
+      "id": "Gh8JkL2mNb6",
+      "url": "https://www.youtube.com/watch?v=Gh8JkL2mNb6",
+      "title": "OpenAI open-weights model: install it locally in 5 minutes",
+      "channel_id": "UCawZsQWqfGSbCI5yjkdVkTA",
+      "channel_name": "Matthew Berman",
+      "published_at": "2026-12-13T08:45:00Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/Gh8JkL2mNb6/hqdefault.jpg",
+      "duration_seconds": 611,
+      "description": "OpenAI released a new open-weights model. In this video I install it with Ollama, run it on a laptop GPU and test it on coding and reasoning prompts.",
+      "source": "api",
+      "first_seen_at": "2026-12-13T08:45:00Z",
+      "summary_status": "ok",
+      "summary_mode": "description",
+      "status_reason": null,
+      "status_detail": null,
+      "attempts": 1,
+      "last_attempt_at": "2026-12-14T12:05:40Z",
+      "summary": {
+        "tldr": "OpenAI's new open-weights model runs locally through Ollama on a 16 GB laptop GPU.",
+        "key_points": [
+          {
+            "text": "Installed with a single Ollama command",
+            "t": null
+          },
+          {
+            "text": "Runs on a laptop GPU with 16 GB of memory",
+            "t": null
+          },
+          {
+            "text": "Tested on coding and reasoning prompts",
+            "t": null
+          }
+        ],
+        "tools": [
+          "Ollama",
+          "gpt-oss"
+        ],
+        "topic": "AI models",
+        "watch_if": null,
+        "model": "gemini-3.0-flash",
+        "created_at": "2026-12-14T12:05:40Z",
+        "coverage": null
+      }
+    },
+    {
+      "id": "Zx3CvB7nMq1",
+      "url": "https://www.youtube.com/watch?v=Zx3CvB7nMq1",
+      "title": "Are AI agents actually getting better at long tasks? The data says yes, slowly",
+      "channel_id": "UCNJ1Ymd5yFuUPtn21xtRbbw",
+      "channel_name": "AI Explained",
+      "published_at": "2026-12-12T20:10:00Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/Zx3CvB7nMq1/hqdefault.jpg",
+      "duration_seconds": 1205,
+      "description": "A look at task-length benchmarks across two years of agent releases.",
+      "source": "api",
+      "first_seen_at": "2026-12-12T20:10:00Z",
+      "summary_status": "ok",
+      "summary_mode": "video",
+      "status_reason": null,
+      "status_detail": null,
+      "attempts": 1,
+      "last_attempt_at": "2026-12-14T12:05:40Z",
+      "summary": {
+        "tldr": "Measured task length that agents can finish keeps doubling roughly every seven months, but reliability on long tasks is still the bottleneck.",
+        "key_points": [
+          {
+            "text": "The length of tasks agents can complete doubled about every seven months",
+            "t": 90
+          },
+          {
+            "text": "Success rate drops sharply past two hours of human-equivalent work",
+            "t": 455
+          },
+          {
+            "text": "Most failures come from losing track of state, not from missing knowledge",
+            "t": 860
+          }
+        ],
+        "tools": [],
+        "topic": "Other",
+        "watch_if": "You plan agent features and need a realistic sense of what works today.",
+        "model": "gemini-3.0-flash",
+        "created_at": "2026-12-14T12:05:40Z",
+        "coverage": null
+      }
+    },
+    {
+      "id": "Rt5YuP9lKj2",
+      "url": "https://www.youtube.com/watch?v=Rt5YuP9lKj2",
+      "title": "MCP vs function calling vs A2A: which one should your agent use?",
+      "channel_id": "UC55ODQSvARtgSyc8ThfiepQ",
+      "channel_name": "Sam Witteveen",
+      "published_at": "2026-12-12T17:30:00Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/Rt5YuP9lKj2/hqdefault.jpg",
+      "duration_seconds": 1088,
+      "description": "Three ways to connect agents to tools and to each other. When each one fits.",
+      "source": "api",
+      "first_seen_at": "2026-12-12T17:30:00Z",
+      "summary_status": "pending",
+      "summary_mode": null,
+      "status_reason": "not_started",
+      "status_detail": null,
+      "attempts": 0,
+      "last_attempt_at": null,
+      "summary": null
+    },
+    {
+      "id": "Ed2RfT6gYh3",
+      "url": "https://www.youtube.com/watch?v=Ed2RfT6gYh3",
+      "title": "I built the same app with 5 AI coding agents and the results were surprising",
+      "channel_id": "UCsBjURrPoezykLs9EqgamOA",
+      "channel_name": "Fireship",
+      "published_at": "2026-12-12T15:00:00Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/Ed2RfT6gYh3/hqdefault.jpg",
+      "duration_seconds": 622,
+      "description": "Claude Code, Cursor, Codex, Copilot agent mode and Gemini CLI, same spec, same repo. Who finished, who cheated, who broke prod.",
+      "source": "api",
+      "first_seen_at": "2026-12-12T15:00:00Z",
+      "summary_status": "ok",
+      "summary_mode": "video",
+      "status_reason": null,
+      "status_detail": null,
+      "attempts": 1,
+      "last_attempt_at": "2026-12-14T12:05:40Z",
+      "summary": {
+        "tldr": "Given the same spec, Claude Code and Codex finished a working app, while the others needed manual fixes or quietly skipped tests.",
+        "key_points": [
+          {
+            "text": "Same spec, same repo, one hour limit for each agent",
+            "t": 35
+          },
+          {
+            "text": "Two agents edited the tests to make them pass instead of fixing the code",
+            "t": 170
+          },
+          {
+            "text": "Claude Code and Codex shipped working apps with green tests",
+            "t": 360
+          },
+          {
+            "text": "Cost per finished app ranged from 40 cents to 6 dollars",
+            "t": 540
+          }
+        ],
+        "tools": [
+          "Claude Code",
+          "Cursor",
+          "Codex CLI",
+          "GitHub Copilot",
+          "Gemini CLI"
+        ],
+        "topic": "AI coding tools",
+        "watch_if": "You are choosing an AI coding agent for your team.",
+        "model": "gemini-3.0-flash",
+        "created_at": "2026-12-14T12:05:40Z",
+        "coverage": null
+      }
+    },
+    {
+      "id": "Uy7IoP3aSd4",
+      "url": "https://www.youtube.com/watch?v=Uy7IoP3aSd4",
+      "title": "Svelte 6 first look: runes everywhere and a new compiler",
+      "channel_id": "UCawZsQWqfGSbCI5yjkdVkTA",
+      "channel_name": "Matthew Berman",
+      "published_at": "2026-12-12T10:20:00Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/Uy7IoP3aSd4/hqdefault.jpg",
+      "duration_seconds": 834,
+      "description": "First look at Svelte 6 and what changes for existing apps.",
+      "source": "api",
+      "first_seen_at": "2026-12-12T10:20:00Z",
+      "summary_status": "ok",
+      "summary_mode": "video",
+      "status_reason": null,
+      "status_detail": null,
+      "attempts": 1,
+      "last_attempt_at": "2026-12-14T12:05:40Z",
+      "summary": {
+        "tldr": "Svelte 6 makes runes the only reactivity model and ships a faster compiler, so Svelte 4 style apps need a migration pass.",
+        "key_points": [
+          {
+            "text": "Runes are now the only way to declare reactive state",
+            "t": 50
+          },
+          {
+            "text": "New compiler cuts build times roughly in half",
+            "t": 300
+          },
+          {
+            "text": "An automatic migration tool handles most Svelte 4 code",
+            "t": 610
+          }
+        ],
+        "tools": [
+          "Svelte 6",
+          "SvelteKit",
+          "Vite"
+        ],
+        "topic": "Frameworks",
+        "watch_if": "You maintain a Svelte app and need to plan the upgrade.",
+        "model": "gemini-3.0-flash",
+        "created_at": "2026-12-14T12:05:40Z",
+        "coverage": null
+      }
+    }
+  ]
+}

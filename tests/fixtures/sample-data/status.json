@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "last_run_at": "2026-12-14T12:05:42Z",
+  "last_run_url": "https://github.com/OWNER/dev-tech-digest/actions/runs/123456789",
+  "schedule": "hourly",
+  "counts": {
+    "videos": 14,
+    "ok": 11,
+    "pending": 2,
+    "failed": 1
+  },
+  "youtube": {
+    "state": "degraded",
+    "source": "mixed",
+    "message": "One channel could not be fetched through the API, so its public feed was used."
+  },
+  "llm": {
+    "state": "daily_quota",
+    "message": "The free daily AI quota is used up. New summaries resume after midnight Pacific time.",
+    "model": "gemini-3.0-flash",
+    "day": "2026-12-14",
+    "requests_today": 250,
+    "video_seconds_today": 38410
+  },
+  "channels": [
+    {
+      "id": "UCsBjURrPoezykLs9EqgamOA",
+      "name": "Fireship",
+      "state": "ok",
+      "source": "api",
+      "message": null,
+      "last_checked_at": "2026-12-14T12:05:01Z",
+      "new_videos": 1
+    },
+    {
+      "id": "UCNJ1Ymd5yFuUPtn21xtRbbw",
+      "name": "AI Explained",
+      "state": "ok",
+      "source": "rss",
+      "message": null,
+      "last_checked_at": "2026-12-14T12:05:03Z",
+      "new_videos": 1
+    },
+    {
+      "id": "UCawZsQWqfGSbCI5yjkdVkTA",
+      "name": "Matthew Berman",
+      "state": "ok",
+      "source": "api",
+      "message": null,
+      "last_checked_at": "2026-12-14T12:05:04Z",
+      "new_videos": 1
+    },
+    {
+      "id": "UCbRP3c757lWg9M-U7TyEkXA",
+      "name": "Theo - t3.gg",
+      "state": "error",
+      "source": "rss",
+      "message": "The channel feed timed out three times in a row.",
+      "last_checked_at": "2026-12-14T12:05:20Z",
+      "new_videos": 0
+    },
+    {
+      "id": "UC_x36zCEGilGpB1m-V4gmjg",
+      "name": "IndyDevDan",
+      "state": "ok",
+      "source": "api",
+      "message": null,
+      "last_checked_at": "2026-12-14T12:05:06Z",
+      "new_videos": 1
+    },
+    {
+      "id": "UC55ODQSvARtgSyc8ThfiepQ",
+      "name": "Sam Witteveen",
+      "state": "ok",
+      "source": "api",
+      "message": null,
+      "last_checked_at": "2026-12-14T12:05:07Z",
+      "new_videos": 0
+    }
+  ],
+  "notices": [
+    {
+      "level": "warning",
+      "text": "AI summaries are paused until the free daily quota resets. 2 videos are waiting."
+    },
+    {
+      "level": "info",
+      "text": "Theo - t3.gg could not be checked this hour. Its videos will appear on the next successful run."
+    }
+  ]
+}

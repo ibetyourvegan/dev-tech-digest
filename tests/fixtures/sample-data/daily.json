@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "days": [
+    {
+      "date": "2026-12-14",
+      "headline": "Opus 5.5 lands and MCP servers grow up",
+      "bullets": [
+        "Anthropic released Claude Opus 5.5: cheaper output tokens and a new high on agentic coding benchmarks.",
+        "A full guide shows how to put OAuth and per-tool rate limits on an MCP server.",
+        "Independent tests find the three frontier models much closer than lab charts suggest."
+      ],
+      "video_count": 5,
+      "created_at": "2026-12-14T12:05:41Z"
+    },
+    {
+      "date": "2026-12-13",
+      "headline": "Agent memory, team rules in hooks, and tools that matured",
+      "bullets": [
+        "LangGraph memory patterns: summarize past sessions instead of storing transcripts.",
+        "Claude Code hooks can enforce tests and block secret files automatically."
+      ],
+      "video_count": 5,
+      "created_at": "2026-12-13T23:05:12Z"
+    }
+  ]
+}
