@@ -121,6 +121,12 @@ function ready(video) {
   return video.summary_status === "ok" && Boolean(text(video.summary?.tldr));
 }
 
+// The pipeline never stores "ok" without a one-sentence summary. If the data ever breaks that
+// rule, call it failed: "queued" would promise a summary that is not coming.
+function summaryFailed(video) {
+  return video.summary_status === "failed" || (video.summary_status === "ok" && !ready(video));
+}
+
 // Feed controls. Counts refer to the current search, topic and channel.
 function setOptions(select, items, selected) {
   select.length = 1;
@@ -189,7 +195,11 @@ function filterFeed() {
     $(name + "-count").textContent = name === "saved" && !total ? "" : total;
   }
 
-  $("context").hidden = !shown.length ? !topic && !channel : !filtered && state.view !== "saved";
+  // The line above the list shows the result count for a filtered list, or where bookmarks
+  // are kept for the saved list. An empty list has its own message, so there the line only
+  // stays to name a selected topic or channel (on a phone the two menus are folded away).
+  const contextNeeded = shown.length ? filtered || state.view === "saved" : Boolean(topic || channel);
+  $("context").hidden = !contextNeeded;
   const labels = [count(shown.length, "result"), topic, channel && $("channel").selectedOptions[0].textContent];
   $("results").textContent = filtered ? labels.filter(Boolean).join(" · ") :
     (state.temporary ? "Saved in this tab only" : "Saved on this device while videos remain in the digest");
@@ -226,11 +236,13 @@ function resetFilters() {
 function bookmark(video) {
   const save = button("", "icon-button save", toggle);
   save.append(icon("bookmark"));
+  // The name stays the same and aria-pressed carries the state, so a screen reader does not
+  // hear the state twice. The tooltip says what a click does.
+  save.setAttribute("aria-label", "Save for later, " + text(video.title));
   function update() {
     const saved = state.saved.has(video.id);
     save.setAttribute("aria-pressed", String(saved));
     save.title = saved ? "Remove from saved" : "Save for later";
-    save.setAttribute("aria-label", save.title + ", " + text(video.title));
   }
   function toggle() {
     const remove = state.saved.has(video.id);
@@ -306,7 +318,7 @@ function meta(video) {
     const topic = text(video.summary.topic);
     if (topics.includes(topic)) group.append(el("span", "tag topic-" + topics.indexOf(topic), topic));
   } else {
-    const failed = video.summary_status === "failed";
+    const failed = summaryFailed(video);
     const tag = el("span", failed ? "tag failed" : "tag queued", failed ? "Summary failed" : "Summary queued");
     tag.prepend(icon(failed ? "info" : "clock"));
     group.append(tag);
@@ -411,12 +423,15 @@ function toolList(tools) {
       group.children[3].focus();
       more.hidden = true;
     });
-    more.setAttribute("aria-label", "Show all " + tools.length + " tools");
+    // Voice control finds a button by the text it shows, so the name starts with that text.
+    more.setAttribute("aria-label", more.textContent + " more tools");
     group.append(more);
   }
   return group;
 }
 
+// Why one video has no summary (its status_reason), shown on the card. The state of the
+// whole run has its own, shorter wording for the status button: see aiIssues below.
 const reasons = {
   no_api_key: "AI key missing at last check",
   rate_limited: "AI rate limit reached",
@@ -430,7 +445,7 @@ const reasons = {
 function renderWaiting(body, video) {
   const description = text(video.description);
   const reason = Object.hasOwn(reasons, text(video.status_reason)) ? reasons[video.status_reason] : "";
-  const failed = video.summary_status === "failed";
+  const failed = summaryFailed(video);
   const detail = text(video.status_detail) || reason || (failed ? "No usable summary." : "Waiting for processing.");
   if (!description) {
     body.append(el("p", "excerpt", detail));
@@ -438,10 +453,15 @@ function renderWaiting(body, video) {
   }
   // Creators often lead with a sponsor link. Keep it in the full description,
   // but use the first substantial piece of prose as the labeled preview.
+  // Links split the description into pieces. Take the first piece of at least 80 characters
+  // that does not open with sponsor talk.
   const chunks = description.split(/https?:\/\/\S+/).map(text);
   const excerpt = chunks.find(part => part.length >= 80 && !/sponsor/i.test(part.slice(0, 60)));
   if (excerpt) {
     const preview = el("p", "excerpt preview");
+    // Show its first sentence (at least 60 characters, so "Hi!" is not the preview). Without
+    // a sentence end, show the piece, minus the one to three words that only introduced the
+    // link that followed ("Get the code here:").
     const sentence = excerpt.match(/^.{60,}?[.!?](?=\s|$)/);
     const snippet = sentence ? sentence[0] : excerpt.replace(/\s+\S+(?:\s+\S+){0,2}:$/, "…");
     preview.append(el("strong", "", "From the channel"), " ", snippet);
@@ -479,10 +499,17 @@ function creatorChapters(video, description) {
     if (index === 0 ? t !== 0 : t <= chapters[index - 1].t) return [];
     if (video.duration_seconds && t >= video.duration_seconds) return [];
     const line = description.slice(match.index + match[0].length, matches[index + 1]?.index);
+    // A title ends at the next timestamp. Creators often close the list with a ~~~ divider,
+    // a 🔗 block or a link, so those end a title too.
     const title = line.split(/~{3,}|🔗|https?:\/\//)[0].replace(/^-\s*/, "").trim();
     if (!title) return [];
     chapters.push({ t, text: title.length > 110 ? title.slice(0, 110) + "…" : title });
   }
+  // Nothing marks the end of the last title, so the text after the list can run into it.
+  // Keep it no longer than the longest title before it, cut at a whole word.
+  const last = chapters.at(-1);
+  const longest = Math.max(...chapters.slice(0, -1).map(chapter => chapter.text.length));
+  if (last.text.length > longest) last.text = last.text.slice(0, longest).replace(/\s+\S*$/, "") + "…";
   return chapters;
 }
 
@@ -511,10 +538,17 @@ function renderDaily(data) {
 
 // Report the last pipeline run independently of the visible video snapshot.
 // The two JSON files can come from different runs.
+// These are the states of a whole run (status.llm.state), worded to fit the status button.
 const aiIssues = {
   rate_limited: "AI rate limit reached", daily_quota: "AI quota reached",
   no_api_key: "AI summaries paused", error: "AI service error"
 };
+
+// Whole minutes since a time in the data. NaN when the time cannot be read, and never
+// negative: the reader's clock may be a little behind the server's.
+function minutesSince(iso) {
+  return Math.max(0, Math.floor((Date.now() - Date.parse(text(iso))) / 60000));
+}
 
 function minutesAgo(minutes) {
   if (minutes < 1) return "just now";
@@ -526,7 +560,7 @@ function minutesAgo(minutes) {
 function health(status) {
   if (!status) return ["Status unavailable"];
   const issues = [];
-  const age = Math.max(0, Math.floor((Date.now() - Date.parse(text(status.last_run_at))) / 60000));
+  const age = minutesSince(status.last_run_at);
   if (!Number.isFinite(age)) issues.push("Last check unknown");
   else if (age >= 180) issues.push("Updates stalled", "Last check " + minutesAgo(age));
 
@@ -545,7 +579,7 @@ function updateStatus() {
   const status = state.status;
   const issues = health(status);
   const channels = list(status?.channels).length;
-  const age = Math.floor((Date.now() - Date.parse(text(status?.last_run_at))) / 60000);
+  const age = minutesSince(status?.last_run_at);
   const queued = state.videos.filter(v => v.summary_status === "pending").length;
   const paused = state.videos.some(v => !ready(v) && v.status_reason === "no_api_key");
   const normal = ["Checked " + minutesAgo(age)];
@@ -554,6 +588,22 @@ function updateStatus() {
   $("status").classList.toggle("warning", Boolean(issues.length || paused));
   $("health").textContent = (issues.length ? issues.slice(0, 2) : normal).join("  ·  ");
   $("status").disabled = false;
+}
+
+// A tab that stays open keeps the status it loaded, and after three hours that looks like a
+// stalled pipeline. So the minute timer reads status.json again, at most every ten minutes
+// and only while someone is looking. A failed read keeps the status we have.
+const STATUS_REFRESH_MS = 10 * 60 * 1000;
+
+async function refreshStatus() {
+  if ($("status").disabled || document.hidden) return;
+  if (Date.now() - state.statusChecked < STATUS_REFRESH_MS) return;
+  state.statusChecked = Date.now();
+  const run = state.run;
+  const status = await json("status");
+  if (state.run !== run || status?.schema_version !== 1) return; // a reload started, or nothing usable came
+  state.status = status;
+  updateStatus();
 }
 
 function renderReport() {
@@ -581,7 +631,7 @@ function renderReport() {
   if (state.updated) {
     const videos = state.videos;
     const complete = videos.filter(ready).length;
-    const failed = videos.filter(v => v.summary_status === "failed").length;
+    const failed = videos.filter(summaryFailed).length;
     const queued = videos.length - complete - failed;
     panel.append(el("h3", "", "AI summaries"),
       el("p", "", complete + " ready · " + queued + " queued · " + failed + " failed"),
@@ -650,13 +700,24 @@ function loading() {
   }
 }
 
+// Why a data file could not be used: "offline" when no answer came, "broken" when the
+// server answered with something else than usable JSON. The console gets the details.
+const problems = {};
+
 async function json(name) {
+  delete problems[name];
   try {
     const result = await fetch("./data/" + name + ".json", {
       cache: "no-store", signal: AbortSignal.timeout?.(10000)
     });
-    return result.ok ? await result.json() : null;
-  } catch {
+    if (!result.ok) throw new Error("HTTP " + result.status);
+    return await result.json();
+  } catch (error) {
+    // fetch fails with a TypeError when the network is down and with a TimeoutError after
+    // ten seconds. Every other failure came from an answer: a missing file or bad JSON.
+    const offline = error instanceof TypeError || ["TimeoutError", "AbortError"].includes(error.name);
+    problems[name] = offline ? "offline" : "broken";
+    console.warn("Dev Tech Digest: " + name + ".json could not be loaded.", error);
     return null;
   }
 }
@@ -667,6 +728,7 @@ async function load() {
   const run = json("status");
   const brief = json("daily");
   state.run = run;
+  state.statusChecked = Date.now();
   const videos = await json("videos");
   state.videos = list(videos?.videos).filter(v => text(v.id) && text(v.title));
   run.then(status => {
@@ -677,12 +739,18 @@ async function load() {
   $("feed").setAttribute("aria-busy", "false");
   if (!Array.isArray(videos?.videos) || videos.schema_version !== 1 ||
       (videos.videos.length && !state.videos.length)) {
-    message("The digest could not load", "Check your connection and try again.", "Try again", load);
+    if (videos) {
+      problems.videos = "broken";
+      console.warn("Dev Tech Digest: videos.json does not have the expected shape (schema version 1).");
+    }
+    const copy = problems.videos === "offline" ? "Check your connection and try again." :
+      "The video list is missing or damaged. Try again in a few minutes.";
+    message("The digest could not load", copy, "Try again", reload);
     return;
   }
   state.updated = text(videos.updated_at);
   if (!state.videos.length) {
-    message("No videos yet", "The digest checks channels hourly. New uploads will appear here.", "Check again", load);
+    message("No videos yet", "The digest checks channels hourly. New uploads will appear here.", "Check again", reload);
     return;
   }
   state.videos.sort((a, b) => Date.parse(text(b.published_at)) - Date.parse(text(a.published_at)));
@@ -694,6 +762,15 @@ async function load() {
     renderDaily(data);
     $("daily").hidden = !state.daily || !state.showBrief;
   });
+}
+
+// "Try again" and "Check again". Loading replaces the button that had the focus, so a
+// keyboard reader would be left at the top of the page. Put the focus on the new button
+// or, when the list loaded, on the first video title.
+async function reload() {
+  await load();
+  if (document.activeElement && document.activeElement !== document.body) return; // the reader moved on
+  ($("feed").querySelector(".message button") || $("feed").querySelector("h2 a"))?.focus();
 }
 
 function bindControls() {
@@ -739,5 +816,10 @@ document.addEventListener("DOMContentLoaded", () => {
   applyTheme();
   bindControls();
   load();
-  setInterval(() => { if (!$("status").disabled) updateStatus(); }, 60000);
+  setInterval(() => {
+    if ($("status").disabled) return; // still loading
+    updateStatus();
+    refreshStatus();
+  }, 60000);
+  document.addEventListener("visibilitychange", refreshStatus);
 });
