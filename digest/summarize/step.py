@@ -4,7 +4,9 @@ How one run goes:
 1. Take the pending videos from the store, in the store's queue order.
 2. For each one (at most MAX_SUMMARIES_PER_RUN): check our daily budget, send the YouTube URL
    to the first model that still has quota, check and clean the answer, store it.
-3. Every failure has one planned reaction (see handle_failure). Limits that affect the whole
+3. No new video is started after MAX_SUMMARIZE_MINUTES, so the scheduled job always finishes
+   and saves its work.
+4. Every failure has one planned reaction (see handle_failure). Limits that affect the whole
    service (daily quota, rate limit, bad configuration) stop the step, so we never hammer the API.
    Problems with one video only affect that video.
 
@@ -27,11 +29,14 @@ from digest.timeutil import format_time
 
 log = logging.getLogger(__name__)
 
-sleep = time.sleep  # tests replace this so they do not wait
+sleep = time.sleep  # tests replace these two so they do not wait
+clock = time.monotonic
 
 DEFAULT_RETRY_AFTER_SECONDS = 20  # when a rate limit answer does not say how long to wait
 MAX_RETRY_AFTER_SECONDS = 60
-SERVER_RETRY_PAUSE_SECONDS = 5
+SERVER_RETRY_PAUSE_SECONDS = 5  # when a server error does not say how long to wait
+MAX_SERVER_RETRY_AFTER_SECONDS = 30
+HANDOVER_AFTER_ATTEMPTS = 2  # see models_for
 SERVER_FAILURES_BEFORE_STOP = 3  # this many videos in a row failing on the server side ends the step
 REJECTIONS_BEFORE_STOP = 3  # see the safety net in handle_rejected_video
 MIN_DESCRIPTION_CHARS = 200  # shorter descriptions are too thin to summarize from
@@ -44,6 +49,7 @@ DETAILS = {
     "daily_quota": "Waiting for the free AI quota. It resets daily; the summary will be written then.",
     "rate_limited": "The AI service asked us to slow down. The summary will be written on the next run.",
     "llm_error": "The AI service had a problem with this video. It will try again on the next run.",
+    "timeout": "The AI service took too long. It will be retried on the next run.",
     "setup_error": "Summaries are paused by a setup problem on our side. They resume once it is fixed.",
     "invalid_output": "The AI answer could not be used. It will try again on the next run.",
     "gave_up": "The summary could not be written after several tries.",
@@ -83,8 +89,8 @@ class LlmReport:
 
 
 def make_client(api_key: str, model: str) -> gemini.GeminiClient:
-    """The real client. A video call takes about 20 s; the client allows up to 5 minutes."""
-    return gemini.GeminiClient(api_key, model)
+    """The real client. A video call takes 20 s to 2 minutes; the client gives up after 180 s."""
+    return gemini.GeminiClient(api_key, model, timeout=gemini.DEFAULT_TIMEOUT_SECONDS)
 
 
 def summarize_pending(
@@ -131,6 +137,7 @@ class SummarizeRun:
         self.any_video_worked = False
         self.held: list[Video] = []  # rejected videos waiting for the safety net decision
         self.stopped = False
+        self.started = clock()
 
     # ---- the loop ------------------------------------------------------------------
 
@@ -142,6 +149,10 @@ class SummarizeRun:
                 not_reached = queue[position:]
                 self.requeue(not_reached)
                 break
+            if clock() - self.started > self.settings.max_summarize_minutes * 60:
+                log.info("Summaries stop for this run: the %d minute time budget is used", self.settings.max_summarize_minutes)
+                self.requeue(queue[position:])
+                return  # held refusals also wait for the next run, to keep the job inside its time limit
             cost = video_cost_seconds(video.duration_seconds, self.settings.max_video_minutes)
             if not self.budget.may_request() or not self.budget.may_send_video(cost):
                 log.info("Our daily AI budget is used up, stopping")
@@ -174,7 +185,7 @@ class SummarizeRun:
 
     def ask(self, video: Video, mode: str) -> tuple[Summary, str]:
         """Try the models in order. A model that is out of daily quota is skipped for the rest of the run."""
-        for model in self.settings.gemini_models:
+        for model in self.models_for(video):
             if model in self.exhausted_models:
                 continue
             try:
@@ -186,14 +197,28 @@ class SummarizeRun:
                 self.exhausted_models.add(model)
         raise gemini.GeminiError(gemini.DAILY_QUOTA, "Every model is out of its daily quota")
 
+    def models_for(self, video: Video) -> tuple[str, ...]:
+        """Best model first. But when a video already failed in HANDOVER_AFTER_ATTEMPTS earlier runs
+        because of server errors or timeouts, the next model in GEMINI_MODELS takes it over in this
+        run, so its card does not stay empty for hours while the best model is overloaded.
+        """
+        models = self.settings.gemini_models
+        keeps_failing = video.status_reason == "llm_error" and video.attempts >= HANDOVER_AFTER_ATTEMPTS
+        if keeps_failing and len(models) > 1:
+            log.info("%s failed %d times, handing it to %s", video.id, video.attempts, models[1])
+            return models[1:]
+        return models
+
     def ask_with_one_retry(self, model: str, video: Video, mode: str) -> Summary:
         try:
             return self.ask_once(model, video, mode)
         except gemini.GeminiError as error:
             if error.kind == gemini.RATE_LIMITED:
                 pause = min(error.retry_after_seconds or DEFAULT_RETRY_AFTER_SECONDS, MAX_RETRY_AFTER_SECONDS)
+            elif error.kind == gemini.SERVER and error.timed_out:
+                raise  # waiting another full timeout would eat the run's time budget
             elif error.kind == gemini.SERVER:
-                pause = SERVER_RETRY_PAUSE_SECONDS
+                pause = min(error.retry_after_seconds or SERVER_RETRY_PAUSE_SECONDS, MAX_SERVER_RETRY_AFTER_SECONDS)
             elif error.kind == gemini.BAD_OUTPUT:
                 pause = 0
             else:
@@ -210,7 +235,7 @@ class SummarizeRun:
             raise BudgetUsedUp()
         self.budget.record(cost)
         client = self.client(model)
-        started = time.monotonic()
+        started = clock()
         result, input_tokens = "ok", "-"
         try:
             if mode == "video":
@@ -245,7 +270,7 @@ class SummarizeRun:
         finally:
             log.info(
                 "%s model=%s mode=%s %.1fs input_tokens=%s result=%s",
-                video.id, model, mode, time.monotonic() - started, input_tokens, result,
+                video.id, model, mode, clock() - started, input_tokens, result,
             )
 
     def client(self, model: str):
@@ -276,7 +301,7 @@ class SummarizeRun:
         elif kind == gemini.REJECTED:
             self.fail(video, "video_unavailable")
         elif kind == gemini.SERVER:
-            self.count_failed_attempt(video, "llm_error")
+            self.count_failed_attempt(video, "llm_error", DETAILS["timeout"] if error.timed_out else None)
             self.server_failures_in_row += 1
             if self.server_failures_in_row >= SERVER_FAILURES_BEFORE_STOP:
                 self.finish("error", MESSAGES["server"])
@@ -336,13 +361,13 @@ class SummarizeRun:
         self.report.summarized += 1
         self.report.summarized_ids.append(video.id)
 
-    def count_failed_attempt(self, video: Video, reason: str) -> None:
+    def count_failed_attempt(self, video: Video, reason: str, detail: str | None = None) -> None:
         """A try that did not work. After MAX_ATTEMPTS tries the video is given up."""
         video.attempts += 1
         if video.attempts >= self.settings.max_attempts:
             self.fail(video, reason, DETAILS["gave_up"], count_attempt=False)
         else:
-            self.wait(video, reason, DETAILS[reason])
+            self.wait(video, reason, detail or DETAILS[reason])
 
     def fail(self, video: Video, reason: str, detail: str | None = None, count_attempt: bool = True) -> None:
         if count_attempt:

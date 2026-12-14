@@ -3,7 +3,7 @@ import json
 import pytest
 import requests
 
-from digest.summarize import gemini, prompt
+from digest.summarize import gemini, prompt, step
 from digest.summarize.gemini import GeminiClient, GeminiError, classify
 
 KEY = "secret-test-key"
@@ -29,7 +29,7 @@ class PostSession:
 
     def post(self, url, headers=None, json=None, timeout=None):
         assert timeout
-        self.calls.append({"url": url, "headers": headers, "json": json})
+        self.calls.append({"url": url, "headers": headers, "json": json, "timeout": timeout})
         if isinstance(self.answer, Exception):
             raise self.answer
         return self.answer
@@ -109,10 +109,18 @@ def test_retry_after_missing_or_date_is_none():
 
 
 def test_timeout_and_connection_errors_are_server_kind_without_key():
-    for exc in (requests.Timeout("slow"), requests.ConnectionError("down")):
+    for exc, timed_out in ((requests.Timeout("slow"), True), (requests.ConnectionError("down"), False)):
         with pytest.raises(GeminiError) as caught:
             GeminiClient(KEY, "m", session=PostSession(exc)).summarize_text("p", "s", {})
         assert caught.value.kind == gemini.SERVER and KEY not in str(caught.value)
+        assert caught.value.timed_out is timed_out
+
+
+def test_default_timeout_is_180_seconds():
+    session = PostSession(Response(200, completed("{}")))
+    GeminiClient(KEY, "m", session=session).summarize_text("p", "s", {})
+    assert session.calls[0]["timeout"] == 180
+    assert step.make_client(KEY, "m")._timeout == 180
 
 
 @pytest.mark.parametrize(

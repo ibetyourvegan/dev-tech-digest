@@ -25,6 +25,9 @@ REJECTED = "rejected"          # 400: this request cannot be processed (often: t
 CONFIG = "config"              # bad key, no permission, unknown model: a person has to fix it
 BAD_OUTPUT = "bad_output"      # the model answered, but not with usable JSON
 
+# A 6 minute video took about 20 s when measured; 180 s leaves room for long videos and busy hours.
+DEFAULT_TIMEOUT_SECONDS = 180.0
+
 log = logging.getLogger(__name__)
 
 
@@ -38,6 +41,7 @@ class GeminiError(Exception):
         http_status: int | None = None,
         code: str | None = None,
         retry_after_seconds: int | None = None,
+        timed_out: bool = False,
     ):
         super().__init__(message)
         self.kind = kind
@@ -45,6 +49,9 @@ class GeminiError(Exception):
         self.code = code
         # How long the API asked us to wait (Retry-After header), when it said so.
         self.retry_after_seconds = retry_after_seconds
+        # A SERVER failure where Gemini did not answer within our timeout. Kept apart from a 503,
+        # because waiting another full timeout in the same run costs too much of the run's time.
+        self.timed_out = timed_out
 
 
 @dataclass
@@ -57,7 +64,7 @@ class Usage:
 
 
 class GeminiClient:
-    def __init__(self, api_key: str, model: str, session: requests.Session | None = None, timeout: float = 300.0):
+    def __init__(self, api_key: str, model: str, session: requests.Session | None = None, timeout: float = DEFAULT_TIMEOUT_SECONDS):
         self.model = model
         self._api_key = api_key
         self._session = session or requests.Session()
@@ -113,7 +120,7 @@ class GeminiClient:
         try:
             response = self._session.post(API_URL, headers=headers, json=body, timeout=self._timeout)
         except requests.Timeout as exc:
-            raise GeminiError(SERVER, "Gemini did not answer in time") from exc
+            raise GeminiError(SERVER, "Gemini did not answer in time", timed_out=True) from exc
         except requests.RequestException as exc:
             # str(exc) can contain the URL but never the key: the key travels in a header.
             raise GeminiError(SERVER, f"Could not reach Gemini: {type(exc).__name__}") from exc

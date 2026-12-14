@@ -40,7 +40,8 @@ class Settings:
     max_llm_requests_per_day: int = 60
     max_video_hours_per_day: int = 7  # the free tier caps YouTube input at 8 hours a day
     max_video_minutes: int = 60  # longer videos: only the first part is sent
-    max_attempts: int = 3  # failed attempts before a video is marked failed
+    max_attempts: int = 6  # failed attempts before a video is marked failed
+    max_summarize_minutes: int = 12  # the step stops starting new videos after this, so the job is never killed
 
 
 def _read_int(env: Mapping[str, str], name: str, default: int, minimum: int) -> int:
@@ -82,7 +83,8 @@ def load_settings(env: Mapping[str, str] | None = None) -> Settings:
         max_llm_requests_per_day=_read_int(env, "MAX_LLM_REQUESTS_PER_DAY", 60, 0),
         max_video_hours_per_day=_read_int(env, "MAX_VIDEO_HOURS_PER_DAY", 7, 0),
         max_video_minutes=_read_int(env, "MAX_VIDEO_MINUTES", 60, 1),
-        max_attempts=_read_int(env, "MAX_ATTEMPTS", 3, 1),
+        max_attempts=_read_int(env, "MAX_ATTEMPTS", 6, 1),
+        max_summarize_minutes=_read_int(env, "MAX_SUMMARIZE_MINUTES", 12, 1),
     )
 
 

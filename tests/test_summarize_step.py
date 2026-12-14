@@ -64,8 +64,8 @@ class Fake:
         return FakeClient(model, self.script, self.calls)
 
 
-def error(kind, retry_after=None):
-    return GeminiError(kind, f"fake {kind}", retry_after_seconds=retry_after)
+def error(kind, retry_after=None, timed_out=False):
+    return GeminiError(kind, f"fake {kind}", retry_after_seconds=retry_after, timed_out=timed_out)
 
 
 def settings(**changes) -> Settings:
@@ -255,9 +255,84 @@ def test_server_error_twice_counts_an_attempt_and_moves_on():
 
 
 def test_server_error_at_max_attempts_fails_the_video():
-    videos = [video(1, attempts=2)]
+    assert settings().max_attempts == 6
+    videos = [video(1, attempts=5)]
     summarize_pending(videos, settings(), None, NOW, Fake(error(gemini.SERVER), error(gemini.SERVER)))
-    assert (videos[0].summary_status, videos[0].status_reason, videos[0].attempts) == ("failed", "llm_error", 3)
+    assert (videos[0].summary_status, videos[0].status_reason, videos[0].attempts) == ("failed", "llm_error", 6)
+
+
+def test_server_retry_waits_for_retry_after_capped_at_30(no_sleep):
+    summarize_pending([video(1)], settings(), None, NOW, Fake(error(gemini.SERVER, retry_after=12), answer()))
+    summarize_pending([video(2)], settings(), None, NOW, Fake(error(gemini.SERVER, retry_after=300), answer()))
+    assert no_sleep == [12, 30]
+
+
+def test_timeout_is_not_retried_and_the_step_moves_on(no_sleep):
+    videos = [video(1), video(2)]
+    fake = Fake(error(gemini.SERVER, timed_out=True), answer())
+    report = summarize_pending(videos, settings(), None, NOW, fake)
+    assert len(fake.calls) == 2 and no_sleep == []
+    assert (videos[1].summary_status, videos[1].status_reason, videos[1].attempts) == ("pending", "llm_error", 1)
+    assert videos[1].status_detail == "The AI service took too long. It will be retried on the next run."
+    assert videos[0].summary_status == "ok" and report.state == "ok"
+
+
+# ---- handing a failing video to the lighter model ------------------------------------------------
+
+
+def failing(number, attempts, reason="llm_error"):
+    item = video(number, attempts=attempts)
+    item.status_reason = reason
+    return item
+
+
+def test_video_that_failed_twice_on_the_server_goes_to_the_next_model():
+    videos = [failing(1, attempts=2)]
+    fake = Fake(answer())
+    summarize_pending(videos, settings(), None, NOW, fake)
+    assert [c["model"] for c in fake.calls] == ["model-b"] and videos[0].summary.model == "model-b"
+
+
+def test_best_model_keeps_videos_that_failed_once_or_for_other_reasons():
+    fake = Fake(answer(), answer())
+    summarize_pending([failing(1, attempts=1), failing(2, attempts=3, reason="invalid_output")], settings(), None, NOW, fake)
+    assert [c["model"] for c in fake.calls] == ["model-a", "model-a"]
+
+
+def test_handover_needs_a_second_model():
+    fake = Fake(answer())
+    summarize_pending([failing(1, attempts=4)], settings(gemini_models=("model-a",)), None, NOW, fake)
+    assert [c["model"] for c in fake.calls] == ["model-a"]
+
+
+# ---- time budget per run ---------------------------------------------------------------------
+
+
+def test_time_budget_stops_before_the_next_video(monkeypatch):
+    minutes = [0.0]
+    monkeypatch.setattr(step, "clock", lambda: minutes[0] * 60)
+
+    class SlowFake(Fake):
+        def __call__(self, api_key, model):
+            client = super().__call__(api_key, model)
+            original = client._next
+
+            def slow_next():
+                minutes[0] += 7  # every call takes 7 minutes
+                return original()
+
+            client._next = slow_next
+            return client
+
+    stale = video(1)
+    stale.status_reason = "daily_quota"
+    videos = [stale, video(2), video(3)]
+    fake = SlowFake(answer(), answer(), answer())
+    report = summarize_pending(videos, settings(max_summarize_minutes=12), None, NOW, fake)
+    assert len(fake.calls) == 2  # started at minute 0 and 7; at minute 14 no new video starts
+    assert [v.summary_status for v in videos] == ["pending", "ok", "ok"]
+    assert stale.status_reason == "not_started" and stale.attempts == 0
+    assert report.state == "ok"
 
 
 def test_three_server_failures_in_a_row_stop_the_step():
@@ -337,7 +412,7 @@ def test_bad_output_retry_can_succeed():
 
 
 def test_bad_output_at_max_attempts_fails():
-    videos = [video(1, attempts=2)]
+    videos = [video(1, attempts=5)]
     summarize_pending(videos, settings(), None, NOW, Fake(error(gemini.BAD_OUTPUT), error(gemini.BAD_OUTPUT)))
     assert (videos[0].summary_status, videos[0].status_reason) == ("failed", "invalid_output")
 
