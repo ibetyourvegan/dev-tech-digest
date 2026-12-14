@@ -1,0 +1,89 @@
+name: Digest
+
+# Every hour this workflow:
+#   1. fetches new videos and summarizes them      (python -m digest.run)
+#   2. saves the JSON files on the `data` branch   (the app's memory between runs)
+#   3. publishes site/ plus the JSON files to GitHub Pages
+# If step 1 fails, nothing is saved or published, so the last good page stays online.
+
+on:
+  schedule:
+    - cron: "17 * * * *" # hourly, away from minute 0 when GitHub's scheduler is busiest
+  workflow_dispatch: # the "Run workflow" button, for a manual run
+  push:
+    branches: [main]
+    paths:
+      - "digest/**"
+      - "site/**"
+      - "channels.yaml"
+      - "requirements.txt"
+      - ".github/workflows/digest.yml"
+
+permissions:
+  contents: write # push the data branch
+  pages: write # publish the page
+  id-token: write # required by the Pages deploy action
+
+concurrency:
+  group: digest # never two runs at once: both would write the same data files
+  cancel-in-progress: false
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v7
+
+      - name: Check out the stored data (data branch)
+        uses: actions/checkout@v7
+        with:
+          ref: data
+          path: _data
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Fetch and summarize
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python -m digest.run --data-dir _data
+
+      - name: Save the data
+        working-directory: _data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No data changes in this run."
+          else
+            git commit -q -m "data: run ${GITHUB_RUN_NUMBER}"
+            git push -q origin HEAD:data
+          fi
+
+      - name: Build the page folder
+        run: |
+          mkdir -p _site/data
+          cp -r site/. _site/
+          cp _data/*.json _site/data/
+
+      - name: Upload the page
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      - name: Publish to GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@v5
