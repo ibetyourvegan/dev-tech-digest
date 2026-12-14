@@ -1,0 +1,35 @@
+# The personal briefing API: a Cloudflare Pages project with two Functions (functions/api/).
+# A Pages project and not a plain Worker, because its address is named after the project
+# (<name>.pages.dev) and not after the account.
+
+# The project name is also the address: https://<name>.pages.dev
+name = "dev-tech-digest-api"
+pages_build_output_dir = "public"
+compatibility_date = "2026-12-01"
+
+# The Cloudflare account id is deliberately not in this file.
+# Wrangler reads it from the CLOUDFLARE_ACCOUNT_ID environment variable at deploy time.
+
+# Workers AI: the model that writes the briefing. Free allowance: 10,000 neurons a day.
+[ai]
+binding = "AI"
+
+# KV: the answer cache and the per-day counter. Free allowance: 1,000 writes a day.
+[[kv_namespaces]]
+binding = "CACHE"
+# PLACEHOLDER: replace with the id that `wrangler kv namespace create dev-tech-digest-cache`
+# prints (one-time setup, see ../README.md). A namespace id is not a secret.
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+[vars]
+# The server reads the digest data itself. It never takes titles or summaries from the visitor.
+DATA_URL = "https://ibetyourvegan.github.io/dev-tech-digest/data/videos.json"
+# Origins whose pages may call the API, comma separated. The digest page lives here.
+ALLOWED_ORIGINS = "https://ibetyourvegan.github.io"
+# The model is a setting. See ../README.md for the price arithmetic and two alternates.
+AI_MODEL = "@cf/google/gemma-4-26b-a4b-it"
+# How the response schema is sent: "openai" for models with the OpenAI chat interface
+# (Gemma 4, GLM), "workers-ai" for the original interface (Llama 3.x, Granite, Mistral Small).
+AI_SCHEMA_STYLE = "openai"
+# Our own ceiling of model calls per UTC day, below what the free allowance covers.
+MAX_BRIEFINGS_PER_DAY = "150"

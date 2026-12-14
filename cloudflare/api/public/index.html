@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Dev Tech Digest: briefing API</title>
+    <style>
+      body { font: 16px/1.6 system-ui, sans-serif; max-width: 40rem; margin: 3rem auto; padding: 0 1rem; color: #1b1f24; background: #fff; }
+      code { background: #f1f3f5; padding: 0.1em 0.35em; border-radius: 4px; }
+      @media (prefers-color-scheme: dark) { body { color: #e6e8eb; background: #14171a; } code { background: #23282e; } a { color: #8ab4ff; } }
+    </style>
+  </head>
+  <body>
+    <h1>Dev Tech Digest: briefing API</h1>
+    <p>
+      This is the small API behind the personal briefing of
+      <a href="https://ibetyourvegan.github.io/dev-tech-digest/">Dev Tech Digest</a>.
+      There is nothing to see here: the page calls it for you.
+    </p>
+    <ul>
+      <li><code>POST /api/briefing</code> picks up to three of the newest videos for a reader's profile.</li>
+      <li><code>GET /api/health</code> says whether the service is up and how much of today's free allowance is used.</li>
+    </ul>
+    <p>
+      It runs on Cloudflare Pages Functions with Workers AI and KV, on the free plan.
+      A reader's profile is never stored and never logged.
+    </p>
+  </body>
+</html>

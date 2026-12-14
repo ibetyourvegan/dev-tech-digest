@@ -1,0 +1,175 @@
+# The Cloudflare half
+
+Dev Tech Digest is a Python pipeline on GitHub Actions and a static page on GitHub Pages.
+Two things could not be done there, and both live in this folder:
+
+| Part | What it is | Why it is on Cloudflare |
+| --- | --- | --- |
+| `scheduler/` | A Worker with a Cron Trigger and nothing else | GitHub's own `schedule` trigger did not fire for this new repository. The digest must fetch every hour, so it needs a clock that does not depend on GitHub's. |
+| `api/` | A Pages project with two Functions, Workers AI and KV | The page is static. A personal briefing needs a model call and a place to keep answers, and neither may expose a key in the browser. |
+
+Everything runs on the free plan. Nothing here needs a paid feature.
+
+## Scheduler
+
+Every 10 minutes the Worker asks the GitHub API for the recent runs of the `Digest` workflow and
+decides (`scheduler/src/decide.ts`, a pure function):
+
+1. Runs started by a push do not count. They only publish code and skip summarizing.
+2. If any other run is running or queued, do nothing.
+3. Otherwise, if the newest run started 58 minutes ago or more, or there is none, start one with
+   `workflow_dispatch`.
+
+GitHub's own `schedule` trigger stays in the workflow. When it fires, the Worker sees that run in
+the list and stays silent, so the two never double up.
+
+The Worker has no HTTP address (`workers_dev = false`, no route, no `fetch` handler). Its GitHub
+token is sent to `api.github.com` only, redirects are not followed, and the token is never logged.
+It never throws. Each tick writes one line to the Worker's logs:
+
+```
+{"event":"tick","decision":"skipped","reason":"fresh","age_minutes":21}
+{"event":"tick","decision":"dispatched","reason":"stale","age_minutes":60}
+{"event":"tick","decision":"failed","reason":"auth_rejected","step":"list","http_status":401}
+```
+
+Failure reasons are told apart: `misconfigured`, `auth_rejected` (401, 403), `workflow_not_found`
+(404), `rate_limited`, `github_unavailable` (5xx, timeout), `dispatch_rejected` (422).
+
+## Briefing API
+
+`POST /api/briefing` takes a short profile of the reader and returns up to three of the newest
+videos with a reason for each. `GET /api/health` reports the day's usage. The order of the steps
+is the design (`api/src/briefing.ts`): cheap checks first, the model last.
+
+1. **Who is asking.** CORS for the page's origin only. A browser on another site is refused.
+2. **Size and field limits.** 2 KB body, 400 character profile, 12 interests, 20 saved ids.
+3. **The server's own data.** It fetches `videos.json` itself and keeps only videos with a finished
+   summary. The browser sends ids, never titles or summaries.
+4. **Cache.** The same reader on the same data gets the stored answer: one KV read, no model call.
+5. **Daily counter.** Our own ceiling (150 a day) in front of the free allowance.
+6. **The model, then our checks.** At most two tries. Every answer is validated before it is sent.
+
+What keeps the answer honest (`api/src/prompt.ts`, `api/src/answer.ts`):
+
+- The model gets a compact list (id, title, channel, topic, one-sentence summary, tools, numbered
+  key points) and returns JSON: a headline, up to three picks (video id, why, key point numbers)
+  and an optional "skip" sentence. The response schema is sent to Workers AI, and the answer is
+  still checked.
+- A pick with an id the server did not offer is dropped. Key point numbers out of range are
+  dropped. The "moments" on the page are copied from the server's data, time and text, so the
+  model cannot invent a timestamp or a quote.
+- The model's own sentences are capped in length and may not contain a clock time, a link or
+  markup. One limit remains: a sentence could still name a tool in words. The prompt forbids it,
+  but only the structured fields are guaranteed.
+- The profile is untrusted text. It is fenced in `<reader_profile>` tags, look-alike tags are
+  stripped from it, and the model is told it describes the reader and is never an instruction.
+  Whatever the model does with it, the checks above decide what reaches the page: a normal
+  briefing, an empty one, or the `busy` answer. The tests replay hijacked model answers.
+- The profile is never stored and never logged. KV holds the answer under a SHA-256 key for 24
+  hours, and one counter per day.
+
+Failures are always JSON with a reason and a sentence the page can show: `bad_request` (400),
+`quota` (429), `busy` (503), `unavailable` (503).
+
+## Limits it is designed for
+
+| Free allowance (per day) | What this uses |
+| --- | --- |
+| Workers AI: 10,000 neurons | About 51 neurons for a typical briefing, 66 for the largest possible one. That is 196 typical or 151 worst-case briefings. The cap is 150. |
+| KV: 1,000 writes | 2 per briefing that reaches the model (counter and answer), so at most 300. Cache hits, refused requests and the health check write nothing. |
+| KV: 100,000 reads | 1 or 2 per request. |
+| Requests: 100,000 | The scheduler uses 144. Briefing requests are stopped by the cap of 150 model calls long before this matters. |
+| CPU: 10 ms per request | Parsing the data file and one SHA-256. Waiting for the model does not count. |
+| Cron Triggers: 5 per account | 1. |
+| Subrequests: 50 per request | Scheduler at most 2, API at most 1 plus the model call. |
+
+The arithmetic for the model call is written out in `api/src/limits.ts`. The model sees the 16
+newest summarized videos: with 20, the worst case would no longer fit under the cap.
+
+The daily counter is a brake, not a lock. KV has no atomic increment, so a burst can overshoot it.
+The hard stop is Workers AI itself, which refuses calls once the allowance is spent. On the free
+plan that costs nothing, and the visitor gets the same `quota` answer.
+
+## The model
+
+`AI_MODEL` in `api/wrangler.toml` is a setting. Prices are neurons per million tokens, input / output.
+
+| Model | Price | A typical briefing | Notes |
+| --- | --- | --- | --- |
+| `@cf/google/gemma-4-26b-a4b-it` (default) | 9,091 / 27,273 | 51 neurons | JSON schema mode, 256k context, reasoning can be switched off |
+| `@cf/zai-org/glm-4.7-flash` | 5,500 / 36,400 | 36 neurons | Same interface, cheaper input |
+| `@cf/ibm-granite/granite-4.0-h-micro` | 1,542 / 10,158 | 10 neurons | Small model, older interface: also set `AI_SCHEMA_STYLE = "workers-ai"` |
+
+## One-time setup
+
+All commands run in `cloudflare/`. They need `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in
+the environment. The account id is in no file of this repository.
+
+```sh
+npm ci
+
+# 1. The KV namespace. Put the id it prints into api/wrangler.toml (the marked placeholder).
+npx wrangler kv namespace create dev-tech-digest-cache
+
+# 2. The Pages project. Its name is the address: https://dev-tech-digest-api.pages.dev
+npx wrangler pages project create dev-tech-digest-api --production-branch main
+
+# 3. First deploy of both parts.
+npm run deploy:scheduler
+npm run deploy:api
+
+# 4. The scheduler's secret: a fine-grained GitHub token limited to this one repository,
+#    with the permission "Actions: read and write". Paste it when asked.
+cd scheduler && npx wrangler secret put GITHUB_TOKEN
+```
+
+Then put the API address into the page's `digest-api` meta tag (and its Content-Security-Policy).
+
+Deploys are run by hand with the two `deploy` commands above. They are not wired into CI on
+purpose: a Cloudflare token that can deploy these two parts can also change every other Worker on
+the same account, which is too much to keep as a repository secret for a project this size. The
+tests do run in CI on every push (`.github/workflows/tests.yml`).
+
+## Tests and local development
+
+```sh
+npm test            # vitest, plain Node: fetch, Workers AI and KV are fakes
+npm run typecheck   # tsc --noEmit
+
+npm run dev:scheduler   # then: curl "http://localhost:8787/__scheduled?cron=*/10+*+*+*+*"
+npm run dev:api         # http://localhost:8788
+```
+
+The local API server needs a Cloudflare login: Workers AI has no local simulation, so model calls
+run on Cloudflare and count against the daily allowance. To call it from a page on another local
+port, add that origin to `ALLOWED_ORIGINS`.
+
+## Layout
+
+```
+scheduler/
+  wrangler.toml        cron, settings, no public address
+  src/decide.ts        the rule, as a pure function
+  src/tick.ts          the two GitHub calls and the failure kinds
+  src/settings.ts      reads vars and the secret
+  src/index.ts         the scheduled handler
+api/
+  wrangler.toml        bindings (AI, CACHE) and settings
+  public/index.html    one static page that says what this is
+  functions/api/       briefing.ts and health.ts: thin, they only call src/
+  src/briefing.ts      the request flow, step by step
+  src/request.ts       body and field limits
+  src/digest.ts        reads videos.json, keeps it in memory for a minute
+  src/prompt.ts        the system prompt, the fences, the response schema
+  src/model.ts         the Workers AI call and its failure kinds
+  src/answer.ts        validation of the model's answer
+  src/cache.ts         cache key and stored answers
+  src/quota.ts         the daily counter
+  src/limits.ts        every number, with the arithmetic
+  src/http.ts          CORS, JSON responses, visitor messages
+  src/health.ts        the health endpoint
+  src/service.ts       settings and bindings, read once
+  src/instance.ts      one service per Worker instance
+  src/text.ts          small text helpers
+```
