@@ -1,0 +1,5 @@
+{
+  "name": "dev-tech-digest-scheduler",
+  "private": true,
+  "description": "Scheduler Worker (Cloudflare Cron Trigger). Dependencies and scripts live in ../package.json. This file marks the folder as a project, so Wrangler looks for wrangler.toml here."
+}

@@ -1,0 +1,29 @@
+# The scheduler: a Worker with a Cron Trigger and nothing else.
+# It has no fetch handler, no route and no workers.dev address, so it cannot be called from outside.
+
+name = "dev-tech-digest-scheduler"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+workers_dev = false
+preview_urls = false
+
+# The Cloudflare account id is deliberately not in this file.
+# Wrangler reads it from the CLOUDFLARE_ACCOUNT_ID environment variable at deploy time.
+
+[triggers]
+crons = ["*/10 * * * *"] # every 10 minutes: 144 invocations a day, far inside the free plan
+
+[observability]
+enabled = true # keeps the one log line per tick, so the dashboard shows what happened
+
+[vars]
+GITHUB_REPO = "ibetyourvegan/dev-tech-digest"
+WORKFLOW_FILE = "digest.yml"
+GIT_REF = "main"
+# A full run is due when the last one started this many minutes ago or more.
+# 58 and not 60: the Worker wakes on the 10 minute grid, so 58 keeps the rhythm hourly
+# even when GitHub registers a run a little after the Worker asked for it.
+MAX_AGE_MINUTES = "58"
+
+# One secret, set once with `wrangler secret put GITHUB_TOKEN` (see ../README.md):
+# a fine-grained token limited to this one repository, with "Actions: read and write".

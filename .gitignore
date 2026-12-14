@@ -3,6 +3,12 @@
 .env.*
 !.env.example
 
+# cloudflare (node): installed packages, Wrangler's local state, local secrets for `wrangler dev`
+node_modules/
+.wrangler/
+.dev.vars*
+.vitest/
+
 # python
 .venv/
 __pycache__/

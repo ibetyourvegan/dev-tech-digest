@@ -1,0 +1,27 @@
+{
+  "name": "dev-tech-digest-cloudflare",
+  "private": true,
+  "type": "module",
+  "description": "The Cloudflare half of Dev Tech Digest: the scheduler Worker and the personal briefing API.",
+  "workspaces": [
+    "api",
+    "scheduler"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "dev:api": "cd api && wrangler pages dev",
+    "dev:scheduler": "cd scheduler && wrangler dev --test-scheduled",
+    "deploy:scheduler": "cd scheduler && wrangler deploy",
+    "deploy:api": "cd api && wrangler pages deploy --branch main"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261211.1",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.173.1"
+  }
+}
