@@ -152,7 +152,7 @@ def test_real_client_settings_prompt_and_schema(monkeypatch, custom):
     session = youtube()
     result = run(LONG, session, None)
     factory.assert_called_once_with(
-        "test-key", "first" if custom else MODELS[0], session=session, timeout=31 if custom else 60,
+        "test-key", "first" if custom else MODELS[0], session=session, timeout=31 if custom else 120,
     )
     video = result["video"]
     cutoff = 240 if custom else 2400

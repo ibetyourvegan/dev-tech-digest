@@ -57,7 +57,7 @@ jobs:
           HTTP_TIMEOUT_SECONDS: ${{ vars.HTTP_TIMEOUT_SECONDS }}
           PASTE_MODELS: ${{ vars.PASTE_MODELS }}
           PASTE_TIMEOUT_SECONDS: ${{ vars.PASTE_TIMEOUT_SECONDS }}
-        # Allow three 60 second timeouts plus lookup, leaving about 40 seconds for setup and reporting.
+        # One busy answer and one slow model (a 120 second time-out) fit in 200 seconds with the lookup.
         # The equals sign also works for an ID that starts with a hyphen.
         run: timeout 200s python -m digest.paste --video-id="$VIDEO_ID" --out "$RUNNER_TEMP/result.json"
 

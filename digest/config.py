@@ -57,7 +57,7 @@ class Settings:
 class PasteSettings(Settings):
     gemini_models: tuple[str, ...] = DEFAULT_PASTE_MODELS
     max_video_minutes: int = 40
-    model_timeout_seconds: int = 60
+    model_timeout_seconds: int = 120
 
 
 def _read_int(env: Mapping[str, str], name: str, default: int, minimum: int) -> int:
