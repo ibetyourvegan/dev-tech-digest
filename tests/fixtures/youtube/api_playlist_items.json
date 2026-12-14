@@ -1,0 +1,11 @@
+{
+  "kind": "youtube#playlistItemListResponse",
+  "etag": "hand-written-fixture",
+  "pageInfo": {"totalResults": 4, "resultsPerPage": 15},
+  "items": [
+    {"kind": "youtube#playlistItem", "id": "item1", "contentDetails": {"videoId": "AAAAAAAAAA1", "videoPublishedAt": "2026-12-13T15:00:00Z"}},
+    {"kind": "youtube#playlistItem", "id": "item2", "contentDetails": {"videoId": "AAAAAAAAAA2", "videoPublishedAt": "2026-12-12T15:00:00Z"}},
+    {"kind": "youtube#playlistItem", "id": "item3", "contentDetails": {"videoId": "LIVELIVELI3"}},
+    {"kind": "youtube#playlistItem", "id": "item4", "contentDetails": {"videoId": "UPCOMINGUP4"}}
+  ]
+}

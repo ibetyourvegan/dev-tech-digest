@@ -1,0 +1,65 @@
+{
+  "kind": "youtube#videoListResponse",
+  "etag": "hand-written-fixture",
+  "items": [
+    {
+      "kind": "youtube#video",
+      "id": "AAAAAAAAAA1",
+      "snippet": {
+        "publishedAt": "2026-12-13T15:00:00Z",
+        "channelId": "UCsBjURrPoezykLs9EqgamOA",
+        "title": "A new model in 100 seconds",
+        "description": "Line one.\n\nLine   two with   spaces.",
+        "thumbnails": {
+          "default": {"url": "https://i.ytimg.com/vi/AAAAAAAAAA1/default.jpg", "width": 120, "height": 90},
+          "high": {"url": "https://i.ytimg.com/vi/AAAAAAAAAA1/hqdefault.jpg", "width": 480, "height": 360}
+        },
+        "channelTitle": "Fireship",
+        "liveBroadcastContent": "none"
+      },
+      "contentDetails": {"duration": "PT1H2M3S", "dimension": "2d", "definition": "hd", "caption": "true"}
+    },
+    {
+      "kind": "youtube#video",
+      "id": "AAAAAAAAAA2",
+      "snippet": {
+        "publishedAt": "2026-12-12T15:00:00Z",
+        "channelId": "UCsBjURrPoezykLs9EqgamOA",
+        "title": "Short one",
+        "description": "",
+        "thumbnails": {},
+        "channelTitle": "Fireship",
+        "liveBroadcastContent": "none"
+      },
+      "contentDetails": {"duration": "PT45S"}
+    },
+    {
+      "kind": "youtube#video",
+      "id": "LIVELIVELI3",
+      "snippet": {
+        "publishedAt": "2026-12-14T10:00:00Z",
+        "channelId": "UCsBjURrPoezykLs9EqgamOA",
+        "title": "Live now",
+        "description": "",
+        "thumbnails": {},
+        "channelTitle": "Fireship",
+        "liveBroadcastContent": "live"
+      },
+      "contentDetails": {"duration": "P0D"}
+    },
+    {
+      "kind": "youtube#video",
+      "id": "UPCOMINGUP4",
+      "snippet": {
+        "publishedAt": "2026-12-14T11:00:00Z",
+        "channelId": "UCsBjURrPoezykLs9EqgamOA",
+        "title": "Premiere tomorrow",
+        "description": "",
+        "thumbnails": {},
+        "channelTitle": "Fireship",
+        "liveBroadcastContent": "upcoming"
+      },
+      "contentDetails": {"duration": "P0D"}
+    }
+  ]
+}
