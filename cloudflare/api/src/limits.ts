@@ -4,7 +4,7 @@
  * The free tiers this has to live inside (checked against the Cloudflare docs, 14 Dec 2026):
  * - Workers AI: 10,000 neurons a day, reset at 00:00 UTC.
  * - KV: 1,000 writes and 100,000 reads a day.
- * - Pages Functions: 100,000 requests a day, 10 ms of CPU per request (waiting does not count).
+ * - Workers: 100,000 requests a day, 10 ms of CPU per request (waiting does not count).
  */
 
 // ---- the request (contract: body at most 2 KB) ----------------------------------------------

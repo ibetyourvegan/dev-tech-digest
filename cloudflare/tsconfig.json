@@ -14,5 +14,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["scheduler/src", "scheduler/test", "api/src", "api/functions", "api/test"]
+  "include": ["scheduler/src", "scheduler/test", "api/src", "api/test"]
 }

@@ -1,11 +1,21 @@
-# The personal briefing API: a Cloudflare Pages project with two Functions (functions/api/).
-# A Pages project and not a plain Worker, because its address is named after the project
-# (<name>.pages.dev) and not after the account.
-
-# The project name is also the address: https://<name>.pages.dev
+# The personal briefing API: one Cloudflare Worker (src/worker.ts) with Workers AI and KV.
+#
+# Its address is https://<name>.<account subdomain>.workers.dev. It started as a Pages project at
+# <name>.pages.dev and moved on its first day: an internet provider in Türkiye reset every
+# connection to *.pages.dev, while *.workers.dev went through (measured, see ../README.md).
 name = "dev-tech-digest-api"
-pages_build_output_dir = "public"
+main = "src/worker.ts"
 compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false
+
+# The one static page, at "/", says what the service is.
+[assets]
+directory = "./public"
+
+# Keep the log lines (one per request, never the reader's text).
+[observability]
+enabled = true
 
 # The Cloudflare account id is deliberately not in this file.
 # Wrangler reads it from the CLOUDFLARE_ACCOUNT_ID environment variable at deploy time.

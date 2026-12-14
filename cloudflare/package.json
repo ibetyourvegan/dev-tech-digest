@@ -10,10 +10,10 @@
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "dev:api": "cd api && wrangler pages dev",
+    "dev:api": "cd api && wrangler dev",
     "dev:scheduler": "cd scheduler && wrangler dev --test-scheduled",
     "deploy:scheduler": "cd scheduler && wrangler deploy",
-    "deploy:api": "cd api && wrangler pages deploy --branch main"
+    "deploy:api": "cd api && wrangler deploy"
   },
   "engines": {
     "node": ">=22"

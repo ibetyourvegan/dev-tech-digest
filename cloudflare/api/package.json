@@ -1,5 +1,5 @@
 {
   "name": "dev-tech-digest-api",
   "private": true,
-  "description": "Personal briefing API (Cloudflare Pages Functions). Dependencies and scripts live in ../package.json. This file marks the folder as a project, so Wrangler looks for wrangler.toml here."
+  "description": "Personal briefing API (a Cloudflare Worker). Dependencies and scripts live in ../package.json. This file marks the folder as a project, so Wrangler looks for wrangler.toml here."
 }

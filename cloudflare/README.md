@@ -6,7 +6,7 @@ Two things could not be done there, and both live in this folder:
 | Part | What it is | Why it is on Cloudflare |
 | --- | --- | --- |
 | `scheduler/` | A Worker with a Cron Trigger and nothing else | GitHub's own `schedule` trigger did not fire for this new repository. The digest must fetch every hour, so it needs a clock that does not depend on GitHub's. |
-| `api/` | A Pages project with two Functions, Workers AI and KV | The page is static. A personal briefing needs a model call and a place to keep answers, and neither may expose a key in the browser. |
+| `api/` | A Worker with Workers AI and KV | The page is static. A personal briefing needs a model call and a place to keep answers, and neither may expose a key in the browser. |
 
 Everything runs on the free plan. Nothing here needs a paid feature.
 
@@ -40,6 +40,12 @@ It never throws. Each tick writes one line to the Worker's logs:
 Failure reasons are told apart: `misconfigured`, `auth_rejected` (401, 403), `workflow_not_found`
 (404), `rate_limited`, `github_unavailable` (5xx, timeout), `dispatch_rejected` (422),
 `unexpected_status` (any other answer) and `unexpected_error` (anything else that went wrong).
+
+The `step` says which of the two calls failed, and that mattered on the first evening. The token
+had been created with "Actions: read" only. Listing runs worked, so every "fresh" tick looked
+healthy, and the first tick that had to start a run logged
+`"reason":"auth_rejected","step":"dispatch","http_status":403`. The token needs "Actions: read
+and write".
 
 ## Briefing API
 
@@ -90,6 +96,29 @@ The rule is: the model chooses, the server writes.
 Failures are always JSON with a reason and a sentence the page can show: `bad_request` (400),
 `quota` (429), `busy` (503), `unavailable` (503).
 
+## Why the API is a Worker at workers.dev
+
+It lives at `https://dev-tech-digest-api.ibetyourvegan.workers.dev`. It started as a Pages project
+with two Functions at `dev-tech-digest-api.pages.dev` and moved the same day.
+
+The first test from a phone in Türkiye failed: the page said "The briefing service is
+unavailable", while the service was healthy and answered from another country. Measured from a
+home connection there (14 Dec 2026, `curl`, IPv4 and IPv6):
+
+| Address | Result |
+| --- | --- |
+| any `*.pages.dev` name, ours included | connection reset right after the TLS Client Hello (curl exit 35) |
+| a `*.workers.dev` name | answers |
+| the digest page on GitHub Pages | answers |
+
+So that network blocks the name, not the service. The handlers were already plain functions in
+`src/`, so the move was one new file (`src/worker.ts`, the entry point that picks between the two
+addresses), a different `wrangler.toml` and a new address in the page. The same `curl` from the
+same connection now answers 200.
+
+What this does not fix: a network that blocks `*.workers.dev` as well. The page treats that like
+any other outage. It says the service is unavailable, and everything else on it keeps working.
+
 ## Limits it is designed for
 
 | Free allowance (per day) | What this uses |
@@ -134,19 +163,20 @@ npm ci
 # 1. The KV namespace. Put the id it prints into api/wrangler.toml (the marked placeholder).
 npx wrangler kv namespace create dev-tech-digest-cache
 
-# 2. The Pages project. Its name is the address: https://dev-tech-digest-api.pages.dev
-npx wrangler pages project create dev-tech-digest-api --production-branch main
-
-# 3. First deploy of both parts.
+# 2. First deploy of both parts. The API's address is printed at the end:
+#    https://dev-tech-digest-api.<your workers.dev subdomain>.workers.dev
 npm run deploy:scheduler
 npm run deploy:api
 
-# 4. The scheduler's secret: a fine-grained GitHub token limited to this one repository,
+# 3. The scheduler's secret: a fine-grained GitHub token limited to this one repository,
 #    with the permission "Actions: read and write". Paste it when asked.
 cd scheduler && npx wrangler secret put GITHUB_TOKEN
 ```
 
 Then put the API address into the page's `digest-api` meta tag (and its Content-Security-Policy).
+
+The account's workers.dev subdomain is part of that address, so it is public. It is chosen once
+per account and can be changed in the dashboard (Workers & Pages, Subdomain).
 
 Deploys are run by hand with the two `deploy` commands above. They are not wired into CI on
 purpose: a Cloudflare token that can deploy these two parts can also change every other Worker on
@@ -160,7 +190,7 @@ npm test            # vitest, plain Node: fetch, Workers AI and KV are fakes
 npm run typecheck   # tsc --noEmit
 
 npm run dev:scheduler   # then: curl "http://localhost:8787/__scheduled?cron=*/10+*+*+*+*"
-npm run dev:api         # http://localhost:8788
+npm run dev:api         # http://localhost:8787
 ```
 
 The local API server needs a Cloudflare login: Workers AI has no local simulation, so model calls
@@ -179,7 +209,7 @@ scheduler/
 api/
   wrangler.toml        bindings (AI, CACHE) and settings
   public/index.html    one static page that says what this is
-  functions/api/       briefing.ts and health.ts: thin, they only call src/
+  src/worker.ts        the entry point: two addresses, "not found" for the rest
   src/briefing.ts      the request flow, step by step
   src/request.ts       body and field limits
   src/digest.ts        reads videos.json, keeps it in memory for a minute
