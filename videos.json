@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-14T17:49:18Z",
+  "updated_at": "2026-12-14T18:00:58Z",
   "videos": [
     {
       "id": "kQf7sUyjQ_o",
@@ -14,18 +14,51 @@
       "description": "Every agent needs proper tools. Apify MCP gives yours thousands of them, ready to run. Use code FIRESHIPMCP for $25 in free credits: https://apify.it/fireship-mcp OpenAI just dropped GPT-6.3 Astra 24 days after its last flop... let's find out if it can really beat Claude and build the perfect 3D horse. Want more Fireship? 🗞️ Newsletter: https://bytes.dev 🧠 Courses: https://fireship.dev",
       "source": "api",
       "first_seen_at": "2026-12-14T17:49:15Z",
-      "summary_status": "pending",
-      "summary_mode": null,
-      "status_reason": "not_started",
-      "status_detail": "Summary queued for a later run.",
-      "attempts": 0,
-      "last_attempt_at": null,
-      "summary": null,
+      "summary_status": "ok",
+      "summary_mode": "video",
+      "status_reason": null,
+      "status_detail": null,
+      "attempts": 1,
+      "last_attempt_at": "2026-12-14T18:00:26Z",
+      "summary": {
+        "tldr": "OpenAI launched GPT-6.3 Astra with native video understanding, persistent reasoning modes, and improved agent performance at unchanged pricing.",
+        "key_points": [
+          {
+            "text": "GPT-6.3 Astra processes audio and video tokens natively, catching tone changes and sound nuances directly from raw streams.",
+            "t": 139
+          },
+          {
+            "text": "Persistent mode allows developers to assign a deadline to an agent instead of a fixed reasoning effort for long-running tasks.",
+            "t": 204
+          },
+          {
+            "text": "Token pricing remains unchanged at $8 for input, $0.40 for cached input, and $40 for output per million tokens.",
+            "t": 218
+          },
+          {
+            "text": "OpenAI, Microsoft, Nvidia, and Notion formed the Interoperable Context working group to share agent context across platforms.",
+            "t": 298
+          }
+        ],
+        "tools": [
+          "ChatGPT",
+          "Apify",
+          "Claude",
+          "Gemini",
+          "Grok",
+          "Three.js"
+        ],
+        "topic": "AI models",
+        "watch_if": "Watch if you want to know what is new in OpenAI's GPT-6.3 Astra release and how it compares to competing models.",
+        "model": "gemini-3.5-flash-lite",
+        "created_at": "2026-12-14T18:00:26Z",
+        "coverage": null
+      },
       "stats": {
-        "views": 2018,
-        "likes": 215,
-        "comments": 46,
-        "as_of": "2026-12-14T17:49:15Z"
+        "views": 19516,
+        "likes": 1088,
+        "comments": 115,
+        "as_of": "2026-12-14T18:00:22Z"
       }
     },
     {
@@ -76,10 +109,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 3226,
-        "likes": 96,
+        "views": 3406,
+        "likes": 98,
         "comments": 17,
-        "as_of": "2026-12-14T17:49:16Z"
+        "as_of": "2026-12-14T18:00:24Z"
       }
     },
     {
@@ -137,10 +170,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 3158,
-        "likes": 111,
+        "views": 3594,
+        "likes": 115,
         "comments": 13,
-        "as_of": "2026-12-14T17:49:16Z"
+        "as_of": "2026-12-14T18:00:23Z"
       }
     },
     {
@@ -199,10 +232,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 2388,
+        "views": 2421,
         "likes": 29,
         "comments": 3,
-        "as_of": "2026-12-14T17:49:17Z"
+        "as_of": "2026-12-14T18:00:24Z"
       }
     },
     {
@@ -263,10 +296,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 296601,
-        "likes": 5623,
-        "comments": 1283,
-        "as_of": "2026-12-14T17:49:16Z"
+        "views": 298011,
+        "likes": 5647,
+        "comments": 1286,
+        "as_of": "2026-12-14T18:00:23Z"
       }
     },
     {
@@ -321,10 +354,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 18490,
+        "views": 18523,
         "likes": 316,
         "comments": 40,
-        "as_of": "2026-12-14T17:49:16Z"
+        "as_of": "2026-12-14T18:00:24Z"
       }
     },
     {
@@ -384,10 +417,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 6482,
-        "likes": 155,
+        "views": 6489,
+        "likes": 156,
         "comments": 18,
-        "as_of": "2026-12-14T17:49:17Z"
+        "as_of": "2026-12-14T18:00:24Z"
       }
     },
     {
@@ -454,7 +487,7 @@
         "views": 6971,
         "likes": 103,
         "comments": 21,
-        "as_of": "2026-12-14T17:49:17Z"
+        "as_of": "2026-12-14T18:00:24Z"
       }
     },
     {
@@ -516,10 +549,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 249913,
-        "likes": 4006,
+        "views": 250055,
+        "likes": 4010,
         "comments": 558,
-        "as_of": "2026-12-14T17:49:16Z"
+        "as_of": "2026-12-14T18:00:23Z"
       }
     },
     {
@@ -571,10 +604,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 830,
+        "views": 840,
         "likes": 12,
         "comments": 1,
-        "as_of": "2026-12-14T17:49:17Z"
+        "as_of": "2026-12-14T18:00:25Z"
       }
     },
     {
@@ -637,7 +670,7 @@
         "views": 2597,
         "likes": 47,
         "comments": 2,
-        "as_of": "2026-12-14T17:49:17Z"
+        "as_of": "2026-12-14T18:00:25Z"
       }
     },
     {
@@ -696,10 +729,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 21510,
-        "likes": 348,
+        "views": 21568,
+        "likes": 349,
         "comments": 21,
-        "as_of": "2026-12-14T17:49:17Z"
+        "as_of": "2026-12-14T18:00:25Z"
       }
     },
     {
@@ -759,10 +792,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 17626,
-        "likes": 261,
+        "views": 17646,
+        "likes": 262,
         "comments": 38,
-        "as_of": "2026-12-14T17:49:16Z"
+        "as_of": "2026-12-14T18:00:24Z"
       }
     },
     {
@@ -819,10 +852,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1547064,
-        "likes": 15889,
+        "views": 1548855,
+        "likes": 15900,
         "comments": 598,
-        "as_of": "2026-12-14T17:49:15Z"
+        "as_of": "2026-12-14T18:00:22Z"
       }
     },
     {
@@ -873,10 +906,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 34152,
+        "views": 34175,
         "likes": 549,
         "comments": 67,
-        "as_of": "2026-12-14T17:49:17Z"
+        "as_of": "2026-12-14T18:00:24Z"
       }
     },
     {
@@ -930,10 +963,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 56648,
-        "likes": 963,
+        "views": 56671,
+        "likes": 964,
         "comments": 64,
-        "as_of": "2026-12-14T17:49:17Z"
+        "as_of": "2026-12-14T18:00:24Z"
       }
     },
     {
@@ -988,10 +1021,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 28952,
+        "views": 28994,
         "likes": 289,
         "comments": 7,
-        "as_of": "2026-12-14T17:49:17Z"
+        "as_of": "2026-12-14T18:00:25Z"
       }
     },
     {
@@ -1049,10 +1082,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 221343,
+        "views": 221360,
         "likes": 2887,
         "comments": 499,
-        "as_of": "2026-12-14T17:49:16Z"
+        "as_of": "2026-12-14T18:00:23Z"
       }
     },
     {
@@ -1111,7 +1144,7 @@
         "views": 17798,
         "likes": 218,
         "comments": 25,
-        "as_of": "2026-12-14T17:49:16Z"
+        "as_of": "2026-12-14T18:00:24Z"
       }
     },
     {
@@ -1165,10 +1198,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1280476,
+        "views": 1280735,
         "likes": 14955,
         "comments": 871,
-        "as_of": "2026-12-14T17:49:15Z"
+        "as_of": "2026-12-14T18:00:22Z"
       }
     },
     {
@@ -1233,7 +1266,7 @@
         "views": 14887,
         "likes": 166,
         "comments": 7,
-        "as_of": "2026-12-14T17:49:17Z"
+        "as_of": "2026-12-14T18:00:25Z"
       }
     },
     {
@@ -1297,10 +1330,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 83293,
-        "likes": 1448,
+        "views": 83302,
+        "likes": 1447,
         "comments": 69,
-        "as_of": "2026-12-14T17:49:16Z"
+        "as_of": "2026-12-14T18:00:24Z"
       }
     },
     {
@@ -1353,10 +1386,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 24671,
+        "views": 24675,
         "likes": 303,
         "comments": 54,
-        "as_of": "2026-12-14T17:49:16Z"
+        "as_of": "2026-12-14T18:00:24Z"
       }
     },
     {
@@ -1418,10 +1451,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1187709,
-        "likes": 16620,
+        "views": 1187807,
+        "likes": 16621,
         "comments": 1002,
-        "as_of": "2026-12-14T17:49:15Z"
+        "as_of": "2026-12-14T18:00:22Z"
       }
     },
     {
@@ -1483,10 +1516,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 138789,
-        "likes": 2258,
+        "views": 138804,
+        "likes": 2256,
         "comments": 390,
-        "as_of": "2026-12-14T17:49:16Z"
+        "as_of": "2026-12-14T18:00:23Z"
       }
     },
     {
@@ -1545,10 +1578,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 125552,
+        "views": 125580,
         "likes": 1269,
         "comments": 281,
-        "as_of": "2026-12-14T17:49:16Z"
+        "as_of": "2026-12-14T18:00:23Z"
       }
     }
   ],

@@ -3,14 +3,15 @@
   "days": [
     {
       "date": "2026-12-14",
-      "headline": "Updates on AI model architectures, quantum cryptography migration tools, and PandaCode Design Mode.",
+      "headline": "OpenAI launched GPT-6.3 Astra with native video understanding, persistent reasoning, and unchanged pricing.",
       "bullets": [
-        "Migrate to post-quantum cryptography immediately using automated tools because frontier AI models exploit classical encryption today.",
-        "Use PandaCode's Design Mode with GPT-6.3 Astra and PanDesign-1 to generate interactive SVG product designs and refine UI components.",
-        "Comparing Nanbeige4.3-3B and MiniCPM5-15B-A2.5B via llama.cpp shows smaller file sizes do not always mean faster inference or lower memory."
+        "OpenAI launched GPT-6.3 Astra with native video understanding, persistent reasoning modes, and improved agent performance at unchanged pricing.",
+        "Use PandaCode's Design Mode with GPT-6.3 Astra and PanDesign-1 to generate interactive SVG product designs, explore layout variations, and refine UI components through brief-driven reviews.",
+        "Migrate your stack to post-quantum cryptography immediately using automated migration tools because frontier AI models are exploiting classical encryption today.",
+        "Comparing Nanbeige4.3-3B and MiniCPM5-15B-A2.5B shows how smaller file sizes do not always mean faster inference or lower memory usage due to architectural differences."
       ],
-      "video_count": 3,
-      "created_at": "2026-12-14T15:42:30Z"
+      "video_count": 4,
+      "created_at": "2026-12-14T18:00:26Z"
     },
     {
       "date": "2026-12-13",
