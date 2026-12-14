@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src https://*.ytimg.com data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="New developer videos from YouTube, summarized by AI. Decide in seconds what to watch.">
+  <!-- Set content to the public repo URL; the footer link stays hidden while it is empty. -->
+  <meta name="repo-url" content="">
+  <title>Dev Tech Digest</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Not deferred on purpose: it marks <html class="js"> before the body paints, so the no-JS view hides skeletons and controls. The rest waits for DOMContentLoaded. -->
+  <script src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#feed">Skip to videos</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <h1>Dev Tech Digest</h1>
+        <p class="tagline">New developer videos, summarized. Decide in seconds what to watch.</p>
+      </div>
+      <div class="status">
+        <button id="status-pill" class="pill" type="button" data-level="loading"
+                aria-expanded="false" aria-controls="status-panel">
+          <span class="pill-dot" aria-hidden="true"></span>
+          <span class="pill-text">Checking status</span>
+          <span class="pill-caret" aria-hidden="true"></span>
+        </button>
+        <div id="status-panel" class="status-panel" hidden></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="controls" id="controls">
+    <div class="wrap controls-inner">
+      <div class="search-row">
+        <label class="visually-hidden" for="search">Search videos</label>
+        <div class="search-box">
+          <input id="search" type="search" placeholder="Search titles, tools, channels" autocomplete="off" spellcheck="false" enterkeyhint="search">
+          <kbd class="search-key" aria-hidden="true">/</kbd>
+        </div>
+        <label class="visually-hidden" for="channel">Channel</label>
+        <select id="channel">
+          <option value="">All channels</option>
+        </select>
+      </div>
+      <div class="filter-row">
+        <div id="topics" class="chips" role="group" aria-label="Filter by topic"></div>
+        <p id="result-count" class="result-count" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap" id="main">
+    <noscript>
+      <p class="page-message">This page needs JavaScript to show the digest.
+        The code and data are in the <a href="https://github.com/">project repository</a>.</p>
+    </noscript>
+
+    <section id="daily" class="daily" aria-labelledby="daily-title" hidden></section>
+
+    <div id="feed" class="feed" aria-busy="true">
+      <!-- Skeleton cards: shown until the data arrives, same size as real cards so nothing jumps. -->
+      <div class="card skeleton" aria-hidden="true"><div class="thumb"></div><div class="body"><span class="bar w30"></span><span class="bar w80 tall"></span><span class="bar w95"></span><span class="bar w60"></span></div></div>
+      <div class="card skeleton" aria-hidden="true"><div class="thumb"></div><div class="body"><span class="bar w30"></span><span class="bar w70 tall"></span><span class="bar w95"></span><span class="bar w50"></span></div></div>
+      <div class="card skeleton" aria-hidden="true"><div class="thumb"></div><div class="body"><span class="bar w30"></span><span class="bar w80 tall"></span><span class="bar w90"></span><span class="bar w60"></span></div></div>
+      <p class="visually-hidden">Loading videos</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Summaries are AI-generated and can be wrong. Watch the video for the full story.
+        <a id="repo-link" href="#" hidden>How it works</a></p>
+    </div>
+  </footer>
+</body>
+</html>
