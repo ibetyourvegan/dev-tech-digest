@@ -649,6 +649,62 @@ def test_summary_written_by_the_stand_in_in_this_run_is_not_rewritten_at_once():
     assert videos[0].summary.model == "model-b" and report.rewritten == 0
 
 
+THREE = ("model-a", "model-b", "model-c")
+
+
+def test_summary_by_a_middle_model_is_rewritten_only_by_a_better_one():
+    videos = [stand_in(1, model="model-b")]
+    fake = Fake(by_model={"model-a": [answer()]})
+    report = summarize_pending(videos, settings(gemini_models=THREE), None, NOW, fake)
+    assert fake.models() == ["model-a"] and videos[0].summary.model == "model-a" and report.rewritten == 1
+    # With the best model off for today there is nobody better: no request, the summary stays.
+    videos = [stand_in(1, model="model-b")]
+    previous_off = {"llm": {"day": "2026-12-14", "models_off": {"model-a": "daily_quota"}}}
+    fake = Fake()
+    summarize_pending(videos, settings(gemini_models=THREE), previous_off, NOW, fake)
+    assert fake.calls == [] and videos[0].summary.model == "model-b"
+
+
+def test_summary_by_the_best_model_is_never_rewritten():
+    videos = [stand_in(1, model="model-a")]
+    fake = Fake()
+    summarize_pending(videos, settings(gemini_models=THREE), None, NOW, fake)
+    assert fake.calls == []
+
+
+def test_weakest_summaries_are_rewritten_first_and_the_newest_among_equals():
+    videos = [stand_in(4, model="model-b"), stand_in(3, model="model-c"), stand_in(2, model="model-c")]
+    fake = Fake(answer(), answer())
+    summarize_pending(videos, settings(gemini_models=THREE, max_summaries_per_run=2), None, NOW, fake)
+    assert [c["url"][-3:] for c in fake.calls] == ["003", "002"]
+    assert [v.summary.model for v in videos] == ["model-b", "model-a", "model-a"]
+
+
+def test_rewrite_climbs_as_far_as_the_models_allow():
+    videos = [stand_in(1, model="model-c")]
+    fake = Fake(by_model={"model-a": [error(gemini.SERVER)], "model-b": [answer()]})
+    summarize_pending(videos, settings(gemini_models=THREE), None, NOW, fake)
+    assert fake.models() == ["model-a", "model-b"] and videos[0].summary.model == "model-b"
+
+
+def test_summary_by_a_model_outside_the_ladder_is_rewritten():
+    videos = [stand_in(1, model="retired-model")]
+    fake = Fake(answer())
+    summarize_pending(videos, settings(), None, NOW, fake)
+    assert fake.models() == ["model-a"] and videos[0].summary.model == "model-a"
+
+
+@pytest.mark.parametrize("seconds_today, rewrites", [(14_100, 1), (14_101, 0)])
+def test_rewrites_leave_three_hours_of_video_for_new_videos(seconds_today, rewrites):
+    assert settings().max_video_hours_per_day == 7 and step.REWRITE_RESERVE_SECONDS == 3 * 3600
+    done = summarized_today(2, seconds_today)
+    done.summary.model = "model-a"  # written by the best model: not a candidate itself
+    videos = [done, stand_in(1)]  # the candidate is 300 s long: 14100 + 300 is exactly 4 hours
+    fake = Fake(answer())
+    report = summarize_pending(videos, settings(), None, NOW, fake)
+    assert (len(fake.calls), report.rewritten) == (rewrites, rewrites)
+
+
 # ---- validation ---------------------------------------------------------------------------
 
 

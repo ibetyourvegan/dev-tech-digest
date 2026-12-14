@@ -10,8 +10,8 @@ How one run goes:
    SERVER_FAILURES_BEFORE_SKIP times. When no model is left, the step stops.
 4. No new video is started after MAX_SUMMARIZE_MINUTES, so the scheduled job always finishes
    and saves its work.
-5. Rewrite pass: the last model of the ladder is a light stand-in. Whatever is left of the run's
-   limits after the pending videos is used to have a better model write its summaries again.
+5. Rewrite pass: when a weaker model had to write a summary, whatever is left of the run's limits
+   after the pending videos is used to have a better model write it again.
 
 Every failure has one planned reaction (see ask and handle_failure). Problems with one video only
 affect that video. The videos are updated in place. Every video that is left waiting gets a short
@@ -40,6 +40,7 @@ DEFAULT_RETRY_AFTER_SECONDS = 20  # when a rate limit answer does not say how lo
 MAX_RETRY_AFTER_SECONDS = 60
 SERVER_FAILURES_BEFORE_SKIP = 2  # a model failing this often on the server side is skipped for the run
 REJECTIONS_BEFORE_STOP = 3  # see the safety net in handle_rejected_video
+REWRITE_RESERVE_SECONDS = 3 * 3600  # of today's video budget, kept free for new videos (see the rewrite pass)
 MIN_DESCRIPTION_CHARS = 200  # shorter descriptions are too thin to summarize from
 MAX_TOOLS = 12
 GENERIC_TOOLS = {"ai", "llm", "api", "gpt", "the cloud"}
@@ -86,7 +87,7 @@ class LlmReport:
     message: str | None = None
     model: str | None = None  # the model that answered last
     summarized: int = 0
-    rewritten: int = 0  # stand-in summaries written again by a better model
+    rewritten: int = 0  # summaries written again by a better model
     deferred: int = 0
     failed: int = 0
     summarized_ids: list[str] = field(default_factory=list)  # new summaries only, not rewrites
@@ -120,7 +121,7 @@ def summarize_pending(
         return report
     step.go(queue)
     if not step.stopped:
-        step.rewrite_stand_ins(videos)
+        step.rewrite_with_better_models(videos)
     log.info(
         "Summaries: %d written, %d rewritten, %d waiting, %d failed, state=%s, %d requests today",
         report.summarized, report.rewritten, report.deferred, report.failed, report.state,
@@ -413,32 +414,29 @@ class SummarizeRun:
 
     # ---- the rewrite pass --------------------------------------------------------------
 
-    def rewrite_stand_ins(self, videos: list[Video]) -> None:
-        """A summary written by the stand-in model (the last of the ladder) is written again by a
-        better model as soon as one can take it.
+    def rewrite_with_better_models(self, videos: list[Video]) -> None:
+        """A summary is written again as soon as a better model than its writer can take it.
 
-        Pending videos always come first: this pass runs after them and only uses what is left of
-        the run's limits. Whatever goes wrong, the existing summary stays. A failed rewrite counts
-        as an attempt, so one video cannot be retried for ever. The exception is a better model
-        that was only busy (503, rate limit): that costs nothing and says nothing about the video,
-        and busy hours on the free tier must not use up a video's chances of a better summary.
+        So a busy hour only costs quality for a while: afterwards the summaries climb the ladder.
+        Pending videos always come first: this pass runs after them, only uses what is left of the
+        run's limits, and leaves REWRITE_RESERVE_SECONDS of today's video budget for new videos.
+        Summaries of the weakest model go first (they gain the most), the newest first among equals.
+        Whatever goes wrong, the existing summary stays. A failed rewrite counts as an attempt, so
+        one video cannot be retried for ever. The exception is a better model that was only busy
+        (503, rate limit): that costs nothing and says nothing about the video, and busy hours on
+        the free tier must not use up a video's chances of a better summary.
         """
         ladder = self.settings.gemini_models
-        if len(ladder) < 2:
-            return
-        stand_in, better = ladder[-1], ladder[:-1]
-        for video in videos:  # store order: newest first
-            if (
-                self.stopped
-                or self.videos_tried >= self.settings.max_summaries_per_run
-                or self.out_of_time()
-                or not any(self.usable(model) for model in better)
-            ):
+        candidates = [video for video in videos if self.can_be_rewritten(video)]
+        candidates.sort(key=self.rank, reverse=True)  # stable: store order (newest first) among equals
+        for video in candidates:
+            if self.stopped or self.videos_tried >= self.settings.max_summaries_per_run or self.out_of_time():
                 return
-            if not self.needs_rewrite(video, stand_in):
-                continue
+            better = ladder[: self.rank(video)]
+            if not any(self.usable(model) for model in better):
+                continue  # every better model is off or busy; this summary waits for another run
             cost = video_cost_seconds(video.duration_seconds, self.settings.max_video_minutes)
-            if not self.budget.may_request() or not self.budget.may_send_video(cost):
+            if not self.budget.may_request() or not self.budget.may_send_video(cost + REWRITE_RESERVE_SECONDS):
                 return
             self.videos_tried += 1
             try:
@@ -446,7 +444,7 @@ class SummarizeRun:
             except (BudgetUsedUp, NoModelLeft):
                 return
             except gemini.GeminiError as error:
-                log.warning("%s: rewrite failed (%s: %s), the stand-in summary stays", video.id, error.kind, error)
+                log.warning("%s: rewrite failed (%s: %s), the existing summary stays", video.id, error.kind, error)
                 if error.kind == gemini.CONFIG:
                     self.finish("error", MESSAGES["config"])
                     return
@@ -457,13 +455,20 @@ class SummarizeRun:
                 continue
             self.store_summary(video, summary, "video", model, rewrite=True)
 
-    def needs_rewrite(self, video: Video, stand_in: str) -> bool:
-        """A video summary by the stand-in, not written in this very run, with attempts left."""
+    def rank(self, video: Video) -> int:
+        """Ladder position of the model that wrote the summary (0 is the best model). A model that
+        is no longer in the ladder counts as below all of them."""
+        ladder = self.settings.gemini_models
+        model = video.summary.model if video.summary else None
+        return ladder.index(model) if model in ladder else len(ladder)
+
+    def can_be_rewritten(self, video: Video) -> bool:
+        """A video summary not written by the best model and not in this very run, with attempts left."""
         return (
             video.summary_status == "ok"
             and video.summary_mode == "video"
             and video.summary is not None
-            and video.summary.model == stand_in
+            and self.rank(video) > 0
             and video.attempts < self.settings.max_attempts
             and video.id not in self.report.summarized_ids  # the better models just failed or were skipped
         )

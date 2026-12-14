@@ -10,7 +10,8 @@ free quota resets.
   part of the video that was sent. Failed requests, timeouts and retries add nothing, because a
   busy service answering 503 should not use up our day. If Google's real cap is ever reached it
   answers 429 with "per day", and the step handles that, so this number does not need to be
-  pessimistic.
+  pessimistic. (Known small undercount: a summary written and rewritten on the same day counts
+  once.)
 - Models switched off: each model has its own free daily quota, and the API tells us when a
   model's day is used up or when a model cannot be used with our key. Such a model is listed
   here with the reason and carried to the next runs of the same quota day in status.json, so no

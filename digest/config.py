@@ -17,7 +17,7 @@ from digest.models import Channel
 CHANNEL_ID_RE = re.compile(r"^UC[A-Za-z0-9_-]{22}$")
 
 # Best first. Each model has its own free daily quota, so this list is also our daily capacity.
-# The last one is the light stand-in: its summaries are rewritten later by a better model.
+# When a busy hour makes a lower model write a summary, a better model rewrites it later.
 DEFAULT_GEMINI_MODELS = ("gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite")
 
 
