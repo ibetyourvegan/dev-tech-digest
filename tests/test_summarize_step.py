@@ -557,10 +557,10 @@ def test_rejected_video_falls_back_to_description_after_a_success():
     assert videos[0].summary.coverage is None
 
 
-def test_rejected_without_description_is_unavailable():
+def test_rejected_without_description_waits_for_another_try():
     videos = [video(1, description="short"), video(2)]
     summarize_pending(videos, settings(), None, NOW, Fake(answer(), *REJECTED_BY_ALL))
-    assert (videos[0].summary_status, videos[0].status_reason, videos[0].attempts) == ("failed", "video_unavailable", 1)
+    assert (videos[0].summary_status, videos[0].status_reason, videos[0].attempts) == ("pending", "video_unavailable", 1)
 
 
 def test_single_rejection_without_success_still_falls_back():
@@ -599,13 +599,23 @@ def test_removed_video_falls_back_to_its_description_with_two_requests():
     assert report.state == "ok" and report.budget.models_off == {}
 
 
-def test_removed_video_with_a_short_description_fails():
+def test_unopened_video_with_a_short_description_waits_and_is_asked_again():
     videos = [video(1, description="short")]
-    fake = Fake(gone())
+    fake = Fake(gone(), answer())
     report = summarize_pending(videos, settings(), None, NOW, fake)
-    assert len(fake.calls) == 1
-    assert (videos[0].summary_status, videos[0].status_reason, videos[0].attempts) == ("failed", "video_unavailable", 1)
-    assert report.state == "ok"
+    assert len(fake.calls) == 1  # no text request: there is too little text to summarize from
+    assert (videos[0].summary_status, videos[0].status_reason, videos[0].attempts) == ("pending", "video_unavailable", 1)
+    assert videos[0].status_detail == step.DETAILS["video_unavailable_yet"] and report.state == "ok"
+    # A later run: the premiere has aired, and the same video is summarized from the video.
+    summarize_pending(videos, settings(), None, NOW, fake)
+    assert (videos[0].summary_status, videos[0].summary_mode, videos[0].attempts) == ("ok", "video", 2)
+
+
+def test_video_that_never_opens_is_given_up_after_max_attempts():
+    videos = [video(1, description="short", attempts=5)]
+    report = summarize_pending(videos, settings(), None, NOW, Fake(gone()))
+    assert (videos[0].summary_status, videos[0].status_reason, videos[0].attempts) == ("failed", "video_unavailable", 6)
+    assert videos[0].status_detail == step.DETAILS["video_unavailable"] and report.failed == 1
 
 
 def test_removed_video_is_not_hidden_by_a_busy_best_model():
@@ -643,6 +653,37 @@ def test_refused_text_request_after_a_success_keeps_the_run_ok():
     assert report.state == "ok" and report.message is None
 
 
+def test_refused_text_request_before_a_success_keeps_the_run_ok():
+    videos = [video(1), video(2)]  # video 2 is newest, tried first
+    fake = Fake(gone(), error(gemini.REJECTED), error(gemini.REJECTED), answer())
+    report = summarize_pending(videos, settings(), None, NOW, fake)
+    assert (videos[1].summary_status, videos[1].status_reason) == ("pending", "llm_error")
+    assert videos[0].summary_status == "ok"
+    assert report.state == "ok" and report.message is None
+
+
+def test_a_run_that_could_not_open_any_video_says_so():
+    videos = [video(n) for n in range(1, 4)]
+    fake = Fake(*[gone(), answer()] * 3)
+    report = summarize_pending(videos, settings(), None, NOW, fake)
+    assert [v.summary_mode for v in videos] == ["description"] * 3
+    assert report.state == "error" and report.message == step.MESSAGES["no_video_opened"]
+
+
+def test_two_unopened_videos_are_too_few_to_report():
+    videos = [video(1), video(2)]
+    report = summarize_pending(videos, settings(), None, NOW, Fake(*[gone(), answer()] * 2))
+    assert [v.summary_mode for v in videos] == ["description"] * 2
+    assert report.state == "ok" and report.message is None
+
+
+def test_unopened_videos_next_to_an_opened_one_keep_the_run_ok():
+    videos = [video(n) for n in range(1, 5)]  # video 4 is newest, tried first
+    report = summarize_pending(videos, settings(), None, NOW, Fake(answer(), *[gone(), answer()] * 3))
+    assert [v.summary_mode for v in videos] == ["description"] * 3 + ["video"]
+    assert report.state == "ok" and report.message is None
+
+
 # ---- nothing unexpected ends the run -------------------------------------------------------------
 
 
@@ -662,11 +703,26 @@ def test_odd_answer_shapes_end_as_invalid_output():
     assert (videos[0].summary_status, videos[0].status_reason, videos[0].attempts) == ("pending", "invalid_output", 1)
 
 
+def test_unexpected_exception_is_logged_with_its_traceback(caplog):
+    with caplog.at_level(logging.ERROR, logger="digest.summarize.step"):
+        summarize_pending([video(1)], settings(), None, NOW, Fake(TypeError("odd"), answer()))
+    assert any(r.exc_info and "unexpected error while asking model-a" in r.getMessage() for r in caplog.records)
+
+
+def test_a_run_of_nothing_but_unusable_answers_is_not_reported_as_ok():
+    videos = [video(1)]
+    report = summarize_pending(videos, settings(), None, NOW, Fake(*[TypeError("odd")] * 4))
+    assert (videos[0].summary_status, videos[0].status_reason, videos[0].attempts) == ("pending", "invalid_output", 1)
+    assert report.state == "error" and report.message == step.MESSAGES["unusable"]
+
+
 def test_infinite_timestamp_is_dropped():
     points = [{"text": f"p{n}", "timestamp_seconds": float("inf")} for n in range(3)]
     videos = [video(1)]
     summarize_pending(videos, settings(), None, NOW, Fake(answer(key_points=points)))
     assert [p.t for p in videos[0].summary.key_points] == [None, None, None]
+    huge = [{"text": f"p{n}", "timestamp_seconds": 10**400} for n in range(3)]  # too big even for a float
+    assert [p.t for p in clean(answer(key_points=huge)).key_points] == [None, None, None]
     assert [p.t for p in clean(answer(key_points=points), time_limit=None).key_points] == [None, None, None]
     with pytest.raises(ValueError):
         clean(answer(key_points={"text": "not a list"}))
@@ -699,7 +755,18 @@ def test_bad_output_is_retried_once_then_invalid_output():
     one_model = settings(gemini_models=("model-a",))
     report = summarize_pending(videos, one_model, None, NOW, Fake(error(gemini.BAD_OUTPUT), answer(tldr="  ")))
     assert (videos[0].summary_status, videos[0].status_reason, videos[0].attempts) == ("pending", "invalid_output", 1)
-    assert report.state == "ok"
+    assert report.state == "error" and report.message == step.MESSAGES["unusable"]  # nothing was written
+
+
+@pytest.mark.parametrize("script", [
+    (error(gemini.BAD_OUTPUT), error(gemini.BAD_OUTPUT), answer()),  # the unusable answers come first
+    (answer(), error(gemini.BAD_OUTPUT), error(gemini.BAD_OUTPUT)),  # or last: the order must not matter
+])
+def test_one_unusable_answer_among_good_ones_keeps_the_run_ok(script):
+    videos = [video(1), video(2)]
+    report = summarize_pending(videos, settings(gemini_models=("model-a",)), None, NOW, Fake(*script))
+    assert sorted(v.summary_status for v in videos) == ["ok", "pending"]
+    assert report.state == "ok" and report.message is None
 
 
 def test_bad_output_twice_moves_on_to_the_next_model():
@@ -919,6 +986,14 @@ def test_removed_video_in_the_rewrite_pass_keeps_its_summary_and_the_pass_goes_o
     assert (videos[0].summary.model, videos[0].attempts) == ("model-b", 2)
     assert videos[1].summary.model == "model-a"
     assert report.state == "ok" and report.rewritten == 1
+
+
+def test_description_summaries_whose_videos_all_stay_closed_are_reported():
+    videos = [stand_in(n, mode="description") for n in (3, 2, 1)]
+    fake = Fake(gone(), gone(), gone())
+    report = summarize_pending(videos, settings(), None, NOW, fake)
+    assert len(fake.calls) == 3 and [v.summary_mode for v in videos] == ["description"] * 3
+    assert report.state == "error" and report.message == step.MESSAGES["no_video_opened"]
 
 
 # ---- validation ---------------------------------------------------------------------------

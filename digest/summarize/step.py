@@ -18,9 +18,11 @@ How one run goes:
 
 Every failure has one planned reaction (see ask and handle_failure). Problems with one video only
 affect that video: a refusal, an unusable answer or a video the API cannot open is counted against
-that video, and the loop goes on. Only three things stop the step for every video: a key the API
-does not accept, our own daily ceiling, and no model of the ladder being left to ask. Anything
-unexpected is caught in summarize_pending, so the run still saves its work.
+that video, and the loop goes on. Only four things stop the step for every video: a key the API
+does not accept, our own daily ceiling, no model of the ladder being left to ask, and the safety
+net (the first videos of a run are all refused, see handle_rejected_video). Anything unexpected is
+caught in summarize_pending, so the run still saves its work. A run that could write nothing, or
+could not open a single video, says so in its status (see close).
 The videos are updated in place. Every video that is left waiting gets a short status_detail the
 page shows on its card, and the step returns an LlmReport for status.json.
 """
@@ -73,6 +75,7 @@ DETAILS = {
     "invalid_output": "The AI answer could not be used. It will try again on the next run.",
     "gave_up": "The summary could not be written after several tries.",
     "video_unavailable": "The AI could not open this video (it may be private, age restricted, removed or live).",
+    "video_unavailable_yet": "The AI could not open this video yet (it may be a premiere or a live stream). It will try again on the next run.",
 }
 
 # One message per step state, shown as a notice on the page.
@@ -83,6 +86,8 @@ MESSAGES = {
     "server": "The AI service was too busy in this run. Summaries will be tried again on the next run.",
     "config": "Summaries are paused: the AI service did not accept our key, permissions or model name. A person has to fix the configuration.",
     "all_rejected": "Summaries are paused: the AI service refused every video in this run, which points to a problem on our side.",
+    "unusable": "No summary could be written in this run because the AI answers were unusable. The videos will be tried again on the next run.",
+    "no_video_opened": "The AI service could not open any of the videos it was asked about in this run. Summaries are written from the video descriptions until it can.",
     "unexpected": "Summaries stopped early in this run because of an unexpected error on our side. They will be tried again on the next run.",
 }
 
@@ -144,6 +149,7 @@ def summarize_pending(
         step.go(queue)
         if not step.stopped:
             step.rewrite_with_better_models(videos)
+        step.close()
     except Exception:
         # A bug of ours, or an answer we did not plan for, must not lose the whole run: the videos
         # fetched in this run and the request count so far are still saved.
@@ -174,6 +180,8 @@ class SummarizeRun:
         self.server_failures: dict[str, int] = {}  # model -> server-side failures in this run
         self.videos_tried = 0
         self.any_video_worked = False
+        self.unopened = 0  # video requests answered with "cannot open this video" in this run
+        self.if_nothing_written: str | None = None  # the notice if the run ends without a summary (see close)
         self.held: list[Video] = []  # rejected videos waiting for the safety net decision
         self.stopped = False
         self.started = clock()
@@ -287,8 +295,9 @@ class SummarizeRun:
                     raise
                 continue
             if refused:
-                # The refusal was about that model, not the video: a request shape one model
-                # dislikes should show up in the run log.
+                # An earlier model refused, yet this one answered, so the refusal was not about
+                # the video. Logged, because a request shape that one model dislikes should
+                # show up in the run log.
                 log.warning("%s: refused by an earlier model, but %s answered in %s mode", video.id, model, mode)
             return summary, model
         if refused:
@@ -359,7 +368,9 @@ class SummarizeRun:
             raise
         except Exception as error:
             # An answer shape we did not plan for (or a bug in reading it) is treated like any
-            # unusable answer: retry, then the next model. It must never end the run.
+            # unusable answer: retry, then the next model. It must never end the run, but it
+            # must be easy to find, so the full traceback goes to the run log.
+            log.exception("%s: unexpected error while asking %s", video.id, model)
             result = gemini.BAD_OUTPUT
             raise gemini.GeminiError(gemini.BAD_OUTPUT, f"Unexpected reply: {type(error).__name__}") from error
         finally:
@@ -409,6 +420,7 @@ class SummarizeRun:
         elif kind == gemini.VIDEO_UNAVAILABLE and mode == "video":
             # The API cannot open this video. No holding back as in the safety net: the text
             # request that follows proves whether our key works.
+            self.unopened += 1
             self.summarize_from_description(video, rest)
         elif kind == gemini.REJECTED and mode == "video":
             self.handle_rejected_video(video, rest)
@@ -416,8 +428,7 @@ class SummarizeRun:
             # A text request was refused. We cannot prove that this is the video's fault, so it
             # counts as one failed attempt, and the video gets more chances on later runs.
             self.count_failed_attempt(video, "llm_error")
-            if self.report.summarized == 0 and self.report.rewritten == 0:
-                self.note("error", MESSAGES["all_rejected"])
+            self.if_nothing_written = self.if_nothing_written or MESSAGES["all_rejected"]
         elif kind == gemini.SERVER:
             if error.timed_out:
                 self.count_failed_attempt(video, "llm_error", DETAILS["timeout"])
@@ -433,6 +444,7 @@ class SummarizeRun:
             self.note("error", MESSAGES["server"])
         else:  # BAD_OUTPUT, including answers that failed our checks
             self.count_failed_attempt(video, "invalid_output")
+            self.if_nothing_written = self.if_nothing_written or MESSAGES["unusable"]
 
     def note(self, state: str, message: str) -> None:
         """A video had to wait because of the service, so the run must not report 'ok'. The loop goes on.
@@ -443,6 +455,23 @@ class SummarizeRun:
         if self.report.state == "ok":
             self.report.state = state
             self.report.message = message
+
+    def close(self) -> None:
+        """The run is over. Two cases where "ok" would be untrue although nothing stopped the step:
+
+        1. Nothing was written, and at least one video got an unusable answer or a refused text
+           request. One such video among good ones is normal; a run with nothing else is not.
+           This is decided here, at the end, so the order of the videos does not matter.
+        2. Not one video could be opened, and REJECTIONS_BEFORE_STOP of them or more were tried.
+           Then every summary of this run comes from a description, which points to the service
+           or our key rather than to the videos.
+        """
+        wrote_nothing = self.report.summarized == 0 and self.report.rewritten == 0
+        if wrote_nothing and self.if_nothing_written:
+            self.note("error", self.if_nothing_written)
+        opened_a_video = self.any_video_worked or self.report.rewritten > 0  # a rewrite is always from the video
+        if self.unopened >= REJECTIONS_BEFORE_STOP and not opened_a_video:
+            self.note("error", MESSAGES["no_video_opened"])
 
     def no_model_left(self, videos: list[Video]) -> None:
         """Every model of the ladder is switched off or skipped: end the step with the reason that
@@ -491,7 +520,14 @@ class SummarizeRun:
     def summarize_from_description(self, video: Video, rest: list[Video]) -> None:
         """Fallback when the model cannot watch a video: summarize its title and description."""
         if len((video.description or "").strip()) < MIN_DESCRIPTION_CHARS:
-            self.fail(video, "video_unavailable")
+            # Too little text to summarize from. The video may open later (a premiere that has
+            # aired, a stream that has ended), so it is asked again on later runs, and only
+            # given up after MAX_ATTEMPTS tries.
+            video.attempts += 1
+            if video.attempts >= self.settings.max_attempts:
+                self.fail(video, "video_unavailable", count_attempt=False)
+            else:
+                self.wait(video, "video_unavailable", DETAILS["video_unavailable_yet"])
             return
         try:
             summary, model = self.ask(video, "description")
@@ -547,6 +583,8 @@ class SummarizeRun:
                 if error.kind == gemini.CONFIG:
                     self.finish("error", MESSAGES["config"])
                     return
+                if error.kind == gemini.VIDEO_UNAVAILABLE:
+                    self.unopened += 1
                 if not error.busy:
                     video.attempts += 1
                     video.last_attempt_at = self.now
@@ -716,7 +754,7 @@ def _timestamp(value, time_limit: int | None) -> int | None:
     """A timestamp we can link to, or None when it is missing or outside the video."""
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         return None
-    if not math.isfinite(value):
+    if isinstance(value, float) and not math.isfinite(value):
         return None  # infinity or NaN cannot be turned into a second
     seconds = int(value)
     if seconds < 0 or (time_limit is not None and seconds > time_limit):

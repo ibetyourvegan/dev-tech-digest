@@ -270,6 +270,8 @@ def _usage(interaction: dict[str, Any]) -> Usage:
 
 def _token_count(value) -> int:
     """A token count, or 0 when the API sends something that is not a number (True is not a number here)."""
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return 0
+    if isinstance(value, float) and not math.isfinite(value):
         return 0
     return int(value)

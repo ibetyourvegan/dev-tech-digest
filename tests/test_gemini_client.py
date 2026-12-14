@@ -275,6 +275,9 @@ def test_odd_reply_shapes_are_read_without_crashing():
     data, usage = GeminiClient(KEY, "m", session=PostSession(Response(200, interaction))).summarize_text("p", "s", {})
     assert data == {"tldr": "x"}
     assert (usage.input_tokens, usage.output_tokens, usage.total_tokens) == (0, 0, 0)
+    interaction["usage"] = {"total_input_tokens": 10**400, "total_tokens": float("inf")}  # too big for a float
+    _, usage = GeminiClient(KEY, "m", session=PostSession(Response(200, interaction))).summarize_text("p", "s", {})
+    assert (usage.input_tokens, usage.total_tokens) == (10**400, 0)
     interaction["usage"] = "not a dict"
     _, usage = GeminiClient(KEY, "m", session=PostSession(Response(200, interaction))).summarize_text("p", "s", {})
     assert usage.total_tokens == 0

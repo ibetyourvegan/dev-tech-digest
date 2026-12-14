@@ -27,6 +27,8 @@ from digest.timeutil import parse_time, quota_day
 
 # A video from the public feed has no known length. We count it as 20 minutes,
 # a typical length for these channels, so it still uses up part of the video budget.
+# (The request itself is cut at MAX_VIDEO_MINUTES, so a much longer video costs more than this
+# estimate; Google's own daily cap, answered with 429, is the backstop for that.)
 UNKNOWN_DURATION_SECONDS = 20 * 60
 
 # Why a model is switched off for the rest of the quota day (the failure kinds of the same name).
