@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-14T13:09:12Z",
+  "updated_at": "2026-12-14T13:16:45Z",
   "videos": [
     {
       "id": "OeacfIbkaP8",
@@ -616,13 +616,48 @@
       "description": "Try Grok Bot here: https://x.ai/bot?utm_source=youtube&utm_medium=integration&utm_campaign=grok-bot&utm_content=matthew-berman This video is sponsored by Grok Bot. Try Scarlet, our free, open-source AI video editor: https://github.com/Forward-Future/scarlet Join My Newsletter for Regular AI Updates 👇🏼 https://forwardfuture.com My Links 🔗 👉🏻 X: https://x.com/matthewberman 👉🏻 Forward Future X: https://x.com/forwardfuture 👉🏻 Instagram: https://www.instagram.com/matthewberman_ai 👉🏻 Discord: https://discord.gg/u7wTTGWhuJ 👉🏻 Spotify: https://open.spotify.com/show/6dBxDwxtHl1hpqHhfoXmy8 Media/Sponsorship Inquiries ✅ https://bit.ly/44TC45V",
       "source": "rss",
       "first_seen_at": "2026-12-14T12:21:45Z",
-      "summary_status": "pending",
-      "summary_mode": null,
-      "status_reason": "not_started",
-      "status_detail": "Summary queued. It will be written on the next run.",
-      "attempts": 0,
-      "last_attempt_at": null,
-      "summary": null
+      "summary_status": "ok",
+      "summary_mode": "video",
+      "status_reason": null,
+      "status_detail": null,
+      "attempts": 1,
+      "last_attempt_at": "2026-12-14T13:09:42Z",
+      "summary": {
+        "tldr": "Frontier models perform better and cheaper with minimal agent harnesses; Anthropic, Microsoft, and DeepMind found deleting up to 80-90% of prescriptive prompts improves results.",
+        "key_points": [
+          {
+            "text": "Anthropic removed 80% of Claude Code's system prompt, observing zero benchmark loss while eliminating structural prompt debt.",
+            "t": 106
+          },
+          {
+            "text": "Prescriptive steps like 'double-check work' or reviewer models increased support benchmark costs by 23% to 89% without improving accuracy.",
+            "t": 440
+          },
+          {
+            "text": "DeepMind and Microsoft's Freehand paper showed minimal, shell-only agent harnesses cut costs by roughly 50% while improving task performance.",
+            "t": 940
+          },
+          {
+            "text": "Move agent guardrails and anti-pattern rules into deterministic code checks instead of bloating natural language prompt files.",
+            "t": 1060
+          },
+          {
+            "text": "Heavily structured harness instructions still aid smaller, weaker models, but they actively hobble reasoning capabilities in frontier models.",
+            "t": 1240
+          }
+        ],
+        "tools": [
+          "Claude Code",
+          "Freehand",
+          "Codex",
+          "Gemini CLI"
+        ],
+        "topic": "AI coding tools",
+        "watch_if": "Watch if you maintain prompts, AGENTS.md files, or harness architectures for AI coding agents and want to cut latency and token costs.",
+        "model": "gemini-3.8-flash",
+        "created_at": "2026-12-14T13:09:42Z",
+        "coverage": null
+      }
     },
     {
       "id": "pswPMk4qqr4",
@@ -638,10 +673,10 @@
       "first_seen_at": "2026-12-14T12:21:46Z",
       "summary_status": "pending",
       "summary_mode": null,
-      "status_reason": "not_started",
-      "status_detail": "Summary queued. It will be written on the next run.",
-      "attempts": 0,
-      "last_attempt_at": null,
+      "status_reason": "llm_error",
+      "status_detail": "The AI service took too long. It will be retried on the next run.",
+      "attempts": 1,
+      "last_attempt_at": "2026-12-14T13:09:42Z",
       "summary": null
     },
     {
@@ -658,10 +693,10 @@
       "first_seen_at": "2026-12-14T12:21:45Z",
       "summary_status": "pending",
       "summary_mode": null,
-      "status_reason": "not_started",
-      "status_detail": "Summary queued. It will be written on the next run.",
+      "status_reason": "rate_limited",
+      "status_detail": "The AI service asked us to slow down. The summary will be written on the next run.",
       "attempts": 0,
-      "last_attempt_at": null,
+      "last_attempt_at": "2026-12-14T13:09:42Z",
       "summary": null
     },
     {

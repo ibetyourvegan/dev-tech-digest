@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "last_run_at": "2026-12-14T13:09:12Z",
-  "last_run_url": "https://github.com/ibetyourvegan/dev-tech-digest/actions/runs/49293612837",
+  "last_run_at": "2026-12-14T13:16:45Z",
+  "last_run_url": "https://github.com/ibetyourvegan/dev-tech-digest/actions/runs/49293629552",
   "schedule": "hourly",
   "counts": {
     "videos": 23,
-    "ok": 9,
-    "pending": 14,
+    "ok": 10,
+    "pending": 13,
     "failed": 0
   },
   "youtube": {
@@ -15,12 +15,12 @@
     "message": null
   },
   "llm": {
-    "state": "ok",
-    "message": null,
-    "model": null,
+    "state": "rate_limited",
+    "message": "The AI service asked us to slow down. The remaining summaries will be written on the next run.",
+    "model": "gemini-3.8-flash",
     "day": "2026-12-14",
-    "requests_today": 24,
-    "video_seconds_today": 6625
+    "requests_today": 29,
+    "video_seconds_today": 8117
   },
   "channels": [
     {
@@ -29,7 +29,7 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-14T13:09:09Z",
+      "last_checked_at": "2026-12-14T13:09:40Z",
       "new_videos": 0
     },
     {
@@ -38,7 +38,7 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-14T13:09:09Z",
+      "last_checked_at": "2026-12-14T13:09:40Z",
       "new_videos": 0
     },
     {
@@ -47,7 +47,7 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-14T13:09:10Z",
+      "last_checked_at": "2026-12-14T13:09:40Z",
       "new_videos": 0
     },
     {
@@ -56,7 +56,7 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-14T13:09:10Z",
+      "last_checked_at": "2026-12-14T13:09:41Z",
       "new_videos": 0
     },
     {
@@ -65,7 +65,7 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-14T13:09:10Z",
+      "last_checked_at": "2026-12-14T13:09:41Z",
       "new_videos": 0
     },
     {
@@ -74,7 +74,7 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-14T13:09:10Z",
+      "last_checked_at": "2026-12-14T13:09:41Z",
       "new_videos": 0
     },
     {
@@ -83,7 +83,7 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-14T13:09:11Z",
+      "last_checked_at": "2026-12-14T13:09:41Z",
       "new_videos": 0
     },
     {
@@ -92,7 +92,7 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-14T13:09:11Z",
+      "last_checked_at": "2026-12-14T13:09:42Z",
       "new_videos": 0
     },
     {
@@ -101,7 +101,7 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-14T13:09:11Z",
+      "last_checked_at": "2026-12-14T13:09:42Z",
       "new_videos": 0
     },
     {
@@ -110,9 +110,14 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-14T13:09:11Z",
+      "last_checked_at": "2026-12-14T13:09:42Z",
       "new_videos": 0
     }
   ],
-  "notices": []
+  "notices": [
+    {
+      "level": "warning",
+      "text": "The AI service asked us to slow down. The remaining summaries will be written on the next run."
+    }
+  ]
 }
