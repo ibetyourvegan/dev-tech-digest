@@ -1,8 +1,11 @@
 """videos.json is the pipeline's only memory: load it, merge new videos in, save it safely.
 
-Because a video id that is already stored is never added again, a video is never summarized
-twice. Its freshly fetched details are only used to fill in a missing duration or a sharper
-thumbnail, and to bring its view counts up to date (see _enrich and apply_stats).
+A video id that is already stored is never added again, so a video is never queued twice and
+its summary is never lost to a later fetch. Its freshly fetched details are only used to fill in
+a missing duration or a sharper thumbnail, and to bring its view counts up to date (see _enrich
+and apply_stats). The one deliberate second summary comes from the summarize step: its rewrite
+pass asks a better model to write an existing summary again (see rewrite_with_better_models in
+summarize/step.py).
 """
 
 import json

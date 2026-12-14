@@ -157,3 +157,12 @@ def test_workflow_passes_every_setting_to_the_run():
     steps = workflow["jobs"]["digest"]["steps"]
     fetch = next(step for step in steps if step.get("name") == "Fetch and summarize")
     assert env.asked and env.asked <= set(fetch["env"])
+
+
+def test_env_example_lists_every_setting():
+    """.env.example and load_settings must not drift apart: every setting the code reads is documented."""
+    env = RecordingEnv()
+    load_settings(env)
+    lines = (REPO / ".env.example").read_text(encoding="utf-8").splitlines()
+    listed = {line.split("=", 1)[0].strip() for line in lines if "=" in line and not line.lstrip().startswith("#")}
+    assert env.asked and env.asked <= listed, sorted(env.asked - listed)

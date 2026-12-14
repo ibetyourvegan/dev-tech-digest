@@ -8,7 +8,7 @@ import re
 from dataclasses import dataclass, field
 
 DESCRIPTION_LIMIT = 3000
-QUEUED_DETAIL = "Summary queued. It will be written on the next run."
+QUEUED_DETAIL = "Summary queued for a later run."
 
 
 @dataclass

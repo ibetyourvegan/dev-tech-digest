@@ -1,4 +1,8 @@
-"""The "what happened today" block (daily.json): one short headline and a few bullets per day.
+"""The daily brief (daily.json): one short headline and a few bullets for one UTC publish day.
+
+The day is the newest UTC publish date that has at least MIN_VIDEOS_PER_DAY (2) summarized
+videos (see newest_day), so it is not always today. Each day keeps its own entry; the newest
+DAYS_KEPT entries are kept.
 
 Why it is cheap and safe: it is one text-only call that sees only the summaries we already
 stored (TL;DRs, topics, tools), never the videos, so it cannot add facts the summaries do not
@@ -69,7 +73,8 @@ def update_daily(
     client_factory: Callable[[str, str], object] | None = None,
     skip_models: list[str] | tuple[str, ...] = (),
 ) -> None:
-    """Write or refresh today's entry in daily.json. Never raises.
+    """Write or refresh the daily.json entry of the newest day with enough summaries (see
+    newest_day). Never raises.
 
     skip_models: models the summarize step skipped for the rest of this run (busy right now).
     """

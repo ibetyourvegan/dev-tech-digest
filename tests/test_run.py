@@ -301,7 +301,7 @@ def seed_store(tmp_path, stats_by_id: dict) -> None:
             "thumbnail_url": f"https://i.ytimg.com/vi/{video_id}/hqdefault.jpg", "duration_seconds": 600,
             "description": "", "source": "api", "first_seen_at": "2026-12-10T09:00:00Z",
             "summary_status": "pending", "summary_mode": None, "status_reason": "not_started",
-            "status_detail": "Summary queued. It will be written on the next run.", "attempts": 0,
+            "status_detail": "Summary queued for a later run.", "attempts": 0,
             "last_attempt_at": None, "summary": None,
         }
         if stats is not None:

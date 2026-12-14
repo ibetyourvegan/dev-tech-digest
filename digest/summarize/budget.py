@@ -1,7 +1,7 @@
 """Our own daily ceiling for model calls, so one day's work stays inside the free tier.
 
-Two numbers per quota day. The quota day follows US Pacific time, because that is when the
-free quota resets.
+Three things are tracked per quota day. The quota day follows US Pacific time, because that is
+when the free quota resets.
 
 - Requests: every HTTP request we send, failed ones included. Each run is a fresh process on
   GitHub Actions, so this count is carried from one run to the next in status.json.
