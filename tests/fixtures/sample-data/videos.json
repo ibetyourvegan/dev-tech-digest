@@ -50,6 +50,12 @@
         "model": "gemini-3.0-flash",
         "created_at": "2026-12-14T12:05:40Z",
         "coverage": null
+      },
+      "stats": {
+        "views": 1528760,
+        "likes": 61204,
+        "comments": 3120,
+        "as_of": "2026-12-14T12:05:31Z"
       }
     },
     {
@@ -107,6 +113,12 @@
         "model": "gemini-3.0-flash",
         "created_at": "2026-12-14T12:05:40Z",
         "coverage": null
+      },
+      "stats": {
+        "views": 18233,
+        "likes": 1104,
+        "comments": 187,
+        "as_of": "2026-12-14T12:05:31Z"
       }
     },
     {
@@ -158,6 +170,12 @@
         "model": "gemini-3.0-flash",
         "created_at": "2026-12-14T12:05:40Z",
         "coverage": null
+      },
+      "stats": {
+        "views": 96410,
+        "likes": null,
+        "comments": 1402,
+        "as_of": "2026-12-14T12:05:31Z"
       }
     },
     {
@@ -209,6 +227,12 @@
         "model": "gemini-3.0-flash",
         "created_at": "2026-12-14T12:05:40Z",
         "coverage": null
+      },
+      "stats": {
+        "views": 444,
+        "likes": 38,
+        "comments": null,
+        "as_of": "2026-12-14T12:05:12Z"
       }
     },
     {
@@ -229,7 +253,8 @@
       "status_detail": "Waiting for the free daily AI quota to reset. It will be summarized after midnight Pacific time.",
       "attempts": 1,
       "last_attempt_at": "2026-12-14T12:05:40Z",
-      "summary": null
+      "summary": null,
+      "stats": null
     },
     {
       "id": "Kd4FgH7jKl8",
@@ -282,6 +307,12 @@
         "coverage": {
           "end_seconds": 3600
         }
+      },
+      "stats": {
+        "views": 24621,
+        "likes": 812,
+        "comments": 97,
+        "as_of": "2026-12-14T12:05:31Z"
       }
     },
     {
@@ -336,6 +367,12 @@
         "model": "gemini-3.0-flash",
         "created_at": "2026-12-14T12:05:40Z",
         "coverage": null
+      },
+      "stats": {
+        "views": 1187402,
+        "likes": 48311,
+        "comments": 2875,
+        "as_of": "2026-12-14T12:05:31Z"
       }
     },
     {
@@ -406,7 +443,13 @@
       "status_detail": "The video was made private or removed before it could be summarized.",
       "attempts": 2,
       "last_attempt_at": "2026-12-14T12:05:40Z",
-      "summary": null
+      "summary": null,
+      "stats": {
+        "views": 210557,
+        "likes": 7930,
+        "comments": null,
+        "as_of": "2026-12-14T12:05:31Z"
+      }
     },
     {
       "id": "Gh8JkL2mNb6",
@@ -493,6 +536,12 @@
         "model": "gemini-3.0-flash",
         "created_at": "2026-12-14T12:05:40Z",
         "coverage": null
+      },
+      "stats": {
+        "views": 88106,
+        "likes": 4120,
+        "comments": 611,
+        "as_of": "2026-12-14T11:04:48Z"
       }
     },
     {
@@ -611,6 +660,12 @@
         "model": "gemini-3.0-flash",
         "created_at": "2026-12-14T12:05:40Z",
         "coverage": null
+      },
+      "stats": {
+        "views": 61877,
+        "likes": 1530,
+        "comments": 402,
+        "as_of": "2026-12-14T12:05:31Z"
       }
     }
   ]
