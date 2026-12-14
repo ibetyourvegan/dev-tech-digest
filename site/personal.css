@@ -139,6 +139,26 @@
 .decision-heading .save { margin-top: -3px; }
 .decision-actions { margin: 24px 0 0; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 24px; }
 .decision-actions .text-button { color: var(--body); }
+.session:has(.thumbnail) { margin-block: 22px; }
+.decision-actions:has(+ .thumbnail) { border: 0; padding-bottom: 0; }
+.decision .thumbnail {
+  max-width: 560px;
+  margin: 20px auto 0;
+  background: linear-gradient(var(--sky), var(--sky-edge) 63%, var(--horizon) 91%);
+}
+/* The 16:9 frame crops the black bars. Reserve the smaller width before an RSS photo arrives. */
+.decision .thumbnail:has(.photo[src*="/hqdefault.jpg"]) { max-width: 480px; }
+.decision .thumbnail::before { display: none; }
+.decision .thumbnail svg.placeholder {
+  width: 180%;
+  bottom: 0;
+  left: -32%;
+  transform: none;
+  filter: none;
+  opacity: .8;
+}
+.decision .photo { filter: saturate(.65) contrast(.96); }
+[data-theme="dark"] .decision .photo { filter: saturate(.65) brightness(.84); }
 .decision h3 { margin: 25px 0 5px; font-size: 1rem; letter-spacing: -.01em; }
 .decision p:not(.muted, .caution) { font-size: 1.08rem; line-height: 1.55; }
 .decision .caution, .decision-actions + p { margin-top: 18px; }

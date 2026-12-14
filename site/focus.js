@@ -79,6 +79,19 @@ function advance(by) {
   showStep();
 }
 
+function focusCover(video) {
+  // An empty destination gives us the same checked photo without a second play target.
+  const cover = thumbnail(video, "", "eager");
+  if (!cover.querySelector(".photo")) return null;
+  // The page's landscape holds the space while the photo loads or if it fails.
+  const scene = document.querySelector(".masthead .landscape")?.cloneNode(true);
+  if (scene) {
+    scene.setAttribute("class", "placeholder");
+    cover.querySelector(".placeholder").replaceWith(scene);
+  }
+  return cover;
+}
+
 function focusVideo({ video, points, start, why, terms }) {
   const box = el("article", "decision");
   const duration = video.duration_seconds;
@@ -104,6 +117,9 @@ function focusVideo({ video, points, start, why, terms }) {
   } else next.className = "primary";
   controls.append(next);
   box.append(controls);
+  // Keep the decision above the picture even on a short screen.
+  const cover = focusCover(video);
+  if (cover) box.append(cover);
   if (ready(video)) {
     if (coverageNote(video)) box.append(el("p", "caution", coverageNote(video)));
     const copy = why || text(video.summary.tldr);

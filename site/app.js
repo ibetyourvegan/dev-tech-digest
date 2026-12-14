@@ -6,7 +6,7 @@ const params = new URLSearchParams(location.search);
 const systemTheme = matchMedia("(prefers-color-scheme: dark)");
 const state = {
   videos: [], status: null, updated: "", daily: null,
-  rows: new Map(),
+  rows: new Map(), avatars: new Map(),
   view: params.get("view") === "ready" ? "ready" : "all",
   saved: new Set((read("saved") || "").split(",").filter(Boolean)),
   theme: read("theme")
@@ -81,12 +81,29 @@ function youtube(video, seconds) {
 }
 
 function thumbnailURL(value) {
+  if (typeof value !== "string") return "";
   try {
     const url = new URL(value);
     if (url.protocol === "https:" && url.hostname.endsWith(".ytimg.com") &&
         !url.username && !url.password && !url.port) return url.href;
   } catch { /* Leave the artwork in place when the URL is missing or malformed. */ }
   return "";
+}
+
+// Check each channel once. A missing or invalid picture keeps the channel initial.
+function channelPictures(channels) {
+  const pictures = new Map();
+  if (!channels || typeof channels !== "object" || Array.isArray(channels)) return pictures;
+  for (const [id, channel] of Object.entries(channels)) {
+    const value = channel?.avatar_url;
+    if (typeof value !== "string") continue;
+    try {
+      const url = new URL(value);
+      if (url.protocol === "https:" && url.hostname === "yt3.ggpht.com" &&
+          !url.username && !url.password && !url.port) pictures.set(id, url.href);
+    } catch { /* Ignore malformed URLs. */ }
+  }
+  return pictures;
 }
 
 function link(url, label, className) {
@@ -171,7 +188,7 @@ function bookmark(video) {
 }
 
 // Video rows
-function thumbnail(video, url) {
+function thumbnail(video, url, loading = "lazy") {
   const frame = link(url, "", "thumbnail");
   if (url) {
     frame.tabIndex = -1; // The adjacent title has the same destination.
@@ -185,7 +202,7 @@ function thumbnail(video, url) {
   if (source) {
     const image = el("img", "photo");
     image.alt = "";
-    image.loading = "lazy";
+    image.loading = loading;
     image.decoding = "async";
     // YouTube can serve a 120 px grey placeholder for a missing high-res image.
     image.addEventListener("load", () => {
@@ -205,11 +222,27 @@ function thumbnail(video, url) {
   return frame;
 }
 
-function meta(video) {
-  const group = el("div", "meta");
+function byline(video) {
+  const line = el("span", "byline");
   const name = text(video.channel_name);
   const avatar = el("span", "avatar", [...name][0]?.toUpperCase());
   avatar.setAttribute("aria-hidden", "true");
+  const source = state.avatars.get(video.channel_id);
+  if (source) {
+    const image = el("img");
+    image.alt = "";
+    image.loading = "lazy";
+    image.decoding = "async";
+    image.addEventListener("load", () => image.classList.add("loaded"));
+    image.src = source;
+    avatar.append(image);
+  }
+  line.append(avatar, el("span", "channel", name));
+  return line;
+}
+
+function meta(video) {
+  const group = el("div", "meta");
   const published = el("time", "", date(video.published_at));
   published.dateTime = text(video.published_at);
   published.title = date(video.published_at, true);
@@ -217,7 +250,7 @@ function meta(video) {
     const [day, year] = published.textContent.split(", ");
     published.replaceChildren(day, el("span", "year", ", " + year));
   }
-  group.append(avatar, el("span", "channel", name), published);
+  group.append(byline(video), published);
   if (ready(video)) {
     const topic = text(video.summary.topic);
     if (topics.includes(topic)) {
@@ -631,6 +664,7 @@ async function load() {
     return;
   }
   state.updated = text(videos.updated_at);
+  state.avatars = channelPictures(videos.channels);
   if (!state.videos.length) {
     message("No videos yet", "The digest checks channels hourly. New uploads will appear here.", "Check again", reload);
     return;
