@@ -3,14 +3,14 @@
   "days": [
     {
       "date": "2026-12-13",
-      "headline": "Anthropic's risk report and Higurashi's Haru-122B voice model highlight new AI developments.",
+      "headline": "Anthropic risk reports reveal Model 7 projections while new open-weight voice and text models launch.",
       "bullets": [
-        "Anthropic's internal risk report discusses unreleased Model 7, autonomous AI R&D, and projections that recursive self-improvement could reach superintelligence thresholds by 2028.",
-        "Higurashi released Haru-122B, scaling open-weight full-duplex voice AI to 122 billion parameters using a Qwen MoE backbone for expressive conversations.",
-        "Running the Haru-122B voice AI model requires up to 250 GB VRAM."
+        "Anthropic's internal risk report details unreleased Model 7, autonomous AI R&D capabilities, and projections that recursive self-improvement could reach superintelligence thresholds by 2028.",
+        "Higurashi's Haru-122B scales open-weight full-duplex voice AI to 122 billion parameters via a Qwen MoE backbone, requiring up to 250 GB VRAM.",
+        "Panda-1 is an open-weights 35B LoRA adapter for Qwen4 designed to produce natural, human-sounding text without typical polished LLM writing quirks."
       ],
-      "video_count": 2,
-      "created_at": "2026-12-14T12:36:35Z"
+      "video_count": 3,
+      "created_at": "2026-12-14T12:48:24Z"
     }
   ]
 }
