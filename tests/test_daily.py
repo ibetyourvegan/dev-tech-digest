@@ -52,10 +52,23 @@ def test_writes_the_newest_day_with_two_summaries(tmp_path):
 
 
 def test_skipped_when_the_day_has_an_entry_and_nothing_new(tmp_path):
-    (tmp_path / "daily.json").write_text(json.dumps({"schema_version": 1, "days": [{"date": "2026-12-14", "headline": "old"}]}))
+    entry = {"date": "2026-12-14", "headline": "old", "video_count": 2}
+    (tmp_path / "daily.json").write_text(json.dumps({"schema_version": 1, "days": [entry]}))
     fake = Fake()
     update_daily(tmp_path, [summarized(1), summarized(2)], settings(), budget(), [], NOW, fake)
     assert fake.calls == [] and read_daily(tmp_path)["days"][0]["headline"] == "old"
+
+
+def test_an_entry_that_misses_a_summary_is_written_again(tmp_path):
+    """The call failed in the run that wrote the third summary; the next run makes up for it."""
+    entry = {"date": "2026-12-14", "headline": "old", "video_count": 2}
+    (tmp_path / "daily.json").write_text(json.dumps({"schema_version": 1, "days": [entry]}))
+    fake = Fake(DAILY_ANSWER)
+    update_daily(tmp_path, [summarized(1), summarized(2), summarized(3)], settings(), budget(), [], NOW, fake)
+    assert len(fake.calls) == 1 and "Takeaway 3." in fake.calls[0]["prompt"]
+    assert (read_daily(tmp_path)["days"][0]["headline"], read_daily(tmp_path)["days"][0]["video_count"]) == (
+        "Coding agents get planning modes", 3,
+    )
 
 
 def test_written_when_the_day_has_no_entry_yet_and_keeps_14_days(tmp_path):

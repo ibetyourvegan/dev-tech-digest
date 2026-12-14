@@ -2,12 +2,14 @@
 
 Why it is cheap and safe: it is one text-only call that sees only the summaries we already
 stored (TL;DRs, topics, tools), never the videos, so it cannot add facts the summaries do not
-have. It runs only when the day got a new summary. It uses the same model ladder as the
-summaries (GEMINI_MODELS, best first) and skips the models switched off for today, and the
-models the summarize step skipped for the rest of this run. It is optional: any failure is
-logged and ignored, and it never changes the state or message of the run's LLM status. It does
-share the daily budget with the summaries: its request is counted, and a model whose day is
-used up (or that cannot be used with our key) is switched off for the day, as in the step.
+have. It runs only when the day got a new summary, or when the day's entry does not cover all
+of the day's summaries yet (the call failed in an earlier run, so the next run makes up for it).
+It uses the same model ladder as the summaries (GEMINI_MODELS, best first) and skips the models
+switched off for today, and the models the summarize step skipped for the rest of this run. It
+is optional: any failure is logged and ignored, and it never changes the state or message of
+the run's LLM status. It does share the daily budget with the summaries: its request is counted,
+and a model whose day is used up (or that cannot be used with our key) is switched off for the
+day, as in the step.
 """
 
 import json
@@ -85,8 +87,11 @@ def _update(data_dir, videos, settings, budget, new_ids, now, client_factory, sk
         log.info("Daily digest: no day has %d summaries yet", MIN_VIDEOS_PER_DAY)
         return
     days = load_days(Path(data_dir))
-    has_entry = any(entry.get("date") == day for entry in days)
-    if has_entry and not any(video.id in new_ids for video in day_videos):
+    entry = next((other for other in days if other.get("date") == day), None)
+    # Up to date: the entry was written from all of the day's summaries and none of them is new.
+    # Comparing the count makes up for a run in which this call failed after new summaries.
+    covers_the_day = entry is not None and entry.get("video_count") == len(day_videos)
+    if covers_the_day and not any(video.id in new_ids for video in day_videos):
         log.info("Daily digest for %s is up to date", day)
         return
     if not budget.may_request():
