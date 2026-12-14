@@ -172,23 +172,53 @@ def test_no_api_key_calls_nothing():
 # ---- budget ---------------------------------------------------------------------------
 
 
-def test_budget_carries_over_and_stops_when_used_up():
-    previous = {"llm": {"day": "2026-12-14", "requests_today": 59, "video_seconds_today": 100}}
+def test_budget_carries_requests_over_and_stops_when_used_up():
+    previous = {"llm": {"day": "2026-12-14", "requests_today": 59, "video_seconds_today": 20000}}
     videos = [video(1), video(2)]
     report = summarize_pending(videos, settings(), previous, NOW, Fake(answer()))
     assert videos[1].summary_status == "ok"
     assert (videos[0].summary_status, videos[0].status_reason) == ("pending", "daily_quota")
     assert videos[0].status_detail.startswith("Waiting for the free AI quota")
     assert report.state == "daily_quota"
-    assert report.budget.status_fields() == {"day": "2026-12-14", "requests_today": 60, "video_seconds_today": 400}
+    # The carried 20000 video seconds are ignored: only today's video summaries count.
+    assert report.budget.status_fields() == {"day": "2026-12-14", "requests_today": 60, "video_seconds_today": 300}
 
 
-def test_video_hours_budget_counts_unknown_duration_as_20_minutes():
-    previous = {"llm": {"day": "2026-12-14", "requests_today": 0, "video_seconds_today": 7 * 3600 - 1200}}
-    videos = [video(1, duration=None), video(2, duration=None)]
-    report = summarize_pending(videos, settings(), previous, NOW, Fake(answer()))
+def summarized_today(number, seconds):
+    """A video already summarized from the video today, worth `seconds` of the video budget."""
+    item = video(number, duration=seconds)
+    item.summary_status, item.summary_mode = "ok", "video"
+    item.summary = clean(answer())
+    item.summary.created_at = "2026-12-14T11:00:00Z"
+    return item
+
+
+def test_video_hours_budget_comes_from_todays_summaries():
+    done = summarized_today(9, 7 * 3600 - 1200)
+    videos = [video(1, duration=None), video(2, duration=None), done]
+    report = summarize_pending(videos, settings(), None, NOW, Fake(answer()))
     assert videos[1].summary_status == "ok" and videos[0].status_reason == "daily_quota"
-    assert report.budget.video_seconds_today == 7 * 3600
+    assert report.budget.video_seconds_today == 7 * 3600  # unknown length counted as 20 minutes
+
+
+def test_failed_requests_add_no_video_seconds():
+    videos = [video(1, duration=900)]
+    fake = Fake(error(gemini.SERVER), error(gemini.SERVER))
+    report = summarize_pending(videos, settings(), None, NOW, fake)
+    assert report.budget.requests_today == 2 and report.budget.video_seconds_today == 0
+
+
+def test_success_adds_the_part_that_was_sent():
+    videos = [video(1, duration=5400), video(2, duration=900), video(3, duration=None)]
+    report = summarize_pending(videos, settings(), None, NOW, Fake(answer(), answer(), answer()))
+    assert videos[0].summary.coverage == {"end_seconds": 3600}
+    assert report.budget.video_seconds_today == 3600 + 900 + 1200
+
+
+def test_description_summaries_add_no_video_seconds():
+    videos = [video(1, duration=900)]
+    report = summarize_pending(videos, settings(), None, NOW, Fake(error(gemini.REJECTED), answer()))
+    assert videos[0].summary_mode == "description" and report.budget.video_seconds_today == 0
 
 
 # ---- daily quota and rate limits --------------------------------------------------------

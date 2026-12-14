@@ -82,7 +82,7 @@ def _update(data_dir, videos, settings, budget, new_ids, now, client_factory) ->
         log.info("Daily digest skipped: our daily AI budget is used up")
         return
 
-    budget.record()
+    budget.record_request()
     client = (client_factory or step.make_client)(settings.gemini_api_key, DAILY_MODEL)
     data, usage = client.summarize_text(build_daily_prompt(day, day_videos), DAILY_SYSTEM_INSTRUCTION, DAILY_SCHEMA)
     headline, bullets = clean_daily(data)

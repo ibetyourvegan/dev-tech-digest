@@ -56,6 +56,8 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          # Busy free-tier hours cost extra requests (503, retries); allow for that.
+          MAX_LLM_REQUESTS_PER_DAY: "120"
         # A push only needs to publish the new code or page quickly, so it skips the slow
         # summarize step. The hourly schedule and manual runs do the full job.
         run: python -m digest.run --data-dir _data ${{ github.event_name == 'push' && '--no-summarize' || '' }}

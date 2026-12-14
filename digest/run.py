@@ -53,7 +53,7 @@ def run(data_dir: Path, channels_path: Path, no_summarize: bool, session=None) -
     settings = load_settings()
     channels = load_channels(channels_path)
     stored = store.load_videos(data_dir)
-    previous_status = store.load_status(data_dir)  # carries today's LLM budget over
+    previous_status = store.load_status(data_dir)  # carries today's LLM request count over
     log.info("Loaded %d channels and %d stored videos", len(channels), len(stored))
 
     report = fetch_all(channels, settings, session=session)
@@ -103,20 +103,20 @@ def summarize_step(
 ) -> dict:
     """Summarize pending videos, refresh daily.json, and return the `llm` block for status.json.
 
-    With --no-summarize pending videos are left exactly as they are, but today's budget
-    counts are still carried over, so the next run does not think the day is unused.
+    With --no-summarize pending videos are left exactly as they are, but today's request
+    count is still carried over, so the next run does not think the day is unused.
     """
     if no_summarize:
         log.info("Summaries skipped (--no-summarize)")
-        return skipped_llm_status(settings, previous_status, now)
+        return skipped_llm_status(settings, previous_status, videos, now)
     report = summarize_pending(videos, settings, previous_status, now)
     update_daily(data_dir, videos, settings, report.budget, report.summarized_ids, now)
     return report.status_block()  # after the daily call, so its request is counted too
 
 
-def skipped_llm_status(settings: Settings, previous_status: dict, now: datetime) -> dict:
+def skipped_llm_status(settings: Settings, previous_status: dict, videos: list[Video], now: datetime) -> dict:
     has_key = settings.gemini_api_key is not None
-    budget = DailyBudget.from_status(previous_status, settings, now)
+    budget = DailyBudget.for_today(previous_status, videos, settings, now)
     return {
         "state": "ok" if has_key else "no_api_key",
         "message": None if has_key else MESSAGES["no_api_key"],

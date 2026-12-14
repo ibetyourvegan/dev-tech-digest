@@ -105,7 +105,7 @@ def summarize_pending(
     client_factory(api_key, model) builds the API client; tests pass a fake one.
     """
     client_factory = client_factory or make_client
-    report = LlmReport(budget=DailyBudget.from_status(previous_status, settings, now))
+    report = LlmReport(budget=DailyBudget.for_today(previous_status, videos, settings, now))
     queue = store.pending_videos(videos)
     if not settings.gemini_api_key:
         step = SummarizeRun(settings, report, client_factory, now)
@@ -233,7 +233,7 @@ class SummarizeRun:
         cost = video_cost_seconds(video.duration_seconds, self.settings.max_video_minutes) if mode == "video" else 0
         if not self.budget.may_request() or not self.budget.may_send_video(cost):
             raise BudgetUsedUp()
-        self.budget.record(cost)
+        self.budget.record_request()  # video seconds count only once a summary is written
         client = self.client(model)
         started = clock()
         result, input_tokens = "ok", "-"
@@ -357,6 +357,8 @@ class SummarizeRun:
         video.status_detail = None
         video.attempts += 1
         video.last_attempt_at = self.now
+        if mode == "video":
+            self.budget.record_video_summary(video)
         self.report.model = model
         self.report.summarized += 1
         self.report.summarized_ids.append(video.id)
