@@ -1,0 +1,8 @@
+Dev Tech Digest artwork
+
+The original artwork in signal.svg, horizon.svg and icons.svg may be used,
+modified and redistributed free of charge for any purpose. The artwork is
+provided without warranty.
+
+This permission covers only those three files. The page uses system fonts.
+Video thumbnails are served by YouTube and are not part of this distribution.

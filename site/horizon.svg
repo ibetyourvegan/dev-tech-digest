@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 80" fill="none" shape-rendering="crispEdges">
+  <!-- One unit is a pixel. Reuse the same silhouettes at three depths. -->
+  <defs>
+    <g id="cloud">
+      <path fill="currentColor" d="M0 10h4V8h5V6h3V3h3V2h3V0h8v1h3v2h2v3h6V5h5v2h4v2h7v1zM6 12h27v1H6zm34 0h6v1h-6z"/>
+    </g>
+    <g id="fir" fill="currentColor">
+      <path d="M-1 0h2v4h1v3h1v2h1v2H2v1h1v2h2v2h1v1H3v2h2v2h2v2H4v2h2v2h2v2H2v5h-4v-5h-6v-2h2v-2h2v-2h-3v-2h2v-2h2v-2h-3v-1h1v-2h2v-2h1v-1h-2V9h1V7h1V4h1z"/>
+    </g>
+    <g id="grove">
+      <use href="#fir" transform="translate(0 11) scale(.5)"/>
+      <use href="#fir" transform="translate(5 6) scale(.7)"/>
+      <use href="#fir" transform="translate(11 11) scale(.5)"/>
+      <use href="#fir" transform="translate(17 3) scale(.8)"/>
+      <use href="#fir" transform="translate(22 9) scale(.6)"/>
+      <use href="#fir" transform="translate(29 0) scale(.9)"/>
+      <use href="#fir" transform="translate(35 8) scale(.6)"/>
+      <use href="#fir" transform="translate(39 13) scale(.5)"/>
+    </g>
+    <g id="star" fill="currentColor">
+      <path d="M0-2h1v2h2v1H1v2H0V1h-2V0h2z"/>
+    </g>
+    <path id="bird" fill="currentColor" d="M0 0h2v1h2v1h2V1h2V0h2v1H8v1H7v1H6v1H4V3H3V2H2V1H0z"/>
+    <!-- The receiver points towards the feed horn. -->
+    <g id="receiver">
+      <path fill="#291e59" d="M-9 0h20v-3H9v-3H6v-9h3v-6H-3v5h-2v5h-1v5h-2v3h-1z"/>
+      <path fill="#6554ab" d="M-6-4h13v-1H4v-10h-6v4h-1v4h-2v2h-1z"/>
+      <path fill="#a397ea" d="M-5-5v-2h2v-4h1v-4h2v6h-1v4zM-7-3H9v1H-7z"/>
+      <path fill="#302162" d="M-1-12h3v6h-3z"/>
+      <!-- Bowl, back ribs and rim -->
+      <path fill="#2a1c56" d="M-20-19v-5h3v-1h3v-2h3v-2h3v-2h3v-2h3v-2h3v-2h3v-2h3v-2h3v-1h3v2h2v3h1v4h1v6h-1v4h-1v3h-2v3h-3v2H6v1H-4v-1h-6v-1h-5v-1h-3v-2z"/>
+      <path fill="#7764c7" d="M-17-21h4v-2h4v-2h4v-2h3v-2h3v-2h3v-2h3v-3h3v-3h3v3h1v3h1v5h-1v4h-1v3h-2v2H9v2H6v1H-4v-1h-6v-1h-5v-1h-2z"/>
+      <path fill="#4a358b" d="M-11-20h9v-1h5v-2h4v-2h3v-3h2v-4h2v-1h1v5h-1v4h-1v3h-2v2H9v2H6v1H-4v-1h-6z"/>
+      <path fill="#bfb3ff" d="M-12-19h9v1h6v-1h3v-1h3v-2h2v-3h1v-4h1v5h-1v3h-2v2H8v1H6v1h-9v-1h-9zM3-26h2v3H3v2H1v-1h1v-2h1z"/>
+      <path fill="#d2c8ff" d="M-18-22h3v-2h3v-1h3v-2h3v-2h3v-2h3v-2h3v-2h3v-2h3v-2h3v3h-2v3H7v3H4v2H1v2h-3v2h-4v2h-5v1h-7z"/>
+      <path fill="#fff3e0" d="M-18-22h3v-2h3v-1h3v-2h3v-2h3v-2h3v-2h3v-2h3v-2h3v-2h3v1h-2v2H7v2H4v2H1v2h-3v2h-3v2h-3v2h-3v1h-4v1z"/>
+      <path fill="#271c50" d="M-18-21h7v-1h5v-1h3v-2h4v-2h3v-2h3v-2h2v-2h2v-3h2v2h-1v2h-2v2H8v2H5v2H2v2h-4v2h-3v1h-5v1h-8z"/>
+      <!-- Three struts meet at the orange sensor. -->
+      <path fill="var(--support,#312253)" d="M-14-42h1v7h-1v7h-1v6h-1v-7h1v-7h1zm1 0h1v2h2v3h2v3h2v3h2v3h-2v-3h-2v-3h-2v-3h-2v-3h-1zm0 0h7v1h7v1h7v1H0v-1h-7v-1h-6z"/>
+      <path fill="#281d54" d="M-18-45h2v-1h3v2h2v2h-1v2h-3v-1h-2v-2h-1z"/>
+      <path fill="#fc916a" d="M-17-44h2v-1h1v2h2v1h-2v1h-1v-2h-2z"/>
+    </g>
+  </defs>
+
+  <g id="scene">
+    <g color="var(--cloud,white)" opacity="var(--haze,.8)">
+      <use href="#cloud" transform="translate(8 42) scale(.85)"/>
+      <use href="#cloud" transform="translate(85 15) scale(.72)"/>
+      <use href="#cloud" x="170" y="30"/>
+      <use href="#cloud" x="259" y="13"/>
+      <use href="#cloud" transform="translate(334 29) scale(.8)"/>
+      <use href="#cloud" x="405" y="22"/>
+      <path fill="currentColor" d="M42 25h28v1H42zm22-2h14v1H64zm-51 9h12v1H13zm112 5h53v2h-53zm31 4h27v1h-27zm13-23h10v1h-10zm83 8h15v1h-15zM61 46h32v1H61zm12 2h30v1H73zm-18 7h68v1H55z"/>
+    </g>
+    <g color="var(--stars,white)">
+      <use href="#star" x="62" y="14"/>
+      <use href="#star" x="302" y="36"/>
+      <use href="#star" x="193" y="11"/>
+      <use href="#star" x="27" y="40"/>
+      <path fill="currentColor" d="M33 8h1v1h-1zm41 27h1v1h-1zm30-28h1v1h-1zm60 5h2v1h-2zm-49 18h1v1h-1zm70-8h1v1h-1zm53-12h1v1h-1zm14 25h2v1h-2zm-44-30h1v1h-1zm57 8h1v1h-1zm20-8h2v1h-2zm39 15h1v1h-1z"/>
+    </g>
+    <g transform="translate(143 37)">
+      <path fill="var(--sun,#ffb680)" d="M-6-16H6v1h3v2h3v2h2v2h1v3h1V6h-1v3h-1v2h-2v2H9v2H6v1H-6v-1h-3v-2h-3v-2h-2V9h-1V6h-1V-6h1v-3h1v-2h2v-2h3v-2h3z"/>
+      <path fill="var(--sunlight,#ffda9b)" d="M-6-16H6v1h3v2h3v2h2v2h1v3h1v4h-32v-4h1v-3h1v-2h2v-2h3v-2h3zM-16 0h32v2h-32z"/>
+      <path fill="#fff0d6" opacity="var(--haze,.9)" d="M-28 4h28v1h-28zm33 3h24v1H5z"/>
+    </g>
+    <g color="var(--birds,#7765b0)">
+      <use href="#bird" transform="translate(165 24) scale(.7)"/>
+      <use href="#bird" transform="translate(177 19) scale(.6)"/>
+      <use href="#bird" transform="translate(178 27) scale(.5)"/>
+      <use href="#bird" transform="translate(68 43) scale(.6)"/>
+    </g>
+    <!-- High peaks and their lit edges -->
+    <path fill="var(--ridge,#c7b9f5)" d="M0 74h18v-3h10v-2h6v-3h8v-2h5v-2h6v-2h6v-2h6v-2h5v-3h6v-2h4v-2h5v-2h4v-3h4v-3h3v-2h3v-2h4v2h3v3h3v2h3v2h4v2h4v3h5v2h6v2h5v-2h5v-2h6v-2h5v-2h5v-2h4v-2h5v-2h5v2h4v3h4v2h5v2h4v-3h5v-2h4v-3h5v-3h5v3h5v3h4v2h7v6h24v-2h6v-2h6v-3h7v-3h6v-3h4v-3h4v-3h6v3h5v3h6v3h6v2h6v3h6v2h6v4h7v2h10v-2h6v-3h5v-3h5v-3h5v-4h6v-3h5v-3h5v-3h4v-3h7v3h6v3h8v3h6v4h7v3h8v3h10v3h15v3h13v3h42v22H0z"/>
+    <path fill="var(--snow,#f6efff)" d="M70 53h6v-2h4v-2h5v-2h4v-3h4v-3h3v-2h3v-2h4v2h-2v3h-2v4h-3v1h-4v3h-6v-1h-1v2h-4v2H70zm33-13h2v3h3v2h2v3h-3v-2h-2v-2h-2zm44 9h5v-2h5v-2h4v-2h5v-2h5v2h-3v2h-1v3h-3v-1h-4v2h-5v1h-8zm112-3h7v-3h6v-3h4v-3h4v-3h6v3h-3v4h-4v3h-4v-1h-2v2h-8v2h-6z"/>
+    <path fill="var(--rock,#b2a1ed)" d="M102 39h1v4h2v3h2v2h3v-2h6v2h4v3h5v2h6v2h5v1h-7v2h-10v-3h-9v-3h-6v-3h-3v-4h1zm-9 12h4v-2h2v2h-2v3h-7v-1h3zm78-8h4v3h4v2h5v2h4v2h-8v2h-4v-3h-3v-3h-2zm115-6h5v3h6v3h6v2h6v3h6v2h5v7h-14v-3h-7v-3h-6v-3h-5v-4h-2z"/>
+    <path fill="var(--middle,#a18de5)" d="M0 79h27v-3h11v-3h10v-2h7v-3h9v-2h7v-4h4v-2h7v-3h5v-2h5v2h5v2h6v3h8v2h10v2h12v-2h8v-2h6v-2h6v-2h5v-2h4v-2h6v-2h5v-2h6v2h5v1h6v2h7v3h5v2h19v-1h33v2h18v-4h13v-2h7v-3h6v-2h7v-3h6v-3h6v-3h6v-2h8v3h5v2h4v2h5v3h6v4h8v2h25v-3h17v-2h20v-4h30v4h68v34H0z"/>
+    <g color="var(--forest,#7865c4)">
+      <use href="#grove" transform="translate(58 70) scale(.32)"/>
+      <use href="#grove" transform="translate(72 68) scale(.42)"/>
+      <use href="#grove" transform="translate(87 63) scale(.55)"/>
+      <use href="#grove" transform="translate(107 69) scale(.36)"/>
+      <use href="#grove" transform="translate(135 67) scale(.45)"/>
+      <use href="#grove" transform="translate(150 61) scale(.58)"/>
+      <use href="#grove" transform="translate(170 53) scale(.75)"/>
+      <use href="#grove" transform="translate(267 56) scale(.6)"/>
+      <use href="#grove" transform="translate(291 48) scale(.65)"/>
+      <use href="#grove" transform="translate(314 53) scale(.75)"/>
+      <path fill="currentColor" d="M0 80h51v-2h7v-2h9v-1h13v-2h8v-1h8v-1h9v-1h7v4h15v2h6v-2h7v-1h9v-2h10v-2h14v-4h7v-3h13v-3h14v4h70v-2h18v-3h10v-2h11v1h9v5h13v2h27v-3h30v-6h95v25z"/>
+    </g>
+    <use href="#receiver" transform="translate(228 62)"/>
+    <!-- Station and perimeter fence -->
+    <path fill="#312364" d="M201 62v-6h-1v-2h3v-2h9v2h3v2h-1v6h3v-2h25v5h-41zM203 52V42h1v10zm3 0v-6h1v6zm33 3h1v7h-1zm7 0h1v8h-1zm7 1h1v9h-1zm7 2h1v9h-1zm-21-2h15v1h-15zm15 1h7v1h-7z"/>
+    <path fill="#9a86da" d="M202 56h7v6h-7zm8 1h3v5h-3zm-7-4h8v1h-8zm14 8h24v1h-24z"/>
+    <path fill="#ffbb74" d="M203 57h2v3h-2zm3 0h2v3h-2zm5 1h1v2h-1z"/>
+    <path fill="#ff825f" d="M202 41h3v2h-3z"/>
+    <g color="var(--pines,#514192)">
+      <use href="#grove" transform="translate(126 64) scale(.65)"/>
+      <use href="#grove" x="154" y="51"/>
+      <use href="#fir" x="193" y="43"/>
+      <use href="#grove" x="261" y="41"/>
+      <use href="#grove" transform="translate(297 34) scale(1.3)"/>
+      <use href="#grove" x="350" y="46"/>
+      <path fill="currentColor" d="M104 80v-2h34v-2h13v-2h14v-3h11v-4h9v-4h12v-1h45v1h12v2h14v-3h6v-2h18v-2h10v2h14v-3h16v6h24v-1h23v-5h121v23z"/>
+    </g>
+    <g color="var(--ink,#302458)">
+      <use href="#fir" x="162" y="64"/>
+      <use href="#fir" x="174" y="55"/>
+      <use href="#fir" x="185" y="61"/>
+      <use href="#fir" x="255" y="52"/>
+      <use href="#fir" x="267" y="47"/>
+      <use href="#grove" transform="translate(274 28) scale(1.65)"/>
+      <use href="#grove" transform="translate(332 36) scale(1.35)"/>
+      <use href="#grove" transform="translate(387 30) scale(1.6)"/>
+      <use href="#grove" transform="translate(448 26) scale(1.45)"/>
+      <path fill="currentColor" d="M133 80v-1h14v-2h16v-3h13v-3h13v-3h9v-2h14v-1h18v-1h11v2h16v-1h9v3h21v-6h25v-5h18v4h9v6h21v-3h13v-3h21v-2h23v-3h83v24z"/>
+    </g>
+    <path fill="var(--pines,#514192)" d="M178 74h12v-2h10v-2h8v2h-5v1h-7v2h-18zm41-6h12v1h-12zm15 2h10v2h-10zm-23 6h9v1h-9zm41-3h3v1h-3zm-11 5h9v1h-9zm42-6h12v1h-12z"/>
+  </g>
+</svg>

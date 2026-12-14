@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <g id="moon"><path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/><path d="M17 2v6m-3-3h6"/></g>
+  <g id="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+  <g id="search"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></g>
+  <path id="down" d="m6 9 6 6 6-6"/>
+  <path id="close" d="M5 5l14 14M5 19 19 5"/>
+  <path id="bookmark" d="M5.5 5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v16L12 16.5 5.5 21Z"/>
+  <g id="videos"><rect x="2" y="6.5" width="20" height="14.5" rx="3"/><path d="M6 3h12"/><path d="m10 11 5 3-5 3z" fill="currentColor" stroke-width="1"/></g>
+  <g id="spark"><path d="M10 5C9 11 8 12 2 13c6 1 7 2 8 8 1-6 2-7 8-8-6-1-7-2-8-8Z"/><path d="M18 2v6m-3-3h6"/></g>
+  <g id="list"><path d="M9 6h12M9 12h12M9 18h12"/><path d="M3 6h1m-1 6h1m-1 6h1" stroke-width="2.8"/></g>
+  <g id="description"><path d="M4 5h16M4 10h16M4 15h13M4 20h8"/></g>
+  <g id="clock"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g>
+  <g id="info"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></g>
+  <path id="play" fill="currentColor" d="M6.5 4.5a1 1 0 0 1 1.5-1L21 11a1.1 1.1 0 0 1 0 2L8 20.5a1 1 0 0 1-1.5-1Z" stroke="none"/>
+  <path id="out" d="M6 18 18 6M6.5 6H18v11.5"/>
+  <g id="filter"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></g>
+</svg>

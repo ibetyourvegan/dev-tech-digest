@@ -1,649 +1,740 @@
-// Dev Tech Digest page.
-// Reads data/videos.json, data/status.json and data/daily.json and renders them.
-// All data is treated as untrusted text: the DOM is built with createElement and
-// textContent only, and links are checked before use.
 "use strict";
 
-(function () {
-  document.documentElement.classList.add("js");
-  // ---------------------------------------------------------------- constants
+const $ = id => document.getElementById(id);
+const topics = ["AI models", "AI coding tools", "MCP", "Frameworks", "Dev tooling", "Other"];
+const params = new URLSearchParams(location.search);
+const systemTheme = matchMedia("(prefers-color-scheme: dark)");
+const state = {
+  videos: [], status: null, updated: "", daily: null,
+  rows: new Map(),
+  view: params.get("view") === "ready" ? "ready" : "all",
+  saved: new Set((read("saved") || "").split(",").filter(Boolean)),
+  theme: read("theme")
+};
 
-  const TOPICS = ["AI models", "AI coding tools", "MCP", "Frameworks", "Dev tooling", "Other"];
-  const TOPIC_SLUG = {
-    "AI models": "models", "AI coding tools": "coding", "MCP": "mcp",
-    "Frameworks": "frameworks", "Dev tooling": "tooling", "Other": "other",
-  };
-  const VIDEO_PREFIX = "https://www.youtube.com/";
-  const STALE_MINUTES = 180; // the job runs hourly, so three missed runs means it is stuck
-  const DESC_EXCERPT = 200;
-
-  // Fallback card text when the pipeline gave no status_detail.
-  const REASON_TEXT = {
-    not_started: "Summary queued. It will be written on the next run.",
-    no_api_key: "Summaries are switched off until an AI key is configured.",
-    rate_limited: "The AI service is busy right now. It will retry on the next run.",
-    daily_quota: "The free daily AI quota is used up. It will be summarized after the reset.",
-    llm_error: "The AI service returned an error. It will retry on the next run.",
-    invalid_output: "The AI answer could not be used. It will retry on the next run.",
-    video_unavailable: "The video could not be read.",
-    too_long: "The video is too long to summarize on the free tier.",
-  };
-
-  // The one piece of mutable state. Filters mirror the URL query string.
-  const state = {
-    videos: [],
-    status: null,
-    statusFailed: false,
-    daily: null,
-    haystack: new Map(), // video id -> lower-case search text, built once per load
-    filter: { q: "", topic: "", channel: "" },
-  };
-
-  const $ = (id) => document.getElementById(id);
-
-  // --------------------------------------------------------------------- load
-
-  async function fetchJson(path) {
-    const res = await fetch(path, { cache: "no-store" });
-    if (!res.ok) throw new Error(path + " returned " + res.status);
-    return res.json();
+function read(key) {
+  try {
+    return localStorage.getItem("digest." + key);
+  } catch {
+    return null;
   }
+}
 
-  async function load() {
-    showSkeletons();
-    $("controls").hidden = false;
-    const [videos, status, daily] = await Promise.allSettled([
-      fetchJson("./data/videos.json"),
-      fetchJson("./data/status.json"),
-      fetchJson("./data/daily.json"),
-    ]);
-
-    // status.json and daily.json are optional: the list still renders without them.
-    state.status = status.status === "fulfilled" && isObject(status.value) ? status.value : null;
-    state.statusFailed = state.status === null;
-    state.daily = daily.status === "fulfilled" && isObject(daily.value) ? daily.value : null;
-    renderStatus();
-
-    if (videos.status !== "fulfilled" || !isObject(videos.value) || !Array.isArray(videos.value.videos)) {
-      renderLoadError();
-      return;
-    }
-    state.videos = videos.value.videos.filter((v) => isObject(v) && typeof v.id === "string");
-    state.videos.sort((a, b) => time(b.published_at) - time(a.published_at));
-    state.haystack = new Map(state.videos.map((v) => [v.id, searchText(v)]));
-    buildChannelSelect();
-    render();
-  }
-
-  // -------------------------------------------------------------------- state
-
-  function readUrl() {
-    const p = new URLSearchParams(location.search);
-    state.filter.q = (p.get("q") || "").slice(0, 100);
-    state.filter.topic = TOPICS.includes(p.get("topic")) ? p.get("topic") : "";
-    state.filter.channel = p.get("channel") || "";
-  }
-
-  // replaceState, not pushState: typing in the search box should not flood history.
-  function writeUrl() {
-    const p = new URLSearchParams();
-    if (state.filter.q) p.set("q", state.filter.q);
-    if (state.filter.topic) p.set("topic", state.filter.topic);
-    if (state.filter.channel) p.set("channel", state.filter.channel);
-    const qs = p.toString();
-    history.replaceState(null, "", qs ? "?" + qs : location.pathname);
-  }
-
-  function setFilter(patch) {
-    Object.assign(state.filter, patch);
-    writeUrl();
-    render();
-  }
-
-  function filtersActive() {
-    return Boolean(state.filter.q || state.filter.topic || state.filter.channel);
-  }
-
-  // ------------------------------------------------------------------- filter
-
-  function searchText(v) {
-    const s = v.summary || {};
-    const parts = [v.title, v.channel_name, s.tldr, s.watch_if];
-    (s.key_points || []).forEach((k) => parts.push(k && k.text));
-    (s.tools || []).forEach((t) => parts.push(t));
-    return parts.filter((x) => typeof x === "string").join(" \n ").toLowerCase();
-  }
-
-  // Every word must match somewhere, so "mcp oauth" narrows instead of widening.
-  function matches(v, ignoreTopic) {
-    const f = state.filter;
-    if (f.channel && v.channel_id !== f.channel) return false;
-    if (!ignoreTopic && f.topic && topicOf(v) !== f.topic) return false;
-    if (f.q) {
-      const hay = state.haystack.get(v.id) || "";
-      return f.q.toLowerCase().split(/\s+/).filter(Boolean).every((w) => hay.includes(w));
-    }
+function store(key, value) {
+  try {
+    localStorage.setItem("digest." + key, value);
     return true;
+  } catch {
+    return false; // Private browsing may allow only in-memory bookmarks.
+  }
+}
+
+function applyTheme() {
+  const dark = state.theme ? state.theme === "dark" : systemTheme.matches;
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  const button = $("theme");
+  if (button) {
+    button.setAttribute("aria-label", dark ? "Use light theme" : "Use dark theme");
+    button.querySelector("use").setAttribute("href", "./icons.svg#" + (dark ? "sun" : "moon"));
+  }
+}
+applyTheme();
+
+// Only text and validated URLs cross the boundary from JSON to the page.
+function text(value) {
+  return typeof value === "string" ? value.replace(/[\u2013\u2014]/g, "-").trim() : "";
+}
+
+function list(value) {
+  return Array.isArray(value) ? value.filter(Boolean) : [];
+}
+
+function el(tag, className, content) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (content !== undefined) node.textContent = content;
+  return node;
+}
+
+function icon(name) {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  const use = document.createElementNS(svg.namespaceURI, "use");
+  svg.setAttribute("class", "icon " + name);
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("aria-hidden", "true");
+  use.setAttribute("href", "./icons.svg#" + name);
+  svg.append(use);
+  return svg;
+}
+
+function button(label, className, action) {
+  const node = el("button", className, label);
+  node.type = "button";
+  node.addEventListener("click", action);
+  return node;
+}
+
+function youtube(video, seconds) {
+  const address = "https://www.youtube.com/watch?v=" + video.id;
+  if (!/^[\w-]{11}$/.test(video.id) || video.url !== address) return "";
+  return Number.isSafeInteger(seconds) && seconds >= 0 ? address + "&t=" + seconds + "s" : address;
+}
+
+function thumbnailURL(value) {
+  try {
+    const url = new URL(value);
+    if (url.protocol === "https:" && url.hostname.endsWith(".ytimg.com") &&
+        !url.username && !url.password && !url.port) return url.href;
+  } catch { /* Leave the artwork in place when the URL is missing or malformed. */ }
+  return "";
+}
+
+function link(url, label, className) {
+  const node = el(url ? "a" : "span", className, label);
+  if (url) {
+    node.href = url;
+    node.target = "_blank";
+    node.rel = "noopener noreferrer";
+  }
+  return node;
+}
+
+function clock(seconds) {
+  const pad = n => String(n).padStart(2, "0");
+  const hours = Math.floor(seconds / 3600);
+  return (hours ? hours + ":" : "") + pad(Math.floor(seconds / 60) % 60) + ":" + pad(seconds % 60);
+}
+
+function date(iso, withTime = false) {
+  const time = Date.parse(text(iso));
+  if (!Number.isFinite(time)) return "Date unavailable";
+  const options = { month: "short", day: "numeric", year: "numeric" };
+  if (withTime) Object.assign(options, { hour: "numeric", minute: "2-digit", timeZoneName: "short" });
+  return new Date(time).toLocaleString("en-US", options);
+}
+
+function count(n, noun) {
+  return n + " " + noun + (n === 1 ? "" : "s");
+}
+
+function ready(video) {
+  return video.summary_status === "ok" && Boolean(text(video.summary?.tldr));
+}
+
+// Feed controls. Counts refer to the current search, topic and channel.
+function setOptions(select, items, selected) {
+  select.length = 1;
+  for (const [value, label] of items) {
+    const option = el("option", "", label);
+    option.value = value;
+    select.append(option);
+  }
+  if (items.has(selected)) select.value = selected;
+  select.disabled = !items.size;
+}
+
+function prepareFilters() {
+  const available = topics.filter(name => state.videos.some(v => v.summary?.topic === name));
+  const channels = new Map(state.videos.map(v => [text(v.channel_id), text(v.channel_name)]));
+  const sorted = [...channels].sort((a, b) => a[1].localeCompare(b[1]));
+  setOptions($("channel"), new Map(sorted), params.get("channel"));
+  setOptions($("topic"), new Map(available.map(name => [name, name])), params.get("topic"));
+  $("query").value = (params.get("q") || "").slice(0, 120);
+}
+
+function searchText(video) {
+  const summary = video.summary || {};
+  const fields = [video.title, video.channel_name, summary.tldr, summary.topic, summary.watch_if,
+    ...list(summary.tools), ...list(summary.key_points).map(point => point.text)];
+  if (!ready(video)) fields.push(text(video.description).replace(/https?:\/\/\S+/g, " "));
+  return fields.map(text).join(" ").toLowerCase();
+}
+
+function shareFilters(query, topic, channel) {
+  // Avoid adding a history entry for every search. Saved IDs stay on the device.
+  const url = new URLSearchParams();
+  if (query) url.set("q", query);
+  if (topic) url.set("topic", topic);
+  if (channel) url.set("channel", channel);
+  if (state.view === "ready") url.set("view", "ready");
+  const path = location.pathname + (url.size ? "?" + url : "");
+  if (path === location.pathname + location.search) return;
+  try {
+    history.replaceState(null, "", path);
+  } catch { /* The list still works if the browser limits history writes. */ }
+}
+
+function filterFeed() {
+  const topic = $("topic").value;
+  const channel = $("channel").value;
+  const query = $("query").value.trim();
+  const words = query.toLowerCase().split(/\s+/);
+  const matching = state.videos.filter(v =>
+    (!topic || v.summary?.topic === topic) &&
+    (!channel || v.channel_id === channel) &&
+    (!query || words.every(word => v.search.includes(word)))
+  );
+  const groups = {
+    all: matching,
+    ready: matching.filter(ready),
+    saved: matching.filter(v => state.saved.has(v.id))
+  };
+  const shown = groups[state.view];
+  const filtered = Boolean(query || channel || topic);
+
+  for (const tab of document.querySelectorAll("[data-view]")) {
+    const name = tab.dataset.view;
+    tab.setAttribute("aria-pressed", String(state.view === name));
+    const total = groups[name].length;
+    $(name + "-count").textContent = name === "saved" && !total ? "" : total;
   }
 
-  function topicOf(v) {
-    const t = v.summary && v.summary.topic;
-    return TOPICS.includes(t) ? t : null;
+  $("context").hidden = !shown.length ? !topic && !channel : !filtered && state.view !== "saved";
+  const labels = [count(shown.length, "result"), topic, channel && $("channel").selectedOptions[0].textContent];
+  $("results").textContent = filtered ? labels.filter(Boolean).join(" · ") :
+    (state.temporary ? "Saved in this tab only" : "Saved on this device while videos remain in the digest");
+  $("clear").hidden = !filtered || !shown.length;
+  $("filters").classList.toggle("active", Boolean(topic || channel));
+  $("announcement").textContent = count(shown.length, "video");
+
+  shareFilters(query, topic, channel);
+  state.showBrief = !filtered && state.view === "all";
+  $("daily").hidden = !state.daily || !state.showBrief;
+  // Reuse each row across searches so images and open details survive filtering.
+  for (const video of shown) {
+    if (!state.rows.has(video)) state.rows.set(video, card(video));
   }
+  $("feed").replaceChildren(...shown.map(video => state.rows.get(video)));
+  if (!shown.length) showEmpty(filtered);
+}
 
-  // ------------------------------------------------------------------- render
+function changeView(view) {
+  clearTimeout(state.searchDelay);
+  state.view = view;
+  filterFeed();
+  // Move to the first result only when the reader has scrolled past the header.
+  const top = document.querySelector(".masthead").offsetHeight;
+  if (window.scrollY > top) window.scrollTo(0, top);
+}
 
-  function render() {
-    syncControls();
-    const shown = state.videos.filter((v) => matches(v, false));
-    renderCount(shown.length);
-    renderDaily();
+function resetFilters() {
+  $("query").value = $("topic").value = $("channel").value = "";
+  $("query").focus();
+  changeView(state.view);
+}
 
-    const feed = $("feed");
-    feed.replaceChildren();
-    feed.setAttribute("aria-busy", "false");
-    // Filters are noise when there is nothing to filter.
-    $("controls").hidden = state.videos.length === 0;
-
-    if (state.videos.length === 0) {
-      feed.append(message("No videos yet. The first fetch runs within the hour."));
-      return;
-    }
-    if (shown.length === 0) {
-      const btn = el("button", "btn", "Clear filters");
-      btn.type = "button";
-      btn.addEventListener("click", clearFilters);
-      feed.append(message("Nothing matches these filters.", btn));
-      return;
-    }
-    groupByDay(shown).forEach((g) => feed.append(renderGroup(g)));
+function bookmark(video) {
+  const save = button("", "icon-button save", toggle);
+  save.append(icon("bookmark"));
+  function update() {
+    const saved = state.saved.has(video.id);
+    save.setAttribute("aria-pressed", String(saved));
+    save.title = saved ? "Remove from saved" : "Save for later";
+    save.setAttribute("aria-label", save.title + ", " + text(video.title));
   }
-
-  function groupByDay(videos) {
-    const groups = [];
-    videos.forEach((v) => {
-      const key = dayKey(new Date(time(v.published_at)));
-      const last = groups[groups.length - 1];
-      if (last && last.key === key) last.videos.push(v);
-      else groups.push({ key, date: new Date(time(v.published_at)), videos: [v] });
-    });
-    return groups;
-  }
-
-  function renderGroup(g) {
-    const section = el("section", "day");
-    const h = el("h2", "day-title");
-    h.append(el("span", null, dayLabel(g.date)));
-    h.append(el("span", "day-count", plural(g.videos.length, "video")));
-    section.append(h);
-    g.videos.forEach((v) => section.append(renderCard(v)));
-    return section;
-  }
-
-  function renderCard(v) {
-    const url = safeVideoUrl(v.url);
-    const card = el("article", "card");
-    card.dataset.state = v.summary_status === "ok" && v.summary ? "ok" : v.summary_status || "pending";
-
-    // Thumbnail: fixed 16:9 box, lazy image; the box keeps its size if the image fails.
-    const thumb = el(url ? "a" : "div", "thumb");
-    if (url) linkOut(thumb, url, "Watch: " + text(v.title));
-    const src = safeThumbUrl(v.thumbnail_url);
-    if (src) {
-      const img = el("img");
-      img.src = src; img.alt = ""; img.loading = "lazy"; img.decoding = "async";
-      img.width = 480; img.height = 270;
-      img.addEventListener("error", () => img.remove());
-      thumb.append(img);
-    }
-    if (Number.isFinite(v.duration_seconds) && v.duration_seconds > 0) {
-      thumb.append(el("span", "duration", clock(v.duration_seconds)));
-    }
-    card.append(thumb);
-
-    const body = el("div", "body");
-    body.append(renderMeta(v));
-    const h = el("h3", "title");
-    if (url) { const a = el("a", null, text(v.title)); linkOut(a, url); h.append(a); }
-    else h.textContent = text(v.title);
-    body.append(h);
-
-    if (card.dataset.state === "ok") renderSummary(body, v, url);
-    else if (card.dataset.state === "failed") renderFailed(body, v);
-    else body.append(el("p", "note", detailText(v)));
-
-    card.append(body);
-    return card;
-  }
-
-  function renderMeta(v) {
-    const meta = el("div", "meta");
-    const topic = topicOf(v);
-    if (topic) {
-      const chip = el("span", "topic", topic);
-      chip.dataset.topic = TOPIC_SLUG[topic];
-      meta.append(chip);
+  function toggle() {
+    const remove = state.saved.has(video.id);
+    if (remove) state.saved.delete(video.id);
+    else state.saved.add(video.id);
+    update();
+    state.temporary = !store("saved", [...state.saved].join(","));
+    if (state.view === "saved") {
+      const index = [...document.querySelectorAll(".save")].indexOf(save);
+      filterFeed();
+      const others = document.querySelectorAll(".save");
+      (others[index] || others[index - 1] || document.querySelector('[data-view="saved"]')).focus();
     } else {
-      meta.append(el("span", "topic", v.summary_status === "failed" ? "No summary" : "Queued"));
+      const total = Number($("saved-count").textContent) + (remove ? -1 : 1);
+      $("saved-count").textContent = total || "";
     }
-    meta.append(el("span", "channel", text(v.channel_name)));
-    const t = el("time", "when", relative(v.published_at));
-    t.dateTime = text(v.published_at);
-    t.title = fullDate(v.published_at);
-    meta.append(t);
-    return meta;
+    $("announcement").textContent = remove ? "Removed from saved" :
+      (state.temporary ? "Saved for this tab only" : "Saved on this device");
   }
+  update();
+  return save;
+}
 
-  function renderSummary(body, v, url) {
-    const s = v.summary;
-    const tldr = el("p", "tldr", text(s.tldr));
-    body.append(tldr);
-
-    const notes = [];
-    if (v.summary_mode === "description") notes.push("Based on the description only");
-    if (s.coverage && Number.isFinite(s.coverage.end_seconds)) {
-      notes.push("Summary covers the first " + Math.round(s.coverage.end_seconds / 60) + " min");
-    }
-    if (notes.length) {
-      const row = el("p", "badges");
-      notes.forEach((n) => row.append(el("span", "badge", n)));
-      body.append(row);
-    }
-
-    const points = Array.isArray(s.key_points) ? s.key_points.filter(isObject) : [];
-    if (points.length) {
-      const det = el("details", "points");
-      det.open = wide.matches;
-      det.append(el("summary", null, plural(points.length, "key point")));
-      const ul = el("ul");
-      points.forEach((k) => {
-        const li = el("li");
-        if (url && Number.isInteger(k.t) && k.t >= 0) {
-          const a = el("a", "ts", clock(k.t));
-          linkOut(a, url + "&t=" + k.t + "s", "Open at " + clock(k.t));
-          li.append(a);
-        } else {
-          li.append(el("span", "ts ts-none", ""));
-        }
-        li.append(el("span", "pt", text(k.text)));
-        ul.append(li);
-      });
-      det.append(ul);
-      body.append(det);
-    }
-
-    const tools = Array.isArray(s.tools) ? s.tools.filter((t) => typeof t === "string" && t) : [];
-    if (tools.length) {
-      const row = el("div", "tools");
-      row.setAttribute("aria-label", "Tools mentioned");
-      tools.forEach((t) => {
-        const b = el("button", "tool", t);
-        b.type = "button";
-        b.title = "Search for " + t;
-        b.addEventListener("click", () => searchFor(t));
-        row.append(b);
-      });
-      body.append(row);
-    }
-
-    if (typeof s.watch_if === "string" && s.watch_if) {
-      const p = el("p", "watch");
-      p.append(el("strong", null, "Watch if: "), document.createTextNode(s.watch_if));
-      body.append(p);
-    }
+// Video rows
+function thumbnail(video, url) {
+  const frame = link(url, "", "thumbnail");
+  if (url) {
+    frame.tabIndex = -1; // The adjacent title has the same destination.
+    frame.setAttribute("aria-label", "Watch " + text(video.title) + " on YouTube");
   }
-
-  function renderFailed(body, v) {
-    const box = el("div", "note note-failed");
-    box.append(el("strong", null, "No AI summary for this video. "));
-    box.append(document.createTextNode(detailText(v)));
-    body.append(box);
-    const d = text(v.description).trim();
-    if (d) {
-      const cut = d.length > DESC_EXCERPT ? d.slice(0, DESC_EXCERPT).trimEnd() + "..." : d;
-      body.append(el("p", "desc", cut));
-    }
-  }
-
-  function detailText(v) {
-    if (typeof v.status_detail === "string" && v.status_detail) return v.status_detail;
-    return REASON_TEXT[v.status_reason] || REASON_TEXT.not_started;
-  }
-
-  function renderDaily() {
-    const box = $("daily");
-    const days = state.daily && Array.isArray(state.daily.days) ? state.daily.days.filter(isObject) : [];
-    const newest = state.videos[0];
-    // Only the newest day's digest, and only on the unfiltered view: with a filter it would talk about videos not shown.
-    const entry = newest && days.find((d) => d.date === text(newest.published_at).slice(0, 10));
-    if (!entry || filtersActive() || !text(entry.headline)) { box.hidden = true; return; }
-
-    box.replaceChildren();
-    const isToday = entry.date === dayKey(new Date());
-    const label = el("p", "daily-label", isToday ? "Today in dev tech" : "Dev tech on " + dayLabel(new Date(entry.date + "T12:00:00")));
-    const h = el("h2", "daily-title", text(entry.headline));
-    h.id = "daily-title";
-    box.append(label, h);
-    const bullets = Array.isArray(entry.bullets) ? entry.bullets.filter((b) => typeof b === "string") : [];
-    if (bullets.length) {
-      const ul = el("ul");
-      bullets.forEach((b) => ul.append(el("li", null, b)));
-      box.append(ul);
-    }
-    box.hidden = false;
-  }
-
-  function renderCount(n) {
-    const total = state.videos.length;
-    $("result-count").textContent = filtersActive() ? n + " of " + plural(total, "video") : plural(total, "video");
-    // Phones hide the idle total (the day headers already count) to give the chips room.
-    $("result-count").dataset.idle = String(!filtersActive());
-  }
-
-  function renderLoadError() {
-    const feed = $("feed");
-    feed.setAttribute("aria-busy", "false");
-    const btn = el("button", "btn", "Retry");
-    btn.type = "button";
-    btn.addEventListener("click", load);
-    feed.replaceChildren(message("The video list could not be loaded. Check your connection and try again.", btn));
-    $("controls").hidden = true;
-    $("result-count").textContent = "";
-  }
-
-  function showSkeletons() {
-    const feed = $("feed");
-    if (feed.querySelector(".skeleton")) return; // the HTML already ships them on first load
-    feed.setAttribute("aria-busy", "true");
-    feed.replaceChildren();
-    for (let i = 0; i < 3; i++) {
-      const card = el("div", "card skeleton");
-      card.setAttribute("aria-hidden", "true");
-      const body = el("div", "body");
-      ["w30", "w80 tall", "w95", "w60"].forEach((w) => body.append(el("span", "bar " + w)));
-      card.append(el("div", "thumb"), body);
-      feed.append(card);
-    }
-  }
-
-  function message(textValue, action) {
-    const box = el("div", "page-message");
-    box.append(el("p", null, textValue));
-    if (action) box.append(action);
-    return box;
-  }
-
-  // ------------------------------------------------------------------- status
-
-  // Picks one pill level and one plain sentence: the single most important thing to know.
-  function statusSummary() {
-    const s = state.status;
-    if (!s) return { level: "unknown", text: "Status unavailable" };
-    const age = minutesSince(s.last_run_at);
-    if (age === null || age > STALE_MINUTES) {
-      return { level: "error", text: age === null ? "Updates stalled" : "Updates stalled, last check " + ago(age) };
-    }
-    const waiting = s.counts && Number.isInteger(s.counts.pending) ? s.counts.pending : 0;
-    const waitText = waiting ? " " + plural(waiting, "video") + " waiting." : "";
-    const yt = s.youtube || {}, llm = s.llm || {};
-    if (yt.state === "error") return { level: "warn", text: "Could not reach YouTube. Showing the last saved videos." };
-    const llmText = {
-      daily_quota: "AI summaries delayed: free daily quota used up.",
-      rate_limited: "AI summaries delayed: the AI service is rate limiting us.",
-      no_api_key: "AI summaries are off: no API key is set.",
-      error: "AI summaries are failing right now.",
-    }[llm.state];
-    if (llmText) return { level: "warn", text: llmText + waitText };
-    const broken = (Array.isArray(s.channels) ? s.channels : []).filter((c) => isObject(c) && c.state === "error");
-    if (broken.length) {
-      return { level: "warn", text: broken.length === 1 ? text(broken[0].name) + " could not be checked." : broken.length + " channels could not be checked." };
-    }
-    if (yt.state === "degraded") return { level: "warn", text: "Some channels are using the backup feed." };
-    return { level: "ok", text: "Up to date, checked " + ago(age) };
-  }
-
-  function renderStatus() {
-    const pill = $("status-pill");
-    const sum = statusSummary();
-    pill.dataset.level = sum.level;
-    pill.querySelector(".pill-text").textContent = sum.text;
-    renderStatusPanel();
-  }
-
-  function renderStatusPanel() {
-    const panel = $("status-panel");
-    panel.replaceChildren();
-    const s = state.status;
-    if (!s) {
-      panel.append(el("p", "panel-lead", "The status file could not be loaded. The video list below is the last saved copy."));
-      return;
-    }
-    const lead = el("p", "panel-lead");
-    lead.append(el("strong", null, "Last check " + fullDate(s.last_run_at)));
-    const age = minutesSince(s.last_run_at);
-    if (age !== null) lead.append(document.createTextNode(" (" + ago(age) + ")"));
-    if (typeof s.schedule === "string") lead.append(document.createTextNode(". Runs " + s.schedule + "."));
-    panel.append(lead);
-
-    const notices = (Array.isArray(s.notices) ? s.notices : []).filter((n) => isObject(n) && text(n.text));
-    if (notices.length) {
-      const ul = el("ul", "notices");
-      notices.forEach((n) => {
-        const li = el("li", "notice", text(n.text));
-        li.dataset.level = ["info", "warning", "error"].includes(n.level) ? n.level : "info";
-        ul.append(li);
-      });
-      panel.append(ul);
-    }
-
-    const channels = (Array.isArray(s.channels) ? s.channels : []).filter(isObject);
-    if (channels.length) {
-      panel.append(el("h3", "panel-h", "Channels"));
-      const ul = el("ul", "channel-rows");
-      channels.forEach((c) => {
-        const li = el("li", "channel-row");
-        li.dataset.state = c.state === "ok" ? "ok" : "error";
-        const name = el("span", "c-name", text(c.name));
-        name.title = text(c.name);
-        const info = el("span", "c-info");
-        const src = c.source === "rss" ? "feed" : c.source === "api" ? "API" : text(c.source);
-        const checked = minutesSince(c.last_checked_at);
-        // The dot already says OK; spell out only the error so the row stays on one line.
-        info.textContent = [c.state === "ok" ? "" : "Error", src, checked === null ? "" : ago(checked),
-          Number.isInteger(c.new_videos) ? c.new_videos + " new" : ""].filter(Boolean).join(" · ");
-        li.append(name, info);
-        if (c.state !== "ok" && text(c.message)) li.append(el("span", "c-msg", text(c.message)));
-        ul.append(li);
-      });
-      panel.append(ul);
-    }
-
-    const llm = isObject(s.llm) ? s.llm : null;
-    if (llm) {
-      panel.append(el("h3", "panel-h", "AI summaries"));
-      const bits = [];
-      if (text(llm.model)) bits.push(llm.model);
-      if (Number.isInteger(llm.requests_today)) bits.push(plural(llm.requests_today, "request") + " today");
-      if (Number.isFinite(llm.video_seconds_today)) bits.push(Math.round(llm.video_seconds_today / 60) + " min of video today");
-      panel.append(el("p", "panel-line", bits.join(" · ")));
-      if (text(llm.message) && llm.state !== "ok") panel.append(el("p", "panel-line muted", llm.message));
-    }
-
-    if (typeof s.last_run_url === "string" && s.last_run_url.startsWith("https://")) {
-      const a = el("a", "panel-link", "View last run");
-      linkOut(a, s.last_run_url);
-      panel.append(a);
-    }
-  }
-
-  function toggleStatus(open) {
-    const pill = $("status-pill");
-    const want = typeof open === "boolean" ? open : pill.getAttribute("aria-expanded") !== "true";
-    pill.setAttribute("aria-expanded", String(want));
-    $("status-panel").hidden = !want;
-  }
-
-  // ------------------------------------------------------------------- events
-
-  function syncControls() {
-    const search = $("search");
-    if (search.value !== state.filter.q) search.value = state.filter.q;
-    $("channel").value = state.filter.channel;
-    renderTopicChips();
-  }
-
-  function renderTopicChips() {
-    const box = $("topics");
-    // Counts follow the search and channel filters, so each chip says what clicking it would show.
-    const pool = state.videos.filter((v) => matches(v, true));
-    const chips = [["", "All", pool.length]].concat(
-      TOPICS.map((t) => [t, t, pool.filter((v) => topicOf(v) === t).length]));
-    box.replaceChildren();
-    chips.forEach(([value, label, n]) => {
-      const b = el("button", "chip");
-      b.type = "button";
-      b.setAttribute("aria-pressed", String(state.filter.topic === value));
-      if (value) b.dataset.topic = TOPIC_SLUG[value];
-      b.append(el("span", null, label), el("span", "chip-n", String(n)));
-      // "All" is always clickable: it is the way out of a dead end.
-      b.disabled = value !== "" && n === 0 && state.filter.topic !== value;
-      b.addEventListener("click", () => setFilter({ topic: value }));
-      box.append(b);
+  const art = el("img", "placeholder");
+  art.src = "./signal.svg";
+  art.alt = "";
+  frame.append(art);
+  const source = thumbnailURL(video.thumbnail_url);
+  if (source) {
+    const image = el("img", "photo");
+    image.alt = "";
+    image.loading = "lazy";
+    image.decoding = "async";
+    // YouTube can serve a 120 px grey placeholder for a missing high-res image.
+    image.addEventListener("load", () => {
+      if (image.naturalWidth > 120 || source.endsWith("/default.jpg")) image.classList.add("loaded");
     });
+    image.src = source;
+    frame.append(image);
   }
-
-  function buildChannelSelect() {
-    const sel = $("channel");
-    const seen = new Map();
-    state.videos.forEach((v) => { if (typeof v.channel_id === "string" && !seen.has(v.channel_id)) seen.set(v.channel_id, text(v.channel_name)); });
-    sel.replaceChildren(new Option("All channels", ""));
-    [...seen].sort((a, b) => a[1].localeCompare(b[1])).forEach(([id, name]) => sel.append(new Option(name, id)));
-    if (state.filter.channel && !seen.has(state.filter.channel)) state.filter.channel = "";
+  if (url) {
+    const play = el("span", "play");
+    play.append(icon("play"));
+    if (Number.isSafeInteger(video.duration_seconds) && video.duration_seconds > 0) {
+      play.append(clock(video.duration_seconds));
+    }
+    frame.append(play);
   }
+  return frame;
+}
 
-  function searchFor(term) {
-    setFilter({ q: term });
-    $("controls").scrollIntoView({ block: "start" });
-    window.scrollTo({ top: 0 });
+function meta(video) {
+  const group = el("div", "meta");
+  const name = text(video.channel_name);
+  const avatar = el("span", "avatar", [...name][0]?.toUpperCase());
+  avatar.setAttribute("aria-hidden", "true");
+  const published = el("time", "", date(video.published_at));
+  published.dateTime = text(video.published_at);
+  published.title = date(video.published_at, true);
+  if (new Date(published.dateTime).getFullYear() === new Date().getFullYear()) {
+    const [day, year] = published.textContent.split(", ");
+    published.replaceChildren(day, el("span", "year", ", " + year));
   }
-
-  function clearFilters() {
-    setFilter({ q: "", topic: "", channel: "" });
-    $("search").focus();
+  group.append(avatar, el("span", "channel", name), published);
+  if (ready(video)) {
+    const topic = text(video.summary.topic);
+    if (topics.includes(topic)) group.append(el("span", "tag topic-" + topics.indexOf(topic), topic));
+  } else {
+    const failed = video.summary_status === "failed";
+    const tag = el("span", failed ? "tag failed" : "tag queued", failed ? "Summary failed" : "Summary queued");
+    tag.prepend(icon(failed ? "info" : "clock"));
+    group.append(tag);
   }
+  return group;
+}
 
-  function bindEvents() {
-    let timer = 0;
-    $("search").addEventListener("input", (e) => {
-      clearTimeout(timer);
-      const value = e.target.value;
-      timer = setTimeout(() => setFilter({ q: value.slice(0, 100) }), 120);
+function card(video) {
+  const url = youtube(video);
+  const article = el("article", "video");
+  // Keep each channel's avatar and fallback art consistent across filter changes.
+  const seed = [...text(video.channel_id)].reduce((sum, ch) => sum + ch.charCodeAt(0), 0);
+  article.dataset.color = seed % 7;
+  const title = el("h2");
+  title.append(link(url, text(video.title)));
+  article.append(thumbnail(video, url), meta(video), bookmark(video), title);
+  const body = el("div", "body");
+  if (ready(video)) renderSummary(body, video);
+  else renderWaiting(body, video);
+  article.append(body);
+  return article;
+}
+
+function disclosure(label, symbol) {
+  const details = el("details");
+  const toggle = el("summary", "", label);
+  toggle.prepend(icon(symbol));
+  toggle.append(icon("down"));
+  details.append(toggle);
+  return details;
+}
+
+function renderSummary(body, video) {
+  const s = video.summary;
+  const notes = [];
+  if (video.summary_mode === "description") notes.push("Based on the description only");
+  if (Number.isSafeInteger(s.coverage?.end_seconds)) {
+    const end = s.coverage.end_seconds;
+    notes.push("Covers only the first " + (end % 60 ? clock(end) : count(end / 60, "minute")));
+  }
+  if (notes.length) body.append(el("p", "caution", notes.join(" · ")));
+  body.append(el("p", "excerpt", text(s.tldr)));
+
+  const points = list(s.key_points).filter(point => text(point.text));
+  const details = disclosure(points.length ? count(points.length, "key point") : "Summary details", "list");
+  const panel = el("div", "expanded");
+  if (text(s.watch_if)) {
+    const watch = el("p", "watch");
+    const audience = text(s.watch_if).replace(/^watch if\b[: ,]*/i, "");
+    watch.append(el("strong", "", "Watch if "), audience.replace(/^You(r?)\b/, "you$1"));
+    panel.append(watch);
+  }
+  panel.append(pointList(video, points));
+  const source = el("div", "source", text(s.model) ? "Summarized by " + text(s.model) : "AI summary");
+  if (youtube(video)) {
+    const watch = link(youtube(video), "Watch on YouTube", "watch-link");
+    watch.append(icon("out"));
+    source.append(watch);
+  }
+  panel.append(source);
+  details.append(panel);
+  const actions = el("div", "actions");
+  actions.append(details);
+  const tools = list(s.tools).map(text).filter(Boolean);
+  if (tools.length) actions.append(toolList(tools));
+  body.append(actions);
+}
+
+function pointList(video, points) {
+  const items = el("ul", "points");
+  for (const point of points) {
+    const li = el("li");
+    if (Number.isSafeInteger(point.t) && point.t >= 0 && youtube(video)) {
+      const at = link(youtube(video, point.t), clock(point.t), "timestamp");
+      at.setAttribute("aria-label", "Watch from " + clock(point.t));
+      li.append(at);
+    } else {
+      li.append(el("span", "bullet", "•"));
+    }
+    li.append(el("span", "", text(point.text)));
+    items.append(li);
+  }
+  return items;
+}
+
+function toolList(tools) {
+  const group = el("div", "tools");
+  group.setAttribute("role", "group");
+  group.setAttribute("aria-label", "Tools mentioned");
+  for (const name of tools) {
+    const tool = button(name, "tool", () => {
+      $("query").value = name;
+      $("query").focus();
+      changeView(state.view);
     });
-    $("search").addEventListener("keydown", (e) => {
-      if (e.key === "Escape") { e.preventDefault(); e.target.value = ""; setFilter({ q: "" }); }
+    tool.title = "Search for " + name;
+    group.append(tool);
+  }
+  if (tools.length > 3) {
+    const more = button("+" + (tools.length - 3), "tool more", () => {
+      group.classList.add("full");
+      group.children[3].focus();
+      more.hidden = true;
     });
-    $("channel").addEventListener("change", (e) => setFilter({ channel: e.target.value }));
-    $("status-pill").addEventListener("click", () => toggleStatus());
+    more.setAttribute("aria-label", "Show all " + tools.length + " tools");
+    group.append(more);
+  }
+  return group;
+}
 
-    document.addEventListener("keydown", (e) => {
-      const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
-      if (e.key === "/" && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); $("search").focus(); }
-      if (e.key === "Escape" && $("status-pill").getAttribute("aria-expanded") === "true") { toggleStatus(false); $("status-pill").focus(); }
+const reasons = {
+  no_api_key: "AI key missing at last check",
+  rate_limited: "AI rate limit reached",
+  daily_quota: "Daily AI quota reached",
+  llm_error: "AI service error",
+  invalid_output: "Unusable AI response",
+  video_unavailable: "Video unavailable",
+  too_long: "Video exceeds the length limit"
+};
+
+function renderWaiting(body, video) {
+  const description = text(video.description);
+  const reason = Object.hasOwn(reasons, text(video.status_reason)) ? reasons[video.status_reason] : "";
+  const failed = video.summary_status === "failed";
+  const detail = text(video.status_detail) || reason || (failed ? "No usable summary." : "Waiting for processing.");
+  if (!description) {
+    body.append(el("p", "excerpt", detail));
+    return;
+  }
+  // Creators often lead with a sponsor link. Keep it in the full description,
+  // but use the first substantial piece of prose as the labeled preview.
+  const chunks = description.split(/https?:\/\/\S+/).map(text);
+  const excerpt = chunks.find(part => part.length >= 80 && !/sponsor/i.test(part.slice(0, 60)));
+  if (excerpt) {
+    const preview = el("p", "excerpt preview");
+    const sentence = excerpt.match(/^.{60,}?[.!?](?=\s|$)/);
+    const snippet = sentence ? sentence[0] : excerpt.replace(/\s+\S+(?:\s+\S+){0,2}:$/, "…");
+    preview.append(el("strong", "", "From the channel"), " ", snippet);
+    body.append(preview);
+  }
+  const actions = el("div", "actions");
+  const chapters = creatorChapters(video, description);
+  const details = chapters.length ? disclosure(count(chapters.length, "chapter"), "list") :
+    disclosure("Video description", "description");
+  const content = el("div", "expanded");
+  if (chapters.length) {
+    content.append(el("h3", "", "Chapters from the channel"), pointList(video, chapters));
+    const original = disclosure("Video description", "description");
+    original.append(el("p", "", description));
+    content.append(original);
+  } else {
+    content.append(el("p", "", description));
+  }
+  content.append(el("p", "source", detail));
+  details.append(content);
+  actions.append(details);
+  if (reason || failed) actions.append(el("span", "reason", reason || detail));
+  body.append(actions);
+}
+
+// Descriptions arrive without line breaks. Only treat a sequence starting at
+// zero as chapters. A lone clock time or a posting schedule is not a chapter.
+function creatorChapters(video, description) {
+  const pattern = /(?:^|\s)((?:\d{1,2}:)?\d{1,2}:[0-5]\d)\s+(?![ap]m\b)/gi;
+  const matches = [...description.matchAll(pattern)];
+  if (matches.length < 3) return [];
+  const chapters = [];
+  for (const [index, match] of matches.entries()) {
+    const t = match[1].split(":").reduce((n, value) => n * 60 + Number(value), 0);
+    if (index === 0 ? t !== 0 : t <= chapters[index - 1].t) return [];
+    if (video.duration_seconds && t >= video.duration_seconds) return [];
+    const line = description.slice(match.index + match[0].length, matches[index + 1]?.index);
+    const title = line.split(/~{3,}|🔗|https?:\/\//)[0].replace(/^-\s*/, "").trim();
+    if (!title) return [];
+    chapters.push({ t, text: title.length > 110 ? title.slice(0, 110) + "…" : title });
+  }
+  return chapters;
+}
+
+function renderDaily(data) {
+  const day = text(state.videos[0]?.published_at).slice(0, 10);
+  const entry = list(data?.days).find(item => item.date === day && text(item.headline));
+  state.daily = entry;
+  if (!entry) return;
+  const details = disclosure("", "spark");
+  const heading = el("span", "daily-title", text(entry.headline));
+  heading.prepend(el("strong", "", "Daily brief"));
+  details.querySelector("summary").insertBefore(heading, details.querySelector(".down"));
+  const bullets = el("ul");
+  for (const point of list(entry.bullets)) bullets.append(el("li", "", text(point)));
+  details.append(bullets);
+  const dayLabel = new Date(entry.date + "T00:00:00Z").toLocaleDateString("en-US", {
+    month: "short", day: "numeric", year: "numeric", timeZone: "UTC"
+  });
+  const total = Number.isInteger(entry.video_count) ? " · " + count(entry.video_count, "video") : "";
+  details.append(el("p", "muted", dayLabel + " UTC" + total));
+  $("daily").replaceChildren(details);
+}
+
+// Report the last pipeline run independently of the visible video snapshot.
+// The two JSON files can come from different runs.
+const aiIssues = {
+  rate_limited: "AI rate limit reached", daily_quota: "AI quota reached",
+  no_api_key: "AI summaries paused", error: "AI service error"
+};
+
+function minutesAgo(minutes) {
+  if (minutes < 1) return "just now";
+  if (minutes < 60) return minutes + " min ago";
+  if (minutes < 1440) return count(Math.floor(minutes / 60), "hour") + " ago";
+  return count(Math.floor(minutes / 1440), "day") + " ago";
+}
+
+function health(status) {
+  if (!status) return ["Status unavailable"];
+  const issues = [];
+  const age = Math.max(0, Math.floor((Date.now() - Date.parse(text(status.last_run_at))) / 60000));
+  if (!Number.isFinite(age)) issues.push("Last check unknown");
+  else if (age >= 180) issues.push("Updates stalled", "Last check " + minutesAgo(age));
+
+  const llm = text(status.llm?.state);
+  if (Object.hasOwn(aiIssues, llm)) issues.push(aiIssues[llm]);
+  const channels = list(status.channels);
+  const failed = channels.filter(channel => channel.state === "error");
+  if (status.youtube?.state === "error") issues.push("YouTube unavailable");
+  else if (failed.length) issues.push(count(failed.length, "channel") + " missed");
+  else if (status.youtube?.state === "degraded") issues.push("Using backup feeds");
+  if (!issues.length && list(status.notices).some(n => n.level !== "info")) issues.push("Update warning");
+  return issues;
+}
+
+function updateStatus() {
+  const status = state.status;
+  const issues = health(status);
+  const channels = list(status?.channels).length;
+  const age = Math.floor((Date.now() - Date.parse(text(status?.last_run_at))) / 60000);
+  const queued = state.videos.filter(v => v.summary_status === "pending").length;
+  const paused = state.videos.some(v => !ready(v) && v.status_reason === "no_api_key");
+  const normal = ["Checked " + minutesAgo(age)];
+  if (queued) normal.push(queued + " queued");
+  else if (channels) normal.push(count(channels, "channel"));
+  $("status").classList.toggle("warning", Boolean(issues.length || paused));
+  $("health").textContent = (issues.length ? issues.slice(0, 2) : normal).join("  ·  ");
+  $("status").disabled = false;
+}
+
+function renderReport() {
+  const status = state.status;
+  const panel = $("report-body");
+  panel.replaceChildren();
+  if (status) {
+    panel.append(el("p", "muted", "Last check " + date(status.last_run_at, true) + ". Checks run hourly."));
+    const messages = new Set();
+    if (status.llm?.state !== "ok" && text(status.llm?.message)) messages.add(text(status.llm.message));
+    for (const notice of list(status.notices)) {
+      // The service message includes the reset time when the notice may not.
+      if (status.llm?.state === "daily_quota" && status.llm.message && /daily (AI )?quota/i.test(text(notice.text))) continue;
+      if (text(notice.text)) messages.add(text(notice.text));
+    }
+    if (status.youtube?.state !== "ok" && status.youtube?.message) messages.add(text(status.youtube.message));
+    const issues = health(status);
+    if (issues.includes("Updates stalled")) messages.add("No run in at least three hours. New videos may be missing.");
+    if (!messages.size && issues.length) messages.add(issues.join(" · "));
+    for (const message of messages) panel.append(el("p", "notice", message));
+  } else {
+    panel.append(el("p", "notice", "The last run could not be verified. The saved video list loads separately."));
+  }
+
+  if (state.updated) {
+    const videos = state.videos;
+    const complete = videos.filter(ready).length;
+    const failed = videos.filter(v => v.summary_status === "failed").length;
+    const queued = videos.length - complete - failed;
+    panel.append(el("h3", "", "AI summaries"),
+      el("p", "", complete + " ready · " + queued + " queued · " + failed + " failed"),
+      el("p", "muted", "List saved " + date(state.updated, true)));
+    const missing = videos.filter(v => !ready(v) && v.status_reason === "no_api_key").length;
+    if (missing && status?.llm?.state !== "no_api_key") {
+      panel.append(el("p", "notice", "An AI key was missing when " + count(missing, "video") + (missing === 1 ? " was" : " were") + " last checked."));
+    }
+    if (text(status?.llm?.model)) panel.append(el("p", "muted", "Model at last check · " + text(status.llm.model)));
+  }
+
+  const channels = list(status?.channels);
+  if (!channels.length) return;
+  panel.append(el("h3", "", count(channels.length, "channel")));
+  const rows = el("ul", "channels");
+  for (const channel of channels) {
+    const row = el("li");
+    const ok = channel.state === "ok";
+    const source = channel.source === "api" ? "API" : "RSS";
+    const additions = Number.isInteger(channel.new_videos) ? " · " + channel.new_videos + " new" : "";
+    const info = el("span", ok ? "muted" : "failed", ok ? source + additions : "Check failed");
+    row.append(el("span", "", text(channel.name)), info);
+    if (!ok && text(channel.message)) row.append(el("small", "", text(channel.message)));
+    rows.append(row);
+  }
+  panel.append(rows);
+}
+
+// Initial, empty and recovery states
+function message(title, copy, label, action) {
+  const box = el("section", "message");
+  const mascot = el("img");
+  mascot.src = "./signal.svg";
+  mascot.alt = "";
+  box.append(mascot, el("h2", "", title), el("p", "", copy));
+  if (action) box.append(button(label, "primary", action));
+  $("feed").replaceChildren(box);
+  $("announcement").textContent = title;
+}
+
+function showEmpty(filtered) {
+  if (filtered) {
+    message("No matching videos", "Try another search or remove your filters.", "Clear filters", resetFilters);
+  } else if (state.view === "saved") {
+    message("No saved videos yet", "Use the bookmark beside a video to keep it on this device.", "Browse videos", showAll);
+  } else {
+    message("No summaries yet", "You can still read the channel descriptions and open videos on YouTube.", "Browse videos", showAll);
+  }
+}
+
+function showAll() {
+  document.querySelector('[data-view="all"]').focus();
+  changeView("all");
+}
+
+function loading() {
+  $("status").disabled = true;
+  $("health").textContent = "Checking for updates";
+  $("feed").setAttribute("aria-busy", "true");
+  $("feed").replaceChildren(el("p", "loading", "Loading videos"));
+  for (let i = 0; i < 3; i++) {
+    const row = el("div", "skeleton");
+    row.setAttribute("aria-hidden", "true");
+    row.append(el("span"), el("span"), el("span"), el("span"));
+    $("feed").append(row);
+  }
+}
+
+async function json(name) {
+  try {
+    const result = await fetch("./data/" + name + ".json", {
+      cache: "no-store", signal: AbortSignal.timeout?.(10000)
     });
-    document.addEventListener("click", (e) => {
-      if (!e.target.closest(".status")) toggleStatus(false);
-    });
-
-    // Key points start open on wide screens and folded on phones.
-    wide.addEventListener("change", () => document.querySelectorAll("details.points").forEach((d) => { d.open = wide.matches; }));
-    // Keep "checked 12 min ago" honest while the tab stays open.
-    setInterval(renderStatus, 60000);
+    return result.ok ? await result.json() : null;
+  } catch {
+    return null;
   }
+}
 
-  // ------------------------------------------------------------------ helpers
-
-  const wide = window.matchMedia("(min-width: 700px)");
-
-  function el(tag, cls, content) {
-    const node = document.createElement(tag);
-    if (cls) node.className = cls;
-    if (content !== undefined) node.textContent = content;
-    return node;
+async function load() {
+  loading();
+  // The two optional files should never hold up the actual video list.
+  const run = json("status");
+  const brief = json("daily");
+  state.run = run;
+  const videos = await json("videos");
+  state.videos = list(videos?.videos).filter(v => text(v.id) && text(v.title));
+  run.then(status => {
+    if (state.run !== run) return; // A retry already started.
+    state.status = status?.schema_version === 1 ? status : null;
+    updateStatus();
+  });
+  $("feed").setAttribute("aria-busy", "false");
+  if (!Array.isArray(videos?.videos) || videos.schema_version !== 1 ||
+      (videos.videos.length && !state.videos.length)) {
+    message("The digest could not load", "Check your connection and try again.", "Try again", load);
+    return;
   }
-
-  function linkOut(a, href, label) {
-    a.href = href;
-    a.target = "_blank";
-    a.rel = "noopener noreferrer";
-    if (label) a.setAttribute("aria-label", label);
+  state.updated = text(videos.updated_at);
+  if (!state.videos.length) {
+    message("No videos yet", "The digest checks channels hourly. New uploads will appear here.", "Check again", load);
+    return;
   }
+  state.videos.sort((a, b) => Date.parse(text(b.published_at)) - Date.parse(text(a.published_at)));
+  for (const v of state.videos) v.search = searchText(v);
+  prepareFilters();
+  document.querySelector(".toolbar").hidden = false;
+  filterFeed();
+  brief.then(data => {
+    renderDaily(data);
+    $("daily").hidden = !state.daily || !state.showBrief;
+  });
+}
 
-  function safeVideoUrl(u) {
-    return typeof u === "string" && u.startsWith(VIDEO_PREFIX) ? u : null;
+function bindControls() {
+  for (const tab of document.querySelectorAll("[data-view]")) {
+    tab.addEventListener("click", () => changeView(tab.dataset.view));
   }
-
-  function safeThumbUrl(u) {
-    try {
-      const p = new URL(u);
-      return p.protocol === "https:" && (p.hostname === "ytimg.com" || p.hostname.endsWith(".ytimg.com")) ? p.href : null;
-    } catch (_) { return null; }
+  $("query").addEventListener("input", () => {
+    clearTimeout(state.searchDelay);
+    state.searchDelay = setTimeout(() => changeView(state.view), 120);
+  });
+  for (const id of ["topic", "channel"]) {
+    $(id).addEventListener("change", () => changeView(state.view));
   }
+  $("clear").addEventListener("click", resetFilters);
+  $("filters").addEventListener("click", () => {
+    const toggle = $("filters");
+    toggle.setAttribute("aria-expanded", String(toggle.getAttribute("aria-expanded") !== "true"));
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key !== "/" || event.altKey || event.ctrlKey || event.metaKey || $("report").open) return;
+    if (event.target.matches("input, select") || !state.videos.length) return;
+    event.preventDefault();
+    $("query").focus();
+  });
 
-  function isObject(x) { return x !== null && typeof x === "object" && !Array.isArray(x); }
-  function text(x) { return typeof x === "string" ? x : ""; }
-  function time(iso) { const t = Date.parse(iso); return Number.isNaN(t) ? 0 : t; }
-  function plural(n, word) { return n + " " + word + (n === 1 ? "" : "s"); }
+  $("theme").addEventListener("click", () => {
+    state.theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    store("theme", state.theme);
+    applyTheme();
+  });
+  systemTheme.addEventListener("change", applyTheme);
+  $("status").addEventListener("click", () => {
+    renderReport();
+    $("report").showModal();
+  });
+  $("close").addEventListener("click", () => $("report").close());
+  $("report").addEventListener("click", event => {
+    if (event.target === $("report")) $("report").close();
+  });
+}
 
-  function minutesSince(iso) {
-    const t = Date.parse(iso);
-    return Number.isNaN(t) ? null : Math.max(0, Math.round((Date.now() - t) / 60000));
-  }
-
-  function ago(min) {
-    if (min < 1) return "just now";
-    if (min < 60) return min + " min ago";
-    if (min < 48 * 60) return Math.round(min / 60) + " h ago";
-    return Math.round(min / 1440) + " d ago";
-  }
-
-  function relative(iso) {
-    const m = minutesSince(iso);
-    return m === null ? "" : ago(m);
-  }
-
-  function fullDate(iso) {
-    const t = Date.parse(iso);
-    return Number.isNaN(t) ? "" : new Date(t).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" });
-  }
-
-  function dayKey(d) {
-    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-  }
-
-  function dayLabel(d) {
-    const today = new Date();
-    const yesterday = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 1);
-    if (dayKey(d) === dayKey(today)) return "Today";
-    if (dayKey(d) === dayKey(yesterday)) return "Yesterday";
-    return d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
-  }
-
-  function clock(sec) {
-    const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
-    const mm = String(m).padStart(2, "0"), ss = String(s).padStart(2, "0");
-    return h ? h + ":" + mm + ":" + ss : mm + ":" + ss;
-  }
-
-  // --------------------------------------------------------------------- start
-
-  function start() {
-    readUrl();
-    bindEvents();
-    const repo = document.querySelector('meta[name="repo-url"]');
-    if (repo && repo.content.startsWith("https://")) { $("repo-link").href = repo.content; $("repo-link").hidden = false; }
-    load();
-  }
-
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
-  else start();
-})();
+document.addEventListener("DOMContentLoaded", () => {
+  applyTheme();
+  bindControls();
+  load();
+  setInterval(() => { if (!$("status").disabled) updateStatus(); }, 60000);
+});
