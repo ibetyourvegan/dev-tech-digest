@@ -16,6 +16,9 @@ from digest.models import Channel
 
 CHANNEL_ID_RE = re.compile(r"^UC[A-Za-z0-9_-]{22}$")
 
+# Tried in order. The second one is used only when the first is out of its daily quota.
+DEFAULT_GEMINI_MODELS = ("gemini-3.8-flash", "gemini-3.5-flash-lite")
+
 
 class ConfigError(Exception):
     """Bad settings or a bad channels.yaml. The run stops, because this is our own fault."""
@@ -30,6 +33,14 @@ class Settings:
     backfill_per_channel: int = 3
     max_videos_kept: int = 300
     http_timeout_seconds: int = 20
+    # Summaries (Gemini free tier). The limits are ours: the free tier does not publish exact
+    # per-model limits, so we stay well below what it allows and spread work over the day.
+    gemini_models: tuple[str, ...] = DEFAULT_GEMINI_MODELS
+    max_summaries_per_run: int = 6
+    max_llm_requests_per_day: int = 60
+    max_video_hours_per_day: int = 7  # the free tier caps YouTube input at 8 hours a day
+    max_video_minutes: int = 60  # longer videos: only the first part is sent
+    max_attempts: int = 3  # failed attempts before a video is marked failed
 
 
 def _read_int(env: Mapping[str, str], name: str, default: int, minimum: int) -> int:
@@ -51,6 +62,12 @@ def _read_secret(env: Mapping[str, str], name: str) -> str | None:
     return value or None
 
 
+def _read_list(env: Mapping[str, str], name: str, default: tuple[str, ...]) -> tuple[str, ...]:
+    """A comma separated list, for example GEMINI_MODELS=model-a,model-b."""
+    items = tuple(item.strip() for item in (env.get(name) or "").split(",") if item.strip())
+    return items or default
+
+
 def load_settings(env: Mapping[str, str] | None = None) -> Settings:
     env = os.environ if env is None else env
     return Settings(
@@ -60,6 +77,12 @@ def load_settings(env: Mapping[str, str] | None = None) -> Settings:
         backfill_per_channel=_read_int(env, "BACKFILL_PER_CHANNEL", 3, 0),
         max_videos_kept=_read_int(env, "MAX_VIDEOS_KEPT", 300, 1),
         http_timeout_seconds=_read_int(env, "HTTP_TIMEOUT_SECONDS", 20, 1),
+        gemini_models=_read_list(env, "GEMINI_MODELS", DEFAULT_GEMINI_MODELS),
+        max_summaries_per_run=_read_int(env, "MAX_SUMMARIES_PER_RUN", 6, 0),
+        max_llm_requests_per_day=_read_int(env, "MAX_LLM_REQUESTS_PER_DAY", 60, 0),
+        max_video_hours_per_day=_read_int(env, "MAX_VIDEO_HOURS_PER_DAY", 7, 0),
+        max_video_minutes=_read_int(env, "MAX_VIDEO_MINUTES", 60, 1),
+        max_attempts=_read_int(env, "MAX_ATTEMPTS", 3, 1),
     )
 
 

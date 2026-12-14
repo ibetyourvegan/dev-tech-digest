@@ -1,7 +1,7 @@
 """Entry point: python -m digest.run --data-dir PATH [--channels PATH] [--no-summarize]
 
 One run, top to bottom: load settings and channels, load the store, fetch, merge,
-summarize (when available), save videos.json, write status.json.
+summarize (and refresh daily.json), save videos.json, write status.json.
 
 Exit code 0 means the run completed, even if some channels failed or the LLM was unavailable:
 those are expected limits and are reported in status.json for the page to show.
@@ -9,8 +9,6 @@ Exit code 1 means our own fault: bad config, corrupt store, or an unexpected exc
 """
 
 import argparse
-import importlib
-import importlib.util
 import logging
 import os
 import sys
@@ -20,7 +18,10 @@ from pathlib import Path
 from digest import store
 from digest.config import ConfigError, Settings, load_channels, load_settings
 from digest.models import Video
-from digest.timeutil import format_time, quota_day, utc_now
+from digest.summarize.budget import DailyBudget
+from digest.summarize.daily import update_daily
+from digest.summarize.step import MESSAGES, summarize_pending
+from digest.timeutil import format_time, utc_now
 from digest.youtube.fetch import FetchReport, fetch_all
 
 log = logging.getLogger("digest.run")
@@ -52,6 +53,7 @@ def run(data_dir: Path, channels_path: Path, no_summarize: bool, session=None) -
     settings = load_settings()
     channels = load_channels(channels_path)
     stored = store.load_videos(data_dir)
+    previous_status = store.load_status(data_dir)  # carries today's LLM budget over
     log.info("Loaded %d channels and %d stored videos", len(channels), len(stored))
 
     report = fetch_all(channels, settings, session=session)
@@ -74,8 +76,8 @@ def run(data_dir: Path, channels_path: Path, no_summarize: bool, session=None) -
         else:
             log.warning("%-24s ERROR %s", result.name, result.message)
 
-    # The summarize step plugs in here. It updates the pending videos in place.
-    llm_status = summarize_step(merged.videos, settings, no_summarize, now)
+    # Summaries: updates the pending videos in place and returns the `llm` block for status.json.
+    llm_status = summarize_step(merged.videos, settings, previous_status, data_dir, no_summarize, now)
 
     saved = store.save_videos(data_dir, merged.videos, now=utc_now(), max_kept=settings.max_videos_kept)
     status = build_status(report, settings, saved, new_per_channel, llm_status, utc_now())
@@ -89,31 +91,35 @@ def run(data_dir: Path, channels_path: Path, no_summarize: bool, session=None) -
     return 0
 
 
-def summarize_step(videos: list[Video], settings: Settings, no_summarize: bool, now: datetime) -> dict:
-    """Run the summarize step if it exists and is wanted; return the `llm` block for status.json.
+def summarize_step(
+    videos: list[Video],
+    settings: Settings,
+    previous_status: dict,
+    data_dir: Path,
+    no_summarize: bool,
+    now: datetime,
+) -> dict:
+    """Summarize pending videos, refresh daily.json, and return the `llm` block for status.json.
 
-    The step lives in digest/summarize/ and is expected to expose run(videos, settings, now) -> dict.
-    When it is skipped, pending videos are left exactly as they are.
+    With --no-summarize pending videos are left exactly as they are, but today's budget
+    counts are still carried over, so the next run does not think the day is unused.
     """
     if no_summarize:
         log.info("Summaries skipped (--no-summarize)")
-        return skipped_llm_status(settings, now)
-    if importlib.util.find_spec("digest.summarize") is None:
-        log.info("Summaries skipped (the summarize step is not installed yet)")
-        return skipped_llm_status(settings, now)
-    summarize = importlib.import_module("digest.summarize")
-    return summarize.run(videos, settings, now)
+        return skipped_llm_status(settings, previous_status, now)
+    report = summarize_pending(videos, settings, previous_status, now)
+    update_daily(data_dir, videos, settings, report.budget, report.summarized_ids, now)
+    return report.status_block()  # after the daily call, so its request is counted too
 
 
-def skipped_llm_status(settings: Settings, now: datetime) -> dict:
+def skipped_llm_status(settings: Settings, previous_status: dict, now: datetime) -> dict:
     has_key = settings.gemini_api_key is not None
+    budget = DailyBudget.from_status(previous_status, settings, now)
     return {
         "state": "ok" if has_key else "no_api_key",
-        "message": None if has_key else "No Gemini API key is set, so new videos wait for a summary.",
+        "message": None if has_key else MESSAGES["no_api_key"],
         "model": None,
-        "day": quota_day(now),
-        "requests_today": 0,
-        "video_seconds_today": 0,
+        **budget.status_fields(),
     }
 
 

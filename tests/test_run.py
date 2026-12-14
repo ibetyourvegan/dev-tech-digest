@@ -5,7 +5,10 @@ import pytest
 
 from conftest import FakeResponse, FakeSession, fixture_bytes
 from digest import run as run_module
+from digest.summarize import gemini, step
+from digest.summarize.gemini import GeminiError
 from digest.youtube.rss import FEED_URL
+from test_summarize_step import Fake, answer
 
 GOOD = "UCsBjURrPoezykLs9EqgamOA"
 BROKEN = "UCbbbbbbbbbbbbbbbbbbbbbb"
@@ -119,13 +122,48 @@ def test_bad_config_exits_one(tmp_path, clean_env):
     assert code == 1
 
 
-def test_missing_summarize_module_leaves_videos_pending(tmp_path, clean_env, monkeypatch):
-    monkeypatch.setattr(run_module.importlib.util, "find_spec", lambda name: None)
-    clean_env.setenv("GEMINI_API_KEY", "x")
+def test_without_key_videos_wait_with_no_api_key(tmp_path, clean_env):
     code, data_dir = run_main(tmp_path, [GOOD], feed_session())  # no --no-summarize
     assert code == 0
     status = read(data_dir, "status.json")
-    assert status["llm"]["state"] == "ok" and status["llm"]["requests_today"] == 0
+    assert status["llm"]["state"] == "no_api_key" and status["llm"]["requests_today"] == 0
     assert status["counts"]["pending"] == 3
     for video in read(data_dir, "videos.json")["videos"]:
-        assert video["summary_status"] == "pending" and video["status_reason"] == "not_started"
+        assert video["summary_status"] == "pending" and video["status_reason"] == "no_api_key"
+
+
+def test_summaries_written_and_budget_carried_to_the_next_run(tmp_path, clean_env, monkeypatch):
+    clean_env.setenv("GEMINI_API_KEY", "test-key")
+    clean_env.setenv("GEMINI_MODELS", "model-a")
+    clean_env.setenv("MAX_SUMMARIES_PER_RUN", "2")
+    fake = Fake(*[answer()] * 3)
+    monkeypatch.setattr(step, "make_client", fake)
+
+    code, data_dir = run_main(tmp_path, [GOOD], feed_session())
+    assert code == 0
+    status = read(data_dir, "status.json")
+    assert status["counts"] == {"videos": 3, "ok": 2, "pending": 1, "failed": 0}
+    assert status["llm"] == {
+        "state": "ok", "message": None, "model": "model-a",
+        "day": "2026-12-14", "requests_today": 2, "video_seconds_today": 2400,
+    }
+    stored = read(data_dir, "videos.json")["videos"]
+    assert stored[0]["summary"]["model"] == "model-a" and stored[0]["summary"]["key_points"][0]["t"] == 10
+
+    code, data_dir = run_main(tmp_path, [GOOD], feed_session())
+    status = read(data_dir, "status.json")
+    assert status["counts"]["ok"] == 3
+    assert (status["llm"]["requests_today"], status["llm"]["video_seconds_today"]) == (3, 3600)
+
+    code, data_dir = run_main(tmp_path, [GOOD], feed_session(), ["--no-summarize"])
+    assert read(data_dir, "status.json")["llm"]["requests_today"] == 3  # not reset by a skipped step
+    assert len(fake.calls) == 3
+
+
+def test_llm_trouble_is_a_notice_not_a_failed_run(tmp_path, clean_env, monkeypatch):
+    clean_env.setenv("GEMINI_API_KEY", "test-key")
+    monkeypatch.setattr(step, "make_client", Fake(GeminiError(gemini.CONFIG, "bad key")))
+    code, data_dir = run_main(tmp_path, [GOOD], feed_session())
+    status = read(data_dir, "status.json")
+    assert code == 0 and status["llm"]["state"] == "error"
+    assert any("configuration" in notice["text"] for notice in status["notices"])

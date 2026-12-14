@@ -5,6 +5,7 @@ twice and never summarized twice.
 """
 
 import json
+import logging
 import os
 import tempfile
 from dataclasses import dataclass, field
@@ -13,6 +14,8 @@ from pathlib import Path
 
 from digest.models import Video
 from digest.timeutil import format_time, parse_time
+
+log = logging.getLogger(__name__)
 
 SCHEMA_VERSION = 1
 VIDEOS_FILE = "videos.json"
@@ -43,6 +46,23 @@ def load_videos(data_dir: str | Path) -> list[Video]:
             f"{path} is corrupt ({type(error).__name__}: {error}). "
             "Refusing to overwrite it; fix or remove the file and run again."
         ) from None
+
+
+def load_status(data_dir: str | Path) -> dict:
+    """The status.json of the last run, which carries today's LLM budget over to this run.
+
+    Unlike videos.json it is rewritten from scratch every run, so a missing or unreadable file
+    is not an error: the run starts with an empty budget for the day.
+    """
+    path = Path(data_dir) / STATUS_FILE
+    if not path.exists():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as error:
+        log.warning("%s is unreadable (%s), starting today's LLM budget from zero", path, type(error).__name__)
+        return {}
+    return data if isinstance(data, dict) else {}
 
 
 def merge(

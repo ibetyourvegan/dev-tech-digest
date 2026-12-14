@@ -32,7 +32,7 @@ jobs:
   # Job 1: run the pipeline, save the data, hand the page folder to job 2.
   digest:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - name: Check out the code
         uses: actions/checkout@v7
@@ -56,6 +56,8 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          # Small batches: a slow free-tier model must never push a run past the job timeout.
+          MAX_SUMMARIES_PER_RUN: "3"
         run: python -m digest.run --data-dir _data
 
       - name: Save the data
