@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "last_run_at": "2026-12-14T12:21:48Z",
+  "last_run_url": "https://github.com/ibetyourvegan/dev-tech-digest/actions/runs/49285042870",
+  "schedule": "hourly",
+  "counts": {
+    "videos": 23,
+    "ok": 0,
+    "pending": 23,
+    "failed": 0
+  },
+  "youtube": {
+    "state": "ok",
+    "source": "rss",
+    "message": null
+  },
+  "llm": {
+    "state": "ok",
+    "message": null,
+    "model": null,
+    "day": "2026-12-14",
+    "requests_today": 0,
+    "video_seconds_today": 0
+  },
+  "channels": [
+    {
+      "id": "UCsBjURrPoezykLs9EqgamOA",
+      "name": "Fireship",
+      "state": "ok",
+      "source": "rss",
+      "message": null,
+      "last_checked_at": "2026-12-14T12:21:45Z",
+      "new_videos": 3
+    },
+    {
+      "id": "UCawZsQWqfGSbCI5yjkdVkTA",
+      "name": "Matthew Berman",
+      "state": "ok",
+      "source": "rss",
+      "message": null,
+      "last_checked_at": "2026-12-14T12:21:45Z",
+      "new_videos": 3
+    },
+    {
+      "id": "UCNJ1Ymd5yFuUPtn21xtRbbw",
+      "name": "AI Explained",
+      "state": "ok",
+      "source": "rss",
+      "message": null,
+      "last_checked_at": "2026-12-14T12:21:46Z",
+      "new_videos": 1
+    },
+    {
+      "id": "UC_x36zCEGilGpB1m-V4gmjg",
+      "name": "IndyDevDan",
+      "state": "ok",
+      "source": "rss",
+      "message": null,
+      "last_checked_at": "2026-12-14T12:21:46Z",
+      "new_videos": 1
+    },
+    {
+      "id": "UCMwVTLZIRRUyyVrkjDpn4pA",
+      "name": "Cole Medin",
+      "state": "ok",
+      "source": "rss",
+      "message": null,
+      "last_checked_at": "2026-12-14T12:21:46Z",
+      "new_videos": 3
+    },
+    {
+      "id": "UC55ODQSvARtgSyc8ThfiepQ",
+      "name": "Sam Witteveen",
+      "state": "ok",
+      "source": "rss",
+      "message": null,
+      "last_checked_at": "2026-12-14T12:21:47Z",
+      "new_videos": 2
+    },
+    {
+      "id": "UCrDwWp7EBBv4NwvScIpBDOA",
+      "name": "Anthropic",
+      "state": "ok",
+      "source": "rss",
+      "message": null,
+      "last_checked_at": "2026-12-14T12:21:47Z",
+      "new_videos": 2
+    },
+    {
+      "id": "UC0m81bQuthaQZmFbXEY9QSw",
+      "name": "AICodeKing",
+      "state": "ok",
+      "source": "rss",
+      "message": null,
+      "last_checked_at": "2026-12-14T12:21:48Z",
+      "new_videos": 3
+    },
+    {
+      "id": "UCs5Y5_7XK8HLDX0SLNwkd3w",
+      "name": "Visual Studio Code",
+      "state": "ok",
+      "source": "rss",
+      "message": null,
+      "last_checked_at": "2026-12-14T12:21:48Z",
+      "new_videos": 2
+    },
+    {
+      "id": "UC3QIolTSR29ba4_u15vtEUQ",
+      "name": "Cloudflare Developers",
+      "state": "ok",
+      "source": "rss",
+      "message": null,
+      "last_checked_at": "2026-12-14T12:21:48Z",
+      "new_videos": 3
+    }
+  ],
+  "notices": []
+}
