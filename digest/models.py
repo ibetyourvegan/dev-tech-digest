@@ -151,6 +151,18 @@ def default_thumbnail(video_id: str) -> str:
     return f"https://i.ytimg.com/vi/{video_id}/hqdefault.jpg"
 
 
+# YouTube thumbnail file names from smallest to largest (default is 120x90, maxresdefault 1280x720).
+_THUMBNAIL_FILES = ("default", "mqdefault", "hqdefault", "sddefault", "maxresdefault")
+
+
+def thumbnail_rank(url: str | None) -> int:
+    """How large a YouTube thumbnail URL is, as a number we can compare. Unknown URLs rank lowest."""
+    if not url:
+        return -1
+    name = url.rsplit("/", 1)[-1].split(".", 1)[0]
+    return _THUMBNAIL_FILES.index(name) if name in _THUMBNAIL_FILES else -1
+
+
 def clean_description(text: str | None) -> str:
     """Collapse whitespace and cut to a size that keeps videos.json small."""
     collapsed = " ".join((text or "").split())

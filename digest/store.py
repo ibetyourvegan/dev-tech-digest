@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from digest.models import Video
+from digest.models import Video, thumbnail_rank
 from digest.timeutil import format_time, parse_time
 
 log = logging.getLogger(__name__)
@@ -31,6 +31,7 @@ class MergeResult:
     videos: list[Video]
     added: list[Video] = field(default_factory=list)
     enriched: int = 0  # stored feed videos that got their duration from the API
+    thumbnails_upgraded: int = 0  # stored videos that got a larger thumbnail from the API
 
 
 def load_videos(data_dir: str | Path) -> list[Video]:
@@ -75,7 +76,7 @@ def merge(
 ) -> MergeResult:
     """Add freshly fetched videos to the stored ones.
 
-    - An id that is already stored is skipped (its duration may be filled in, see below).
+    - An id that is already stored is skipped (its duration and thumbnail may be improved, see _enrich).
     - Videos published more than lookback_days ago are skipped.
     - A channel with no stored videos yet gets only its backfill_per_channel newest videos,
       so adding a channel does not flood the page (or the LLM quota) with old uploads.
@@ -96,9 +97,7 @@ def merge(
     for video in fetched:
         existing = by_id.get(video.id)
         if existing is not None:
-            if existing.duration_seconds is None and video.duration_seconds is not None:
-                existing.duration_seconds = video.duration_seconds
-                result.enriched += 1
+            _enrich(existing, video, result)
             continue
         published = parse_time(video.published_at)
         if published < cutoff:
@@ -117,6 +116,20 @@ def merge(
         result.added.extend(channel_videos)
         result.videos.extend(channel_videos)
     return result
+
+
+def _enrich(existing: Video, fetched: Video, result: MergeResult) -> None:
+    """Fill in what the feed could not give us, and touch nothing else (summary, status, dates).
+
+    The feed has no duration and only a 480x360 thumbnail; the API has the duration and,
+    for most videos, a sharper thumbnail. A thumbnail is only ever replaced by a larger one.
+    """
+    if existing.duration_seconds is None and fetched.duration_seconds is not None:
+        existing.duration_seconds = fetched.duration_seconds
+        result.enriched += 1
+    if thumbnail_rank(fetched.thumbnail_url) > thumbnail_rank(existing.thumbnail_url):
+        existing.thumbnail_url = fetched.thumbnail_url
+        result.thumbnails_upgraded += 1
 
 
 def sort_and_trim(videos: list[Video], max_kept: int) -> list[Video]:

@@ -86,6 +86,42 @@ def test_enrichment_does_not_overwrite_known_duration():
     assert result.videos[0].duration_seconds == 100 and result.enriched == 0
 
 
+def test_api_thumbnail_upgrades_stored_feed_video_and_keeps_summary():
+    stored = [make("vid", days_ago=1)]  # from the feed: hqdefault, no duration
+    stored[0].thumbnail_url = "https://i3.ytimg.com/vi/vid/hqdefault.jpg"
+    stored[0].summary_status = "ok"
+    stored[0].summary = Summary(
+        tldr="Kept.", key_points=[KeyPoint("Point", 5)], tools=["Claude"], topic="AI models",
+        model="gemini-x", created_at="2026-12-14T10:00:00Z",
+    )
+    stored[0].first_seen_at = "2026-12-13T09:00:00Z"
+    before = stored[0].to_dict()
+    fetched = [make("vid", days_ago=1, duration=600, source="api")]
+    fetched[0].thumbnail_url = "https://i.ytimg.com/vi/vid/maxresdefault.jpg"
+    result = do_merge(stored, fetched)
+    after = result.videos[0].to_dict()
+    assert (result.enriched, result.thumbnails_upgraded, result.added) == (1, 1, [])
+    assert after["thumbnail_url"] == "https://i.ytimg.com/vi/vid/maxresdefault.jpg"
+    assert after["duration_seconds"] == 600
+    changed = {key for key in before if before[key] != after[key]}
+    assert changed == {"thumbnail_url", "duration_seconds"}
+
+
+def test_thumbnail_is_never_downgraded():
+    stored = [make("vid", days_ago=1, source="api")]
+    stored[0].thumbnail_url = "https://i.ytimg.com/vi/vid/maxresdefault.jpg"
+    fetched = [make("vid", days_ago=1, source="api")]
+    fetched[0].thumbnail_url = "https://i.ytimg.com/vi/vid/sddefault.jpg"
+    result = do_merge(stored, fetched)
+    assert result.thumbnails_upgraded == 0
+    assert result.videos[0].thumbnail_url.endswith("maxresdefault.jpg")
+
+
+def test_feed_rerun_does_not_count_as_upgrade():
+    stored = [make("vid", days_ago=1)]
+    assert do_merge(stored, [make("vid", days_ago=1)]).thumbnails_upgraded == 0
+
+
 def test_save_is_sorted_cut_and_pretty(tmp_path):
     videos = [make("b", 2), make("a", 1), make("c", 3), make("d", 4)]
     kept = store.save_videos(tmp_path, videos, now=NOW, max_kept=3)

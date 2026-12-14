@@ -139,9 +139,14 @@ def parse_videos(data: dict, channel: Channel, seen_at: str) -> tuple[list[Video
     return videos, channel_name
 
 
+# Largest first. The API lists only the sizes that exist for a video ("maxres" is often missing),
+# so the first one found is the sharpest image available, with no guessing.
+THUMBNAIL_SIZES = ("maxres", "standard", "high", "medium", "default")
+
+
 def _best_thumbnail(thumbnails: dict) -> str | None:
-    """Prefer "high" (480x360), the same size as the feed thumbnail, so cards look alike either way."""
-    for size in ("high", "medium", "standard", "default"):
+    """The largest thumbnail the API lists: the page shows it full width on phones."""
+    for size in THUMBNAIL_SIZES:
         url = (thumbnails.get(size) or {}).get("url")
         if url:
             return url

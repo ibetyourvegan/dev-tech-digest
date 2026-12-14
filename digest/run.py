@@ -85,8 +85,10 @@ def run(data_dir: Path, channels_path: Path, no_summarize: bool, session=None) -
 
     ok_channels = sum(1 for result in report.results if result.state == "ok")
     log.info(
-        "Done: %d/%d channels ok, %d new videos, %d durations filled in, %d videos stored, youtube=%s",
-        ok_channels, len(report.results), len(merged.added), merged.enriched, len(saved), status["youtube"]["state"],
+        "Done: %d/%d channels ok, %d new videos, %d durations filled in, %d thumbnails upgraded, "
+        "%d videos stored, youtube=%s",
+        ok_channels, len(report.results), len(merged.added), merged.enriched, merged.thumbnails_upgraded,
+        len(saved), status["youtube"]["state"],
     )
     return 0
 

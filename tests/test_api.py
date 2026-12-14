@@ -2,7 +2,15 @@ import pytest
 
 from conftest import FakeResponse, FakeSession, fixture_json
 from digest.models import Channel
-from digest.youtube.api import API_BASE, ApiError, InvalidKey, QuotaExceeded, fetch_channel, parse_videos
+from digest.youtube.api import (
+    API_BASE,
+    ApiError,
+    InvalidKey,
+    QuotaExceeded,
+    _best_thumbnail,
+    fetch_channel,
+    parse_videos,
+)
 
 FIRESHIP = Channel("UCsBjURrPoezykLs9EqgamOA", "Fireship")
 SEEN = "2026-12-14T12:00:00Z"
@@ -29,8 +37,33 @@ def test_parse_videos_durations_and_live_skipped():
     assert first.source == "api"
     assert first.published_at == "2026-12-13T15:00:00Z"
     assert first.description == "Line one. Line two with spaces."
-    assert first.thumbnail_url == "https://i.ytimg.com/vi/AAAAAAAAAA1/hqdefault.jpg"
-    assert second.thumbnail_url == "https://i.ytimg.com/vi/AAAAAAAAAA2/hqdefault.jpg"  # fallback
+    assert first.thumbnail_url == "https://i.ytimg.com/vi/AAAAAAAAAA1/maxresdefault.jpg"
+    assert second.thumbnail_url == "https://i.ytimg.com/vi/AAAAAAAAAA2/sddefault.jpg"  # no maxres listed
+
+
+def thumbs(*sizes):
+    return {size: {"url": f"https://i.ytimg.com/vi/x/{size}.jpg"} for size in sizes}
+
+
+@pytest.mark.parametrize(
+    "listed, expected",
+    [
+        (("default", "medium", "high", "standard", "maxres"), "maxres"),
+        (("default", "medium", "high", "standard"), "standard"),
+        (("default", "medium", "high"), "high"),
+        (("default", "medium"), "medium"),
+        (("default",), "default"),
+    ],
+)
+def test_thumbnail_prefers_largest_listed(listed, expected):
+    assert _best_thumbnail(thumbs(*listed)) == f"https://i.ytimg.com/vi/x/{expected}.jpg"
+
+
+def test_no_thumbnails_listed_falls_back_to_hqdefault():
+    data = fixture_json("api_videos.json")
+    data["items"][0]["snippet"]["thumbnails"] = {}
+    videos, _ = parse_videos(data, FIRESHIP, SEEN)
+    assert videos[0].thumbnail_url == "https://i.ytimg.com/vi/AAAAAAAAAA1/hqdefault.jpg"
 
 
 def test_fetch_channel_makes_two_calls_with_expected_params():

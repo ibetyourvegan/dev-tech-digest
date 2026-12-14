@@ -12,7 +12,9 @@
         "description": "Line one.\n\nLine   two with   spaces.",
         "thumbnails": {
           "default": {"url": "https://i.ytimg.com/vi/AAAAAAAAAA1/default.jpg", "width": 120, "height": 90},
-          "high": {"url": "https://i.ytimg.com/vi/AAAAAAAAAA1/hqdefault.jpg", "width": 480, "height": 360}
+          "high": {"url": "https://i.ytimg.com/vi/AAAAAAAAAA1/hqdefault.jpg", "width": 480, "height": 360},
+          "standard": {"url": "https://i.ytimg.com/vi/AAAAAAAAAA1/sddefault.jpg", "width": 640, "height": 480},
+          "maxres": {"url": "https://i.ytimg.com/vi/AAAAAAAAAA1/maxresdefault.jpg", "width": 1280, "height": 720}
         },
         "channelTitle": "Fireship",
         "liveBroadcastContent": "none"
@@ -27,7 +29,10 @@
         "channelId": "UCsBjURrPoezykLs9EqgamOA",
         "title": "Short one",
         "description": "",
-        "thumbnails": {},
+        "thumbnails": {
+          "high": {"url": "https://i.ytimg.com/vi/AAAAAAAAAA2/hqdefault.jpg", "width": 480, "height": 360},
+          "standard": {"url": "https://i.ytimg.com/vi/AAAAAAAAAA2/sddefault.jpg", "width": 640, "height": 480}
+        },
         "channelTitle": "Fireship",
         "liveBroadcastContent": "none"
       },
