@@ -1,15 +1,21 @@
 name: Digest
 
-# Every hour this workflow:
+# A full run, once an hour:
 #   1. fetches new videos and summarizes them      (python -m digest.run)
 #   2. saves the JSON files on the `data` branch   (the app's memory between runs)
 #   3. publishes site/ plus the JSON files to GitHub Pages
 # If step 1 fails, nothing is saved or published, so the last good page stays online.
+# A run started by a push does the same but skips summarizing: it only has to put new code or a
+# new page online quickly.
 
 on:
+  # GitHub's own clock. It did not fire once in this repository's first hours, so it is not the
+  # only one: a Cloudflare Worker (cloudflare/scheduler) looks every 10 minutes and starts a run
+  # through workflow_dispatch when the last full run is 58 minutes old. When this trigger does
+  # fire, the Worker sees the run and stays silent.
   schedule:
     - cron: "17 * * * *" # hourly, away from minute 0 when GitHub's scheduler is busiest
-  workflow_dispatch: # the "Run workflow" button, for a manual run
+  workflow_dispatch: # the Cloudflare scheduler, and the "Run workflow" button for a manual run
   push:
     branches: [main]
     paths:
@@ -70,7 +76,7 @@ jobs:
           MAX_VIDEOS_KEPT: ${{ vars.MAX_VIDEOS_KEPT }}
           HTTP_TIMEOUT_SECONDS: ${{ vars.HTTP_TIMEOUT_SECONDS }}
         # A push only needs to publish the new code or page quickly, so it skips the slow
-        # summarize step. The hourly schedule and manual runs do the full job.
+        # summarize step. Scheduled runs and runs started through workflow_dispatch do the full job.
         run: python -m digest.run --data-dir _data ${{ github.event_name == 'push' && '--no-summarize' || '' }}
 
       - name: Save the data
