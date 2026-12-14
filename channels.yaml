@@ -1,0 +1,33 @@
+# Channels the digest follows. Editing this file is the only step needed to add or remove one.
+#
+# To add a channel, append an entry with its channel id and a display name:
+#   - id: UCxxxxxxxxxxxxxxxxxxxxxx
+#     name: Channel Name
+#
+# How to find a channel id: open the channel page (for example https://www.youtube.com/@Fireship),
+# view the page source and search for "channel/UC". The id starts with "UC" and is 24 characters long.
+# You can check it by opening https://www.youtube.com/feeds/videos.xml?channel_id=<id> in a browser.
+#
+# The name is only a fallback: the pipeline prefers the name YouTube reports.
+
+channels:
+  - id: UCsBjURrPoezykLs9EqgamOA
+    name: Fireship
+  - id: UCawZsQWqfGSbCI5yjkdVkTA
+    name: Matthew Berman
+  - id: UCNJ1Ymd5yFuUPtn21xtRbbw
+    name: AI Explained
+  - id: UC_x36zCEGilGpB1m-V4gmjg
+    name: IndyDevDan
+  - id: UCMwVTLZIRRUyyVrkjDpn4pA
+    name: Cole Medin
+  - id: UC55ODQSvARtgSyc8ThfiepQ
+    name: Sam Witteveen
+  - id: UCrDwWp7EBBv4NwvScIpBDOA
+    name: Anthropic
+  - id: UC0m81bQuthaQZmFbXEY9QSw
+    name: AICodeKing
+  - id: UCs5Y5_7XK8HLDX0SLNwkd3w
+    name: Visual Studio Code
+  - id: UC3QIolTSR29ba4_u15vtEUQ
+    name: Cloudflare Developers
