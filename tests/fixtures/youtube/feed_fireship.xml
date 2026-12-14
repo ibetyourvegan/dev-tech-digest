@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/" xmlns="http://www.w3.org/2005/Atom">
+ <link rel="self" href="http://www.youtube.com/feeds/videos.xml?channel_id=UCsBjURrPoezykLs9EqgamOA"/>
+ <id>yt:channel:sBjURrPoezykLs9EqgamOA</id>
+ <yt:channelId>sBjURrPoezykLs9EqgamOA</yt:channelId>
+ <title>Fireship</title>
+ <link rel="alternate" href="https://www.youtube.com/channel/UCsBjURrPoezykLs9EqgamOA"/>
+ <author>
+  <name>Fireship</name>
+  <uri>https://www.youtube.com/channel/UCsBjURrPoezykLs9EqgamOA</uri>
+ </author>
+ <published>2017-04-07T18:17:23+00:00</published>
+ <entry>
+  <id>yt:video:JQ9DVTD6fGw</id>
+  <yt:videoId>JQ9DVTD6fGw</yt:videoId>
+  <yt:channelId>UCsBjURrPoezykLs9EqgamOA</yt:channelId>
+  <title>The company that guards your secrets just lost its own...</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=JQ9DVTD6fGw"/>
+  <author>
+   <name>Fireship</name>
+   <uri>https://www.youtube.com/channel/UCsBjURrPoezykLs9EqgamOA</uri>
+  </author>
+  <published>2026-12-11T18:08:20+00:00</published>
+  <updated>2026-12-12T09:13:04+00:00</updated>
+  <media:group>
+   <media:title>The company that guards your secrets just lost its own...</media:title>
+   <media:content url="https://www.youtube.com/v/JQ9DVTD6fGw?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i3.ytimg.com/vi/JQ9DVTD6fGw/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Macroscope Murmur lets you run dozens of agents in parallel without babysitting them: https://macroscope.com/?utm_source=fireship#murmur
+
+A rogue branch pushed by HashiCorp's own bot leaked secrets from Vault and 11 other repos in minutes, and six days later HCP Terraform is still offline with no word on when it's coming back... Let's dive in.
+
+Want more Fireship?
+
+🗞️ Newsletter: https://bytes.dev
+🧠 Courses: https://fireship.dev</media:description>
+   <media:community>
+    <media:starRating count="15616" average="5.00" min="1" max="5"/>
+    <media:statistics views="1504318"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:UiZvk0CbId4</id>
+  <yt:videoId>UiZvk0CbId4</yt:videoId>
+  <yt:channelId>UCsBjURrPoezykLs9EqgamOA</yt:channelId>
+  <title>Anthropic's mathematician is hiding his work from OpenAI...</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=UiZvk0CbId4"/>
+  <author>
+   <name>Fireship</name>
+   <uri>https://www.youtube.com/channel/UCsBjURrPoezykLs9EqgamOA</uri>
+  </author>
+  <published>2026-12-09T22:22:11+00:00</published>
+  <updated>2026-12-10T10:09:55+00:00</updated>
+  <media:group>
+   <media:title>Anthropic's mathematician is hiding his work from OpenAI...</media:title>
+   <media:content url="https://www.youtube.com/v/UiZvk0CbId4?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i2.ytimg.com/vi/UiZvk0CbId4/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Paper gives your coding agent a design canvas built on real HTML and CSS. Try it: https://paper.design/?utm_source=youtube&amp;utm_medium=sponsor&amp;utm_campaign=fireship&amp;utm_content=fireship-2
+
+Anthropic mathematician Levent Alpoge says he and Claude just solved eight more famous math problems, including the abc conjecture and the Skolem problem. Let's dive in.
+
+Want more Fireship?
+
+🗞️ Newsletter: https://bytes.dev
+🧠 Courses: https://fireship.dev</media:description>
+   <media:community>
+    <media:starRating count="14910" average="5.00" min="1" max="5"/>
+    <media:statistics views="1275151"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:ICptdNWO4S0</id>
+  <yt:videoId>ICptdNWO4S0</yt:videoId>
+  <yt:channelId>UCsBjURrPoezykLs9EqgamOA</yt:channelId>
+  <title>PHP's biggest defender just rebuilt his life's work in Rust...</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=ICptdNWO4S0"/>
+  <author>
+   <name>Fireship</name>
+   <uri>https://www.youtube.com/channel/UCsBjURrPoezykLs9EqgamOA</uri>
+  </author>
+  <published>2026-12-07T20:21:17+00:00</published>
+  <updated>2026-12-08T10:43:49+00:00</updated>
+  <media:group>
+   <media:title>PHP's biggest defender just rebuilt his life's work in Rust...</media:title>
+   <media:content url="https://www.youtube.com/v/ICptdNWO4S0?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i2.ytimg.com/vi/ICptdNWO4S0/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Start a free 14-day CodeRabbit Triage trial, no credit card required: https://coderabbit.link/fireship-013
+
+Taylor Otwell spent 15 years defending PHP, then rebuilt Laravel in Rust in 2 months. Let's dive in.
+
+Want more Fireship?
+
+🗞️ Newsletter: https://bytes.dev
+🧠 Courses: https://fireship.dev</media:description>
+   <media:community>
+    <media:starRating count="16576" average="5.00" min="1" max="5"/>
+    <media:statistics views="1184579"/>
+   </media:community>
+  </media:group>
+ </entry>
+</feed>
