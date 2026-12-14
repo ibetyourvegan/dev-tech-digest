@@ -1,5 +1,6 @@
 import json
 from datetime import datetime, timezone
+from types import SimpleNamespace
 
 import pytest
 
@@ -63,7 +64,7 @@ def test_full_run_writes_both_files_with_contract_shape(tmp_path, clean_env):
     assert status["youtube"]["state"] == "degraded" and status["youtube"]["source"] == "rss"
     assert status["llm"] == {
         "state": "no_api_key", "message": status["llm"]["message"], "model": None,
-        "day": "2026-12-14", "requests_today": 0, "video_seconds_today": 0,
+        "day": "2026-12-14", "requests_today": 0, "video_seconds_today": 0, "models_off": {},
     }
     assert status["last_run_url"] is None
     by_id = {c["id"]: c for c in status["channels"]}
@@ -145,7 +146,7 @@ def test_summaries_written_and_budget_carried_to_the_next_run(tmp_path, clean_en
     assert status["counts"] == {"videos": 3, "ok": 2, "pending": 1, "failed": 0}
     assert status["llm"] == {
         "state": "ok", "message": None, "model": "model-a",
-        "day": "2026-12-14", "requests_today": 2, "video_seconds_today": 2400,
+        "day": "2026-12-14", "requests_today": 2, "video_seconds_today": 2400, "models_off": {},
     }
     stored = read(data_dir, "videos.json")["videos"]
     assert stored[0]["summary"]["model"] == "model-a" and stored[0]["summary"]["key_points"][0]["t"] == 10
@@ -167,3 +168,53 @@ def test_llm_trouble_is_a_notice_not_a_failed_run(tmp_path, clean_env, monkeypat
     status = read(data_dir, "status.json")
     assert code == 0 and status["llm"]["state"] == "error"
     assert any("configuration" in notice["text"] for notice in status["notices"])
+
+
+def test_switched_off_models_are_written_carried_over_and_noticed(tmp_path, clean_env, monkeypatch):
+    clean_env.setenv("GEMINI_API_KEY", "test-key")
+    clean_env.setenv("GEMINI_MODELS", "model-a,model-b")
+    clean_env.setenv("MAX_SUMMARIES_PER_RUN", "1")
+    fake = Fake(by_model={"model-a": [GeminiError(gemini.DAILY_QUOTA, "per day")], "model-b": [answer()]})
+    monkeypatch.setattr(step, "make_client", fake)
+
+    run_main(tmp_path, [GOOD], feed_session())
+    status = read(tmp_path / "data", "status.json")
+    assert status["llm"]["state"] == "ok" and status["llm"]["models_off"] == {"model-a": "daily_quota"}
+    assert {"level": "info", "text": (
+        "model-a has used up its free quota for today, so the next model in line writes the summaries. "
+        "The quota resets at midnight US Pacific time."
+    )} in status["notices"]
+
+    code, data_dir = run_main(tmp_path, [GOOD], feed_session(), ["--no-summarize"])
+    assert code == 0 and read(data_dir, "status.json")["llm"]["models_off"] == {"model-a": "daily_quota"}
+
+
+def notices_for(llm_status, ladder=("model-a", "model-b", "model-c")):
+    report = SimpleNamespace(api_problem=None, results=[])
+    return run_module._notices(report, {"state": "ok"}, llm_status, ladder)
+
+
+def test_model_notices_for_one_and_several_models():
+    one = notices_for({"state": "ok", "models_off": {"gemini-3.8-flash": "daily_quota", "gemini-4-argon": "model_unavailable"}})
+    assert one == [
+        {"level": "info", "text": "gemini-3.8-flash has used up its free quota for today, so the next model in line writes the summaries. The quota resets at midnight US Pacific time."},
+        {"level": "warning", "text": "gemini-4-argon cannot be used with this API key and was skipped. Remove it from GEMINI_MODELS."},
+    ]
+    ladder = ("gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite")
+    several = notices_for({"state": "ok", "models_off": {
+        "gemini-3.8-flash": "daily_quota", "gemini-4-hydrogen": "daily_quota",
+        "a": "model_unavailable", "b": "model_unavailable",
+    }}, ladder)
+    assert several == [
+        {"level": "info", "text": "gemini-4-hydrogen and gemini-3.8-flash have used up their free quota for today, so the next model in line writes the summaries. The quota resets at midnight US Pacific time."},
+        {"level": "warning", "text": "a and b cannot be used with this API key and were skipped. Remove them from GEMINI_MODELS."},
+    ]
+    three = notices_for({"state": "ok", "models_off": {"model-c": "daily_quota", "model-a": "daily_quota", "model-b": "daily_quota"}})
+    assert three[0]["text"].startswith("model-a, model-b and model-c have used up their free quota")
+
+
+def test_no_model_notice_when_every_model_is_out_or_none_is():
+    out = notices_for({"state": "daily_quota", "message": "Every model is out.", "models_off": {"model-a": "daily_quota"}})
+    assert out == [{"level": "warning", "text": "Every model is out."}]
+    assert notices_for({"state": "ok", "models_off": {}}) == []
+    assert notices_for({"state": "ok"}) == []

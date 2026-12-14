@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 from digest.models import KeyPoint, Summary
 from digest.summarize import gemini
 from digest.summarize.budget import DailyBudget
-from digest.summarize.daily import DAILY_MODEL, update_daily
+from digest.summarize.daily import update_daily
 from test_summarize_step import Fake, settings, video
 
 NOW = datetime(2026, 12, 14, 12, 0, tzinfo=timezone.utc)
@@ -36,7 +36,7 @@ def test_writes_the_newest_day_with_two_summaries(tmp_path):
     spent = budget()
     update_daily(tmp_path, videos, settings(), spent, ["vid00000001"], NOW, fake)
 
-    assert fake.calls[0]["model"] == DAILY_MODEL and fake.calls[0]["mode"] == "text"
+    assert fake.calls[0]["model"] == "model-a" and fake.calls[0]["mode"] == "text"  # best model first
     assert "Takeaway 1." in fake.calls[0]["prompt"] and "Takeaway 3." not in fake.calls[0]["prompt"]
     assert "Claude Code" in fake.calls[0]["prompt"]
     assert read_daily(tmp_path) == {
@@ -66,7 +66,9 @@ def test_written_when_the_day_has_no_entry_yet_and_keeps_14_days(tmp_path):
 
 def test_failures_are_ignored(tmp_path):
     for answer in (gemini.GeminiError(gemini.SERVER, "down"), {"headline": "x", "bullets": ["only one"]}):
-        update_daily(tmp_path, [summarized(1), summarized(2)], settings(), budget(), ["vid00000001"], NOW, Fake(answer))
+        fake = Fake(answer, answer)  # model-a and model-b both fail
+        update_daily(tmp_path, [summarized(1), summarized(2)], settings(), budget(), ["vid00000001"], NOW, fake)
+        assert len(fake.calls) == 2 and fake.script == []
         assert not (tmp_path / "daily.json").exists()
 
 
@@ -76,3 +78,43 @@ def test_needs_two_summaries_a_key_and_budget(tmp_path):
     update_daily(tmp_path, [summarized(1), summarized(2)], settings(gemini_api_key=None), budget(), ["vid00000001"], NOW, fake)
     update_daily(tmp_path, [summarized(1), summarized(2)], settings(), budget(requests=60), ["vid00000001"], NOW, fake)
     assert fake.calls == [] and not (tmp_path / "daily.json").exists()
+
+
+def test_skips_a_model_that_is_off_for_today(tmp_path):
+    spent = budget()
+    spent.switch_off("model-a", "daily_quota")
+    fake = Fake(DAILY_ANSWER)
+    update_daily(tmp_path, [summarized(1), summarized(2)], settings(), spent, ["vid00000001"], NOW, fake)
+    assert [c["model"] for c in fake.calls] == ["model-b"]
+    assert read_daily(tmp_path)["days"][0]["headline"] == DAILY_ANSWER["headline"]
+    assert spent.requests_today == 1
+
+
+def test_falls_to_the_next_model_after_a_failure(tmp_path):
+    for failure in (gemini.GeminiError(gemini.SERVER, "busy"), {"headline": "x", "bullets": ["only one"]}):
+        spent = budget()
+        fake = Fake(failure, DAILY_ANSWER)
+        update_daily(tmp_path, [summarized(1), summarized(2)], settings(), spent, ["vid00000001"], NOW, fake)
+        assert [c["model"] for c in fake.calls] == ["model-a", "model-b"]
+        assert spent.requests_today == 2 and spent.models_off == {}
+        assert read_daily(tmp_path)["days"][0]["headline"] == DAILY_ANSWER["headline"]
+        (tmp_path / "daily.json").unlink()
+
+
+def test_daily_limit_switches_the_model_off(tmp_path):
+    spent = budget()
+    fake = Fake(gemini.GeminiError(gemini.DAILY_QUOTA, "per day"), DAILY_ANSWER)
+    update_daily(tmp_path, [summarized(1), summarized(2)], settings(), spent, ["vid00000001"], NOW, fake)
+    assert spent.models_off == {"model-a": "daily_quota"}
+    assert (tmp_path / "daily.json").exists()
+
+
+def test_config_error_stops_the_ladder_and_stops_at_the_budget(tmp_path):
+    fake = Fake(gemini.GeminiError(gemini.CONFIG, "bad key"))
+    update_daily(tmp_path, [summarized(1), summarized(2)], settings(), budget(), ["vid00000001"], NOW, fake)
+    assert len(fake.calls) == 1
+    spent = budget(requests=59)
+    fake = Fake(gemini.GeminiError(gemini.SERVER, "busy"), DAILY_ANSWER)
+    update_daily(tmp_path, [summarized(1), summarized(2)], settings(), spent, ["vid00000001"], NOW, fake)
+    assert len(fake.calls) == 1 and spent.requests_today == 60
+    assert not (tmp_path / "daily.json").exists()

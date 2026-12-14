@@ -2,8 +2,9 @@
 
 Why it is cheap and safe: it is one text-only call that sees only the summaries we already
 stored (TL;DRs, topics, tools), never the videos, so it cannot add facts the summaries do not
-have. It runs only when the day got a new summary. It is optional: any failure is logged and
-ignored, and it never changes the run's LLM status.
+have. It runs only when the day got a new summary. It uses the same model ladder as the
+summaries (GEMINI_MODELS, best first) and skips the models switched off for today. It is
+optional: any failure is logged and ignored, and it never changes the run's LLM status.
 """
 
 import json
@@ -15,14 +16,13 @@ from typing import Callable
 from digest import store
 from digest.config import Settings
 from digest.models import Video
+from digest.summarize import gemini, step
 from digest.summarize.budget import DailyBudget
-from digest.summarize import step
 from digest.timeutil import format_time
 
 log = logging.getLogger(__name__)
 
 DAILY_FILE = "daily.json"
-DAILY_MODEL = "gemini-3.5-flash-lite"  # fast, and its quota is separate from the summary model's
 DAYS_KEPT = 14
 MIN_VIDEOS_PER_DAY = 2
 
@@ -82,10 +82,7 @@ def _update(data_dir, videos, settings, budget, new_ids, now, client_factory) ->
         log.info("Daily digest skipped: our daily AI budget is used up")
         return
 
-    budget.record_request()
-    client = (client_factory or step.make_client)(settings.gemini_api_key, DAILY_MODEL)
-    data, usage = client.summarize_text(build_daily_prompt(day, day_videos), DAILY_SYSTEM_INSTRUCTION, DAILY_SCHEMA)
-    headline, bullets = clean_daily(data)
+    model, headline, bullets, usage = ask_ladder(build_daily_prompt(day, day_videos), settings, budget, client_factory)
     entry = {
         "date": day,
         "headline": headline,
@@ -96,7 +93,43 @@ def _update(data_dir, videos, settings, budget, new_ids, now, client_factory) ->
     days = [other for other in days if other.get("date") != day] + [entry]
     days.sort(key=lambda other: str(other.get("date")), reverse=True)
     store.write_json_atomic(Path(data_dir) / DAILY_FILE, {"schema_version": store.SCHEMA_VERSION, "days": days[:DAYS_KEPT]})
-    log.info("Daily digest for %s written from %d videos (input_tokens=%s)", day, len(day_videos), usage.input_tokens)
+    log.info(
+        "Daily digest for %s written by %s from %d videos (input_tokens=%s)",
+        day, model, len(day_videos), usage.input_tokens,
+    )
+
+
+def ask_ladder(daily_prompt: str, settings: Settings, budget: DailyBudget, client_factory) -> tuple:
+    """Ask the models in ladder order and return (model, headline, bullets, usage) of the first
+    usable answer. A model whose day is used up is switched off for today, as in the summary step.
+    Raises the last failure when no model answered, so the caller logs why the block was skipped.
+    """
+    client_factory = client_factory or step.make_client
+    last_error: Exception = RuntimeError("no model could be asked")
+    for model in settings.gemini_models:
+        if budget.is_off(model):
+            continue
+        if not budget.may_request():
+            break
+        budget.record_request()
+        try:
+            client = client_factory(settings.gemini_api_key, model)
+            data, usage = client.summarize_text(daily_prompt, DAILY_SYSTEM_INSTRUCTION, DAILY_SCHEMA)
+            headline, bullets = clean_daily(data)
+        except gemini.GeminiError as error:
+            if error.kind in (gemini.DAILY_QUOTA, gemini.MODEL_UNAVAILABLE):
+                budget.switch_off(model, error.kind)
+            elif error.kind == gemini.CONFIG:
+                raise  # the key itself is wrong: no model will work
+            log.info("Daily digest: %s failed (%s), trying the next model", model, error.kind)
+            last_error = error
+            continue
+        except ValueError as error:
+            log.info("Daily digest: the answer of %s failed our checks, trying the next model", model)
+            last_error = error
+            continue
+        return model, headline, bullets, usage
+    raise last_error
 
 
 def newest_day(videos: list[Video]) -> tuple[str | None, list[Video]]:

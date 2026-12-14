@@ -9,11 +9,15 @@ free quota resets.
   worked out from the stored videos: every summary written today from the video itself adds the
   part of the video that was sent. Failed requests, timeouts and retries add nothing, because a
   busy service answering 503 should not use up our day. If Google's real cap is ever reached it
-  answers 429 quota_exceeded, and the step handles that, so this number does not need to be
+  answers 429 with "per day", and the step handles that, so this number does not need to be
   pessimistic.
+- Models switched off: each model has its own free daily quota, and the API tells us when a
+  model's day is used up or when a model cannot be used with our key. Such a model is listed
+  here with the reason and carried to the next runs of the same quota day in status.json, so no
+  request is wasted on it; a new quota day starts with an empty list, which is how it comes back.
 """
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime
 
 from digest.config import Settings
@@ -24,6 +28,9 @@ from digest.timeutil import parse_time, quota_day
 # a typical length for these channels, so it still uses up part of the video budget.
 UNKNOWN_DURATION_SECONDS = 20 * 60
 
+# Why a model is switched off for the rest of the quota day (the failure kinds of the same name).
+OFF_REASONS = ("daily_quota", "model_unavailable")
+
 
 @dataclass
 class DailyBudget:
@@ -32,11 +39,12 @@ class DailyBudget:
     max_video_seconds: int
     requests_today: int = 0
     video_seconds_today: int = 0
+    models_off: dict[str, str] = field(default_factory=dict)  # model id -> one of OFF_REASONS
 
     @classmethod
     def for_today(cls, previous_status: dict | None, videos: list[Video], settings: Settings, now: datetime) -> "DailyBudget":
-        """Requests continue from the last run's status.json (zero on a new quota day);
-        video seconds are counted from today's video summaries in the store."""
+        """Requests and switched-off models continue from the last run's status.json (reset on a
+        new quota day); video seconds are counted from today's video summaries in the store."""
         budget = cls(
             day=quota_day(now),
             max_requests=settings.max_llm_requests_per_day,
@@ -45,6 +53,12 @@ class DailyBudget:
         llm = previous_status.get("llm") if isinstance(previous_status, dict) else None
         if isinstance(llm, dict) and llm.get("day") == budget.day:
             budget.requests_today = _count(llm.get("requests_today"))
+            models_off = llm.get("models_off")
+            if isinstance(models_off, dict):
+                budget.models_off = {
+                    model: reason for model, reason in models_off.items()
+                    if isinstance(model, str) and reason in OFF_REASONS
+                }
         budget.video_seconds_today = sum(
             summarized_seconds(video) for video in videos if _summarized_from_video_on(video, budget.day)
         )
@@ -64,9 +78,21 @@ class DailyBudget:
         """A video summary was just written: its video now counts toward today's hours."""
         self.video_seconds_today += summarized_seconds(video)
 
+    def switch_off(self, model: str, reason: str) -> None:
+        """This model cannot serve for the rest of the quota day (reason: one of OFF_REASONS)."""
+        self.models_off[model] = reason
+
+    def is_off(self, model: str) -> bool:
+        return model in self.models_off
+
     def status_fields(self) -> dict:
         """The budget part of the `llm` block in status.json."""
-        return {"day": self.day, "requests_today": self.requests_today, "video_seconds_today": self.video_seconds_today}
+        return {
+            "day": self.day,
+            "requests_today": self.requests_today,
+            "video_seconds_today": self.video_seconds_today,
+            "models_off": dict(sorted(self.models_off.items())),
+        }
 
 
 def video_cost_seconds(duration_seconds: int | None, max_video_minutes: int) -> int:

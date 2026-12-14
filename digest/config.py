@@ -16,8 +16,9 @@ from digest.models import Channel
 
 CHANNEL_ID_RE = re.compile(r"^UC[A-Za-z0-9_-]{22}$")
 
-# Tried in order. The second one is used only when the first is out of its daily quota.
-DEFAULT_GEMINI_MODELS = ("gemini-3.8-flash", "gemini-3.5-flash-lite")
+# Best first. Each model has its own free daily quota, so this list is also our daily capacity.
+# The last one is the light stand-in: its summaries are rewritten later by a better model.
+DEFAULT_GEMINI_MODELS = ("gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite")
 
 
 class ConfigError(Exception):
@@ -33,11 +34,12 @@ class Settings:
     backfill_per_channel: int = 3
     max_videos_kept: int = 300
     http_timeout_seconds: int = 20
-    # Summaries (Gemini free tier). The limits are ours: the free tier does not publish exact
-    # per-model limits, so we stay well below what it allows and spread work over the day.
+    # Summaries (Gemini free tier). The API tells us when a model's day is used up, and the step
+    # then moves on to the next model. So these limits are a safety net against our own
+    # mistakes (a loop, a bug), not the main control.
     gemini_models: tuple[str, ...] = DEFAULT_GEMINI_MODELS
     max_summaries_per_run: int = 6
-    max_llm_requests_per_day: int = 60
+    max_llm_requests_per_day: int = 240  # one video can cost one request per model
     max_video_hours_per_day: int = 7  # the free tier caps YouTube input at 8 hours a day
     max_video_minutes: int = 60  # longer videos: only the first part is sent
     max_attempts: int = 6  # failed attempts before a video is marked failed
@@ -80,7 +82,7 @@ def load_settings(env: Mapping[str, str] | None = None) -> Settings:
         http_timeout_seconds=_read_int(env, "HTTP_TIMEOUT_SECONDS", 20, 1),
         gemini_models=_read_list(env, "GEMINI_MODELS", DEFAULT_GEMINI_MODELS),
         max_summaries_per_run=_read_int(env, "MAX_SUMMARIES_PER_RUN", 6, 0),
-        max_llm_requests_per_day=_read_int(env, "MAX_LLM_REQUESTS_PER_DAY", 60, 0),
+        max_llm_requests_per_day=_read_int(env, "MAX_LLM_REQUESTS_PER_DAY", 240, 0),
         max_video_hours_per_day=_read_int(env, "MAX_VIDEO_HOURS_PER_DAY", 7, 0),
         max_video_minutes=_read_int(env, "MAX_VIDEO_MINUTES", 60, 1),
         max_attempts=_read_int(env, "MAX_ATTEMPTS", 6, 1),

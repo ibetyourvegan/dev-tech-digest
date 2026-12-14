@@ -1,5 +1,7 @@
 from datetime import datetime, timezone
 
+import logging
+
 import pytest
 
 from digest.config import Settings
@@ -53,15 +55,24 @@ class FakeClient:
 
 
 class Fake:
-    """A client factory for the step, plus the record of every call."""
+    """A client factory for the step, plus the record of every call.
 
-    def __init__(self, *script):
+    By default all models share one script. With by_model={"model-a": [...]} each model plays
+    its own script instead, so a test can say exactly what each model of the ladder answers.
+    """
+
+    def __init__(self, *script, by_model: dict | None = None):
         self.script = list(script)
+        self.by_model = by_model
         self.calls: list[dict] = []
 
     def __call__(self, api_key, model):
         assert api_key == "test-key"
-        return FakeClient(model, self.script, self.calls)
+        script = self.script if self.by_model is None else self.by_model.setdefault(model, [])
+        return FakeClient(model, script, self.calls)
+
+    def models(self) -> list[str]:
+        return [call["model"] for call in self.calls]
 
 
 def error(kind, retry_after=None, timed_out=False):
@@ -126,7 +137,7 @@ def test_success_stores_contract_shape():
     }
     assert report.status_block() == {
         "state": "ok", "message": None, "model": "model-a",
-        "day": "2026-12-14", "requests_today": 1, "video_seconds_today": 600,
+        "day": "2026-12-14", "requests_today": 1, "video_seconds_today": 600, "models_off": {},
     }
     assert report.summarized_ids == ["vid00000001"]
     assert fake.calls[0]["url"] == "https://www.youtube.com/watch?v=vid00000001"
@@ -175,13 +186,15 @@ def test_no_api_key_calls_nothing():
 def test_budget_carries_requests_over_and_stops_when_used_up():
     previous = {"llm": {"day": "2026-12-14", "requests_today": 59, "video_seconds_today": 20000}}
     videos = [video(1), video(2)]
-    report = summarize_pending(videos, settings(), previous, NOW, Fake(answer()))
+    report = summarize_pending(videos, settings(max_llm_requests_per_day=60), previous, NOW, Fake(answer()))
     assert videos[1].summary_status == "ok"
     assert (videos[0].summary_status, videos[0].status_reason) == ("pending", "daily_quota")
     assert videos[0].status_detail.startswith("Waiting for the free AI quota")
     assert report.state == "daily_quota"
     # The carried 20000 video seconds are ignored: only today's video summaries count.
-    assert report.budget.status_fields() == {"day": "2026-12-14", "requests_today": 60, "video_seconds_today": 300}
+    assert report.budget.status_fields() == {
+        "day": "2026-12-14", "requests_today": 60, "video_seconds_today": 300, "models_off": {},
+    }
 
 
 def summarized_today(number, seconds):
@@ -217,31 +230,82 @@ def test_success_adds_the_part_that_was_sent():
 
 def test_description_summaries_add_no_video_seconds():
     videos = [video(1, duration=900)]
-    report = summarize_pending(videos, settings(), None, NOW, Fake(error(gemini.REJECTED), answer()))
+    report = summarize_pending(videos, settings(), None, NOW, Fake(error(gemini.REJECTED), error(gemini.REJECTED), answer()))
     assert videos[0].summary_mode == "description" and report.budget.video_seconds_today == 0
 
 
-# ---- daily quota and rate limits --------------------------------------------------------
+# ---- the model ladder: daily quota and models that cannot be used ----------------------
 
 
 def test_daily_quota_on_first_model_falls_to_second():
     videos = [video(1), video(2)]
     fake = Fake(error(gemini.DAILY_QUOTA), answer(), answer())
     report = summarize_pending(videos, settings(), None, NOW, fake)
-    assert [c["model"] for c in fake.calls] == ["model-a", "model-b", "model-b"]  # model-a not asked again
+    assert fake.models() == ["model-a", "model-b", "model-b"]  # model-a not asked again
     assert all(v.summary.model == "model-b" for v in videos)
     assert report.state == "ok" and report.model == "model-b"
+    assert report.budget.models_off == {"model-a": "daily_quota"}
+    assert report.status_block()["models_off"] == {"model-a": "daily_quota"}
+    assert all(v.attempts == 1 for v in videos)
 
 
 def test_all_models_out_of_quota_marks_the_rest_and_stops():
     videos = [video(1), video(2), video(3)]
     fake = Fake(answer(), error(gemini.DAILY_QUOTA), error(gemini.DAILY_QUOTA))
     report = summarize_pending(videos, settings(), None, NOW, fake)
-    assert [c["model"] for c in fake.calls] == ["model-a", "model-a", "model-b"]
+    assert fake.models() == ["model-a", "model-a", "model-b"]
     assert videos[2].summary_status == "ok"
-    assert report.state == "daily_quota" and report.message
+    assert report.state == "daily_quota" and report.message == step.MESSAGES["daily_quota"]
     assert {(v.summary_status, v.status_reason) for v in videos[:2]} == {("pending", "daily_quota")}
     assert all(v.attempts == 0 for v in videos[:2])
+
+
+def test_switched_off_models_carry_over_on_the_same_quota_day():
+    previous = {"llm": {"day": "2026-12-14", "requests_today": 3, "models_off": {"model-a": "daily_quota"}}}
+    fake = Fake(answer())
+    report = summarize_pending([video(1)], settings(), previous, NOW, fake)
+    assert fake.models() == ["model-b"]
+    assert report.budget.models_off == {"model-a": "daily_quota"}
+
+
+def test_switched_off_models_come_back_on_a_new_quota_day():
+    previous = {"llm": {"day": "2026-12-13", "requests_today": 3, "models_off": {"model-a": "daily_quota"}}}
+    fake = Fake(answer())
+    report = summarize_pending([video(1)], settings(), previous, NOW, fake)
+    assert fake.models() == ["model-a"]
+    assert report.budget.models_off == {}
+
+
+def test_every_model_off_for_today_waits_for_the_quota():
+    previous = {"llm": {"day": "2026-12-14", "models_off": {"model-a": "model_unavailable", "model-b": "daily_quota"}}}
+    videos = [video(1), video(2)]
+    fake = Fake()
+    report = summarize_pending(videos, settings(), previous, NOW, fake)
+    assert fake.calls == []
+    assert report.state == "daily_quota" and report.message == step.MESSAGES["daily_quota"]
+    assert {(v.summary_status, v.status_reason, v.attempts) for v in videos} == {("pending", "daily_quota", 0)}
+
+
+def test_no_usable_model_at_all_is_a_setup_error():
+    videos = [video(1), video(2)]
+    fake = Fake(error(gemini.MODEL_UNAVAILABLE), error(gemini.MODEL_UNAVAILABLE))
+    report = summarize_pending(videos, settings(), None, NOW, fake)
+    assert fake.models() == ["model-a", "model-b"]
+    assert report.budget.models_off == {"model-a": "model_unavailable", "model-b": "model_unavailable"}
+    assert report.state == "error" and report.message == step.MESSAGES["config"]
+    assert {(v.summary_status, v.status_reason, v.attempts) for v in videos} == {("pending", "llm_error", 0)}
+    assert all(v.status_detail == step.DETAILS["setup_error"] for v in videos)
+
+
+def test_unavailable_model_is_skipped_and_the_next_one_answers():
+    videos = [video(1)]
+    fake = Fake(error(gemini.MODEL_UNAVAILABLE), answer())
+    report = summarize_pending(videos, settings(), None, NOW, fake)
+    assert videos[0].summary.model == "model-b" and report.state == "ok"
+    assert report.budget.models_off == {"model-a": "model_unavailable"}
+
+
+# ---- rate limits -----------------------------------------------------------------------------
 
 
 def test_rate_limit_waits_and_retries_once(no_sleep):
@@ -249,18 +313,7 @@ def test_rate_limit_waits_and_retries_once(no_sleep):
     fake = Fake(error(gemini.RATE_LIMITED, retry_after=30), answer())
     report = summarize_pending(videos, settings(), None, NOW, fake)
     assert no_sleep == [30] and videos[0].summary_status == "ok" and report.state == "ok"
-
-
-def test_rate_limit_twice_stops_the_step(no_sleep):
-    videos = [video(1), video(2)]
-    fake = Fake(error(gemini.RATE_LIMITED, retry_after=600), error(gemini.RATE_LIMITED))
-    report = summarize_pending(videos, settings(), None, NOW, fake)
-    assert no_sleep == [60]  # capped
-    assert len(fake.calls) == 2
-    assert (videos[1].summary_status, videos[1].status_reason) == ("pending", "rate_limited")
-    assert videos[1].attempts == 0
-    assert videos[0].status_reason == "not_started"
-    assert report.state == "rate_limited"
+    assert fake.models() == ["model-a", "model-a"]
 
 
 def test_rate_limit_without_header_waits_20_seconds(no_sleep):
@@ -268,16 +321,42 @@ def test_rate_limit_without_header_waits_20_seconds(no_sleep):
     assert no_sleep == [20]
 
 
-# ---- server errors -----------------------------------------------------------------------
+def test_rate_limited_model_is_skipped_for_the_run_and_the_next_model_answers(no_sleep):
+    videos = [video(1), video(2)]
+    fake = Fake(by_model={
+        "model-a": [error(gemini.RATE_LIMITED, retry_after=600), error(gemini.RATE_LIMITED)],
+        "model-b": [answer(), answer()],
+    })
+    report = summarize_pending(videos, settings(), None, NOW, fake)
+    assert no_sleep == [60]  # capped
+    assert fake.models() == ["model-a", "model-a", "model-b", "model-b"]  # model-a not asked for video 1
+    assert all(v.summary.model == "model-b" for v in videos)
+    assert report.state == "ok" and report.budget.models_off == {}  # skipped for this run only
 
 
-def test_server_error_is_retried_once(no_sleep):
+def test_rate_limit_on_the_only_model_ends_the_step(no_sleep):
+    videos = [video(1), video(2)]
+    fake = Fake(error(gemini.RATE_LIMITED, retry_after=600), error(gemini.RATE_LIMITED))
+    report = summarize_pending(videos, settings(gemini_models=("model-a",)), None, NOW, fake)
+    assert len(fake.calls) == 2
+    assert (videos[1].summary_status, videos[1].status_reason, videos[1].attempts) == ("pending", "rate_limited", 0)
+    assert (videos[0].status_reason, videos[0].attempts) == ("not_started", 0)
+    assert report.state == "rate_limited" and report.message == step.MESSAGES["rate_limited"]
+
+
+# ---- server errors and timeouts --------------------------------------------------------------
+
+
+def test_server_error_moves_on_to_the_next_model(no_sleep):
     videos = [video(1)]
-    summarize_pending(videos, settings(), None, NOW, Fake(error(gemini.SERVER), answer()))
-    assert videos[0].summary_status == "ok" and no_sleep == [step.SERVER_RETRY_PAUSE_SECONDS]
+    fake = Fake(error(gemini.SERVER, retry_after=30), answer())
+    report = summarize_pending(videos, settings(), None, NOW, fake)
+    assert fake.models() == ["model-a", "model-b"] and no_sleep == []
+    assert videos[0].summary.model == "model-b" and videos[0].attempts == 1
+    assert report.state == "ok" and report.failed == 0 and report.deferred == 0
 
 
-def test_server_error_twice_counts_an_attempt_and_moves_on():
+def test_server_error_on_every_model_counts_an_attempt_and_moves_on():
     videos = [video(1), video(2)]
     report = summarize_pending(videos, settings(), None, NOW, Fake(error(gemini.SERVER), error(gemini.SERVER), answer()))
     assert (videos[1].summary_status, videos[1].status_reason, videos[1].attempts) == ("pending", "llm_error", 1)
@@ -291,48 +370,44 @@ def test_server_error_at_max_attempts_fails_the_video():
     assert (videos[0].summary_status, videos[0].status_reason, videos[0].attempts) == ("failed", "llm_error", 6)
 
 
-def test_server_retry_waits_for_retry_after_capped_at_30(no_sleep):
-    summarize_pending([video(1)], settings(), None, NOW, Fake(error(gemini.SERVER, retry_after=12), answer()))
-    summarize_pending([video(2)], settings(), None, NOW, Fake(error(gemini.SERVER, retry_after=300), answer()))
-    assert no_sleep == [12, 30]
-
-
-def test_timeout_is_not_retried_and_the_step_moves_on(no_sleep):
-    videos = [video(1), video(2)]
-    fake = Fake(error(gemini.SERVER, timed_out=True), answer())
+def test_model_failing_twice_on_the_server_is_not_asked_a_third_time():
+    videos = [video(1), video(2), video(3)]
+    fake = Fake(by_model={
+        "model-a": [error(gemini.SERVER), error(gemini.SERVER)],
+        "model-b": [answer(), answer(), answer()],
+    })
     report = summarize_pending(videos, settings(), None, NOW, fake)
-    assert len(fake.calls) == 2 and no_sleep == []
-    assert (videos[1].summary_status, videos[1].status_reason, videos[1].attempts) == ("pending", "llm_error", 1)
-    assert videos[1].status_detail == "The AI service took too long. It will be retried on the next run."
-    assert videos[0].summary_status == "ok" and report.state == "ok"
+    assert fake.models() == ["model-a", "model-b", "model-a", "model-b", "model-b"]
+    assert all(v.summary_status == "ok" for v in videos) and report.state == "ok"
 
 
-# ---- handing a failing video to the lighter model ------------------------------------------------
-
-
-def failing(number, attempts, reason="llm_error"):
-    item = video(number, attempts=attempts)
-    item.status_reason = reason
-    return item
-
-
-def test_video_that_failed_twice_on_the_server_goes_to_the_next_model():
-    videos = [failing(1, attempts=2)]
-    fake = Fake(answer())
+def test_timeout_skips_the_model_at_once(no_sleep):
+    videos = [video(1), video(2)]
+    fake = Fake(by_model={"model-a": [error(gemini.SERVER, timed_out=True)], "model-b": [answer(), answer()]})
     summarize_pending(videos, settings(), None, NOW, fake)
-    assert [c["model"] for c in fake.calls] == ["model-b"] and videos[0].summary.model == "model-b"
+    assert fake.models() == ["model-a", "model-b", "model-b"] and no_sleep == []
+    assert all(v.summary.model == "model-b" for v in videos)
 
 
-def test_best_model_keeps_videos_that_failed_once_or_for_other_reasons():
-    fake = Fake(answer(), answer())
-    summarize_pending([failing(1, attempts=1), failing(2, attempts=3, reason="invalid_output")], settings(), None, NOW, fake)
-    assert [c["model"] for c in fake.calls] == ["model-a", "model-a"]
+def test_every_model_timing_out_fails_one_video_then_ends_the_step():
+    videos = [video(1), video(2), video(3)]
+    fake = Fake(error(gemini.SERVER, timed_out=True), error(gemini.SERVER, timed_out=True))
+    report = summarize_pending(videos, settings(), None, NOW, fake)
+    assert len(fake.calls) == 2
+    assert (videos[2].summary_status, videos[2].status_reason, videos[2].attempts) == ("pending", "llm_error", 1)
+    assert videos[2].status_detail == "The AI service took too long. It will be retried on the next run."
+    assert [(v.status_reason, v.attempts, v.last_attempt_at) for v in videos[:2]] == [("not_started", 0, None)] * 2
+    assert report.state == "error" and report.message == step.MESSAGES["server"]
 
 
-def test_handover_needs_a_second_model():
-    fake = Fake(answer())
-    summarize_pending([failing(1, attempts=4)], settings(gemini_models=("model-a",)), None, NOW, fake)
-    assert [c["model"] for c in fake.calls] == ["model-a"]
+def test_every_model_busy_ends_the_step_after_the_second_video():
+    videos = [video(n) for n in range(1, 5)]
+    fake = Fake(*[error(gemini.SERVER)] * 4)
+    report = summarize_pending(videos, settings(), None, NOW, fake)
+    assert len(fake.calls) == 4  # two videos, two models each; then both models are skipped
+    assert [v.attempts for v in videos] == [0, 0, 1, 1]
+    assert [v.status_reason for v in videos[:2]] == ["not_started"] * 2
+    assert report.state == "error" and report.message == step.MESSAGES["server"]
 
 
 # ---- time budget per run ---------------------------------------------------------------------
@@ -365,44 +440,69 @@ def test_time_budget_stops_before_the_next_video(monkeypatch):
     assert report.state == "ok"
 
 
-def test_three_server_failures_in_a_row_stop_the_step():
-    videos = [video(n) for n in range(1, 5)]
-    fake = Fake(*[error(gemini.SERVER)] * 6)
-    report = summarize_pending(videos, settings(), None, NOW, fake)
-    assert len(fake.calls) == 6
-    assert videos[0].status_reason == "not_started"  # the fourth was never tried
-    assert report.state == "error" and report.message
+def test_walk_starts_no_other_model_when_the_time_is_used(monkeypatch):
+    minutes = [0.0]
+    monkeypatch.setattr(step, "clock", lambda: minutes[0] * 60)
+
+    def late_failure():
+        minutes[0] += 13  # the first model fails after 13 minutes
+        raise error(gemini.SERVER)
+
+    class LateFake(Fake):
+        def __call__(self, api_key, model):
+            client = super().__call__(api_key, model)
+            client._next = late_failure
+            return client
+
+    videos = [video(1)]
+    fake = LateFake()
+    summarize_pending(videos, settings(max_summarize_minutes=12), None, NOW, fake)
+    assert fake.models() == ["model-a"]
+    assert (videos[0].status_reason, videos[0].attempts) == ("llm_error", 1)
 
 
 # ---- rejected videos -------------------------------------------------------------------------
 
+REJECTED_BY_ALL = (error(gemini.REJECTED), error(gemini.REJECTED))  # model-a and model-b
+
+
+def test_refusal_by_one_model_moves_on_and_is_logged(caplog):
+    videos = [video(1)]
+    fake = Fake(error(gemini.REJECTED), answer())
+    with caplog.at_level(logging.WARNING, logger="digest.summarize.step"):
+        report = summarize_pending(videos, settings(), None, NOW, fake)
+    assert [(c["model"], c["mode"]) for c in fake.calls] == [("model-a", "video"), ("model-b", "video")]
+    assert (videos[0].summary_status, videos[0].summary_mode, videos[0].summary.model) == ("ok", "video", "model-b")
+    assert report.state == "ok"
+    assert any("refused by an earlier model" in r.getMessage() and r.levelno == logging.WARNING for r in caplog.records)
+
 
 def test_rejected_video_falls_back_to_description_after_a_success():
     videos = [video(1), video(2)]  # video 2 is newest, tried first
-    fake = Fake(answer(), error(gemini.REJECTED), answer(topic="Other"))
+    fake = Fake(answer(), *REJECTED_BY_ALL, answer(topic="Other"))
     summarize_pending(videos, settings(), None, NOW, fake)
-    assert [c["mode"] for c in fake.calls] == ["video", "video", "text"]
+    assert [c["mode"] for c in fake.calls] == ["video", "video", "video", "text"]
     assert (videos[0].summary_status, videos[0].summary_mode) == ("ok", "description")
     assert videos[0].summary.coverage is None
 
 
 def test_rejected_without_description_is_unavailable():
     videos = [video(1, description="short"), video(2)]
-    summarize_pending(videos, settings(), None, NOW, Fake(answer(), error(gemini.REJECTED)))
+    summarize_pending(videos, settings(), None, NOW, Fake(answer(), *REJECTED_BY_ALL))
     assert (videos[0].summary_status, videos[0].status_reason, videos[0].attempts) == ("failed", "video_unavailable", 1)
 
 
 def test_single_rejection_without_success_still_falls_back():
     videos = [video(1)]
-    summarize_pending(videos, settings(), None, NOW, Fake(error(gemini.REJECTED), answer()))
+    summarize_pending(videos, settings(), None, NOW, Fake(*REJECTED_BY_ALL, answer()))
     assert videos[0].summary_mode == "description"
 
 
 def test_three_first_rejections_trip_the_safety_net():
     videos = [video(n) for n in range(1, 5)]
-    fake = Fake(error(gemini.REJECTED), error(gemini.REJECTED), error(gemini.REJECTED))
+    fake = Fake(*REJECTED_BY_ALL * 3)
     report = summarize_pending(videos, settings(), None, NOW, fake)
-    assert len(fake.calls) == 3 and all(c["mode"] == "video" for c in fake.calls)
+    assert len(fake.calls) == 6 and all(c["mode"] == "video" for c in fake.calls)
     assert [v.status_reason for v in videos[1:]] == ["llm_error"] * 3
     assert all(v.summary_status == "pending" and v.attempts == 1 for v in videos[1:])
     assert videos[0].status_reason == "not_started"
@@ -411,7 +511,7 @@ def test_three_first_rejections_trip_the_safety_net():
 
 def test_rejected_video_tried_before_is_not_held():
     videos = [video(1, attempts=1)]
-    fake = Fake(error(gemini.REJECTED), answer())
+    fake = Fake(*REJECTED_BY_ALL, answer())
     summarize_pending(videos, settings(), None, NOW, fake)
     assert videos[0].summary_mode == "description"
 
@@ -423,16 +523,24 @@ def test_config_error_stops_and_says_a_person_must_fix_it():
     videos = [video(1), video(2)]
     fake = Fake(error(gemini.CONFIG))
     report = summarize_pending(videos, settings(), None, NOW, fake)
-    assert len(fake.calls) == 1
+    assert len(fake.calls) == 1  # the key itself is wrong: the next model is not tried
     assert {(v.summary_status, v.status_reason) for v in videos} == {("pending", "llm_error")}
     assert report.state == "error" and "person" in report.message
 
 
 def test_bad_output_is_retried_once_then_invalid_output():
     videos = [video(1)]
-    report = summarize_pending(videos, settings(), None, NOW, Fake(error(gemini.BAD_OUTPUT), answer(tldr="  ")))
+    one_model = settings(gemini_models=("model-a",))
+    report = summarize_pending(videos, one_model, None, NOW, Fake(error(gemini.BAD_OUTPUT), answer(tldr="  ")))
     assert (videos[0].summary_status, videos[0].status_reason, videos[0].attempts) == ("pending", "invalid_output", 1)
     assert report.state == "ok"
+
+
+def test_bad_output_twice_moves_on_to_the_next_model():
+    videos = [video(1)]
+    fake = Fake(error(gemini.BAD_OUTPUT), error(gemini.BAD_OUTPUT), answer())
+    summarize_pending(videos, settings(), None, NOW, fake)
+    assert fake.models() == ["model-a", "model-a", "model-b"] and videos[0].summary.model == "model-b"
 
 
 def test_bad_output_retry_can_succeed():
@@ -443,8 +551,97 @@ def test_bad_output_retry_can_succeed():
 
 def test_bad_output_at_max_attempts_fails():
     videos = [video(1, attempts=5)]
-    summarize_pending(videos, settings(), None, NOW, Fake(error(gemini.BAD_OUTPUT), error(gemini.BAD_OUTPUT)))
+    one_model = settings(gemini_models=("model-a",))
+    summarize_pending(videos, one_model, None, NOW, Fake(error(gemini.BAD_OUTPUT), error(gemini.BAD_OUTPUT)))
     assert (videos[0].summary_status, videos[0].status_reason) == ("failed", "invalid_output")
+
+
+# ---- the rewrite pass ----------------------------------------------------------------------
+
+
+def stand_in(number, model="model-b", attempts=1, mode="video"):
+    """A video summarized yesterday by the stand-in (the last model of the ladder)."""
+    item = video(number, attempts=attempts)
+    item.summary_status, item.summary_mode = "ok", mode
+    item.status_reason, item.status_detail = None, None
+    item.summary = clean(answer(), time_limit=None)
+    item.summary.model, item.summary.created_at = model, "2026-12-13T09:00:00Z"
+    item.last_attempt_at = "2026-12-13T09:00:00Z"
+    return item
+
+
+def test_stand_in_summary_is_rewritten_by_a_better_model():
+    videos = [stand_in(1)]
+    fake = Fake(answer(tldr="A better summary of the planning mode."))
+    report = summarize_pending(videos, settings(), None, NOW, fake)
+    assert [(c["model"], c["mode"]) for c in fake.calls] == [("model-a", "video")]
+    summary = videos[0].summary
+    assert (summary.model, summary.created_at, summary.tldr) == ("model-a", "2026-12-14T12:00:00Z", "A better summary of the planning mode.")
+    assert (videos[0].summary_status, videos[0].summary_mode, videos[0].attempts) == ("ok", "video", 2)
+    assert (report.rewritten, report.summarized, report.summarized_ids) == (1, 0, [])
+    assert report.state == "ok" and report.budget.requests_today == 1
+
+
+def test_pending_videos_come_before_rewrites_and_share_the_cap():
+    pending = video(1)
+    videos = [stand_in(3), stand_in(2), pending]  # store order: newest first
+    fake = Fake(answer(), answer(), answer())
+    report = summarize_pending(videos, settings(max_summaries_per_run=2), None, NOW, fake)
+    assert [c["url"][-3:] for c in fake.calls] == ["001", "003"]
+    assert pending.summary.model == "model-a"
+    assert (videos[0].summary.model, videos[1].summary.model) == ("model-a", "model-b")
+    assert (report.summarized, report.rewritten) == (1, 1)
+
+
+@pytest.mark.parametrize("failure", [error(gemini.SERVER, timed_out=True), error(gemini.BAD_OUTPUT), error(gemini.REJECTED)])
+def test_failed_rewrite_keeps_the_old_summary_and_counts_an_attempt(failure):
+    videos = [stand_in(1)]
+    before = videos[0].to_dict()
+    report = summarize_pending(videos, settings(), None, NOW, Fake(failure, failure))
+    after = videos[0].to_dict()
+    assert after["attempts"] == before["attempts"] + 1 and after["last_attempt_at"] == "2026-12-14T12:00:00Z"
+    for name in ("summary", "summary_status", "summary_mode", "status_reason", "status_detail"):
+        assert after[name] == before[name]
+    assert report.state == "ok" and report.rewritten == 0 and report.failed == 0
+
+
+@pytest.mark.parametrize("busy", [error(gemini.SERVER), error(gemini.RATE_LIMITED)])
+def test_busy_better_model_does_not_use_up_a_rewrite_attempt(busy, no_sleep):
+    videos = [stand_in(1)]
+    before = videos[0].to_dict()
+    report = summarize_pending(videos, settings(), None, NOW, Fake(busy, busy))
+    assert videos[0].to_dict() == before  # nothing counted, nothing changed: the next run tries again
+    assert report.state == "ok" and report.rewritten == 0
+
+
+def test_config_error_in_a_rewrite_stops_the_step():
+    videos = [stand_in(1)]
+    report = summarize_pending(videos, settings(), None, NOW, Fake(error(gemini.CONFIG)))
+    assert report.state == "error" and report.message == step.MESSAGES["config"]
+    assert videos[0].summary.model == "model-b" and videos[0].attempts == 1
+
+
+def test_videos_that_need_no_rewrite_are_not_asked():
+    previous_off = {"llm": {"day": "2026-12-14", "models_off": {"model-a": "daily_quota"}}}
+    cases = [
+        ([stand_in(1, attempts=6)], settings(), None),                     # at MAX_ATTEMPTS
+        ([stand_in(1, model="model-a")], settings(), None),                # already by a better model
+        ([stand_in(1, mode="description")], settings(), None),             # description summaries stay
+        ([stand_in(1, model="model-a")], settings(gemini_models=("model-a",)), None),  # one-model ladder
+        ([stand_in(1)], settings(), previous_off),                         # no better model usable
+    ]
+    for videos, chosen, previous in cases:
+        fake = Fake()
+        report = summarize_pending(videos, chosen, previous, NOW, fake)
+        assert fake.calls == [] and report.rewritten == 0
+
+
+def test_summary_written_by_the_stand_in_in_this_run_is_not_rewritten_at_once():
+    videos = [video(1)]
+    fake = Fake(error(gemini.BAD_OUTPUT), error(gemini.BAD_OUTPUT), answer())
+    report = summarize_pending(videos, settings(), None, NOW, fake)
+    assert fake.models() == ["model-a", "model-a", "model-b"]
+    assert videos[0].summary.model == "model-b" and report.rewritten == 0
 
 
 # ---- validation ---------------------------------------------------------------------------

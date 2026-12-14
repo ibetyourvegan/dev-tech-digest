@@ -66,7 +66,29 @@ def test_limits_and_recording():
     budget.record_request()
     assert not budget.may_request()
     assert budget.may_send_video(600) and not budget.may_send_video(601)
-    assert budget.status_fields() == {"day": "2026-12-14", "requests_today": 2, "video_seconds_today": 3000}
+    assert budget.status_fields() == {"day": "2026-12-14", "requests_today": 2, "video_seconds_today": 3000, "models_off": {}}
+
+
+def test_switch_off_and_status_fields():
+    budget = DailyBudget(day="2026-12-14", max_requests=2, max_video_seconds=3600)
+    assert not budget.is_off("model-b")
+    budget.switch_off("model-b", "daily_quota")
+    budget.switch_off("model-a", "model_unavailable")
+    assert budget.is_off("model-b") and budget.is_off("model-a") and not budget.is_off("model-c")
+    fields = budget.status_fields()
+    assert fields["models_off"] == {"model-a": "model_unavailable", "model-b": "daily_quota"}
+    assert list(fields["models_off"]) == ["model-a", "model-b"]  # sorted, so status.json is stable
+
+
+def test_models_off_carry_over_only_on_the_same_quota_day_and_only_when_valid():
+    models_off = {"model-a": "daily_quota", "model-b": "model_unavailable", "model-c": "busy", "model-d": None}
+    same_day = {"llm": {"day": "2026-12-14", "requests_today": 4, "models_off": models_off}}
+    assert DailyBudget.for_today(same_day, [], SETTINGS, NOW).models_off == {"model-a": "daily_quota", "model-b": "model_unavailable"}
+    older_day = {"llm": {"day": "2026-12-13", "requests_today": 4, "models_off": models_off}}
+    assert DailyBudget.for_today(older_day, [], SETTINGS, NOW).models_off == {}
+    for odd in (None, "model-a", ["model-a"], 3):
+        previous = {"llm": {"day": "2026-12-14", "models_off": odd}}
+        assert DailyBudget.for_today(previous, [], SETTINGS, NOW).models_off == {}
 
 
 def test_video_cost_and_summarized_seconds():
@@ -82,7 +104,8 @@ def test_summary_settings_from_env():
     assert settings.gemini_models == ("a", "b")
     assert settings.max_summaries_per_run == 3 and settings.max_attempts == 5
     defaults = load_settings({})
-    assert defaults.gemini_models == ("gemini-3.8-flash", "gemini-3.5-flash-lite")
-    assert (defaults.max_llm_requests_per_day, defaults.max_video_hours_per_day, defaults.max_video_minutes) == (60, 7, 60)
+    assert defaults.gemini_models == ("gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite")
+    assert (defaults.max_llm_requests_per_day, defaults.max_video_hours_per_day, defaults.max_video_minutes) == (240, 7, 60)
+    assert Settings().max_llm_requests_per_day == 240
     assert (defaults.max_attempts, defaults.max_summarize_minutes) == (6, 12)
     assert load_settings({"MAX_SUMMARIZE_MINUTES": "5"}).max_summarize_minutes == 5

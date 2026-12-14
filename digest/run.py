@@ -160,7 +160,7 @@ def build_status(
             }
             for result in report.results
         ],
-        "notices": _notices(report, youtube, llm_status),
+        "notices": _notices(report, youtube, llm_status, settings.gemini_models),
     }
 
 
@@ -188,7 +188,7 @@ def _youtube_status(report: FetchReport, settings: Settings) -> dict:
     return {"state": "degraded", "source": source, "message": message}
 
 
-def _notices(report: FetchReport, youtube: dict, llm_status: dict) -> list[dict]:
+def _notices(report: FetchReport, youtube: dict, llm_status: dict, ladder: tuple[str, ...] = ()) -> list[dict]:
     """Short, plain-English notes for the visitor, one per degraded condition."""
     notices = []
     if youtube["state"] == "error":
@@ -203,7 +203,31 @@ def _notices(report: FetchReport, youtube: dict, llm_status: dict) -> list[dict]
                 notices.append({"level": "warning", "text": f"{result.name}: {result.message}"})
     if llm_status.get("state") not in (None, "ok") and llm_status.get("message"):
         notices.append({"level": "warning", "text": llm_status["message"]})
+    models_off = llm_status.get("models_off") or {}
+    if llm_status.get("state") != "daily_quota" and models_off:
+        # Some models of the ladder are switched off for today; the others still write summaries.
+        # Named in ladder order (best first); a model no longer in GEMINI_MODELS comes last.
+        names = sorted(models_off, key=lambda model: ladder.index(model) if model in ladder else len(ladder))
+        used_up = [model for model in names if models_off[model] == "daily_quota"]
+        unusable = [model for model in names if models_off[model] == "model_unavailable"]
+        if used_up:
+            their = "its" if len(used_up) == 1 else "their"
+            verb = "has" if len(used_up) == 1 else "have"
+            notices.append({"level": "info", "text": (
+                f"{_join(used_up)} {verb} used up {their} free quota for today, so the next model in line "
+                "writes the summaries. The quota resets at midnight US Pacific time."
+            )})
+        if unusable:
+            was, it = ("was", "it") if len(unusable) == 1 else ("were", "them")
+            notices.append({"level": "warning", "text": (
+                f"{_join(unusable)} cannot be used with this API key and {was} skipped. Remove {it} from GEMINI_MODELS."
+            )})
     return notices
+
+
+def _join(names: list[str]) -> str:
+    """'a', 'a and b', 'a, b and c'."""
+    return names[0] if len(names) == 1 else f"{', '.join(names[:-1])} and {names[-1]}"
 
 
 def _run_url() -> str | None:

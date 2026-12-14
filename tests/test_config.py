@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from digest.config import ConfigError, load_channels, load_settings
+from digest.config import DEFAULT_GEMINI_MODELS, ConfigError, Settings, load_channels, load_settings
 
 GOOD_ID = "UCsBjURrPoezykLs9EqgamOA"
 OTHER_ID = "UC0m81bQuthaQZmFbXEY9QSw"
@@ -62,6 +62,14 @@ def test_settings_defaults_and_empty_keys():
     settings = load_settings({"GEMINI_API_KEY": "", "YOUTUBE_API_KEY": "  "})
     assert settings.gemini_api_key is None and settings.youtube_api_key is None
     assert (settings.lookback_days, settings.backfill_per_channel, settings.max_videos_kept, settings.http_timeout_seconds) == (7, 3, 300, 20)
+
+
+def test_default_model_ladder_and_request_ceiling():
+    """Best model first, the light stand-in last; one video can cost one request per model."""
+    assert DEFAULT_GEMINI_MODELS == ("gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite")
+    settings = load_settings({})
+    assert settings.gemini_models == DEFAULT_GEMINI_MODELS and Settings().gemini_models == DEFAULT_GEMINI_MODELS
+    assert settings.max_llm_requests_per_day == 240 and Settings().max_llm_requests_per_day == 240
 
 
 def test_settings_overrides_and_key_not_in_repr():
