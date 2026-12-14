@@ -487,8 +487,11 @@ function creatorChapters(video, description) {
 }
 
 function renderDaily(data) {
-  const day = text(state.videos[0]?.published_at).slice(0, 10);
-  const entry = list(data?.days).find(item => item.date === day && text(item.headline));
+  // The pipeline writes the brief for the newest day that has at least two summaries, which
+  // can be a day behind the newest video. Days come newest first: show the first one whose
+  // videos are on the page (the two files can come from different runs).
+  const days = new Set(state.videos.map(video => text(video.published_at).slice(0, 10)));
+  const entry = list(data?.days).find(item => text(item.date) && days.has(item.date) && text(item.headline));
   state.daily = entry;
   if (!entry) return;
   const details = disclosure("", "spark");
