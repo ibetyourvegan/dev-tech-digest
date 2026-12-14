@@ -1,7 +1,8 @@
 """videos.json is the pipeline's only memory: load it, merge new videos in, save it safely.
 
-Because a video id that is already stored is skipped, a video is never fetched for details
-twice and never summarized twice.
+Because a video id that is already stored is never added again, a video is never summarized
+twice. Its freshly fetched details are only used to fill in a missing duration or a sharper
+thumbnail (see _enrich).
 """
 
 import json
@@ -77,6 +78,7 @@ def merge(
     """Add freshly fetched videos to the stored ones.
 
     - An id that is already stored is skipped (its duration and thumbnail may be improved, see _enrich).
+    - An id is added once, even if two channels list it in the same run: the first one wins.
     - Videos published more than lookback_days ago are skipped.
     - A channel with no stored videos yet gets only its backfill_per_channel newest videos,
       so adding a channel does not flood the page (or the LLM quota) with old uploads.
@@ -94,6 +96,7 @@ def merge(
             oldest_stored[video.channel_id] = published
 
     candidates: dict[str, list[Video]] = {}
+    seen: set[str] = set()  # ids already taken in this run, across all channels
     for video in fetched:
         existing = by_id.get(video.id)
         if existing is not None:
@@ -105,9 +108,10 @@ def merge(
         known_from = oldest_stored.get(video.channel_id)
         if known_from is not None and published < known_from:
             continue
-        channel_videos = candidates.setdefault(video.channel_id, [])
-        if all(other.id != video.id for other in channel_videos):
-            channel_videos.append(video)
+        if video.id in seen:
+            continue
+        seen.add(video.id)
+        candidates.setdefault(video.channel_id, []).append(video)
 
     for channel_id, channel_videos in candidates.items():
         channel_videos.sort(key=lambda video: video.published_at, reverse=True)
@@ -158,7 +162,9 @@ def write_json_atomic(path: Path, document: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     handle, temp_name = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.", suffix=".tmp")
     try:
-        with os.fdopen(handle, "w", encoding="utf-8") as temp_file:
+        # errors="replace": a lone surrogate from a JSON "\ud83d" escape (a title or answer cut in the
+        # middle of an emoji) cannot be written as UTF-8 and would otherwise lose the whole run.
+        with os.fdopen(handle, "w", encoding="utf-8", errors="replace") as temp_file:
             json.dump(document, temp_file, indent=2, ensure_ascii=False)
             temp_file.write("\n")
         os.chmod(temp_name, 0o644)  # mkstemp makes the file private; the page must be able to read it
@@ -180,11 +186,3 @@ def pending_videos(videos: list[Video]) -> list[Video]:
     pending.sort(key=lambda video: video.last_attempt_at or "")  # stable: keeps newest-first among ties
     return pending
 
-
-def replace_video(videos: list[Video], updated: Video) -> None:
-    """Put an updated copy of a video back into the list, in the same position."""
-    for index, video in enumerate(videos):
-        if video.id == updated.id:
-            videos[index] = updated
-            return
-    raise KeyError(f"video {updated.id} is not in the store")

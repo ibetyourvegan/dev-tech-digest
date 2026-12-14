@@ -194,11 +194,15 @@ def test_pending_queue_order():
     assert [v.id for v in queue] == ["never_new", "never_old", "tried_long_ago", "tried_recently"]
 
 
-def test_replace_video_in_place():
-    videos = [make("a", 1), make("b", 2)]
-    updated = make("b", 2)
-    updated.summary_status = "failed"
-    store.replace_video(videos, updated)
-    assert videos[1] is updated
-    with pytest.raises(KeyError):
-        store.replace_video(videos, make("zzz", 1))
+def test_lone_surrogate_is_written_and_read_back(tmp_path):
+    cut_emoji = json.loads('"Cut in the middle \\ud83d"')  # what a JSON escape of half an emoji gives
+    target = tmp_path / "videos.json"
+    store.write_json_atomic(target, {"title": cut_emoji})
+    assert json.loads(target.read_text(encoding="utf-8")) == {"title": "Cut in the middle ?"}
+
+
+def test_same_id_from_two_channels_is_stored_once():
+    first, second = make("shared", 1, channel_id=CH_A), make("shared", 1, channel_id=CH_B)
+    result = do_merge([], [first, second, make("own", 2, channel_id=CH_B)])
+    assert [v.id for v in result.added] == ["shared", "own"]
+    assert result.added[0] is first  # the first one wins
