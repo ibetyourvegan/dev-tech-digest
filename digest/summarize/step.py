@@ -11,14 +11,22 @@ How one run goes:
 4. No new video is started after MAX_SUMMARIZE_MINUTES, so the scheduled job always finishes
    and saves its work.
 5. Rewrite pass: when a weaker model had to write a summary, whatever is left of the run's limits
-   after the pending videos is used to have a better model write it again.
+   after the pending videos is used to have a better model write it again. A summary written from
+   the description only (the model could not open the video at that moment: a premiere, a stream
+   that was still being processed) is written again from the video on a later run, while attempts
+   are left.
 
 Every failure has one planned reaction (see ask and handle_failure). Problems with one video only
-affect that video. The videos are updated in place. Every video that is left waiting gets a short
-status_detail the page shows on its card, and the step returns an LlmReport for status.json.
+affect that video: a refusal, an unusable answer or a video the API cannot open is counted against
+that video, and the loop goes on. Only three things stop the step for every video: a key the API
+does not accept, our own daily ceiling, and no model of the ladder being left to ask. Anything
+unexpected is caught in summarize_pending, so the run still saves its work.
+The videos are updated in place. Every video that is left waiting gets a short status_detail the
+page shows on its card, and the step returns an LlmReport for status.json.
 """
 
 import logging
+import math
 import time
 from dataclasses import dataclass, field
 from datetime import datetime
@@ -67,6 +75,7 @@ MESSAGES = {
     "server": "The AI service was too busy in this run. Summaries will be tried again on the next run.",
     "config": "Summaries are paused: the AI service did not accept our key, permissions or model name. A person has to fix the configuration.",
     "all_rejected": "Summaries are paused: the AI service refused every video in this run, which points to a problem on our side.",
+    "unexpected": "Summaries stopped early in this run because of an unexpected error on our side. They will be tried again on the next run.",
 }
 
 
@@ -108,7 +117,7 @@ def summarize_pending(
     now: datetime,
     client_factory: Callable[[str, str], object] | None = None,
 ) -> LlmReport:
-    """Summarize pending videos in place and report how it went. Never raises for API problems.
+    """Summarize pending videos in place and report how it went. Never raises.
 
     client_factory(api_key, model) builds the API client; tests pass a fake one.
     """
@@ -119,9 +128,17 @@ def summarize_pending(
     if not settings.gemini_api_key:
         step.stop(queue, "no_api_key", "no_api_key", MESSAGES["no_api_key"])
         return report
-    step.go(queue)
-    if not step.stopped:
-        step.rewrite_with_better_models(videos)
+    try:
+        step.go(queue)
+        if not step.stopped:
+            step.rewrite_with_better_models(videos)
+    except Exception:
+        # A bug of ours, or an answer we did not plan for, must not lose the whole run: the videos
+        # fetched in this run and the request count so far are still saved.
+        log.exception("Summaries stopped early because of an unexpected error")
+        report.state = "error"
+        report.message = MESSAGES["unexpected"]
+        return report
     log.info(
         "Summaries: %d written, %d rewritten, %d waiting, %d failed, state=%s, %d requests today",
         report.summarized, report.rewritten, report.deferred, report.failed, report.state,
@@ -206,23 +223,32 @@ class SummarizeRun:
         """Walk down the ladder (best model first) until one model gives a usable answer.
 
         A model whose day is used up, or that cannot be used with our key, is switched off for the
-        quota day. A busy model (rate limited, timed out, or failing on the server side too often)
-        is skipped for the rest of this run. A refusal or an unusable answer only moves on to the
-        next model. When the walk ends without an answer it raises the last failure met, a busy
-        model first, then an unusable answer, then a refusal; NoModelLeft when every model was
-        skipped or switched off.
+        quota day. A rate limited model is skipped for the rest of this run, and so is a model that
+        timed out or failed on the server side SERVER_FAILURES_BEFORE_SKIP times. A refusal or an
+        unusable answer only moves on to the next model. A video the API cannot open ends the walk
+        at once, because every other model would answer the same.
+
+        When the walk ends without an answer it raises the last failure of the most telling sort:
+        a refusal (or a video that cannot be opened) first, then an unusable answer, then a server
+        failure that was not "busy" (a timeout, a 500, a failed interaction, a dropped connection),
+        and a busy model (rate limited or 503) last; NoModelLeft when no model was asked. Why this
+        order: a model that looked at the request tells us something about it, a busy model tells
+        us nothing. On the free tier the best model can be busy for days, so a busy answer must
+        never hide what a lower model said, or the same video would be asked again every hour.
         """
-        busy = unusable = refused = None  # the last failure of each sort met in this walk
+        refused = unusable = broken = busy = None  # the last failure of each sort met in this walk
         for model in self.settings.gemini_models if models is None else models:
             if not self.usable(model):
                 continue
-            if (busy or unusable or refused) and self.out_of_time():
+            if (refused or unusable or broken or busy) and self.out_of_time():
                 break  # never start another model when the run's time is used
             try:
                 summary = self.ask_with_one_retry(model, video, mode)
             except gemini.GeminiError as error:
                 if error.kind in (gemini.DAILY_QUOTA, gemini.MODEL_UNAVAILABLE):
                     log.warning("%s is switched off for today (%s), trying the next model", model, error.kind)
+                    if error.kind == gemini.MODEL_UNAVAILABLE:
+                        log.warning("%s cannot be used with our API key: remove it from GEMINI_MODELS", model)
                     self.budget.switch_off(model, error.kind)
                 elif error.kind == gemini.RATE_LIMITED:
                     log.info("%s is rate limited, skipping it for this run", model)
@@ -233,11 +259,17 @@ class SummarizeRun:
                     if error.timed_out or self.server_failures[model] >= SERVER_FAILURES_BEFORE_SKIP:
                         log.info("%s keeps failing on the server side, skipping it for this run", model)
                         self.skipped_this_run[model] = gemini.SERVER
-                    busy = error
+                    if error.busy:
+                        busy = error
+                    else:
+                        broken = error
                 elif error.kind == gemini.BAD_OUTPUT:
                     unusable = error
                 elif error.kind == gemini.REJECTED:
                     refused = error
+                elif error.kind == gemini.VIDEO_UNAVAILABLE:
+                    refused = error
+                    break  # the other models would answer the same: one request instead of one per model
                 else:  # CONFIG: the key itself is wrong, so no model will work
                     raise
                 continue
@@ -246,12 +278,14 @@ class SummarizeRun:
                 # dislikes should show up in the run log.
                 log.warning("%s: refused by an earlier model, but %s answered in %s mode", video.id, model, mode)
             return summary, model
-        if busy:
-            raise busy
-        if unusable:
-            raise unusable
         if refused:
             raise refused
+        if unusable:
+            raise unusable
+        if broken:
+            raise broken
+        if busy:
+            raise busy
         raise NoModelLeft()
 
     def ask_with_one_retry(self, model: str, video: Video, mode: str) -> Summary:
@@ -310,6 +344,11 @@ class SummarizeRun:
         except gemini.GeminiError as error:
             result = error.kind
             raise
+        except Exception as error:
+            # An answer shape we did not plan for (or a bug in reading it) is treated like any
+            # unusable answer: retry, then the next model. It must never end the run.
+            result = gemini.BAD_OUTPUT
+            raise gemini.GeminiError(gemini.BAD_OUTPUT, f"Unexpected reply: {type(error).__name__}") from error
         finally:
             log.info(
                 "%s model=%s mode=%s %.1fs input_tokens=%s result=%s",
@@ -338,20 +377,46 @@ class SummarizeRun:
             # Not this video's fault, so no attempt is counted. The loop goes on: when no model
             # is left, the next video's walk raises NoModelLeft and that ends the step.
             self.wait(video, "rate_limited", DETAILS["rate_limited"])
+            self.note("rate_limited", MESSAGES["rate_limited"])
         elif kind == gemini.CONFIG:
             self.stop([video, *rest, *self.held], "error", "llm_error", MESSAGES["config"], DETAILS["setup_error"])
+        elif kind == gemini.VIDEO_UNAVAILABLE and mode == "video":
+            # The API cannot open this video. No holding back as in the safety net: the text
+            # request that follows proves whether our key works.
+            self.summarize_from_description(video, rest)
         elif kind == gemini.REJECTED and mode == "video":
             self.handle_rejected_video(video, rest)
-        elif kind == gemini.REJECTED:
-            self.fail(video, "video_unavailable")
-        elif kind == gemini.SERVER and error.timed_out:
-            self.count_failed_attempt(video, "llm_error", DETAILS["timeout"])
+        elif kind in (gemini.REJECTED, gemini.VIDEO_UNAVAILABLE):
+            # A text request was refused. We cannot prove that this is the video's fault, so it
+            # counts as one failed attempt, and the video gets more chances on later runs.
+            self.count_failed_attempt(video, "llm_error")
+            if self.report.summarized == 0 and self.report.rewritten == 0:
+                self.note("error", MESSAGES["all_rejected"])
         elif kind == gemini.SERVER:
-            # Every model answered "busy" (503). That says nothing about this video, so no attempt
-            # is counted: busy hours on the free tier must not push a good video to "failed".
-            self.wait(video, "llm_error", DETAILS["busy"])
+            if error.timed_out:
+                self.count_failed_attempt(video, "llm_error", DETAILS["timeout"])
+            elif error.busy:
+                # Every model that was asked answered "busy" (503). That says nothing about this
+                # video, so no attempt is counted: busy hours on the free tier must not push a
+                # good video to "failed".
+                self.wait(video, "llm_error", DETAILS["busy"])
+            else:
+                # A 500, a failed interaction or a dropped connection: counted, so one video
+                # cannot be tried for ever.
+                self.count_failed_attempt(video, "llm_error")
+            self.note("error", MESSAGES["server"])
         else:  # BAD_OUTPUT, including answers that failed our checks
             self.count_failed_attempt(video, "invalid_output")
+
+    def note(self, state: str, message: str) -> None:
+        """A video had to wait because of the service, so the run must not report 'ok'. The loop goes on.
+
+        Only the first such note is kept, and only while the state is still "ok": a state that
+        stops the step (set by stop or finish) is never overwritten.
+        """
+        if self.report.state == "ok":
+            self.report.state = state
+            self.report.message = message
 
     def no_model_left(self, videos: list[Video]) -> None:
         """Every model of the ladder is switched off or skipped: end the step with the reason that
@@ -371,7 +436,10 @@ class SummarizeRun:
             self.finish("error", MESSAGES["server"])
 
     def handle_rejected_video(self, video: Video, rest: list[Video]) -> None:
-        """The model refused this video (HTTP 400): usually private, age restricted, removed or live.
+        """Every model refused this video with a plain refusal (HTTP 400 or 416, kind REJECTED).
+
+        Only these go through the safety net. A video the API cannot open (VIDEO_UNAVAILABLE: a
+        removed or private video, a premiere, a live stream) goes straight to its description.
 
         Safety net: when the first videos of a run are all refused and nothing has worked yet, the
         likelier cause is our own request, not bad videos. So the first refusals are held back, and
@@ -421,10 +489,15 @@ class SummarizeRun:
         Pending videos always come first: this pass runs after them, only uses what is left of the
         run's limits, and leaves REWRITE_RESERVE_SECONDS of today's video budget for new videos.
         Summaries of the weakest model go first (they gain the most), the newest first among equals.
-        Whatever goes wrong, the existing summary stays. A failed rewrite counts as an attempt, so
-        one video cannot be retried for ever. The exception is a better model that was only busy
-        (503, rate limit): that costs nothing and says nothing about the video, and busy hours on
-        the free tier must not use up a video's chances of a better summary.
+        A summary written from the description only ranks below every model, so it goes first of
+        all: the model could not open the video at that moment (a premiere, a stream that was still
+        being processed), and on a later run it is written again from the video, while attempts
+        are left. A successful rewrite of it is stored as a video summary.
+        Whatever goes wrong, the existing summary stays. A failed rewrite (a refusal, a video that
+        cannot be opened, an unusable answer, a timeout or another server failure) counts as an
+        attempt, so one video cannot be retried for ever. The exception is a better model that was
+        only busy (503, rate limit): that costs nothing and says nothing about the video, and busy
+        hours on the free tier must not use up a video's chances of a better summary.
         """
         ladder = self.settings.gemini_models
         candidates = [video for video in videos if self.can_be_rewritten(video)]
@@ -448,8 +521,7 @@ class SummarizeRun:
                 if error.kind == gemini.CONFIG:
                     self.finish("error", MESSAGES["config"])
                     return
-                only_busy = error.kind in (gemini.SERVER, gemini.RATE_LIMITED) and not error.timed_out
-                if not only_busy:
+                if not error.busy:
                     video.attempts += 1
                     video.last_attempt_at = self.now
                 continue
@@ -457,16 +529,20 @@ class SummarizeRun:
 
     def rank(self, video: Video) -> int:
         """Ladder position of the model that wrote the summary (0 is the best model). A model that
-        is no longer in the ladder counts as below all of them."""
+        is no longer in the ladder counts as below all of them, and so does a summary written from
+        the description only: any model that can open the video does better."""
         ladder = self.settings.gemini_models
+        if video.summary_mode == "description":
+            return len(ladder)
         model = video.summary.model if video.summary else None
         return ladder.index(model) if model in ladder else len(ladder)
 
     def can_be_rewritten(self, video: Video) -> bool:
-        """A video summary not written by the best model and not in this very run, with attempts left."""
+        """A summary from the video not written by the best model, or a summary from the description
+        only; not written in this very run, with attempts left."""
         return (
             video.summary_status == "ok"
-            and video.summary_mode == "video"
+            and video.summary_mode in ("video", "description")
             and video.summary is not None
             and self.rank(video) > 0
             and video.attempts < self.settings.max_attempts
@@ -558,7 +634,8 @@ def clean_summary(data: dict, *, time_limit: int | None, model: str, created_at:
         raise ValueError("tldr is empty")
 
     key_points = []
-    for item in data.get("key_points") or []:
+    raw_points = data.get("key_points")
+    for item in raw_points if isinstance(raw_points, list) else []:
         if isinstance(item, dict) and _text(item.get("text")):
             key_points.append(KeyPoint(text=_text(item["text"]), t=_timestamp(item.get("timestamp_seconds"), time_limit)))
     if len(key_points) < 3:
@@ -598,6 +675,8 @@ def _timestamp(value, time_limit: int | None) -> int | None:
     """A timestamp we can link to, or None when it is missing or outside the video."""
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         return None
+    if not math.isfinite(value):
+        return None  # infinity or NaN cannot be turned into a second
     seconds = int(value)
     if seconds < 0 or (time_limit is not None and seconds > time_limit):
         return None

@@ -187,3 +187,118 @@ def test_failed_interaction_is_server_kind():
     with pytest.raises(GeminiError) as caught:
         GeminiClient(KEY, "m", session=PostSession(Response(200, interaction))).summarize_text("p", "s", {})
     assert caught.value.kind == gemini.SERVER
+
+
+# Real answers for videos the API cannot open, and for bad keys, captured on 14 Dec 2026.
+# The "details" lists of the key answers are left out here.
+REMOVED_VIDEO = (403, {"error": {"message": "The caller does not have permission", "code": "permission_denied"}})
+LIVE_STREAM = (400, {"error": {"message": "The YouTube video cannot be processed: no supported video format is available for it.", "code": "invalid_request"}})
+REJECTED_KEY = (401, [{"error": {"code": 401, "message": "API key not valid. Please pass a valid API key.", "status": "UNAUTHENTICATED", "details": []}}])
+EMPTY_KEY = (403, [{"error": {"code": 403, "message": "Permission denied on the service.", "status": "PERMISSION_DENIED", "details": []}}])
+
+
+def video_error(status, body):
+    """The GeminiError a video request gets for this answer."""
+    session = PostSession(Response(status, body))
+    with pytest.raises(GeminiError) as caught:
+        GeminiClient(KEY, "m", session=session).summarize_video("https://www.youtube.com/watch?v=abc", "p", "s", {}, fps=1.0)
+    return caught.value
+
+
+def text_error(status, body):
+    """The GeminiError a text request gets for this answer."""
+    session = PostSession(Response(status, body))
+    with pytest.raises(GeminiError) as caught:
+        GeminiClient(KEY, "m", session=session).summarize_text("p", "s", {})
+    return caught.value
+
+
+def test_measured_video_answers_are_video_unavailable():
+    for status, body in (REMOVED_VIDEO, LIVE_STREAM):
+        error = video_error(status, body)
+        assert error.kind == gemini.VIDEO_UNAVAILABLE and error.http_status == status
+    # An upcoming premiere gets the same 403 body as a removed video.
+    assert classify(403, "permission_denied", "The caller does not have permission", None, has_video=True) == gemini.VIDEO_UNAVAILABLE
+
+
+def test_the_same_403_without_a_video_is_a_setup_problem():
+    status, body = REMOVED_VIDEO
+    assert text_error(status, body).kind == gemini.CONFIG
+    assert classify(403, "permission_denied", "The caller does not have permission") == gemini.CONFIG
+
+
+def test_404_with_a_video_tells_a_retired_model_from_a_missing_video():
+    _, _, _, retired_message = RETIRED
+    assert classify(404, "not_found", retired_message, None, has_video=True) == gemini.MODEL_UNAVAILABLE
+    assert classify(404, "not_found", "Requested entity was not found.", None, has_video=True) == gemini.VIDEO_UNAVAILABLE
+    assert classify(404, "not_found", "Requested entity was not found.") == gemini.MODEL_UNAVAILABLE
+
+
+def test_other_refusals_with_a_video_stay_rejected():
+    assert classify(400, "invalid_argument", "Request contains an invalid argument.", None, has_video=True) == gemini.REJECTED
+    assert classify(416, None, "", None, has_video=True) == gemini.REJECTED
+    assert classify(401, None, "", None, has_video=True) == gemini.CONFIG
+    assert classify(402, None, "", None, has_video=True) == gemini.CONFIG
+
+
+def test_measured_key_answers_in_a_list_body_are_config():
+    error = text_error(*REJECTED_KEY)
+    assert error.kind == gemini.CONFIG and str(error).startswith("API key not valid.")
+    assert error.code == "UNAUTHENTICATED"  # the numeric code is not a string, so the status is used
+    assert text_error(*EMPTY_KEY).kind == gemini.CONFIG
+
+
+@pytest.mark.parametrize(
+    "body, message",
+    [
+        ([{"error": {"code": "not_found", "message": "gone"}}], "gone"),
+        ([], "HTTP 500"),
+        ([1, 2], "HTTP 500"),
+        ({"error": "plain text error"}, "plain text error"),
+        ("just a string", "HTTP 500"),
+        (42, "HTTP 500"),
+        ({"error": None}, "HTTP 500"),
+        ({"something": "else"}, "HTTP 500"),
+        (None, "HTTP 500"),  # not JSON at all
+    ],
+)
+def test_odd_error_bodies_never_raise_anything_but_gemini_error(body, message):
+    error = text_error(500, body)
+    assert error.kind == gemini.SERVER and str(error) == message
+
+
+def test_odd_reply_shapes_are_read_without_crashing():
+    interaction = completed('{"tldr": "x"}')
+    interaction["steps"] = [None, "text", *interaction["steps"]]
+    interaction["steps"][-1]["content"].insert(0, None)
+    interaction["usage"] = {"total_input_tokens": {"nested": 1}, "total_output_tokens": True, "total_tokens": "12"}
+    data, usage = GeminiClient(KEY, "m", session=PostSession(Response(200, interaction))).summarize_text("p", "s", {})
+    assert data == {"tldr": "x"}
+    assert (usage.input_tokens, usage.output_tokens, usage.total_tokens) == (0, 0, 0)
+    interaction["usage"] = "not a dict"
+    _, usage = GeminiClient(KEY, "m", session=PostSession(Response(200, interaction))).summarize_text("p", "s", {})
+    assert usage.total_tokens == 0
+
+
+def test_steps_with_only_null_have_no_text():
+    interaction = {"status": "completed", "steps": [None]}
+    with pytest.raises(GeminiError) as caught:
+        GeminiClient(KEY, "m", session=PostSession(Response(200, interaction))).summarize_text("p", "s", {})
+    assert caught.value.kind == gemini.BAD_OUTPUT
+
+
+@pytest.mark.parametrize(
+    "failure, busy",
+    [
+        (GeminiError(gemini.RATE_LIMITED, "slow down", http_status=429), True),
+        (GeminiError(gemini.SERVER, "overloaded", http_status=503), True),
+        (GeminiError(gemini.SERVER, "internal", http_status=500), False),
+        (GeminiError(gemini.SERVER, "slow", timed_out=True), False),
+        (GeminiError(gemini.SERVER, "Could not reach Gemini: ConnectionError"), False),
+        (GeminiError(gemini.SERVER, "Interaction ended with status 'failed'."), False),
+        (GeminiError(gemini.REJECTED, "no", http_status=400), False),
+        (GeminiError(gemini.DAILY_QUOTA, "per day", http_status=429), False),
+    ],
+)
+def test_busy_means_the_service_was_overloaded(failure, busy):
+    assert failure.busy is busy
