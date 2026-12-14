@@ -73,6 +73,29 @@ def _read_list(env: Mapping[str, str], name: str, default: tuple[str, ...]) -> t
     return items or default
 
 
+def load_env_file(path: str | Path = ".env") -> None:
+    """Put the KEY=VALUE lines of a local .env file into the environment, for local runs.
+
+    Only `python -m digest.run` calls this, so tests and GitHub Actions are not affected.
+    Blank lines, # comments and lines without "=" are ignored. One pair of matching quotes around
+    a value is removed, and an empty value is skipped. A variable that is already set in the
+    environment wins. A missing file is fine. Kept this small on purpose: no extra dependency.
+    """
+    path = Path(path)
+    if not path.is_file():
+        return
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        name, value = line.split("=", 1)
+        name, value = name.strip(), value.strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in ("'", '"'):
+            value = value[1:-1]
+        if name and value:
+            os.environ.setdefault(name, value)
+
+
 def load_settings(env: Mapping[str, str] | None = None) -> Settings:
     env = os.environ if env is None else env
     return Settings(

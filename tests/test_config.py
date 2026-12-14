@@ -1,8 +1,12 @@
+import os
 from pathlib import Path
 
 import pytest
+import yaml
 
-from digest.config import DEFAULT_GEMINI_MODELS, ConfigError, Settings, load_channels, load_settings
+from digest.config import DEFAULT_GEMINI_MODELS, ConfigError, Settings, load_channels, load_env_file, load_settings
+
+REPO = Path(__file__).parent.parent
 
 GOOD_ID = "UCsBjURrPoezykLs9EqgamOA"
 OTHER_ID = "UC0m81bQuthaQZmFbXEY9QSw"
@@ -83,3 +87,61 @@ def test_settings_overrides_and_key_not_in_repr():
 def test_settings_bad_number(value):
     with pytest.raises(ConfigError, match="LOOKBACK_DAYS"):
         load_settings({"LOOKBACK_DAYS": value})
+
+
+def test_load_env_file(tmp_path, monkeypatch):
+    names = ("DT_PLAIN", "DT_SPACED", "DT_DOUBLE", "DT_SINGLE", "DT_EMPTY", "DT_QUOTED_EMPTY", "DT_SET", "DT_HASH")
+    for name in names:
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.setenv("DT_SET", "from the shell")
+    env_file = tmp_path / ".env"
+    env_file.write_text(
+        "# a comment\n"
+        "\n"
+        "DT_PLAIN=plain\n"
+        "  DT_SPACED  =  spaced value  \n"
+        'DT_DOUBLE="double quoted"\n'
+        "DT_SINGLE='single quoted'\n"
+        "DT_EMPTY=\n"
+        'DT_QUOTED_EMPTY=""\n'
+        "DT_SET=from the file\n"
+        "DT_HASH=a#b\n"
+        "a line without an equals sign\n",
+        encoding="utf-8",
+    )
+    load_env_file(env_file)
+    assert os.environ["DT_PLAIN"] == "plain"
+    assert os.environ["DT_SPACED"] == "spaced value"
+    assert os.environ["DT_DOUBLE"] == "double quoted"
+    assert os.environ["DT_SINGLE"] == "single quoted"
+    assert "DT_EMPTY" not in os.environ and "DT_QUOTED_EMPTY" not in os.environ
+    assert os.environ["DT_SET"] == "from the shell"  # a variable already set wins
+    assert os.environ["DT_HASH"] == "a#b"
+    for name in names:
+        monkeypatch.delenv(name, raising=False)  # load_env_file wrote to the real environment
+
+
+def test_load_env_file_without_a_file_is_fine(tmp_path):
+    load_env_file(tmp_path / "missing.env")
+
+
+class RecordingEnv(dict):
+    """An empty environment that remembers every name load_settings asks for."""
+
+    def __init__(self):
+        super().__init__()
+        self.asked: set[str] = set()
+
+    def get(self, name, default=None):
+        self.asked.add(name)
+        return super().get(name, default)
+
+
+def test_workflow_passes_every_setting_to_the_run():
+    """The workflow and load_settings must not drift apart: every setting reaches the run."""
+    env = RecordingEnv()
+    load_settings(env)
+    workflow = yaml.safe_load((REPO / ".github" / "workflows" / "digest.yml").read_text(encoding="utf-8"))
+    steps = workflow["jobs"]["digest"]["steps"]
+    fetch = next(step for step in steps if step.get("name") == "Fetch and summarize")
+    assert env.asked and env.asked <= set(fetch["env"])

@@ -87,6 +87,9 @@ def clean_env(monkeypatch):
     for name in (
         "GEMINI_API_KEY", "YOUTUBE_API_KEY", "LOOKBACK_DAYS", "BACKFILL_PER_CHANNEL",
         "MAX_VIDEOS_KEPT", "HTTP_TIMEOUT_SECONDS", "GITHUB_SERVER_URL", "GITHUB_REPOSITORY", "GITHUB_RUN_ID",
+        # The optional settings, so a developer's shell cannot change test results.
+        "GEMINI_MODELS", "MAX_SUMMARIES_PER_RUN", "MAX_LLM_REQUESTS_PER_DAY", "MAX_VIDEO_HOURS_PER_DAY",
+        "MAX_VIDEO_MINUTES", "MAX_ATTEMPTS", "MAX_SUMMARIZE_MINUTES",
     ):
         monkeypatch.delenv(name, raising=False)
     return monkeypatch

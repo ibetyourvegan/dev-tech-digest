@@ -39,3 +39,9 @@ def test_quota_day_is_pacific():
     # 07:00 UTC on Dec 14 is still Dec 13 in Los Angeles (UTC-8).
     assert quota_day(datetime(2026, 12, 14, 7, 0, tzinfo=timezone.utc)) == "2026-12-13"
     assert quota_day(datetime(2026, 12, 14, 9, 0, tzinfo=timezone.utc)) == "2026-12-14"
+
+
+def test_quota_day_in_summer_time():
+    # In July Los Angeles is UTC-7, so the quota day turns at 07:00 UTC.
+    assert quota_day(datetime(2026, 7, 15, 6, 59, tzinfo=timezone.utc)) == "2026-07-14"
+    assert quota_day(datetime(2026, 7, 15, 7, 0, tzinfo=timezone.utc)) == "2026-07-15"

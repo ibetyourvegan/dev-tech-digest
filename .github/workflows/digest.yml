@@ -56,6 +56,19 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          # Optional settings, set under Settings > Secrets and variables > Actions > Variables.
+          # An unset variable arrives empty and the default in digest/config.py applies.
+          GEMINI_MODELS: ${{ vars.GEMINI_MODELS }}
+          MAX_SUMMARIES_PER_RUN: ${{ vars.MAX_SUMMARIES_PER_RUN }}
+          MAX_LLM_REQUESTS_PER_DAY: ${{ vars.MAX_LLM_REQUESTS_PER_DAY }}
+          MAX_VIDEO_HOURS_PER_DAY: ${{ vars.MAX_VIDEO_HOURS_PER_DAY }}
+          MAX_VIDEO_MINUTES: ${{ vars.MAX_VIDEO_MINUTES }}
+          MAX_ATTEMPTS: ${{ vars.MAX_ATTEMPTS }}
+          MAX_SUMMARIZE_MINUTES: ${{ vars.MAX_SUMMARIZE_MINUTES }}
+          LOOKBACK_DAYS: ${{ vars.LOOKBACK_DAYS }}
+          BACKFILL_PER_CHANNEL: ${{ vars.BACKFILL_PER_CHANNEL }}
+          MAX_VIDEOS_KEPT: ${{ vars.MAX_VIDEOS_KEPT }}
+          HTTP_TIMEOUT_SECONDS: ${{ vars.HTTP_TIMEOUT_SECONDS }}
         # A push only needs to publish the new code or page quickly, so it skips the slow
         # summarize step. The hourly schedule and manual runs do the full job.
         run: python -m digest.run --data-dir _data ${{ github.event_name == 'push' && '--no-summarize' || '' }}

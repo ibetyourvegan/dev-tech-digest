@@ -16,7 +16,7 @@ from datetime import datetime
 from pathlib import Path
 
 from digest import store
-from digest.config import ConfigError, Settings, load_channels, load_settings
+from digest.config import ConfigError, Settings, load_channels, load_env_file, load_settings
 from digest.models import Video
 from digest.summarize.budget import DailyBudget
 from digest.summarize.daily import update_daily
@@ -264,4 +264,5 @@ def _count_by_channel(videos: list[Video]) -> dict[str, int]:
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s", datefmt="%H:%M:%S")
+    load_env_file()  # a local .env, if there is one; on GitHub the settings come from the workflow
     sys.exit(main())
