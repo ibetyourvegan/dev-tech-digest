@@ -75,9 +75,24 @@ describe("decide", () => {
     });
   });
 
-  it("counts a failed or cancelled run like any other: the next one waits for the limit", () => {
+  it("counts a failed run like any other: the next one waits for the limit", () => {
     expect(decideFor(run(10, { conclusion: "failure" }))).toMatchObject({ action: "skip", reason: "fresh" });
-    expect(decideFor(run(60, { conclusion: "cancelled" }))).toMatchObject({ action: "dispatch", reason: "stale" });
+    expect(decideFor(run(60, { conclusion: "failure" }))).toMatchObject({ action: "dispatch", reason: "stale" });
+  });
+
+  it("does not count a cancelled run: it may never have started", () => {
+    // A push while a full run waits makes GitHub cancel the waiting run.
+    expect(decideFor(run(5, { conclusion: "cancelled" }), run(70))).toEqual({
+      action: "dispatch",
+      reason: "stale",
+      ageMinutes: 70,
+    });
+    expect(decideFor(run(5, { conclusion: "cancelled" }), run(20))).toMatchObject({ action: "skip", reason: "fresh" });
+    expect(decideFor(run(5, { conclusion: "cancelled" }))).toMatchObject({ action: "dispatch", reason: "no_runs" });
+  });
+
+  it("reads a run without a conclusion as one that counts", () => {
+    expect(decideFor(run(10, { conclusion: undefined }))).toMatchObject({ action: "skip", reason: "fresh" });
   });
 
   it("finds the newest run even when the list is not sorted", () => {
