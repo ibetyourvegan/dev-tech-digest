@@ -222,7 +222,7 @@ function thumbnail(video, url, loading = "lazy") {
   return frame;
 }
 
-function byline(video) {
+function byline(video, labels) {
   const line = el("span", "byline");
   const name = text(video.channel_name);
   const avatar = el("span", "avatar", [...name][0]?.toUpperCase());
@@ -237,33 +237,113 @@ function byline(video) {
     image.src = source;
     avatar.append(image);
   }
-  line.append(avatar, el("span", "channel", name));
+  const credit = el("span", "credit");
+  credit.append(el("span", "channel", name), publicationDate(video));
+  const details = el("span", "publication");
+  details.append(credit, labels);
+  line.append(avatar, details);
   return line;
+}
+
+// Date.parse also accepts loose prose and rolls dates like February 30 into March.
+function publicationTime(value) {
+  const utc = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/;
+  if (typeof value !== "string" || !utc.test(value)) return NaN;
+  const ms = Date.parse(value);
+  if (!Number.isFinite(ms) || ms < Date.UTC(2005, 0, 1)) return NaN; // No YouTube uploads before 2005.
+  if (new Date(ms).toISOString().slice(0, 19) !== value.slice(0, 19)) return NaN;
+  return ms;
+}
+
+function publicationDate(video) {
+  const stamp = el("span", "published");
+  const published = el("time");
+  const age = el("span", "age");
+  age.setAttribute("aria-hidden", "true");
+  stamp.append(published, age, el("span", "sr"));
+  if (!Number.isFinite(video.publishedTime)) {
+    published.textContent = "Date unavailable";
+    return stamp;
+  }
+  published.dateTime = video.published_at;
+  published.title = date(published.dateTime, true);
+  published.textContent = date(published.dateTime);
+  if (new Date(video.publishedTime).getFullYear() === new Date(Date.now()).getFullYear()) {
+    const [day, year] = published.textContent.split(", ");
+    published.replaceChildren(day, el("span", "year", ", " + year));
+  }
+  return stamp;
+}
+
+const MINUTE = 60000;
+const HOUR = 60 * MINUTE;
+const DAY = 24 * HOUR;
+
+function videoAge(published, now) {
+  const age = now - published;
+  // A clock earlier than the list itself could make old uploads look new.
+  if (!Number.isFinite(age) || age < 0 || now < state.listTime) return null;
+  const unit = age < HOUR ? MINUTE : age < DAY ? HOUR : DAY;
+  const name = unit === MINUTE ? "minute" : unit === HOUR ? "hour" : "day";
+  const n = Math.floor(age / unit);
+  return {
+    short: n ? n + name[0] + " ago" : "just now",
+    spoken: n ? count(n, name) + " ago" : "just now",
+    isNew: age < DAY,
+    next: published + (n + 1) * unit
+  };
+}
+
+function showAge(group, age) {
+  const label = group.querySelector(".age");
+  const value = age ? "(" + age.short + ")" : "";
+  if (label.textContent === value) return;
+  label.textContent = value;
+  group.querySelector(".published .sr").textContent = age ? "(" + age.spoken + ")" : "";
+  const marker = group.querySelector(".freshness");
+  const word = age?.isNew ? "New" : "";
+  if (!marker && word) group.querySelector(".labels").append(el("span", "freshness", word));
+  if (marker && marker.textContent !== word) marker.textContent = word;
+}
+
+// Keep filtered-out cards current too. For you builds separate copies of its matches.
+function refreshAges() {
+  clearTimeout(state.ageTimer);
+  if (document.hidden) return;
+  const now = Date.now();
+  let next = now < state.listTime ? state.listTime : Infinity;
+  for (const video of state.videos) {
+    const age = videoAge(video.publishedTime, now);
+    if (age) next = Math.min(next, age.next);
+    else if (video.publishedTime > now) next = Math.min(next, video.publishedTime);
+    const row = state.rows.get(video);
+    if (row) showAge(row, age);
+  }
+  for (const row of document.querySelectorAll(".personal .video")) {
+    showAge(row, videoAge(Date.parse(row.querySelector("time").dateTime), now));
+  }
+  // Uploads can cross a boundary between status ticks. One timer covers the whole list.
+  if (next <= now + MINUTE) state.ageTimer = setTimeout(refreshAges, next - Date.now());
 }
 
 function meta(video) {
   const group = el("div", "meta");
-  const published = el("time", "", date(video.published_at));
-  published.dateTime = text(video.published_at);
-  published.title = date(video.published_at, true);
-  if (new Date(published.dateTime).getFullYear() === new Date().getFullYear()) {
-    const [day, year] = published.textContent.split(", ");
-    published.replaceChildren(day, el("span", "year", ", " + year));
-  }
-  group.append(byline(video), published);
+  const labels = el("span", "labels");
+  group.append(byline(video, labels));
   if (ready(video)) {
     const topic = text(video.summary.topic);
     if (topics.includes(topic)) {
       const tag = button(topic, "tag topic-" + topics.indexOf(topic), () => choose("topic", topic));
       tag.title = "Filter by " + topic;
-      group.append(tag);
+      labels.append(tag);
     }
   } else {
     const failed = summaryFailed(video);
     const tag = el("span", failed ? "tag failed" : "tag queued", failed ? "Summary failed" : "Summary queued");
     tag.prepend(icon(failed ? "info" : "clock"));
-    group.append(tag);
+    labels.append(tag);
   }
+  showAge(group, videoAge(video.publishedTime, Date.now()));
   return group;
 }
 
@@ -664,18 +744,24 @@ async function load() {
     return;
   }
   state.updated = text(videos.updated_at);
+  state.listTime = publicationTime(videos.updated_at);
   state.avatars = channelPictures(videos.channels);
   if (!state.videos.length) {
     message("No videos yet", "The digest checks channels hourly. New uploads will appear here.", "Check again", reload);
     return;
   }
-  state.videos.sort((a, b) => Date.parse(text(b.published_at)) - Date.parse(text(a.published_at)));
-  for (const v of state.videos) v.search = searchText(v);
+  for (const v of state.videos) {
+    v.publishedTime = publicationTime(v.published_at);
+    if (!Number.isFinite(v.publishedTime)) v.published_at = "";
+    v.search = searchText(v);
+  }
+  state.videos.sort((a, b) => (b.publishedTime || 0) - (a.publishedTime || 0));
   prepareFilters();
   prepareProfile();
   $("focus-mode").hidden = false;
   document.querySelector(".toolbar").hidden = false;
   filterFeed();
+  refreshAges();
   brief.then(data => {
     renderDaily(data);
     $("daily").hidden = !state.daily || !state.showBrief || Boolean(state.focus);
@@ -744,9 +830,11 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   load();
   setInterval(() => {
+    refreshAges();
     if ($("status").disabled) return; // still loading
     updateStatus();
     refreshStatus();
-  }, 60000);
+  }, MINUTE);
+  document.addEventListener("visibilitychange", refreshAges);
   document.addEventListener("visibilitychange", refreshStatus);
 });

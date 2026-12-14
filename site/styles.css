@@ -342,7 +342,13 @@ a.thumbnail:hover span.play { background: #6841df; }
   line-height: 1.25;
   font-size: .875rem;
 }
-.byline { display: flex; align-items: center; gap: inherit; max-width: 100%; }
+.publication, .byline, .labels {
+  display: flex;
+  align-items: flex-start;
+  gap: inherit;
+  max-width: 100%;
+}
+.publication { flex-wrap: wrap; min-width: 0; }
 .avatar {
   position: relative;
   flex: none;
@@ -367,8 +373,52 @@ a.thumbnail:hover span.play { background: #6841df; }
   opacity: 0;
 }
 .avatar img.loaded { opacity: 1; }
-.channel { color: var(--headline); font-weight: 600; }
-time::before { content: "·"; padding-right: 9px; color: var(--muted); }
+/* If the date drops below the name, its separator falls outside this line. */
+.credit {
+  display: flex;
+  flex: 1 0 min-content;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 1.5em;
+  overflow: clip;
+  max-width: 100%;
+  min-height: 25px;
+}
+.channel {
+  color: var(--headline);
+  font-weight: 600;
+  padding-block: 3px;
+  width: max-content;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+  max-width: 100%;
+}
+.published { position: relative; width: max-content; max-width: 100%; }
+time, .age { white-space: nowrap; }
+time::before { content: "·"; position: absolute; left: -.9em; }
+/* Keep the tag still as two digits become one, and when New expires. */
+.age {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  margin-left: .3em;
+  min-width: 4.65em;
+}
+.age:empty, .labels:empty { display: none; }
+.labels { align-items: center; min-height: 25px; gap: 6px; }
+.freshness {
+  flex: none;
+  text-align: center;
+  width: 3.1em;
+  color: #fff;
+  background: #c52a49;
+  border-radius: 5px;
+  padding-block: 3px;
+  font-size: .72rem;
+  line-height: 1.2;
+  font-weight: 700;
+}
+.freshness:empty { visibility: hidden; }
+[data-theme="dark"] .freshness { color: #300910; background: #ff8293; }
 .tag {
   display: inline-flex;
   align-items: center;
@@ -646,7 +696,13 @@ dialog::backdrop { background: #0b092966; backdrop-filter: blur(3px); }
   .save { margin-block: -7px; }
   .meta { align-self: center; font-size: .8125rem; gap: 5px 6px; }
   .avatar { width: 22px; height: 22px; font-size: .75rem; }
-  time::before { padding-right: 6px; }
+  .credit { column-gap: 1.2em; }
+  .credit, .labels { min-height: 22px; }
+  .published { line-height: 1.5; }
+  time::before { left: -.75em; }
+  .age { font-size: .75rem; }
+  .labels { gap: 5px; }
+  .freshness { width: 3em; font-size: .6875rem; }
   .tag { font-size: .7rem; padding: 4px 6px; }
   .video h2 { align-self: center; font-size: 1.14rem; letter-spacing: -.025em; }
   .thumbnail .placeholder { transform: translateY(-12%); }
@@ -685,6 +741,9 @@ dialog::backdrop { background: #0b092966; backdrop-filter: blur(3px); }
 }
 @media (max-width: 374px) {
   :root { --gutter: 13px; }
+  .meta { margin-right: -4px; }
+  .publication, .labels { column-gap: 4px; }
+  .tag { padding-inline: 5px; }
   h1 { font-size: 1.58rem; }
   .views .icon { display: none; }
   .tagline { font-size: .875rem; }
