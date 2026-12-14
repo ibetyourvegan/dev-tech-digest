@@ -3,14 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://*.ytimg.com; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://*.ytimg.com; connect-src 'self' https://dev-tech-digest-api.pages.dev; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
+  <meta name="digest-api" content="https://dev-tech-digest-api.pages.dev">
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="The latest developer videos on YouTube, with AI summaries and timestamped key points.">
   <title>Dev Tech Digest</title>
   <link rel="icon" href="./signal.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./discovery.css">
+  <link rel="stylesheet" href="./personal.css">
   <!-- Apply the reader's theme before the first paint. -->
   <script src="./app.js"></script>
+  <script defer src="./discovery.js"></script>
+  <script defer src="./moments.js"></script>
+  <script defer src="./matches.js"></script>
+  <script defer src="./personal.js"></script>
+  <script defer src="./focus.js"></script>
 </head>
 <body>
   <a href="#feed" class="skip">Skip to videos</a>
@@ -21,9 +29,14 @@
     <div class="wrap">
       <h1><img src="./signal.svg" width="52" height="48" alt="">Dev Tech Digest</h1>
       <p class="tagline">Developer videos<span> from YouTube</span>, summarized by AI.</p>
+      <button type="button" id="focus-mode" title="Review up to five videos, one at a time" hidden aria-pressed="false">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="./icons.svg#focus"/></svg>
+        ADHD-friendly <span>Experimental</span>
+      </button>
       <button type="button" class="icon-button" id="theme" aria-label="Switch theme">
         <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="./icons.svg#moon"/></svg>
       </button>
+      <button type="button" id="exit-focus" hidden>Exit focus</button>
       <button type="button" id="status" aria-haspopup="dialog" aria-controls="report" disabled>
         <span class="light"></span>
         <span id="health">Checking for updates</span>
@@ -39,37 +52,51 @@
         <div class="views" role="group" aria-label="Video list">
           <button type="button" data-view="all" aria-pressed="true">
             <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="./icons.svg#videos"/></svg>
-            All videos <span id="all-count" class="count"></span>
+            <span>All<span class="long"> videos</span></span> <span id="all-count" class="count"></span>
           </button>
           <button type="button" data-view="ready" aria-pressed="false">
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="./icons.svg#spark"/></svg>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="./icons.svg#list"/></svg>
             Summarized <span id="ready-count" class="count"></span>
           </button>
           <button type="button" data-view="saved" aria-pressed="false">
             <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="./icons.svg#bookmark"/></svg>
             Saved <span id="saved-count" class="count"></span>
           </button>
+          <button type="button" data-view="personal" aria-pressed="false">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="./icons.svg#spark"/></svg>
+            For you
+          </button>
         </div>
         <search>
-          <label class="search">
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="./icons.svg#search"/></svg>
-            <input id="query" type="search" aria-label="Search videos, channels or tools" placeholder="Search videos or tools" maxlength="120" spellcheck="false" autocomplete="off">
-            <kbd aria-hidden="true">/</kbd>
-          </label>
-          <button type="button" class="field" id="filters" aria-expanded="false" aria-controls="options">
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="./icons.svg#filter"/></svg>
-            Filters
-          </button>
-          <div id="options">
-            <label class="field">
-              <select id="topic" aria-label="Filter by topic"><option value="">All topics</option></select>
-              <svg class="icon caret" aria-hidden="true" viewBox="0 0 24 24"><use href="./icons.svg#down"/></svg>
+          <div class="lookup">
+            <label class="search">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="./icons.svg#search"/></svg>
+              <input id="query" type="search" aria-label="Search topics, tools, videos or channels" placeholder="Search topics or tools" maxlength="120" spellcheck="false" autocomplete="off"
+                role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions">
+              <kbd aria-hidden="true">/</kbd>
             </label>
+            <div class="popover" id="suggestions" role="listbox" aria-label="Topics and tools" hidden></div>
+          </div>
+          <button type="button" class="field" id="filters" aria-expanded="false" aria-controls="options" aria-label="Filters">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="./icons.svg#filter"/></svg>
+            <span>Filters</span>
+          </button>
+          <div class="popover" id="options" role="group" aria-label="Filters" hidden>
+            <h2>Topics</h2>
+            <div id="topic" class="choices"></div>
+            <h2>Top tools</h2>
+            <div id="tool" class="choices"></div>
             <label class="field">
               <select id="channel" aria-label="Filter by channel"><option value="">All channels</option></select>
               <svg class="icon caret" aria-hidden="true" viewBox="0 0 24 24"><use href="./icons.svg#down"/></svg>
             </label>
           </div>
+          <label class="field order" hidden>
+            <svg class="icon sort" aria-hidden="true" viewBox="0 0 24 24"><use href="./icons.svg#sort"/></svg>
+            <span aria-hidden="true" id="order-name"></span>
+            <select id="order" aria-label="Sort videos by"><option value="newest">Newest</option></select>
+            <svg class="icon caret" aria-hidden="true" viewBox="0 0 24 24"><use href="./icons.svg#down"/></svg>
+          </label>
         </search>
       </div>
     </div>
@@ -80,6 +107,7 @@
         <button type="button" id="clear" hidden>Clear filters</button>
       </div>
       <section id="daily" hidden aria-label="Daily digest"></section>
+      <p class="muted" id="sort-info" hidden></p>
       <div id="feed" tabindex="-1" aria-busy="true"></div>
       <p class="sr" id="announcement" role="status"></p>
     </div>
@@ -98,6 +126,19 @@
       </button>
     </div>
     <div id="report-body"></div>
+  </dialog>
+  <dialog id="player" aria-labelledby="player-title">
+    <div class="report-header">
+      <h2 id="player-title"></h2>
+      <button class="icon-button" id="stop" type="button" aria-label="Close player" autofocus>
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="./icons.svg#close"/></svg>
+      </button>
+    </div>
+    <div id="clip-bar"></div>
+    <div class="theater">
+      <div id="screen"></div>
+      <div id="cues"></div>
+    </div>
   </dialog>
 </body>
 </html>

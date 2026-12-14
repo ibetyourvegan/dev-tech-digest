@@ -39,6 +39,7 @@ function applyTheme() {
   }
 }
 applyTheme();
+if (read("focus") === "on") document.documentElement.classList.add("quiet");
 
 // Only text and validated URLs cross the boundary from JSON to the page.
 function text(value) {
@@ -76,7 +77,7 @@ function button(label, className, action) {
 
 function youtube(video, seconds) {
   const address = "https://www.youtube.com/watch?v=" + video.id;
-  if (!/^[\w-]{11}$/.test(video.id) || video.url !== address) return "";
+  if (typeof video.id !== "string" || !/^[\w-]{11}$/.test(video.id) || video.url !== address) return "";
   return Number.isSafeInteger(seconds) && seconds >= 0 ? address + "&t=" + seconds + "s" : address;
 }
 
@@ -127,27 +128,6 @@ function summaryFailed(video) {
   return video.summary_status === "failed" || (video.summary_status === "ok" && !ready(video));
 }
 
-// Feed controls. Counts refer to the current search, topic and channel.
-function setOptions(select, items, selected) {
-  select.length = 1;
-  for (const [value, label] of items) {
-    const option = el("option", "", label);
-    option.value = value;
-    select.append(option);
-  }
-  if (items.has(selected)) select.value = selected;
-  select.disabled = !items.size;
-}
-
-function prepareFilters() {
-  const available = topics.filter(name => state.videos.some(v => v.summary?.topic === name));
-  const channels = new Map(state.videos.map(v => [text(v.channel_id), text(v.channel_name)]));
-  const sorted = [...channels].sort((a, b) => a[1].localeCompare(b[1]));
-  setOptions($("channel"), new Map(sorted), params.get("channel"));
-  setOptions($("topic"), new Map(available.map(name => [name, name])), params.get("topic"));
-  $("query").value = (params.get("q") || "").slice(0, 120);
-}
-
 function searchText(video) {
   const summary = video.summary || {};
   const fields = [video.title, video.channel_name, summary.tldr, summary.topic, summary.watch_if,
@@ -156,113 +136,38 @@ function searchText(video) {
   return fields.map(text).join(" ").toLowerCase();
 }
 
-function shareFilters(query, topic, channel) {
-  // Avoid adding a history entry for every search. Saved IDs stay on the device.
-  const url = new URLSearchParams();
-  if (query) url.set("q", query);
-  if (topic) url.set("topic", topic);
-  if (channel) url.set("channel", channel);
-  if (state.view === "ready") url.set("view", "ready");
-  const path = location.pathname + (url.size ? "?" + url : "");
-  if (path === location.pathname + location.search) return;
-  try {
-    history.replaceState(null, "", path);
-  } catch { /* The list still works if the browser limits history writes. */ }
-}
-
-function filterFeed() {
-  const topic = $("topic").value;
-  const channel = $("channel").value;
-  const query = $("query").value.trim();
-  const words = query.toLowerCase().split(/\s+/);
-  const matching = state.videos.filter(v =>
-    (!topic || v.summary?.topic === topic) &&
-    (!channel || v.channel_id === channel) &&
-    (!query || words.every(word => v.search.includes(word)))
-  );
-  const groups = {
-    all: matching,
-    ready: matching.filter(ready),
-    saved: matching.filter(v => state.saved.has(v.id))
-  };
-  const shown = groups[state.view];
-  const filtered = Boolean(query || channel || topic);
-
-  for (const tab of document.querySelectorAll("[data-view]")) {
-    const name = tab.dataset.view;
-    tab.setAttribute("aria-pressed", String(state.view === name));
-    const total = groups[name].length;
-    $(name + "-count").textContent = name === "saved" && !total ? "" : total;
-  }
-
-  // The line above the list shows the result count for a filtered list, or where bookmarks
-  // are kept for the saved list. An empty list has its own message, so there the line only
-  // stays to name a selected topic or channel (on a phone the two menus are folded away).
-  const contextNeeded = shown.length ? filtered || state.view === "saved" : Boolean(topic || channel);
-  $("context").hidden = !contextNeeded;
-  const labels = [count(shown.length, "result"), topic, channel && $("channel").selectedOptions[0].textContent];
-  $("results").textContent = filtered ? labels.filter(Boolean).join(" · ") :
-    (state.temporary ? "Saved in this tab only" : "Saved on this device while videos remain in the digest");
-  $("clear").hidden = !filtered || !shown.length;
-  $("filters").classList.toggle("active", Boolean(topic || channel));
-  $("announcement").textContent = count(shown.length, "video");
-
-  shareFilters(query, topic, channel);
-  state.showBrief = !filtered && state.view === "all";
-  $("daily").hidden = !state.daily || !state.showBrief;
-  // Reuse each row across searches so images and open details survive filtering.
-  for (const video of shown) {
-    if (!state.rows.has(video)) state.rows.set(video, card(video));
-  }
-  $("feed").replaceChildren(...shown.map(video => state.rows.get(video)));
-  if (!shown.length) showEmpty(filtered);
-}
-
-function changeView(view) {
-  clearTimeout(state.searchDelay);
-  state.view = view;
-  filterFeed();
-  // Move to the first result only when the reader has scrolled past the header.
-  const top = document.querySelector(".masthead").offsetHeight;
-  if (window.scrollY > top) window.scrollTo(0, top);
-}
-
-function resetFilters() {
-  $("query").value = $("topic").value = $("channel").value = "";
-  $("query").focus();
-  changeView(state.view);
+function updateBookmark(save, video) {
+  const saved = state.saved.has(video.id);
+  save.setAttribute("aria-pressed", String(saved));
+  save.title = saved ? "Remove from saved" : "Save for later";
 }
 
 function bookmark(video) {
   const save = button("", "icon-button save", toggle);
   save.append(icon("bookmark"));
-  // The name stays the same and aria-pressed carries the state, so a screen reader does not
-  // hear the state twice. The tooltip says what a click does.
+  // A pick and a local match may refer to the same video.
+  save.dataset.video = video.id;
   save.setAttribute("aria-label", "Save for later, " + text(video.title));
-  function update() {
-    const saved = state.saved.has(video.id);
-    save.setAttribute("aria-pressed", String(saved));
-    save.title = saved ? "Remove from saved" : "Save for later";
-  }
   function toggle() {
     const remove = state.saved.has(video.id);
     if (remove) state.saved.delete(video.id);
     else state.saved.add(video.id);
-    update();
+    for (const other of document.querySelectorAll(".save")) {
+      if (other.dataset.video === video.id) updateBookmark(other, video);
+    }
     state.temporary = !store("saved", [...state.saved].join(","));
-    if (state.view === "saved") {
+    if (!state.focus && state.view === "saved") {
       const index = [...document.querySelectorAll(".save")].indexOf(save);
       filterFeed();
       const others = document.querySelectorAll(".save");
       (others[index] || others[index - 1] || document.querySelector('[data-view="saved"]')).focus();
     } else {
-      const total = Number($("saved-count").textContent) + (remove ? -1 : 1);
-      $("saved-count").textContent = total || "";
+      updateCounts();
     }
     $("announcement").textContent = remove ? "Removed from saved" :
       (state.temporary ? "Saved for this tab only" : "Saved on this device");
   }
-  update();
+  updateBookmark(save, video);
   return save;
 }
 
@@ -316,7 +221,11 @@ function meta(video) {
   group.append(avatar, el("span", "channel", name), published);
   if (ready(video)) {
     const topic = text(video.summary.topic);
-    if (topics.includes(topic)) group.append(el("span", "tag topic-" + topics.indexOf(topic), topic));
+    if (topics.includes(topic)) {
+      const tag = button(topic, "tag topic-" + topics.indexOf(topic), () => choose("topic", topic));
+      tag.title = "Filter by " + topic;
+      group.append(tag);
+    }
   } else {
     const failed = summaryFailed(video);
     const tag = el("span", failed ? "tag failed" : "tag queued", failed ? "Summary failed" : "Summary queued");
@@ -334,7 +243,11 @@ function card(video) {
   article.dataset.color = seed % 7;
   const title = el("h2");
   title.append(link(url, text(video.title)));
-  article.append(thumbnail(video, url), meta(video), bookmark(video), title);
+  const media = el("div", "media");
+  media.append(thumbnail(video, url));
+  article.append(media, meta(video), bookmark(video), title);
+  const stats = metrics(video);
+  if (stats) media.append(stats);
   const body = el("div", "body");
   if (ready(video)) renderSummary(body, video);
   else renderWaiting(body, video);
@@ -351,7 +264,7 @@ function disclosure(label, symbol) {
   return details;
 }
 
-function renderSummary(body, video) {
+function coverageNote(video) {
   const s = video.summary;
   const notes = [];
   if (video.summary_mode === "description") notes.push("Based on the description only");
@@ -359,10 +272,16 @@ function renderSummary(body, video) {
     const end = s.coverage.end_seconds;
     notes.push("Covers only the first " + (end % 60 ? clock(end) : count(end / 60, "minute")));
   }
-  if (notes.length) body.append(el("p", "caution", notes.join(" · ")));
+  return notes.join(" · ");
+}
+
+function renderSummary(body, video) {
+  const s = video.summary;
+  const note = coverageNote(video);
+  if (note) body.append(el("p", "caution", note));
   body.append(el("p", "excerpt", text(s.tldr)));
 
-  const points = list(s.key_points).filter(point => text(point.text));
+  const points = keyPoints(video);
   const details = disclosure(points.length ? count(points.length, "key point") : "Summary details", "list");
   const panel = el("div", "expanded");
   if (text(s.watch_if)) {
@@ -381,27 +300,12 @@ function renderSummary(body, video) {
   panel.append(source);
   details.append(panel);
   const actions = el("div", "actions");
+  const first = points.find(point => validTime(video, point.t));
   actions.append(details);
+  if (first) actions.append(momentButton(video, first, points, "quick-play"));
   const tools = list(s.tools).map(text).filter(Boolean);
   if (tools.length) actions.append(toolList(tools));
   body.append(actions);
-}
-
-function pointList(video, points) {
-  const items = el("ul", "points");
-  for (const point of points) {
-    const li = el("li");
-    if (Number.isSafeInteger(point.t) && point.t >= 0 && youtube(video)) {
-      const at = link(youtube(video, point.t), clock(point.t), "timestamp");
-      at.setAttribute("aria-label", "Watch from " + clock(point.t));
-      li.append(at);
-    } else {
-      li.append(el("span", "bullet", "•"));
-    }
-    li.append(el("span", "", text(point.text)));
-    items.append(li);
-  }
-  return items;
 }
 
 function toolList(tools) {
@@ -409,12 +313,8 @@ function toolList(tools) {
   group.setAttribute("role", "group");
   group.setAttribute("aria-label", "Tools mentioned");
   for (const name of tools) {
-    const tool = button(name, "tool", () => {
-      $("query").value = name;
-      $("query").focus();
-      changeView(state.view);
-    });
-    tool.title = "Search for " + name;
+    const tool = button(name, "tool", () => choose("tool", name));
+    tool.title = "Filter by " + name;
     group.append(tool);
   }
   if (tools.length > 3) {
@@ -513,29 +413,6 @@ function creatorChapters(video, description) {
   return chapters;
 }
 
-function renderDaily(data) {
-  // The pipeline writes the brief for the newest day that has at least two summaries, which
-  // can be a day behind the newest video. Days come newest first: show the first one whose
-  // videos are on the page (the two files can come from different runs).
-  const days = new Set(state.videos.map(video => text(video.published_at).slice(0, 10)));
-  const entry = list(data?.days).find(item => text(item.date) && days.has(item.date) && text(item.headline));
-  state.daily = entry;
-  if (!entry) return;
-  const details = disclosure("", "spark");
-  const heading = el("span", "daily-title", text(entry.headline));
-  heading.prepend(el("strong", "", "Daily brief"));
-  details.querySelector("summary").insertBefore(heading, details.querySelector(".down"));
-  const bullets = el("ul");
-  for (const point of list(entry.bullets)) bullets.append(el("li", "", text(point)));
-  details.append(bullets);
-  const dayLabel = new Date(entry.date + "T00:00:00Z").toLocaleDateString("en-US", {
-    month: "short", day: "numeric", year: "numeric", timeZone: "UTC"
-  });
-  const total = Number.isInteger(entry.video_count) ? " · " + count(entry.video_count, "video") : "";
-  details.append(el("p", "muted", dayLabel + " UTC" + total));
-  $("daily").replaceChildren(details);
-}
-
 // Report the last pipeline run independently of the visible video snapshot.
 // The two JSON files can come from different runs.
 // These are the states of a whole run (status.llm.state), worded to fit the status button.
@@ -623,7 +500,7 @@ function renderReport() {
     const issues = health(status);
     if (issues.includes("Updates stalled")) messages.add("No run in at least three hours. New videos may be missing.");
     if (!messages.size && issues.length) messages.add(issues.join(" · "));
-    for (const message of messages) panel.append(el("p", "notice", message));
+    for (const message of messages) panel.append(el("p", issues.length ? "notice warning" : "notice", message));
   } else {
     panel.append(el("p", "notice", "The last run could not be verified. The saved video list loads separately."));
   }
@@ -668,6 +545,12 @@ function message(title, copy, label, action) {
   mascot.alt = "";
   box.append(mascot, el("h2", "", title), el("p", "", copy));
   if (action) box.append(button(label, "primary", action));
+  // A missing feed should never lock a reader out of removing their own information.
+  if (!state.videos.length && read("profile")) {
+    const remove = button("Delete profile", "delete", deleteProfile);
+    remove.id = "forget-profile";
+    box.append(remove);
+  }
   $("feed").replaceChildren(box);
   $("announcement").textContent = title;
 }
@@ -756,11 +639,14 @@ async function load() {
   state.videos.sort((a, b) => Date.parse(text(b.published_at)) - Date.parse(text(a.published_at)));
   for (const v of state.videos) v.search = searchText(v);
   prepareFilters();
+  prepareProfile();
+  $("focus-mode").hidden = false;
   document.querySelector(".toolbar").hidden = false;
   filterFeed();
+  if (read("focus") === "on" && state.shown.length) startFocus(false);
   brief.then(data => {
     renderDaily(data);
-    $("daily").hidden = !state.daily || !state.showBrief;
+    $("daily").hidden = !state.daily || !state.showBrief || Boolean(state.focus);
   });
 }
 
@@ -774,27 +660,10 @@ async function reload() {
 }
 
 function bindControls() {
-  for (const tab of document.querySelectorAll("[data-view]")) {
-    tab.addEventListener("click", () => changeView(tab.dataset.view));
-  }
-  $("query").addEventListener("input", () => {
-    clearTimeout(state.searchDelay);
-    state.searchDelay = setTimeout(() => changeView(state.view), 120);
-  });
-  for (const id of ["topic", "channel"]) {
-    $(id).addEventListener("change", () => changeView(state.view));
-  }
-  $("clear").addEventListener("click", resetFilters);
-  $("filters").addEventListener("click", () => {
-    const toggle = $("filters");
-    toggle.setAttribute("aria-expanded", String(toggle.getAttribute("aria-expanded") !== "true"));
-  });
-  document.addEventListener("keydown", event => {
-    if (event.key !== "/" || event.altKey || event.ctrlKey || event.metaKey || $("report").open) return;
-    if (event.target.matches("input, select") || !state.videos.length) return;
-    event.preventDefault();
-    $("query").focus();
-  });
+  bindDiscovery();
+  bindPlayer();
+  $("focus-mode").addEventListener("click", () => startFocus(true));
+  $("exit-focus").addEventListener("click", exitFocus);
 
   $("theme").addEventListener("click", () => {
     state.theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
