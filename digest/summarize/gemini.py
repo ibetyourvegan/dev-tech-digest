@@ -1,7 +1,9 @@
 """Small client for the Gemini Interactions API, using plain HTTP.
 
-Why no SDK: the request is one small JSON body, and we need the raw HTTP status and
-error code to tell "slow down for a minute" apart from "the free daily quota is used up".
+Why no SDK: the request is one small JSON body, and we need the raw HTTP answer to tell
+"slow down for a minute" apart from "this model's free day is used up". The API sends the same
+429 and the same error code for both; only the message ("per day") and the Retry-After header
+(hours instead of seconds) tell them apart, so classify() looks at all three.
 Each failure is turned into a GeminiError with a `kind`, so the caller decides what to do
 without knowing HTTP details.
 """
@@ -18,12 +20,16 @@ import requests
 API_URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
 
 # Failure kinds. The summarize step maps each one to a card status and a next action.
-DAILY_QUOTA = "daily_quota"    # free daily quota used up: stop, try again after the quota day rolls over
+DAILY_QUOTA = "daily_quota"    # this model's free daily quota is used up: skip it until the quota day rolls over
 RATE_LIMITED = "rate_limited"  # per-minute limit: wait a little, then try again
-SERVER = "server"              # 5xx, timeout or dropped connection: try again on a later run
+SERVER = "server"              # 5xx, timeout or dropped connection: try another model, or a later run
 REJECTED = "rejected"          # 400: this request cannot be processed (often: this video)
-CONFIG = "config"              # bad key, no permission, unknown model: a person has to fix it
+MODEL_UNAVAILABLE = "model_unavailable"  # this model cannot be used with our key: retired, unknown, or not on the free tier
+CONFIG = "config"              # bad key or no permission: a person has to fix it
 BAD_OUTPUT = "bad_output"      # the model answered, but not with usable JSON
+
+# A per-minute limit never asks us to wait this long; a longer Retry-After means the day is used up.
+LONG_WAIT_SECONDS = 15 * 60
 
 # A 6 minute video took about 20 s when measured; 180 s leaves room for long videos and busy hours.
 DEFAULT_TIMEOUT_SECONDS = 180.0
@@ -143,12 +149,13 @@ def _error_from_response(response: requests.Response) -> GeminiError:
     except ValueError:
         message = response.text[:200]
     status = response.status_code
+    retry_after = _retry_after(response)
     return GeminiError(
-        classify(status, code),
+        classify(status, code, message, retry_after),
         message[:300] or f"HTTP {status}",
         http_status=status,
         code=code,
-        retry_after_seconds=_retry_after(response),
+        retry_after_seconds=retry_after,
     )
 
 
@@ -159,14 +166,24 @@ def _retry_after(response: requests.Response) -> int | None:
     return int(raw) if raw.isdigit() else None
 
 
-def classify(http_status: int, code: str | None) -> str:
-    """Map (HTTP status, API error code) to one of our failure kinds."""
+def classify(http_status: int, code: str | None, message: str = "", retry_after_seconds: int | None = None) -> str:
+    """Map an HTTP error (status, API error code, message, Retry-After seconds) to one of our failure kinds."""
     code = (code or "").lower()
     if http_status == 429:
-        # The API names the daily limit `quota_exceeded`; the per-minute ones are
-        # `rate_limit_exceeded` and `too_many_requests`.
-        return DAILY_QUOTA if code == "quota_exceeded" else RATE_LIMITED
-    if http_status in (401, 402, 403, 404):
+        # The API answers every limit with 429 `too_many_requests`, the per-minute one and the
+        # daily one alike. "(limit: 0 " means the model is not on the free tier at all. The daily
+        # limit says "per day" and asks us to wait for hours; a per-minute limit never asks us to
+        # wait a quarter of an hour, so a long Retry-After also means the day is used up.
+        # A `quota_exceeded` code is still read as the daily limit, in case the API sends it.
+        if "(limit: 0 " in message:
+            return MODEL_UNAVAILABLE
+        long_wait = retry_after_seconds is not None and retry_after_seconds > LONG_WAIT_SECONDS
+        if code == "quota_exceeded" or "per day" in message.lower() or long_wait:
+            return DAILY_QUOTA
+        return RATE_LIMITED
+    if http_status == 404:
+        return MODEL_UNAVAILABLE  # a retired or unknown model name
+    if http_status in (401, 402, 403):
         return CONFIG
     if http_status in (400, 416):
         return REJECTED

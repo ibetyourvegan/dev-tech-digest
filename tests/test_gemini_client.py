@@ -80,8 +80,9 @@ def test_text_request_has_no_video_part():
         (400, "invalid_argument", gemini.REJECTED),
         (416, None, gemini.REJECTED),
         (401, None, gemini.CONFIG),
+        (402, None, gemini.CONFIG),
         (403, "permission_denied", gemini.CONFIG),
-        (404, "not_found", gemini.CONFIG),
+        (404, "not_found", gemini.MODEL_UNAVAILABLE),
         (500, None, gemini.SERVER),
         (503, "service_unavailable", gemini.SERVER),
         (408, None, gemini.SERVER),
@@ -89,6 +90,49 @@ def test_text_request_has_no_video_part():
 )
 def test_classification_table(status, code, kind):
     assert classify(status, code) == kind
+
+
+# Real error answers of the API, captured on 14 Dec 2026: (status, code, Retry-After, message).
+DAILY_LIMIT = (429, "too_many_requests", "67694", "Rate limit exceeded for model gemini-3.8-flash (limit: 20 requests per day on Free Tier). Please retry in 18h48m14s or upgrade your tier at https://aistudio.google.com/rate-limit.")
+NOT_ON_FREE_TIER = (429, "too_many_requests", "66817", "Rate limit exceeded for model gemini-4-carbon (limit: 0 input tokens per minute on Free Tier). Please upgrade your tier at https://aistudio.google.com/rate-limit.")
+RETIRED = (404, "not_found", None, "This model models/gemini-4-argon is no longer available to new users. Please update your code to use models/gemini-4-carbon for the latest features and improvements.")
+BUSY = (503, "service_unavailable", "30", "gemini-3.8-flash is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.")
+
+
+@pytest.mark.parametrize(
+    "captured, kind",
+    [(DAILY_LIMIT, gemini.DAILY_QUOTA), (NOT_ON_FREE_TIER, gemini.MODEL_UNAVAILABLE), (RETIRED, gemini.MODEL_UNAVAILABLE), (BUSY, gemini.SERVER)],
+)
+def test_captured_answers_are_classified_through_the_client(captured, kind):
+    status, code, retry_after, message = captured
+    headers = {"Retry-After": retry_after} if retry_after else {}
+    session = PostSession(Response(status, {"error": {"code": code, "message": message}}, headers=headers))
+    with pytest.raises(GeminiError) as caught:
+        GeminiClient(KEY, "m", session=session).summarize_text("p", "s", {})
+    assert caught.value.kind == kind
+    assert caught.value.retry_after_seconds == (int(retry_after) if retry_after else None)
+
+
+def test_short_rate_limit_and_daily_limit_tell_apart():
+    assert classify(429, "too_many_requests", "Rate limit exceeded. Please retry in 20s.", 20) == gemini.RATE_LIMITED
+    assert classify(429, "too_many_requests", "", None) == gemini.RATE_LIMITED
+    assert classify(429, "too_many_requests", "", gemini.LONG_WAIT_SECONDS) == gemini.RATE_LIMITED
+    assert classify(429, "too_many_requests", "", gemini.LONG_WAIT_SECONDS + 1) == gemini.DAILY_QUOTA  # no "per day", but hours to wait
+    assert classify(429, "too_many_requests", "limit: 20 requests PER DAY", None) == gemini.DAILY_QUOTA
+    assert classify(429, "quota_exceeded", "", None) == gemini.DAILY_QUOTA
+
+
+def test_message_and_retry_after_reach_classify():
+    """The same code and status, told apart only by the message and the header."""
+    def kind(message, headers):
+        session = PostSession(Response(429, {"error": {"code": "too_many_requests", "message": message}}, headers=headers))
+        with pytest.raises(GeminiError) as caught:
+            GeminiClient(KEY, "m", session=session).summarize_text("p", "s", {})
+        return caught.value.kind
+
+    assert kind("slow down", {"Retry-After": "20"}) == gemini.RATE_LIMITED
+    assert kind("slow down", {"Retry-After": "40000"}) == gemini.DAILY_QUOTA
+    assert kind("limit: 20 requests per day", {}) == gemini.DAILY_QUOTA
 
 
 def test_error_carries_code_and_retry_after():
