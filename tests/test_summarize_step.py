@@ -356,18 +356,22 @@ def test_server_error_moves_on_to_the_next_model(no_sleep):
     assert report.state == "ok" and report.failed == 0 and report.deferred == 0
 
 
-def test_server_error_on_every_model_counts_an_attempt_and_moves_on():
+def test_busy_on_every_model_leaves_the_video_waiting_and_moves_on():
     videos = [video(1), video(2)]
     report = summarize_pending(videos, settings(), None, NOW, Fake(error(gemini.SERVER), error(gemini.SERVER), answer()))
-    assert (videos[1].summary_status, videos[1].status_reason, videos[1].attempts) == ("pending", "llm_error", 1)
+    assert (videos[1].summary_status, videos[1].status_reason, videos[1].attempts) == ("pending", "llm_error", 0)
+    assert videos[1].status_detail == "The AI service was too busy. It will try again on the next run."
     assert videos[0].summary_status == "ok" and report.state == "ok"
 
 
-def test_server_error_at_max_attempts_fails_the_video():
+def test_busy_service_never_fails_a_video_but_timeouts_do():
     assert settings().max_attempts == 6
-    videos = [video(1, attempts=5)]
-    summarize_pending(videos, settings(), None, NOW, Fake(error(gemini.SERVER), error(gemini.SERVER)))
-    assert (videos[0].summary_status, videos[0].status_reason, videos[0].attempts) == ("failed", "llm_error", 6)
+    busy, slow = [video(1, attempts=5)], [video(1, attempts=5)]
+    summarize_pending(busy, settings(), None, NOW, Fake(error(gemini.SERVER), error(gemini.SERVER)))
+    assert (busy[0].summary_status, busy[0].status_reason, busy[0].attempts) == ("pending", "llm_error", 5)
+    timeouts = Fake(error(gemini.SERVER, timed_out=True), error(gemini.SERVER, timed_out=True))
+    summarize_pending(slow, settings(), None, NOW, timeouts)
+    assert (slow[0].summary_status, slow[0].status_reason, slow[0].attempts) == ("failed", "llm_error", 6)
 
 
 def test_model_failing_twice_on_the_server_is_not_asked_a_third_time():
@@ -405,7 +409,8 @@ def test_every_model_busy_ends_the_step_after_the_second_video():
     fake = Fake(*[error(gemini.SERVER)] * 4)
     report = summarize_pending(videos, settings(), None, NOW, fake)
     assert len(fake.calls) == 4  # two videos, two models each; then both models are skipped
-    assert [v.attempts for v in videos] == [0, 0, 1, 1]
+    assert [v.attempts for v in videos] == [0, 0, 0, 0]  # a busy service is not the videos' fault
+    assert [(v.summary_status, v.status_reason) for v in videos[2:]] == [("pending", "llm_error")] * 2
     assert [v.status_reason for v in videos[:2]] == ["not_started"] * 2
     assert report.state == "error" and report.message == step.MESSAGES["server"]
 
@@ -458,7 +463,7 @@ def test_walk_starts_no_other_model_when_the_time_is_used(monkeypatch):
     fake = LateFake()
     summarize_pending(videos, settings(max_summarize_minutes=12), None, NOW, fake)
     assert fake.models() == ["model-a"]
-    assert (videos[0].status_reason, videos[0].attempts) == ("llm_error", 1)
+    assert (videos[0].status_reason, videos[0].attempts) == ("llm_error", 0)  # busy, so no attempt is counted
 
 
 # ---- rejected videos -------------------------------------------------------------------------

@@ -50,6 +50,7 @@ DETAILS = {
     "daily_quota": "Waiting for the free AI quota. It resets daily; the summary will be written then.",
     "rate_limited": "The AI service asked us to slow down. The summary will be written on the next run.",
     "llm_error": "The AI service had a problem with this video. It will try again on the next run.",
+    "busy": "The AI service was too busy. It will try again on the next run.",
     "timeout": "The AI service took too long. It will be retried on the next run.",
     "setup_error": "Summaries are paused by a setup problem on our side. They resume once it is fixed.",
     "invalid_output": "The AI answer could not be used. It will try again on the next run.",
@@ -342,8 +343,12 @@ class SummarizeRun:
             self.handle_rejected_video(video, rest)
         elif kind == gemini.REJECTED:
             self.fail(video, "video_unavailable")
+        elif kind == gemini.SERVER and error.timed_out:
+            self.count_failed_attempt(video, "llm_error", DETAILS["timeout"])
         elif kind == gemini.SERVER:
-            self.count_failed_attempt(video, "llm_error", DETAILS["timeout"] if error.timed_out else None)
+            # Every model answered "busy" (503). That says nothing about this video, so no attempt
+            # is counted: busy hours on the free tier must not push a good video to "failed".
+            self.wait(video, "llm_error", DETAILS["busy"])
         else:  # BAD_OUTPUT, including answers that failed our checks
             self.count_failed_attempt(video, "invalid_output")
 
