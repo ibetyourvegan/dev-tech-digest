@@ -124,9 +124,14 @@ def build_description_prompt(title: str, channel_name: str, description: str) ->
     )
 
 
-# The six tags that fence the uploader's text: <title>, </title>, <channel>, </channel>,
-# <description> and </description>, in any letter case.
-_FENCE_TAG = re.compile(r"</?(?:title|channel|description)>", re.IGNORECASE)
+# The tags that fence the uploader's text: <title>, </title>, <channel>, </channel>,
+# <description> and </description>, in any letter case. Near variants are removed too, because
+# a model would read them as the same tag: spaces inside ("</ description >"), a self-closing
+# form ("<description/>"), attributes, and the full-width brackets "＜" and "＞".
+_FENCE_TAG = re.compile(
+    r"[<＜]\s*/?\s*(?:title|channel|description)\b[^<>＜＞\n]{0,80}[>＞]",
+    re.IGNORECASE,
+)
 
 
 def _unfence(text: str) -> str:
