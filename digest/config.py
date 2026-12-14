@@ -20,6 +20,9 @@ CHANNEL_ID_RE = re.compile(r"^UC[A-Za-z0-9_-]{22}$")
 # When a busy hour makes a lower model write a summary, a better model rewrites it later.
 DEFAULT_GEMINI_MODELS = ("gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite")
 
+# A visitor is waiting for one answer. Ask the fast model first.
+DEFAULT_PASTE_MODELS = ("gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-3.8-flash")
+
 
 class ConfigError(Exception):
     """Bad settings or a bad channels.yaml. The run stops, because this is our own fault."""
@@ -40,12 +43,21 @@ class Settings:
     gemini_models: tuple[str, ...] = DEFAULT_GEMINI_MODELS
     max_summaries_per_run: int = 6
     max_llm_requests_per_day: int = 240  # one video can cost one request per model
-    max_video_hours_per_day: int = 7  # the free tier caps YouTube input at 8 hours a day
+    # Gemini's free tier takes 8 hours of YouTube video a day: 6 for the hourly run, 105 minutes
+    # for pasted videos, 15 minutes of margin.
+    max_video_hours_per_day: int = 6
     max_video_minutes: int = 60  # longer videos: only the first part is sent
     max_attempts: int = 6  # failed attempts before a video is marked failed
     # The step starts no new video after this. It keeps the job well inside its 45 minute limit,
     # but it is not a guarantee: a request already sent can still take up to its own timeout.
     max_summarize_minutes: int = 12
+
+
+@dataclass
+class PasteSettings(Settings):
+    gemini_models: tuple[str, ...] = DEFAULT_PASTE_MODELS
+    max_video_minutes: int = 40
+    model_timeout_seconds: int = 60
 
 
 def _read_int(env: Mapping[str, str], name: str, default: int, minimum: int) -> int:
@@ -113,10 +125,23 @@ def load_settings(env: Mapping[str, str] | None = None) -> Settings:
         gemini_models=_read_list(env, "GEMINI_MODELS", DEFAULT_GEMINI_MODELS),
         max_summaries_per_run=_read_int(env, "MAX_SUMMARIES_PER_RUN", 6, 0),
         max_llm_requests_per_day=_read_int(env, "MAX_LLM_REQUESTS_PER_DAY", 240, 0),
-        max_video_hours_per_day=_read_int(env, "MAX_VIDEO_HOURS_PER_DAY", 7, 0),
+        max_video_hours_per_day=_read_int(env, "MAX_VIDEO_HOURS_PER_DAY", 6, 0),
         max_video_minutes=_read_int(env, "MAX_VIDEO_MINUTES", 60, 1),
         max_attempts=_read_int(env, "MAX_ATTEMPTS", 6, 1),
         max_summarize_minutes=_read_int(env, "MAX_SUMMARIZE_MINUTES", 12, 1),
+    )
+
+
+def load_paste_settings(env: Mapping[str, str] | None = None) -> PasteSettings:
+    """Keep the two jobs independent, even when one has a broken setting."""
+    env = os.environ if env is None else env
+    return PasteSettings(
+        gemini_api_key=_read_secret(env, "GEMINI_API_KEY"),
+        youtube_api_key=_read_secret(env, "YOUTUBE_API_KEY"),
+        http_timeout_seconds=_read_int(env, "HTTP_TIMEOUT_SECONDS", 20, 1),
+        gemini_models=_read_list(env, "PASTE_MODELS", DEFAULT_PASTE_MODELS),
+        max_video_minutes=_read_int(env, "PASTE_MAX_VIDEO_MINUTES", PasteSettings.max_video_minutes, 1),
+        model_timeout_seconds=_read_int(env, "PASTE_TIMEOUT_SECONDS", PasteSettings.model_timeout_seconds, 1),
     )
 
 

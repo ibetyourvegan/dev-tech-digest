@@ -169,7 +169,11 @@ def summarize_pending(
 class SummarizeRun:
     """The state of one pass over the queue: which models are skipped for this run, and why."""
 
-    def __init__(self, settings: Settings, report: LlmReport, client_factory, now: datetime):
+    def __init__(self, settings: Settings, report: LlmReport, client_factory, now: datetime, *, logger=log):
+        # A paste runs in a public log where provider errors and tracebacks must stay private.
+        self.log = logger
+        self.video_requested = False
+        self.last_failure_busy = False
         self.settings = settings
         self.report = report
         self.budget = report.budget
@@ -197,12 +201,12 @@ class SummarizeRun:
                 self.requeue(not_reached)
                 break
             if self.out_of_time():
-                log.info("Summaries stop for this run: the %d minute time budget is used", self.settings.max_summarize_minutes)
+                self.log.info("Summaries stop for this run: the %d minute time budget is used", self.settings.max_summarize_minutes)
                 self.requeue(queue[position:])
                 return  # held refusals also wait for the next run, to keep the job inside its time limit
             cost = video_cost_seconds(video.duration_seconds, self.settings.max_video_minutes)
             if not self.budget.may_request() or not self.budget.may_send_video(cost):
-                log.info("Our daily AI budget is used up, stopping")
+                self.log.info("Our daily AI budget is used up, stopping")
                 self.stop([video, *rest, *self.held], "daily_quota", "daily_quota", MESSAGES["daily_quota"])
                 return
             self.videos_tried += 1
@@ -267,18 +271,18 @@ class SummarizeRun:
                 summary = self.ask_with_one_retry(model, video, mode)
             except gemini.GeminiError as error:
                 if error.kind in (gemini.DAILY_QUOTA, gemini.MODEL_UNAVAILABLE):
-                    log.warning("%s is switched off for today (%s), trying the next model", model, error.kind)
+                    self.log.warning("%s is switched off for today (%s), trying the next model", model, error.kind)
                     if error.kind == gemini.MODEL_UNAVAILABLE:
-                        log.warning("%s cannot be used with our API key: remove it from GEMINI_MODELS", model)
+                        self.log.warning("%s cannot be used with our API key: remove it from GEMINI_MODELS", model)
                     self.budget.switch_off(model, error.kind)
                 elif error.kind == gemini.RATE_LIMITED:
-                    log.info("%s is rate limited, skipping it for this run", model)
+                    self.log.info("%s is rate limited, skipping it for this run", model)
                     self.skipped_this_run[model] = gemini.RATE_LIMITED
                     busy = error
                 elif error.kind == gemini.SERVER:
                     self.server_failures[model] = self.server_failures.get(model, 0) + 1
                     if error.timed_out or self.server_failures[model] >= SERVER_FAILURES_BEFORE_SKIP:
-                        log.info("%s keeps failing on the server side, skipping it for this run", model)
+                        self.log.info("%s keeps failing on the server side, skipping it for this run", model)
                         self.skipped_this_run[model] = gemini.SERVER
                     if error.busy:
                         busy = error
@@ -298,7 +302,7 @@ class SummarizeRun:
                 # An earlier model refused, yet this one answered, so the refusal was not about
                 # the video. Logged, because a request shape that one model dislikes should
                 # show up in the run log.
-                log.warning("%s: refused by an earlier model, but %s answered in %s mode", video.id, model, mode)
+                self.log.warning("%s: refused by an earlier model, but %s answered in %s mode", video.id, model, mode)
             return summary, model
         if refused:
             raise refused
@@ -322,7 +326,7 @@ class SummarizeRun:
                 pause = 0
             else:
                 raise
-            log.info("%s: %s (%s), trying once more in %d s", video.id, error.kind, error, pause)
+            self.log.info("%s: %s (%s), trying once more in %d s", video.id, error.kind, error, pause)
             sleep(pause)
             return self.ask_once(model, video, mode)
 
@@ -338,6 +342,7 @@ class SummarizeRun:
         result, input_tokens = "ok", "-"
         try:
             if mode == "video":
+                self.video_requested = True
                 data, usage = client.summarize_video(
                     video.url,
                     prompt.build_video_prompt(video.title, video.channel_name, video.description),
@@ -370,11 +375,11 @@ class SummarizeRun:
             # An answer shape we did not plan for (or a bug in reading it) is treated like any
             # unusable answer: retry, then the next model. It must never end the run, but it
             # must be easy to find, so the full traceback goes to the run log.
-            log.exception("%s: unexpected error while asking %s", video.id, model)
+            self.log.exception("%s: unexpected error while asking %s", video.id, model)
             result = gemini.BAD_OUTPUT
             raise gemini.GeminiError(gemini.BAD_OUTPUT, f"Unexpected reply: {type(error).__name__}") from error
         finally:
-            log.info(
+            self.log.info(
                 "%s model=%s mode=%s %.1fs input_tokens=%s result=%s",
                 video.id, model, mode, clock() - started, input_tokens, result,
             )
@@ -409,7 +414,8 @@ class SummarizeRun:
     def handle_failure(self, video: Video, mode: str, error: gemini.GeminiError, rest: list[Video]) -> None:
         """The walk down the ladder ended without an answer; `error` is the failure it raised."""
         kind = error.kind
-        log.warning("%s: %s in %s mode: %s", video.id, kind, mode, error)
+        self.last_failure_busy = error.busy or error.timed_out
+        self.log.warning("%s: %s in %s mode: %s", video.id, kind, mode, error)
         if kind == gemini.RATE_LIMITED:
             # Not this video's fault, so no attempt is counted. The loop goes on: when no model
             # is left, the next video's walk raises NoModelLeft and that ends the step.
@@ -579,7 +585,7 @@ class SummarizeRun:
             except (BudgetUsedUp, NoModelLeft):
                 return
             except gemini.GeminiError as error:
-                log.warning("%s: rewrite failed (%s: %s), the existing summary stays", video.id, error.kind, error)
+                self.log.warning("%s: rewrite failed (%s: %s), the existing summary stays", video.id, error.kind, error)
                 if error.kind == gemini.CONFIG:
                     self.finish("error", MESSAGES["config"])
                     return

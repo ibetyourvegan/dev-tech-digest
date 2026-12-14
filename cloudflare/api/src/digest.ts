@@ -98,6 +98,21 @@ export type DigestLoader = () => Promise<Digest>;
 
 type Fetch = (input: string, init: RequestInit) => Promise<Response>;
 
+/** Before a paste, look at all ids, including pending and failed cards. A stale copy
+ * could miss a new card. No need to clean and sort 300 summaries for this lookup. */
+export async function inDigest(fetchFn: Fetch, url: string, timeoutMs: number, id: string): Promise<boolean> {
+  const response = await fetchFn(url, {
+    headers: { Accept: "application/json" },
+    signal: AbortSignal.timeout(timeoutMs),
+    cache: "no-store",
+    redirect: "manual",
+  });
+  if (!response.ok) throw new DigestUnavailable("digest unavailable");
+  const data: unknown = await response.json();
+  if (!isRecord(data) || !Array.isArray(data.videos)) throw new DigestUnavailable("videos.json has no list of videos");
+  return data.videos.some((entry) => isRecord(entry) && tidy(entry.id) === id);
+}
+
 /**
  * A loader that keeps the parsed data in memory for `ttlMs`.
  *

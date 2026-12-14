@@ -105,7 +105,7 @@ def test_summary_settings_from_env():
     assert settings.max_summaries_per_run == 3 and settings.max_attempts == 5
     defaults = load_settings({})
     assert defaults.gemini_models == ("gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite")
-    assert (defaults.max_llm_requests_per_day, defaults.max_video_hours_per_day, defaults.max_video_minutes) == (240, 7, 60)
+    assert (defaults.max_llm_requests_per_day, defaults.max_video_hours_per_day, defaults.max_video_minutes) == (240, 6, 60)
     assert Settings().max_llm_requests_per_day == 240
     assert (defaults.max_attempts, defaults.max_summarize_minutes) == (6, 12)
     assert load_settings({"MAX_SUMMARIZE_MINUTES": "5"}).max_summarize_minutes == 5

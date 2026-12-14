@@ -43,3 +43,11 @@ AI_MODEL = "@cf/google/gemma-4-26b-a4b-it"
 AI_SCHEMA_STYLE = "openai"
 # Our own ceiling of model calls per UTC day, below what the free allowance covers.
 MAX_BRIEFINGS_PER_DAY = "150"
+
+# On demand summaries use a separate Pacific day. Set GITHUB_TOKEN and PASTE_TOKEN as secrets.
+GITHUB_REPO = "ibetyourvegan/dev-tech-digest"
+PASTE_WORKFLOW_FILE = "paste.yml"
+MAX_PASTES_PER_DAY = "12"
+PASTE_SECONDS_PER_DAY = "6300"
+# Keep in sync with PASTE_MAX_VIDEO_MINUTES in the workflow (40 minutes).
+PASTE_MAX_VIDEO_SECONDS = "2400"

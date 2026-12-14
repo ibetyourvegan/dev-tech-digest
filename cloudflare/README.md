@@ -104,6 +104,77 @@ The rule is: the model chooses, the server writes.
 Failures are always JSON with a reason and a sentence the page can show: `bad_request` (400),
 `quota` (429), `busy` (503), `unavailable` (503).
 
+## Paste a URL
+
+The page extracts the YouTube ID. The API Worker uses the existing KV namespace and starts
+`paste.yml` on GitHub Actions only for a new ID. The runner can use the same Gemini access and
+summary checks as the hourly pipeline. No model key goes to the browser. The video ID is visible
+in the public run log. The API stores no visitor profile and offers no list of pasted videos.
+
+| Request | What happens |
+| --- | --- |
+| `POST /api/summarize` | Send JSON like `{"id":"Tn6-PIqc4UM"}` in at most 256 bytes. A stored result wins. A card already in the digest returns `in_digest`, including pending or failed cards. A new request returns 202 `pending`. |
+| `GET /api/summarize?id=ID` | Poll every five seconds. Expect 202 while pending, 200 for `done` or `failed`, and 404 for an unknown or expired request. A poll cannot start work. |
+| `POST /api/paste-result?id=ID` | Only the runner sends this request, with a bearer token and up to 32 KiB of JSON. The Worker checks the result against the pending ID and replies 204. A bad token gets 401. A damaged document gets 400 and turns a pending request into a short failure. |
+
+The browser endpoints use the briefing origin list. A bad ID gets 400, an exhausted allowance
+gets 429 with the next reset time, and missing secrets or a start failure get 503. If the digest
+or the counter cannot be checked, no run starts. A pending ID lasts four minutes, a failure five
+minutes and a finished summary 30 days. A new summary usually takes about 40 to 90 seconds.
+Long videos use the first 40 minutes. A summary from the description is labeled on its card.
+
+**Why the daily brake has two limits**
+
+The free allowance is eight hours of YouTube input. The hourly job has its own six hour
+ceiling. We allow 6,300 seconds (105 minutes) for pastes and leave 15 minutes spare. Each start
+reserves 2,400 seconds, so two full 40 minute clips fit in a day. A valid result replaces that reservation
+with the requested clip length, or zero for a description summary or a failure before video input.
+The second limit of 12 starts bounds the number of jobs even if every video is short or missing.
+An unreported run keeps its reservation. An uncertain dispatch or a failed counter update can
+also leave the full charge in place.
+
+`GET /api/health` shows `pastes_today` and `paste_seconds_today`, including reservations. They reset at
+midnight US Pacific time. A late result settles against the start day. The briefing counter still
+uses UTC. Each paste normally uses at most four KV writes, up to 48 per day alongside the
+briefing's 300. KV updates can reach different locations at different times. A Worker checks
+again before dispatch and remembers recent writes, but simultaneous requests in different
+locations can still exceed the limits.
+
+**Enable it on the existing API Worker**
+
+1. Put the Python code and `paste.yml` on `main`. Check the Actions secret `GEMINI_API_KEY` and
+   the optional `YOUTUBE_API_KEY`. Without usable YouTube API data the runner tries oEmbed.
+2. Generate a random `PASTE_TOKEN` in a password manager. Set it as an Actions repository
+   secret and use the same value for the API Worker. Create a separate fine-grained GitHub
+   token for this repository with **Actions: read and write**. Put it on the API Worker as
+   `GITHUB_TOKEN`. The scheduler has its own secret.
+3. In the private deployment workspace keep the existing `CACHE` binding and add the five
+   paste settings from `api/wrangler.toml`. Leave the placeholder in the public repository.
+   The commands below prompt for secrets. Run them from `cloudflare/` with the usual Cloudflare
+   environment variables set.
+
+```sh
+npm ci
+gh secret set PASTE_TOKEN --repo ibetyourvegan/dev-tech-digest
+(cd api && npx wrangler secret put PASTE_TOKEN)
+(cd api && npx wrangler secret put GITHUB_TOKEN)
+npm run deploy:api
+```
+
+The optional Actions variables are `PASTE_MODELS`, `PASTE_TIMEOUT_SECONDS` and
+`PASTE_MAX_VIDEO_MINUTES`. If the cut changes, update `PASTE_MAX_VIDEO_SECONDS` on the Worker
+to match. Keep `PASTE_API` in the workflow and the page's `digest-api` address in sync.
+
+Try the following after deployment. The POST can spend one start. Repeat the last GET every
+five seconds while the state is `pending`. A successful round trip also checks the private callback.
+
+```sh
+api=https://dev-tech-digest-api.ibetyourvegan.workers.dev
+curl -sS "$api/api/health"
+curl -sS -H 'Content-Type: application/json' --data '{"id":"Tn6-PIqc4UM"}' "$api/api/summarize"
+curl -sS "$api/api/summarize?id=Tn6-PIqc4UM"
+```
+
 ## Why the API is a Worker at workers.dev
 
 It lives at `https://dev-tech-digest-api.ibetyourvegan.workers.dev`. It started as a Pages project

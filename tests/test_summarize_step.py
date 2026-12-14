@@ -224,11 +224,11 @@ def summarized_today(number, seconds):
 
 
 def test_video_hours_budget_comes_from_todays_summaries():
-    done = summarized_today(9, 7 * 3600 - 1200)
+    done = summarized_today(9, 6 * 3600 - 1200)
     videos = [video(1, duration=None), video(2, duration=None), done]
     report = summarize_pending(videos, settings(), None, NOW, Fake(answer()))
     assert videos[1].summary_status == "ok" and videos[0].status_reason == "daily_quota"
-    assert report.budget.video_seconds_today == 7 * 3600  # unknown length counted as 20 minutes
+    assert report.budget.video_seconds_today == 6 * 3600  # unknown length counted as 20 minutes
 
 
 def test_failed_requests_add_no_video_seconds():
@@ -921,12 +921,12 @@ def test_summary_by_a_model_outside_the_ladder_is_rewritten():
     assert fake.models() == ["model-a"] and videos[0].summary.model == "model-a"
 
 
-@pytest.mark.parametrize("seconds_today, rewrites", [(14_100, 1), (14_101, 0)])
+@pytest.mark.parametrize("seconds_today, rewrites", [(10_500, 1), (10_501, 0)])
 def test_rewrites_leave_three_hours_of_video_for_new_videos(seconds_today, rewrites):
-    assert settings().max_video_hours_per_day == 7 and step.REWRITE_RESERVE_SECONDS == 3 * 3600
+    assert settings().max_video_hours_per_day == 6 and step.REWRITE_RESERVE_SECONDS == 3 * 3600
     done = summarized_today(2, seconds_today)
     done.summary.model = "model-a"  # written by the best model: not a candidate itself
-    videos = [done, stand_in(1)]  # the candidate is 300 s long: 14100 + 300 is exactly 4 hours
+    videos = [done, stand_in(1)]  # the candidate is 300 s long: 10500 + 300 is exactly 3 hours
     fake = Fake(answer())
     report = summarize_pending(videos, settings(), None, NOW, fake)
     assert (len(fake.calls), report.rewritten) == (rewrites, rewrites)

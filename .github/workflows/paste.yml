@@ -1,0 +1,98 @@
+name: Summarize one video
+
+"on":
+  workflow_dispatch:
+    inputs:
+      video_id:
+        description: YouTube video ID (11 characters)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: paste-${{ inputs.video_id }}
+  cancel-in-progress: false
+
+env:
+  PASTE_API: https://dev-tech-digest-api.ibetyourvegan.workers.dev
+  VIDEO_ID: ${{ inputs.video_id }}
+  PASTE_MAX_VIDEO_MINUTES: ${{ vars.PASTE_MAX_VIDEO_MINUTES }}
+
+jobs:
+  paste:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Check the video ID
+        id: check
+        shell: bash
+        run: |
+          export LC_ALL=C
+          if [[ ! "$VIDEO_ID" =~ ^[A-Za-z0-9_-]{11}$ ]]; then
+            echo "Invalid YouTube video ID."
+            exit 1
+          fi
+
+      - name: Check out the code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Summarize one video
+        id: summarize
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          HTTP_TIMEOUT_SECONDS: ${{ vars.HTTP_TIMEOUT_SECONDS }}
+          PASTE_MODELS: ${{ vars.PASTE_MODELS }}
+          PASTE_TIMEOUT_SECONDS: ${{ vars.PASTE_TIMEOUT_SECONDS }}
+        # Allow three 60 second timeouts plus lookup, leaving about 40 seconds for setup and reporting.
+        # The equals sign also works for an ID that starts with a hyphen.
+        run: timeout 200s python -m digest.paste --video-id="$VIDEO_ID" --out "$RUNNER_TEMP/result.json"
+
+      - name: Report the result even if setup or the summary failed
+        if: always()
+        shell: bash
+        env:
+          CHECK_OUTCOME: ${{ steps.check.outcome }}
+          SUMMARY_OUTCOME: ${{ steps.summarize.outcome }}
+          PASTE_TOKEN: ${{ secrets.PASTE_TOKEN }}
+        run: |
+          if [[ "$CHECK_OUTCOME" != success ]]; then exit 0; fi
+          result="$RUNNER_TEMP/result.json"
+          if [[ ! -s "$result" ]]; then
+            # Setup failed before a call, or the process died and may have used its full cut.
+            seconds=0
+            if [[ "$SUMMARY_OUTCOME" != skipped ]]; then
+              minutes="${PASTE_MAX_VIDEO_MINUTES:-40}"
+              [[ "$minutes" =~ ^[0-9]{1,6}$ ]] || minutes=40
+              seconds=$((10#$minutes * 60))
+            fi
+            cat > "$result" <<EOF
+          {
+            "schema_version": 1,
+            "state": "failed",
+            "reason": "error",
+            "message": "We could not summarize this video, so please try again later.",
+            "seconds_used": $seconds,
+            "finished_at": "$(date -u +%FT%TZ)"
+          }
+          EOF
+          fi
+          status=$(curl --silent --fail --output /dev/null --write-out '%{http_code}' \
+            --max-time 10 --retry 4 --retry-delay 15 --retry-max-time 75 \
+            --header "Authorization: Bearer $PASTE_TOKEN" \
+            --header "Content-Type: application/json" \
+            --data-binary "@$result" "$PASTE_API/api/paste-result?id=$VIDEO_ID")
+          [[ "$status" == 204 ]]

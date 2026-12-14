@@ -14,6 +14,7 @@ export async function handleHealth(request: Request, service: Service): Promise<
   if (service.problem) return failure("unavailable", MESSAGES.setup, cors);
   try {
     const now = service.now();
+    const pastes = await service.paste.quota.used(now);
     return json(
       {
         ok: true,
@@ -21,6 +22,8 @@ export async function handleHealth(request: Request, service: Service): Promise<
         time: timestamp(now),
         briefings_today: await service.counter.used(now),
         daily_cap: service.dailyCap,
+        pastes_today: pastes.started,
+        paste_seconds_today: pastes.seconds,
       },
       200,
       cors,

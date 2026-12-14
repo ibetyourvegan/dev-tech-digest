@@ -1,6 +1,6 @@
 /**
- * The service as configured: settings and bindings read once, plus the two things that live in
- * memory between requests (the parsed data file and the highest count seen today).
+ * The service as configured. Each Worker keeps its settings, digest cache and recent
+ * counts and paste states in memory between requests.
  */
 
 import type { KeyValueStore } from "./cache";
@@ -8,10 +8,11 @@ import { createDigestLoader, type DigestLoader } from "./digest";
 import { parseOrigins } from "./http";
 import { DATA_STALE_MS, DATA_TIMEOUT_MS, DATA_TTL_MS, DEFAULT_MAX_BRIEFINGS_PER_DAY } from "./limits";
 import type { AiBinding, SchemaStyle } from "./model";
+import { createPasteService, type PasteEnv, type PasteService } from "./paste-service";
 import { createDailyCounter, type DailyCounter } from "./quota";
 
 /** Bindings and vars from wrangler.toml. All optional here: a missing one is reported, not thrown. */
-export interface Env {
+export interface Env extends PasteEnv {
   AI?: AiBinding;
   CACHE?: KeyValueStore;
   DATA_URL?: string;
@@ -32,6 +33,7 @@ export interface Service {
   dailyCap: number;
   loadDigest: DigestLoader;
   counter: DailyCounter;
+  paste: PasteService;
   now: () => Date;
   /** One structured line per request. Never receives the reader's text. */
   log: (line: Record<string, unknown>) => void;
@@ -62,6 +64,7 @@ export function createService(env: Env, fetchFn: Fetch): Service {
       timeoutMs: DATA_TIMEOUT_MS,
     }),
     counter: createDailyCounter(kv, dailyCap),
+    paste: createPasteService(env, kv, fetchFn),
     now: () => new Date(),
     log: (line) => console.log(JSON.stringify(line)),
   };

@@ -18,6 +18,8 @@ describe("GET /api/health", () => {
       time: "2026-12-14T16:02:11Z",
       briefings_today: 0,
       daily_cap: 150,
+      pastes_today: 0,
+      paste_seconds_today: 0,
     });
     expect(response.headers.get("Access-Control-Allow-Origin")).toBe(PAGE_ORIGIN);
     expect(h.kv.writes).toBe(0);

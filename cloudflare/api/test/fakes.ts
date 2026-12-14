@@ -5,6 +5,7 @@ import sample from "../../../tests/fixtures/sample-data/videos.json";
 import type { KeyValueStore } from "../src/cache";
 import { createDigestLoader, type Digest, parseDigest } from "../src/digest";
 import type { AiBinding } from "../src/model";
+import { createPasteService } from "../src/paste-service";
 import { createDailyCounter } from "../src/quota";
 import type { Service } from "../src/service";
 
@@ -113,6 +114,7 @@ export function harness(
       timeoutMs: 1_000,
     }),
     counter: createDailyCounter(kv, dailyCap),
+    paste: createPasteService({}, kv, fetchData),
     now: () => NOW,
     log: (line) => logs.push(line),
   };
