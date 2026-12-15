@@ -3,15 +3,16 @@
   "days": [
     {
       "date": "2026-12-15",
-      "headline": "Cloudflare secures AI agents and bot traffic while DeepSeek V4.1 Flash 1214 climbs KingBench 4.",
+      "headline": "Cloudflare introduces AI agent security controls as DeepSeek V4.1 Flash advances on KingBench 4",
       "bullets": [
-        "Cloudflare Adaptive Intelligence mitigates persistent bot attacks by retraining detection models on live traffic and deploying disposable rules.",
-        "Cloudflare and Tools for Humanity proposed Trusted Agent Delegation to maintain user identity, reputation, and accountability for AI agents.",
-        "Cloudflare One secures AI agents by monitoring Model Context Protocol server usage and restricting package registry access through Gateway inspection policies.",
-        "DeepSeek V4.1 Flash 1214 jumped from 16th to 5th on KingBench 4, beating Claude Opus 5.5 while taking over twice as long to run."
+        "DeepSeek V4.1 Flash 1214 reached fifth on KingBench 4, beating Claude Opus 5.5, although runs took over twice as long.",
+        "Cloudflare One secures AI agents by monitoring MCP server usage and restricting package registry access with Gateway inspection policies.",
+        "Cloudflare and Tools for Humanity proposed Trusted Agent Delegation to preserve user identity and accountability during agent web interactions.",
+        "AI-driven exploits demand assume-breach controls like server egress limits, while Cloudflare Adaptive Intelligence mitigates bots via live model retraining.",
+        "New prompting workflows leverage continuous voice dictation, parallel sub-agent swarming, and video motion capture for rapid game development."
       ],
-      "video_count": 5,
-      "created_at": "2026-12-15T14:50:24Z"
+      "video_count": 6,
+      "created_at": "2026-12-15T20:50:21Z"
     },
     {
       "date": "2026-12-14",
