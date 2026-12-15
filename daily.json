@@ -3,16 +3,16 @@
   "days": [
     {
       "date": "2026-12-15",
-      "headline": "Security strategies evolve to secure AI agents, mitigate automated exploits, and orchestrate workflows.",
+      "headline": "Cloudflare introduces AI agent security tools while DeepSeek V4.1 Flash climbs KingBench 4",
       "bullets": [
-        "Cloudflare and Tools for Humanity proposed Trusted Agent Delegation to preserve user identity and accountability during AI agent web interactions.",
-        "Cloudflare One secures AI agents by inspecting MCP servers and package registries, alongside Adaptive Intelligence for real-time bot defense.",
-        "Production AI agents require durable orchestration to manage multi-tenant state, control token burn, and evaluate delayed real-world outcomes via webhooks.",
-        "With AI lowering exploit discovery costs, teams require assume-breach egress controls and automated LLM-generated virtual patching for WAFs.",
-        "DeepSeek V4.1 Flash 1214 climbed to fifth on KingBench 4, outperforming Claude Opus 5.5 despite taking twice as long."
+        "Cloudflare OS isolates agent workspaces in sandboxes, while Cloudflare One monitors MCP servers and Trusted Agent Delegation preserves user identity.",
+        "AI lowers exploit discovery costs, requiring assume-breach controls like egress limits alongside WAF virtual patching and continuous retraining bot defenses.",
+        "DeepSeek V4.1 Flash 1214 climbed to 5th on KingBench 4, outperforming Claude Opus 5.5 despite longer execution times.",
+        "Production AI agents require durable orchestration to manage multi-tenant state, limit subagent token burn, and process delayed webhook outcomes.",
+        "Streamer xQc demonstrated rapid game development using continuous voice dictation, parallel sub-agent swarming, and video motion capture."
       ],
-      "video_count": 8,
-      "created_at": "2026-12-15T22:50:20Z"
+      "video_count": 9,
+      "created_at": "2026-12-15T23:50:20Z"
     },
     {
       "date": "2026-12-14",
