@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-15T08:10:07Z",
+  "updated_at": "2026-12-15T08:25:40Z",
   "videos": [
     {
       "id": "I_DQY3v5Hfo",
@@ -58,10 +58,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 6000,
-        "likes": 401,
-        "comments": 67,
-        "as_of": "2026-12-15T08:10:03Z"
+        "views": 6417,
+        "likes": 423,
+        "comments": 72,
+        "as_of": "2026-12-15T08:15:02Z"
       }
     },
     {
@@ -125,7 +125,7 @@
         "views": 169,
         "likes": 0,
         "comments": 0,
-        "as_of": "2026-12-15T08:10:05Z"
+        "as_of": "2026-12-15T08:15:03Z"
       }
     },
     {
@@ -188,7 +188,7 @@
         "views": 135,
         "likes": 2,
         "comments": 0,
-        "as_of": "2026-12-15T08:10:05Z"
+        "as_of": "2026-12-15T08:15:03Z"
       }
     },
     {
@@ -203,18 +203,54 @@
       "description": "Find and control the MCP servers and software packages your AI agents reach, and block the ones you have not approved. AJ Gerstenhaber, Senior Product Manager at Cloudflare, demos Cloudflare One: AI security reports, MCP server portals, and Gateway policies that detect MCP traffic bypassing the portal and match package registry requests by ecosystem, name and version. If you're securing coding agents and want to stop them fetching unexpected packages, this covers MCP visibility, rerouting traffic through a portal, package allow lists and a live blocked npm fetch. Recorded at Cloudflare Connect 2026. Relevant links Official session and full transcript: https://www.cloudflare.com/connect/2026/session/trusting-the-toolchain-securing-agentic-mcp-and-package-registry-usage AJ Gerstenhaber: https://www.cloudflare.com/connect/speakers/2465225 Secure agent tool use with Cloudflare One MCP server portals: https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/mcp-portals/ Gateway HTTP policies: https://developers.cloudflare.com/cloudflare-one/traffic-policies/http-policies/ Cloudflare WARP client: https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/warp/ More about Cloudflare Build and deploy on Cloudflare's global network: https://www.cloudflare.com/ Developer docs: https://developers.cloudflare.com/ Create a free account: https://dash.cloudflare.com/sign-up Join us at Cloudflare Connect 2027: https://www.cloudflare.com/connect/#2027 Follow Cloudflare Developers X: https://x.com/CloudflareDev Discord: https://discord.cloudflare.com Chapters 00:00 Introduction: AJ Gerstenhaber and agentic security 01:11 Cloudflare One and the dashboard 02:12 AI security reports and MCP usage 02:59 MCP server portals as a gateway 04:18 A Gateway policy for non-portal MCP traffic 05:17 Agents fetching unexpected packages 06:43 Package registry fields in Gateway policies 07:32 Allow lists for agentic traffic 08:36 Demo: a blocked npm package 09:14 The policy and its log entry 10:25 Custom package intelligence and Workers",
       "source": "api",
       "first_seen_at": "2026-12-15T01:00:26Z",
-      "summary_status": "pending",
-      "summary_mode": null,
-      "status_reason": "llm_error",
-      "status_detail": "The AI service was too busy. It will try again on the next run.",
-      "attempts": 0,
-      "last_attempt_at": "2026-12-15T08:00:26Z",
-      "summary": null,
+      "summary_status": "ok",
+      "summary_mode": "video",
+      "status_reason": null,
+      "status_detail": null,
+      "attempts": 1,
+      "last_attempt_at": "2026-12-15T08:15:04Z",
+      "summary": {
+        "tldr": "Cloudflare One secures AI agents by monitoring Model Context Protocol (MCP) server usage and restricting package registry access through Gateway inspection policies.",
+        "key_points": [
+          {
+            "text": "Cloudflare One's AI Security Report tracks MCP server connections, traffic trends, and active users across the network.",
+            "t": 138
+          },
+          {
+            "text": "The MCP Server Portal proxies MCP traffic to centralize upstream authentication and enforce access control policies.",
+            "t": 188
+          },
+          {
+            "text": "Cloudflare Gateway policies detect MCP traffic to block unapproved direct connections and force routing through the portal.",
+            "t": 242
+          },
+          {
+            "text": "Gateway policies inspect decrypted TLS traffic to restrict package registry downloads by ecosystem, package name, and version.",
+            "t": 414
+          },
+          {
+            "text": "A terminal demo shows Cloudflare Gateway actively blocking an unapproved npm package download attempt in real time.",
+            "t": 518
+          }
+        ],
+        "tools": [
+          "Cloudflare One",
+          "Cloudflare Gateway",
+          "Cloudflare WARP",
+          "npm",
+          "PyPI"
+        ],
+        "topic": "MCP",
+        "watch_if": "Watch if you want to inspect, audit, and restrict MCP traffic and package registry downloads used by AI coding agents.",
+        "model": "gemini-3.6-flash",
+        "created_at": "2026-12-15T08:15:04Z",
+        "coverage": null
+      },
       "stats": {
-        "views": 179,
+        "views": 180,
         "likes": 2,
         "comments": 0,
-        "as_of": "2026-12-15T08:10:05Z"
+        "as_of": "2026-12-15T08:15:03Z"
       }
     },
     {
@@ -229,18 +265,52 @@
       "description": "Add a second, Cloudflare-enforced security key check to sensitive internal apps, and give contractors access without routing all of their traffic. Noelle Kagan, Senior Product Manager at Cloudflare, demos independent multi-factor authentication in Cloudflare Access, then previews a Cloudflare One browser extension with browser isolation and AI prompt protection policies. If you're tightening workforce access for AI-era apps, this covers independent MFA on top of your identity provider, why the device client is a poor fit for BYOD and contractors, switching the extension on and off, and isolation and DLP policies for the browser. Recorded at Cloudflare Connect 2026. Relevant links Official session and full transcript: https://www.cloudflare.com/connect/2026/session/securing-your-workforce-for-the-ai-era Noelle Kagan: https://www.cloudflare.com/connect/speakers/2623046 Secure workforce access with Cloudflare One Cloudflare Access policies: https://developers.cloudflare.com/cloudflare-one/access-controls/policies/ MFA requirements: https://developers.cloudflare.com/cloudflare-one/access-controls/policies/mfa-requirements/ Browser isolation: https://developers.cloudflare.com/cloudflare-one/remote-browser-isolation/ Data loss prevention: https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/ More about Cloudflare Build and deploy on Cloudflare's global network: https://www.cloudflare.com/ Developer docs: https://developers.cloudflare.com/ Create a free account: https://dash.cloudflare.com/sign-up Join us at Cloudflare Connect 2027: https://www.cloudflare.com/connect/#2027 Follow Cloudflare Developers X: https://x.com/CloudflareDev Discord: https://discord.cloudflare.com Chapters 00:00 Introduction: independent MFA and a browser extension 00:58 Independent MFA in Cloudflare Access 01:33 Policies for a private internal app 02:33 Why add MFA on top of your identity provider 03:13 Requiring a security key 04:41 When the client does not fit 05:36 Demo: access without the client 06:30 Connecting with the browser extension 07:40 What is coming: policy builder and nudges 09:47 A browser isolation policy for news sites 11:44 Isolated browsing in the demo 13:34 AI prompt protection policy",
       "source": "api",
       "first_seen_at": "2026-12-15T00:00:23Z",
-      "summary_status": "pending",
-      "summary_mode": null,
-      "status_reason": "llm_error",
-      "status_detail": "The AI service was too busy. It will try again on the next run.",
-      "attempts": 0,
-      "last_attempt_at": "2026-12-15T08:00:26Z",
-      "summary": null,
+      "summary_status": "ok",
+      "summary_mode": "video",
+      "status_reason": null,
+      "status_detail": null,
+      "attempts": 1,
+      "last_attempt_at": "2026-12-15T08:15:04Z",
+      "summary": {
+        "tldr": "Cloudflare Access now supports independent multi-factor authentication on top of your identity provider, and a new browser extension enables targeted zero-trust routing for BYOD and contractors.",
+        "key_points": [
+          {
+            "text": "Cloudflare Access lets you add a second MFA check, such as a security key, independently of your IDP.",
+            "t": 37
+          },
+          {
+            "text": "The Cloudflare One browser extension routes specific app traffic without forcing all machine traffic through the client.",
+            "t": 47
+          },
+          {
+            "text": "Browser isolation policies let you restrict user actions like copy, paste, and printing on specific sites.",
+            "t": null
+          },
+          {
+            "text": "Prompt protection policies let you apply DLP profiles to AI apps like ChatGPT, Gemini, Perplexity, and Claude.",
+            "t": null
+          }
+        ],
+        "tools": [
+          "Cloudflare",
+          "Cloudflare Access",
+          "Cloudflare One",
+          "ChatGPT",
+          "Gemini",
+          "Perplexity",
+          "Claude"
+        ],
+        "topic": "Dev tooling",
+        "watch_if": "Watch if you manage workforce access controls and want to enforce MFA and browser isolation for contractors without full device clients.",
+        "model": "gemini-3.5-flash-lite",
+        "created_at": "2026-12-15T08:15:04Z",
+        "coverage": null
+      },
       "stats": {
         "views": 438,
         "likes": 5,
         "comments": 0,
-        "as_of": "2026-12-15T08:10:05Z"
+        "as_of": "2026-12-15T08:15:03Z"
       }
     },
     {
@@ -260,13 +330,13 @@
       "status_reason": "llm_error",
       "status_detail": "The AI service was too busy. It will try again on the next run.",
       "attempts": 0,
-      "last_attempt_at": "2026-12-15T08:10:06Z",
+      "last_attempt_at": "2026-12-15T08:15:04Z",
       "summary": null,
       "stats": {
         "views": 892,
         "likes": 6,
         "comments": 3,
-        "as_of": "2026-12-15T08:10:05Z"
+        "as_of": "2026-12-15T08:15:03Z"
       }
     },
     {
@@ -281,18 +351,46 @@
       "description": "Join this channel to get access to perks: https://www.youtube.com/channel/@aicodeking/join I start with DeepSeek’s coding benchmarks and why my pick between Flash and Kimi depends on the task. Then I set up Computer Use in DeepSeek Harness on a Mac and walk through examples of finding a free time and checking sample receipts against a spreadsheet. I explain what to check before repeating a click and when parallel tool calls can save time. Finally, I show how I’d test a browser app by rotating a 3D house to check for a back wall, then dragging again to see if the view snaps back. -- Key Takeaways: 📊 In DeepSeek’s results, Flash beats Kimi on Terminal-Bench Science but trails it on Terminal-Bench 4.1. 💻 In DeepSeek Harness (DSH), select Flash and turn on Computer use under Plugins. 🔐 Once Accessibility and Screen Recording both say Allowed, you still choose which apps DSH can use. 🧾 In my sample spreadsheet, a duplicate cab ride and a missing print receipt leave the total $11.20 short. 🔍 Before asking DSH to click again, I’d check what changed in the window. ⚡ DeepSeek says Flash can spend less time waiting by reading independent files in parallel. 🏠 I’d rotate the 3D house in the browser to see if it has a back wall. 🖱️ I’d let go and drag again to check whether the house snaps back to its starting position. ⚖️ For a fair comparison, I’d give both versions the same starting files, instructions and tools. 🎯 I’d judge the update by how soon I get a working app and how often I have to step in to fix it.",
       "source": "api",
       "first_seen_at": "2026-12-14T19:00:29Z",
-      "summary_status": "pending",
-      "summary_mode": null,
-      "status_reason": "llm_error",
-      "status_detail": "The AI service was too busy. It will try again on the next run.",
-      "attempts": 0,
-      "last_attempt_at": "2026-12-15T08:10:06Z",
-      "summary": null,
+      "summary_status": "ok",
+      "summary_mode": "video",
+      "status_reason": null,
+      "status_detail": null,
+      "attempts": 1,
+      "last_attempt_at": "2026-12-15T08:15:04Z",
+      "summary": {
+        "tldr": "DeepSeek V4.1-Flash-1214 updates coding and computer-use capabilities, scoring 46.5 on Terminal-Bench Science 0.1 and 13.1 on SWE-sweep.",
+        "key_points": [
+          {
+            "text": "DeepSeek V4.1-Flash-1214 scores 46.5 on Terminal-Bench Science 0.1, up from 11.3 in October.",
+            "t": 39
+          },
+          {
+            "text": "DeepSeek V4.1-Flash scores 13.1 on SWE-sweep, leading the listed models ahead of Claude Opus 5.5.",
+            "t": 108
+          },
+          {
+            "text": "OSWorld V2.1 benchmark shows Flash jumping from 74.9 to 83.3 with offline desktop tasks.",
+            "t": 217
+          },
+          {
+            "text": "DeepSeek Harness allows setting up models like Flash, configuring workspaces, and enabling computer use plugins.",
+            "t": 302
+          }
+        ],
+        "tools": [
+          "DeepSeek Harness"
+        ],
+        "topic": "AI models",
+        "watch_if": "Watch if you want to evaluate DeepSeek V4.1-Flash benchmark gains and set up computer-use agents in DeepSeek Harness.",
+        "model": "gemini-3.5-flash-lite",
+        "created_at": "2026-12-15T08:15:04Z",
+        "coverage": null
+      },
       "stats": {
-        "views": 7819,
-        "likes": 117,
+        "views": 7864,
+        "likes": 118,
         "comments": 12,
-        "as_of": "2026-12-15T08:10:04Z"
+        "as_of": "2026-12-15T08:15:03Z"
       }
     },
     {
@@ -307,18 +405,51 @@
       "description": "Govern AI agents across teams and platforms with one consistent set of controls instead of one policy per team. Miguel Nunes, Solutions Architect at Cloudflare, works through five questions on how agents connect, who they act as, what stops them doing harm, what they can see and what they cost, using four cases: workforce agents, customer-facing agents, enterprise agents and multi-platform sprawl. If you're a CTO or technology leader, this covers identity-based access for agents, AI security for web applications, AI Gateway for cost and visibility, Cloudflare Mesh and MCP server portals, and a reference architecture. Recorded at Cloudflare Connect 2026. Relevant links Official session and full transcript: https://www.cloudflare.com/connect/2026/session/5-questions-every-cto-must-answer-about-ai-agents Miguel Nunes: https://www.cloudflare.com/connect/speakers/2421424 Govern AI agents on Cloudflare AI Gateway: https://developers.cloudflare.com/ai-gateway/ AI Security for Apps: https://developers.cloudflare.com/waf/detections/ai-security-for-apps/ Cloudflare Mesh: https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-mesh/ MCP server portals: https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/mcp-portals/ More about Cloudflare Build and deploy on Cloudflare's global network: https://www.cloudflare.com/ Developer docs: https://developers.cloudflare.com/ Create a free account: https://dash.cloudflare.com/sign-up Join us at Cloudflare Connect 2027: https://www.cloudflare.com/connect/#2027 Follow Cloudflare Developers X: https://x.com/CloudflareDev Discord: https://discord.cloudflare.com Chapters 00:00 Introduction: five questions about AI agents 00:36 Four use cases 02:42 Workforce agents and zero trust 05:45 Customer-facing agents 07:32 AI security for web applications 09:34 Enterprise agents and cost 11:30 AI Gateway: visibility and routing 13:02 Workers and paying for CPU time 13:56 Sprawl and multi-platform agents 15:44 Connecting platforms with Cloudflare Mesh 16:24 One view of observability 17:14 Reference architecture 18:50 Recap: build, connect, protect and govern",
       "source": "api",
       "first_seen_at": "2026-12-14T19:00:29Z",
-      "summary_status": "pending",
-      "summary_mode": null,
-      "status_reason": "not_started",
-      "status_detail": "Summary queued for a later run.",
-      "attempts": 0,
-      "last_attempt_at": null,
-      "summary": null,
+      "summary_status": "ok",
+      "summary_mode": "video",
+      "status_reason": null,
+      "status_detail": null,
+      "attempts": 1,
+      "last_attempt_at": "2026-12-15T08:15:04Z",
+      "summary": {
+        "tldr": "Cloudflare provides identity-aware access controls, edge WAF guardrails, AI Gateway cost routing, and serverless Workers to govern and scale enterprise AI agents.",
+        "key_points": [
+          {
+            "text": "Zero trust access controls must extend beyond human users to manage AI agents interacting with Model Context Protocol servers.",
+            "t": 249
+          },
+          {
+            "text": "Layer 7 WAF rules block malicious prompt injections and sensitive data disclosures at the edge before reaching LLMs.",
+            "t": 453
+          },
+          {
+            "text": "AI Gateway tracks token spend across providers and uses auto-routing to select the most cost-effective model for tasks.",
+            "t": 690
+          },
+          {
+            "text": "Cloudflare Workers charge agents strictly for CPU execution time, eliminating costly billing during idle waiting periods.",
+            "t": 825
+          }
+        ],
+        "tools": [
+          "ChatGPT",
+          "Gemini",
+          "Cloudflare AI Gateway",
+          "Cloudflare Workers",
+          "Workers AI",
+          "Cloudflare Mesh"
+        ],
+        "topic": "Dev tooling",
+        "watch_if": "Watch if you need to secure, observe, and manage costs for AI agents across enterprise environments.",
+        "model": "gemini-3.6-flash",
+        "created_at": "2026-12-15T08:15:04Z",
+        "coverage": null
+      },
       "stats": {
         "views": 551,
         "likes": 6,
         "comments": 1,
-        "as_of": "2026-12-15T08:10:05Z"
+        "as_of": "2026-12-15T08:15:03Z"
       }
     },
     {
@@ -374,10 +505,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1120775,
-        "likes": 21172,
-        "comments": 1162,
-        "as_of": "2026-12-15T08:10:03Z"
+        "views": 1123122,
+        "likes": 21217,
+        "comments": 1165,
+        "as_of": "2026-12-15T08:15:01Z"
       }
     },
     {
@@ -428,10 +559,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 12529,
+        "views": 12569,
         "likes": 218,
-        "comments": 31,
-        "as_of": "2026-12-15T08:10:04Z"
+        "comments": 32,
+        "as_of": "2026-12-15T08:15:03Z"
       }
     },
     {
@@ -489,10 +620,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 14342,
+        "views": 14366,
         "likes": 229,
         "comments": 19,
-        "as_of": "2026-12-15T08:10:03Z"
+        "as_of": "2026-12-15T08:15:02Z"
       }
     },
     {
@@ -551,10 +682,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 3425,
+        "views": 3436,
         "likes": 40,
         "comments": 3,
-        "as_of": "2026-12-15T08:10:04Z"
+        "as_of": "2026-12-15T08:15:03Z"
       }
     },
     {
@@ -615,10 +746,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 385456,
+        "views": 385610,
         "likes": 6640,
         "comments": 1432,
-        "as_of": "2026-12-15T08:10:03Z"
+        "as_of": "2026-12-15T08:15:02Z"
       }
     },
     {
@@ -673,10 +804,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 20185,
+        "views": 20191,
         "likes": 328,
         "comments": 41,
-        "as_of": "2026-12-15T08:10:04Z"
+        "as_of": "2026-12-15T08:15:03Z"
       }
     },
     {
@@ -736,10 +867,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 6915,
+        "views": 6918,
         "likes": 162,
         "comments": 18,
-        "as_of": "2026-12-15T08:10:04Z"
+        "as_of": "2026-12-15T08:15:03Z"
       }
     },
     {
@@ -803,10 +934,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 7287,
+        "views": 7285,
         "likes": 104,
         "comments": 21,
-        "as_of": "2026-12-15T08:10:04Z"
+        "as_of": "2026-12-15T08:15:03Z"
       }
     },
     {
@@ -868,10 +999,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 260886,
-        "likes": 4108,
+        "views": 260903,
+        "likes": 4110,
         "comments": 572,
-        "as_of": "2026-12-15T08:10:03Z"
+        "as_of": "2026-12-15T08:15:02Z"
       }
     },
     {
@@ -923,10 +1054,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 906,
+        "views": 905,
         "likes": 12,
         "comments": 1,
-        "as_of": "2026-12-15T08:10:05Z"
+        "as_of": "2026-12-15T08:15:03Z"
       }
     },
     {
@@ -986,10 +1117,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 2835,
+        "views": 2836,
         "likes": 50,
         "comments": 2,
-        "as_of": "2026-12-15T08:10:05Z"
+        "as_of": "2026-12-15T08:15:03Z"
       }
     },
     {
@@ -1048,10 +1179,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 25465,
-        "likes": 391,
+        "views": 25472,
+        "likes": 392,
         "comments": 24,
-        "as_of": "2026-12-15T08:10:05Z"
+        "as_of": "2026-12-15T08:15:03Z"
       }
     },
     {
@@ -1111,10 +1242,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 18608,
+        "views": 18615,
         "likes": 270,
         "comments": 45,
-        "as_of": "2026-12-15T08:10:04Z"
+        "as_of": "2026-12-15T08:15:02Z"
       }
     },
     {
@@ -1171,10 +1302,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1594411,
+        "views": 1594602,
         "likes": 16150,
         "comments": 602,
-        "as_of": "2026-12-15T08:10:03Z"
+        "as_of": "2026-12-15T08:15:01Z"
       }
     },
     {
@@ -1225,10 +1356,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 35782,
-        "likes": 568,
+        "views": 35789,
+        "likes": 569,
         "comments": 70,
-        "as_of": "2026-12-15T08:10:04Z"
+        "as_of": "2026-12-15T08:15:03Z"
       }
     },
     {
@@ -1282,10 +1413,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 58010,
+        "views": 58019,
         "likes": 985,
         "comments": 65,
-        "as_of": "2026-12-15T08:10:04Z"
+        "as_of": "2026-12-15T08:15:03Z"
       }
     },
     {
@@ -1340,10 +1471,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 30538,
+        "views": 30541,
         "likes": 300,
         "comments": 8,
-        "as_of": "2026-12-15T08:10:05Z"
+        "as_of": "2026-12-15T08:15:03Z"
       }
     },
     {
@@ -1401,10 +1532,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 222946,
+        "views": 222953,
         "likes": 2899,
         "comments": 501,
-        "as_of": "2026-12-15T08:10:03Z"
+        "as_of": "2026-12-15T08:15:02Z"
       }
     },
     {
@@ -1463,7 +1594,7 @@
         "views": 17980,
         "likes": 219,
         "comments": 25,
-        "as_of": "2026-12-15T08:10:04Z"
+        "as_of": "2026-12-15T08:15:02Z"
       }
     },
     {
@@ -1517,10 +1648,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1293356,
+        "views": 1293386,
         "likes": 15042,
         "comments": 884,
-        "as_of": "2026-12-15T08:10:03Z"
+        "as_of": "2026-12-15T08:15:01Z"
       }
     },
     {
@@ -1585,7 +1716,7 @@
         "views": 15178,
         "likes": 170,
         "comments": 7,
-        "as_of": "2026-12-15T08:10:05Z"
+        "as_of": "2026-12-15T08:15:03Z"
       }
     },
     {
@@ -1649,10 +1780,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 84232,
+        "views": 84240,
         "likes": 1461,
         "comments": 70,
-        "as_of": "2026-12-15T08:10:04Z"
+        "as_of": "2026-12-15T08:15:03Z"
       }
     },
     {
@@ -1708,7 +1839,7 @@
         "views": 24847,
         "likes": 306,
         "comments": 55,
-        "as_of": "2026-12-15T08:10:04Z"
+        "as_of": "2026-12-15T08:15:02Z"
       }
     },
     {
@@ -1770,10 +1901,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1193948,
+        "views": 1193995,
         "likes": 16663,
         "comments": 1005,
-        "as_of": "2026-12-15T08:10:03Z"
+        "as_of": "2026-12-15T08:15:01Z"
       }
     },
     {
@@ -1835,10 +1966,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 139811,
+        "views": 139818,
         "likes": 2267,
         "comments": 390,
-        "as_of": "2026-12-15T08:10:03Z"
+        "as_of": "2026-12-15T08:15:02Z"
       }
     },
     {
@@ -1897,10 +2028,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 127640,
+        "views": 127651,
         "likes": 1282,
         "comments": 283,
-        "as_of": "2026-12-15T08:10:03Z"
+        "as_of": "2026-12-15T08:15:02Z"
       }
     }
   ],

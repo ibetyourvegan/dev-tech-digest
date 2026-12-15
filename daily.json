@@ -2,6 +2,18 @@
   "schema_version": 1,
   "days": [
     {
+      "date": "2026-12-15",
+      "headline": "Cloudflare launches new intelligence, delegation, and security tools for developers and AI agents.",
+      "bullets": [
+        "Cloudflare Adaptive Intelligence mitigates persistent bot attacks by continuously retraining detection models on live traffic and deploying disposable rules.",
+        "Cloudflare and Tools for Humanity proposed Trusted Agent Delegation to maintain identity, reputation, and accountability when AI agents interact with web applications.",
+        "Cloudflare One secures AI agents by monitoring Model Context Protocol server usage and restricting package registry access through Gateway inspection policies.",
+        "xQc builds playable games by shouting voice prompts at AI coding agents, demonstrating how conversational debugging and spatial instructions speed up development."
+      ],
+      "video_count": 4,
+      "created_at": "2026-12-15T08:15:04Z"
+    },
+    {
       "date": "2026-12-14",
       "headline": "OpenAI launched GPT-6.3 Astra with native video understanding, persistent reasoning, and unchanged pricing.",
       "bullets": [
