@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-15T08:25:40Z",
+  "updated_at": "2026-12-15T08:28:52Z",
   "videos": [
     {
       "id": "I_DQY3v5Hfo",
@@ -58,10 +58,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 6417,
-        "likes": 423,
-        "comments": 72,
-        "as_of": "2026-12-15T08:15:02Z"
+        "views": 7564,
+        "likes": 468,
+        "comments": 83,
+        "as_of": "2026-12-15T08:26:34Z"
       }
     },
     {
@@ -125,7 +125,7 @@
         "views": 169,
         "likes": 0,
         "comments": 0,
-        "as_of": "2026-12-15T08:15:03Z"
+        "as_of": "2026-12-15T08:26:36Z"
       }
     },
     {
@@ -188,7 +188,7 @@
         "views": 135,
         "likes": 2,
         "comments": 0,
-        "as_of": "2026-12-15T08:15:03Z"
+        "as_of": "2026-12-15T08:26:36Z"
       }
     },
     {
@@ -250,7 +250,7 @@
         "views": 180,
         "likes": 2,
         "comments": 0,
-        "as_of": "2026-12-15T08:15:03Z"
+        "as_of": "2026-12-15T08:26:36Z"
       }
     },
     {
@@ -269,48 +269,48 @@
       "summary_mode": "video",
       "status_reason": null,
       "status_detail": null,
-      "attempts": 1,
-      "last_attempt_at": "2026-12-15T08:15:04Z",
+      "attempts": 2,
+      "last_attempt_at": "2026-12-15T08:26:37Z",
       "summary": {
-        "tldr": "Cloudflare Access now supports independent multi-factor authentication on top of your identity provider, and a new browser extension enables targeted zero-trust routing for BYOD and contractors.",
+        "tldr": "Cloudflare Access enables IdP-independent hardware key MFA for sensitive internal apps, while a Cloudflare One browser extension provides selective Zero Trust routing and DLP without full client deployment.",
         "key_points": [
           {
-            "text": "Cloudflare Access lets you add a second MFA check, such as a security key, independently of your IDP.",
-            "t": 37
+            "text": "Cloudflare Access allows adding application-specific multi-factor authentication requiring physical security keys on top of existing IdP logins.",
+            "t": 65
           },
           {
-            "text": "The Cloudflare One browser extension routes specific app traffic without forcing all machine traffic through the client.",
-            "t": 47
+            "text": "The Cloudflare One browser extension routes browser-only traffic, enabling Zero Trust policies for contractors and BYOD devices.",
+            "t": 390
           },
           {
-            "text": "Browser isolation policies let you restrict user actions like copy, paste, and printing on specific sites.",
-            "t": null
+            "text": "Remote browser isolation through the extension restricts user actions like copy, paste, and screenshot on specified web targets.",
+            "t": 587
           },
           {
-            "text": "Prompt protection policies let you apply DLP profiles to AI apps like ChatGPT, Gemini, Perplexity, and Claude.",
-            "t": null
+            "text": "Data loss prevention rules inside Cloudflare Gateway enable AI prompt protection across services like ChatGPT, Gemini, Perplexity, and Claude.",
+            "t": 841
           }
         ],
         "tools": [
-          "Cloudflare",
           "Cloudflare Access",
           "Cloudflare One",
+          "Cloudflare WARP",
           "ChatGPT",
-          "Gemini",
+          "Google Gemini",
           "Perplexity",
           "Claude"
         ],
         "topic": "Dev tooling",
-        "watch_if": "Watch if you manage workforce access controls and want to enforce MFA and browser isolation for contractors without full device clients.",
-        "model": "gemini-3.5-flash-lite",
-        "created_at": "2026-12-15T08:15:04Z",
+        "watch_if": "Watch if you need to secure internal AI apps using hardware key MFA or apply Zero Trust DLP policies for contractors without full client software.",
+        "model": "gemini-3.6-flash",
+        "created_at": "2026-12-15T08:26:37Z",
         "coverage": null
       },
       "stats": {
         "views": 438,
         "likes": 5,
         "comments": 0,
-        "as_of": "2026-12-15T08:15:03Z"
+        "as_of": "2026-12-15T08:26:36Z"
       }
     },
     {
@@ -325,18 +325,54 @@
       "description": "Control which MCP servers and tools your AI agents can reach, and keep token costs down, with one central MCP gateway. Kenny Johnson, Principal Product Manager at Cloudflare, and Ayush Thakur, Systems Engineer at Cloudflare, show how Cloudflare runs MCP internally with Cloudflare Access for identity, MCP server portals for governance, Code Mode to cut tool-list overhead and sandboxed execution in a Dynamic Worker, plus a demo of two users getting different tools. If you're rolling out MCP across a team, this covers tool overload, Code Mode on the portal, publishing servers through Terraform, logging and DLP through the secure web gateway and where to start counting your MCP servers. Recorded at Cloudflare Connect 2026. Relevant links Official session and full transcript: https://www.cloudflare.com/connect/2026/session/mcp-is-the-door-and-the-control-plane-is-the-house Kenny Johnson: https://www.cloudflare.com/connect/speakers/2421438 Ayush Thakur: https://www.cloudflare.com/connect/speakers/2421435 Govern MCP on Cloudflare MCP server portals: https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/mcp-portals/ Cloudflare Access: https://developers.cloudflare.com/cloudflare-one/access-controls/ Code Mode: https://developers.cloudflare.com/agents/api-reference/codemode/ Dynamic Workers: https://developers.cloudflare.com/dynamic-workers/ More about Cloudflare Build and deploy on Cloudflare's global network: https://www.cloudflare.com/ Developer docs: https://developers.cloudflare.com/ Create a free account: https://dash.cloudflare.com/sign-up Join us at Cloudflare Connect 2027: https://www.cloudflare.com/connect/#2027 Follow Cloudflare Developers X: https://x.com/CloudflareDev Discord: https://discord.cloudflare.com Chapters 00:00 Introduction: internal MCP security at Cloudflare 01:28 MCP as the door 02:55 Tool overload and context cost 04:02 Code Mode 05:09 Why Code Mode moved to the portal 06:42 Access, portals and Code Mode together 07:38 Publishing MCP servers with Terraform 08:19 Logging, DLP and blocking rogue MCPs 09:38 Demo: per-user tools and Code Mode 13:15 Roadmap: granular tool policies 14:10 Sandboxed execution in a Dynamic Worker 15:16 Where to start: count your doors",
       "source": "api",
       "first_seen_at": "2026-12-14T20:00:26Z",
-      "summary_status": "pending",
-      "summary_mode": null,
-      "status_reason": "llm_error",
-      "status_detail": "The AI service was too busy. It will try again on the next run.",
-      "attempts": 0,
-      "last_attempt_at": "2026-12-15T08:15:04Z",
-      "summary": null,
+      "summary_status": "ok",
+      "summary_mode": "video",
+      "status_reason": null,
+      "status_detail": null,
+      "attempts": 1,
+      "last_attempt_at": "2026-12-15T08:26:37Z",
+      "summary": {
+        "tldr": "Centralizing Model Context Protocol server access behind a unified gateway enables per-user identity enforcement, dynamic sandboxed execution, and up to 93% token savings.",
+        "key_points": [
+          {
+            "text": "Injecting tool definitions from multiple MCP servers into an agent session can add over 35,000 tokens of overhead per turn.",
+            "t": 198
+          },
+          {
+            "text": "Centralizing governance at the gateway layer provides admin controls, Terraform management, SIEM logging, and Data Loss Prevention across all MCP servers.",
+            "t": 372
+          },
+          {
+            "text": "Code Mode allows agents to write sandboxed JavaScript to search and execute tools dynamically, reducing context token usage by 93%.",
+            "t": 429
+          },
+          {
+            "text": "Admin policies can toggle granular permissions on or off per user identity to restrict risky capabilities like database rollbacks.",
+            "t": 740
+          }
+        ],
+        "tools": [
+          "Cloudflare Access",
+          "Terraform",
+          "Sentry",
+          "GitLab",
+          "Backstage",
+          "Jira",
+          "Prometheus",
+          "Elasticsearch",
+          "MCP Inspector"
+        ],
+        "topic": "MCP",
+        "watch_if": "Watch if you manage multiple internal MCP servers and need to enforce zero-trust security while reducing agent context window overhead.",
+        "model": "gemini-3.6-flash",
+        "created_at": "2026-12-15T08:26:37Z",
+        "coverage": null
+      },
       "stats": {
         "views": 892,
         "likes": 6,
         "comments": 3,
-        "as_of": "2026-12-15T08:15:03Z"
+        "as_of": "2026-12-15T08:26:36Z"
       }
     },
     {
@@ -355,42 +391,49 @@
       "summary_mode": "video",
       "status_reason": null,
       "status_detail": null,
-      "attempts": 1,
-      "last_attempt_at": "2026-12-15T08:15:04Z",
+      "attempts": 2,
+      "last_attempt_at": "2026-12-15T08:26:37Z",
       "summary": {
-        "tldr": "DeepSeek V4.1-Flash-1214 updates coding and computer-use capabilities, scoring 46.5 on Terminal-Bench Science 0.1 and 13.1 on SWE-sweep.",
+        "tldr": "DeepSeek V4.1 Flash (1214) brings upgraded coding benchmarks, parallel tool calling, and Computer Use support through the open-source DeepSeek Harness desktop application.",
         "key_points": [
           {
-            "text": "DeepSeek V4.1-Flash-1214 scores 46.5 on Terminal-Bench Science 0.1, up from 11.3 in October.",
-            "t": 39
+            "text": "DeepSeek released V4.1 Flash (1214 update) under the MIT license with unchanged API pricing and calling methods.",
+            "t": 10
           },
           {
-            "text": "DeepSeek V4.1-Flash scores 13.1 on SWE-sweep, leading the listed models ahead of Claude Opus 5.5.",
-            "t": 108
+            "text": "Benchmark results show Flash 1214 scoring 13.1 on SWE-sweep and jumping to 61.1 on Terminal-Bench 4.1.",
+            "t": 64
           },
           {
-            "text": "OSWorld V2.1 benchmark shows Flash jumping from 74.9 to 83.3 with offline desktop tasks.",
-            "t": 217
+            "text": "DeepSeek Harness adds Computer Use capability, enabling agents to inspect app windows and automate desktop tasks.",
+            "t": 125
           },
           {
-            "text": "DeepSeek Harness allows setting up models like Flash, configuring workspaces, and enabling computer use plugins.",
-            "t": 302
+            "text": "V4.1 Flash supports parallel tool calls, allowing independent file reads and actions to execute simultaneously to reduce waiting time.",
+            "t": 523
           }
         ],
         "tools": [
-          "DeepSeek Harness"
+          "DeepSeek V4.1 Flash",
+          "DeepSeek Harness",
+          "Claude Code",
+          "OpenCode",
+          "Kimi K3.1 Pro",
+          "Claude Opus 5.5",
+          "Hugging Face",
+          "Codex"
         ],
         "topic": "AI models",
-        "watch_if": "Watch if you want to evaluate DeepSeek V4.1-Flash benchmark gains and set up computer-use agents in DeepSeek Harness.",
-        "model": "gemini-3.5-flash-lite",
-        "created_at": "2026-12-15T08:15:04Z",
+        "watch_if": "Watch if you want to set up DeepSeek's new desktop Computer Use capability or evaluate V4.1 Flash benchmark gains.",
+        "model": "gemini-3.6-flash",
+        "created_at": "2026-12-15T08:26:37Z",
         "coverage": null
       },
       "stats": {
-        "views": 7864,
-        "likes": 118,
+        "views": 7930,
+        "likes": 119,
         "comments": 12,
-        "as_of": "2026-12-15T08:15:03Z"
+        "as_of": "2026-12-15T08:26:36Z"
       }
     },
     {
@@ -449,7 +492,7 @@
         "views": 551,
         "likes": 6,
         "comments": 1,
-        "as_of": "2026-12-15T08:15:03Z"
+        "as_of": "2026-12-15T08:26:36Z"
       }
     },
     {
@@ -468,47 +511,49 @@
       "summary_mode": "video",
       "status_reason": null,
       "status_detail": null,
-      "attempts": 1,
-      "last_attempt_at": "2026-12-14T18:00:26Z",
+      "attempts": 2,
+      "last_attempt_at": "2026-12-15T08:26:37Z",
       "summary": {
-        "tldr": "OpenAI launched GPT-6.3 Astra with native video understanding, persistent reasoning modes, and improved agent performance at unchanged pricing.",
+        "tldr": "GPT-6.3 Astra adds native audio processing, a persistent 24-hour reasoning mode, lower per-task benchmark costs than Claude Fable, and advanced procedural Three.js code generation.",
         "key_points": [
           {
-            "text": "GPT-6.3 Astra processes audio and video tokens natively, catching tone changes and sound nuances directly from raw streams.",
-            "t": 139
+            "text": "GPT-6.3 Astra processes raw audio directly as tokens, enabling tone of voice detection rather than relying solely on text transcripts.",
+            "t": 95
           },
           {
-            "text": "Persistent mode allows developers to assign a deadline to an agent instead of a fixed reasoning effort for long-running tasks.",
-            "t": 204
+            "text": "A new persistent reasoning mode accepts deadlines up to 24 hours to complete complex, long-running agentic tasks.",
+            "t": 125
           },
           {
-            "text": "Token pricing remains unchanged at $8 for input, $0.40 for cached input, and $40 for output per million tokens.",
-            "t": 218
+            "text": "GPT-6.3 Astra scored 67.3% on Terminal-Bench 4.1 at $4.40 per task, performing 11 times cheaper than Claude Fable 5.2.",
+            "t": 150
           },
           {
-            "text": "OpenAI, Microsoft, Nvidia, and Notion formed the Interoperable Context working group to share agent context across platforms.",
-            "t": 298
+            "text": "The model successfully generated complex, interactive 3D procedural models with custom lighting and animations using Three.js.",
+            "t": 197
           }
         ],
         "tools": [
-          "ChatGPT",
-          "Apify",
-          "Claude",
-          "Gemini",
-          "Grok",
-          "Three.js"
+          "GPT-6.3 Astra",
+          "GPT-6.2 Astra",
+          "Three.js",
+          "Grok 4.7",
+          "Claude Opus 5.5",
+          "Claude Fable 5.2",
+          "Gemini 4 Neon",
+          "Nano Banana 3"
         ],
         "topic": "AI models",
-        "watch_if": "Watch if you want to know what is new in OpenAI's GPT-6.3 Astra release and how it compares to competing models.",
-        "model": "gemini-3.5-flash-lite",
-        "created_at": "2026-12-14T18:00:26Z",
+        "watch_if": "Watch if you want to evaluate GPT-6.3 Astra's benchmark performance, new API features, and 3D web code generation capabilities.",
+        "model": "gemini-3.6-flash",
+        "created_at": "2026-12-15T08:26:37Z",
         "coverage": null
       },
       "stats": {
-        "views": 1123122,
-        "likes": 21217,
-        "comments": 1165,
-        "as_of": "2026-12-15T08:15:01Z"
+        "views": 1137907,
+        "likes": 21342,
+        "comments": 1170,
+        "as_of": "2026-12-15T08:26:34Z"
       }
     },
     {
@@ -559,10 +604,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 12569,
-        "likes": 218,
+        "views": 12639,
+        "likes": 219,
         "comments": 32,
-        "as_of": "2026-12-15T08:15:03Z"
+        "as_of": "2026-12-15T08:26:35Z"
       }
     },
     {
@@ -620,10 +665,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 14366,
-        "likes": 229,
-        "comments": 19,
-        "as_of": "2026-12-15T08:15:02Z"
+        "views": 14424,
+        "likes": 230,
+        "comments": 20,
+        "as_of": "2026-12-15T08:26:35Z"
       }
     },
     {
@@ -682,10 +727,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 3436,
+        "views": 3449,
         "likes": 40,
         "comments": 3,
-        "as_of": "2026-12-15T08:15:03Z"
+        "as_of": "2026-12-15T08:26:36Z"
       }
     },
     {
@@ -746,10 +791,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 385610,
-        "likes": 6640,
+        "views": 386524,
+        "likes": 6647,
         "comments": 1432,
-        "as_of": "2026-12-15T08:15:02Z"
+        "as_of": "2026-12-15T08:26:34Z"
       }
     },
     {
@@ -804,10 +849,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 20191,
+        "views": 20222,
         "likes": 328,
-        "comments": 41,
-        "as_of": "2026-12-15T08:15:03Z"
+        "comments": 42,
+        "as_of": "2026-12-15T08:26:35Z"
       }
     },
     {
@@ -867,10 +912,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 6918,
+        "views": 6926,
         "likes": 162,
         "comments": 18,
-        "as_of": "2026-12-15T08:15:03Z"
+        "as_of": "2026-12-15T08:26:36Z"
       }
     },
     {
@@ -934,10 +979,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 7285,
+        "views": 7286,
         "likes": 104,
         "comments": 21,
-        "as_of": "2026-12-15T08:15:03Z"
+        "as_of": "2026-12-15T08:26:36Z"
       }
     },
     {
@@ -999,10 +1044,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 260903,
-        "likes": 4110,
-        "comments": 572,
-        "as_of": "2026-12-15T08:15:02Z"
+        "views": 261039,
+        "likes": 4111,
+        "comments": 573,
+        "as_of": "2026-12-15T08:26:34Z"
       }
     },
     {
@@ -1057,7 +1102,7 @@
         "views": 905,
         "likes": 12,
         "comments": 1,
-        "as_of": "2026-12-15T08:15:03Z"
+        "as_of": "2026-12-15T08:26:36Z"
       }
     },
     {
@@ -1117,10 +1162,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 2836,
+        "views": 2838,
         "likes": 50,
         "comments": 2,
-        "as_of": "2026-12-15T08:15:03Z"
+        "as_of": "2026-12-15T08:26:36Z"
       }
     },
     {
@@ -1179,10 +1224,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 25472,
-        "likes": 392,
+        "views": 25541,
+        "likes": 393,
         "comments": 24,
-        "as_of": "2026-12-15T08:15:03Z"
+        "as_of": "2026-12-15T08:26:36Z"
       }
     },
     {
@@ -1242,10 +1287,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 18615,
+        "views": 18626,
         "likes": 270,
         "comments": 45,
-        "as_of": "2026-12-15T08:15:02Z"
+        "as_of": "2026-12-15T08:26:35Z"
       }
     },
     {
@@ -1302,10 +1347,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1594602,
-        "likes": 16150,
+        "views": 1595049,
+        "likes": 16155,
         "comments": 602,
-        "as_of": "2026-12-15T08:15:01Z"
+        "as_of": "2026-12-15T08:26:34Z"
       }
     },
     {
@@ -1356,10 +1401,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 35789,
-        "likes": 569,
-        "comments": 70,
-        "as_of": "2026-12-15T08:15:03Z"
+        "views": 35812,
+        "likes": 568,
+        "comments": 71,
+        "as_of": "2026-12-15T08:26:35Z"
       }
     },
     {
@@ -1413,10 +1458,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 58019,
-        "likes": 985,
+        "views": 58036,
+        "likes": 986,
         "comments": 65,
-        "as_of": "2026-12-15T08:15:03Z"
+        "as_of": "2026-12-15T08:26:35Z"
       }
     },
     {
@@ -1471,10 +1516,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 30541,
+        "views": 30574,
         "likes": 300,
         "comments": 8,
-        "as_of": "2026-12-15T08:15:03Z"
+        "as_of": "2026-12-15T08:26:36Z"
       }
     },
     {
@@ -1532,10 +1577,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 222953,
+        "views": 222961,
         "likes": 2899,
         "comments": 501,
-        "as_of": "2026-12-15T08:15:02Z"
+        "as_of": "2026-12-15T08:26:34Z"
       }
     },
     {
@@ -1594,7 +1639,7 @@
         "views": 17980,
         "likes": 219,
         "comments": 25,
-        "as_of": "2026-12-15T08:15:02Z"
+        "as_of": "2026-12-15T08:26:35Z"
       }
     },
     {
@@ -1648,10 +1693,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1293386,
-        "likes": 15042,
+        "views": 1293591,
+        "likes": 15043,
         "comments": 884,
-        "as_of": "2026-12-15T08:15:01Z"
+        "as_of": "2026-12-15T08:26:34Z"
       }
     },
     {
@@ -1716,7 +1761,7 @@
         "views": 15178,
         "likes": 170,
         "comments": 7,
-        "as_of": "2026-12-15T08:15:03Z"
+        "as_of": "2026-12-15T08:26:36Z"
       }
     },
     {
@@ -1780,10 +1825,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 84240,
+        "views": 84261,
         "likes": 1461,
         "comments": 70,
-        "as_of": "2026-12-15T08:15:03Z"
+        "as_of": "2026-12-15T08:26:35Z"
       }
     },
     {
@@ -1839,7 +1884,7 @@
         "views": 24847,
         "likes": 306,
         "comments": 55,
-        "as_of": "2026-12-15T08:15:02Z"
+        "as_of": "2026-12-15T08:26:35Z"
       }
     },
     {
@@ -1901,10 +1946,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1193995,
-        "likes": 16663,
+        "views": 1194069,
+        "likes": 16665,
         "comments": 1005,
-        "as_of": "2026-12-15T08:15:01Z"
+        "as_of": "2026-12-15T08:26:34Z"
       }
     },
     {
@@ -1966,10 +2011,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 139818,
+        "views": 139833,
         "likes": 2267,
         "comments": 390,
-        "as_of": "2026-12-15T08:15:02Z"
+        "as_of": "2026-12-15T08:26:34Z"
       }
     },
     {
@@ -2028,10 +2073,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 127651,
+        "views": 127684,
         "likes": 1282,
         "comments": 283,
-        "as_of": "2026-12-15T08:15:02Z"
+        "as_of": "2026-12-15T08:26:35Z"
       }
     }
   ],
