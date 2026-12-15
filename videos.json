@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-15T07:00:27Z",
+  "updated_at": "2026-12-15T08:08:56Z",
   "videos": [
     {
       "id": "I_DQY3v5Hfo",
@@ -14,18 +14,54 @@
       "description": "Get 1,000 free credits from today’s sponsor, Firecrawl 👉 https://firecrawl.dev/ff The code FORWARDFUTURE is applied automatically when you sign up through that link. xQc is building his own games with AI. He tells agents to “swarm,” builds a translator for his own prompts and even rolls across his bedroom floor to show the AI how his character should move. I break down what I’d borrow from him and where I’d change the prompt. Join My Newsletter for Regular AI Updates 👇🏼 https://forwardfuture.com My Links 🔗 👉🏻 X: https://x.com/matthewberman 👉🏻 Forward Future X: https://x.com/forwardfuture 👉🏻 Instagram: https://www.instagram.com/matthewberman_ai 👉🏻 Discord: https://discord.gg/u7wTTGWhuJ 👉🏻 Spotify: https://open.spotify.com/show/6dBxDwxtHl1hpqHhfoXmy8 Media/Sponsorship Inquiries ✅ https://bit.ly/44TC45V Chapters 00:00 What xQc gets right about AI 00:58 His very first prompt 02:11 Swarm, then Mega Cook 03:37 Correct yourself out loud 04:17 Ask for a 10× improvement 04:49 When an agent plays your game 05:27 Fans turn the stream into a cartoon 06:49 When the wrong AI answers 08:05 Teaching the AI what “swarm” means 09:09 Tibo’s warning about 128 subagents 09:32 Sponsored by Firecrawl 10:28 The prompt for 128 subagents 11:06 Lauren and Thariq join the stream 12:23 Do the Git thing 13:30 Translate your own prompts 15:04 Show the AI how you want it to move 17:43 What happens to jobs? 19:06 What would your family build?",
       "source": "api",
       "first_seen_at": "2026-12-15T07:00:24Z",
-      "summary_status": "pending",
-      "summary_mode": null,
-      "status_reason": "daily_quota",
-      "status_detail": "Waiting for the free AI quota. It resets daily; the summary will be written then.",
-      "attempts": 0,
-      "last_attempt_at": null,
-      "summary": null,
+      "summary_status": "ok",
+      "summary_mode": "video",
+      "status_reason": null,
+      "status_detail": null,
+      "attempts": 1,
+      "last_attempt_at": "2026-12-15T08:00:26Z",
+      "summary": {
+        "tldr": "xQc builds playable games by shouting voice prompts at AI coding agents, demonstrating how conversational debugging and spatial instructions speed up development.",
+        "key_points": [
+          {
+            "text": "xQc uses voice input exclusively to prompt AI agents, allowing natural thought flow and real-time correction as ideas evolve.",
+            "t": 152
+          },
+          {
+            "text": "xQc adopts aggressive prompting techniques, such as demanding 10x reductions in memory footprint to force significant performance gains.",
+            "t": 438
+          },
+          {
+            "text": "Tibo suggests configuring system settings to allow 128 subagents in persistent mode, though it risks rapid quota exhaustion.",
+            "t": 927
+          },
+          {
+            "text": "xQc physically records his own body movements on video and feeds the clips into AI agents to generate custom character animation states.",
+            "t": null
+          }
+        ],
+        "tools": [
+          "Roblox Studio",
+          "Unreal Engine",
+          "Visual Studio",
+          "Blender",
+          "ChatGPT",
+          "Claude",
+          "Grok",
+          "Firecrawl",
+          "Gemini"
+        ],
+        "topic": "AI coding tools",
+        "watch_if": "Watch if you want to see how streaming personality xQc uses conversational AI agents and voice prompting to build functional games from scratch.",
+        "model": "gemini-3.5-flash-lite",
+        "created_at": "2026-12-15T08:00:26Z",
+        "coverage": null
+      },
       "stats": {
-        "views": 1408,
-        "likes": 62,
-        "comments": 21,
-        "as_of": "2026-12-15T07:00:24Z"
+        "views": 5423,
+        "likes": 350,
+        "comments": 57,
+        "as_of": "2026-12-15T08:00:23Z"
       }
     },
     {
@@ -40,18 +76,56 @@
       "description": "Detect persistent bot attackers who adapt as fast as you block them, and make their workarounds more expensive. Chris Pope, Senior Product Manager at Cloudflare, explains why static bot defenses fall behind, frames the problem as an asymmetric adversarial game, and shows how Adaptive Intelligence in Cloudflare Bot Management responds with faster model updates, residential proxy detection, silent signals, baselines and disposable detections. If you're a security professional dealing with bots that forge fingerprints and drive real browsers, this covers the attacker economics, the design principles and what is rolling out. Recorded at Cloudflare Connect 2026. Relevant links Official session and full transcript: https://www.cloudflare.com/connect/2026/session/adaptive-intelligence-detecting-sophisticated-and-persistent-attackers Chris Pope: https://www.cloudflare.com/connect/speakers/2470573 Detect and manage bots with Cloudflare Bots overview: https://developers.cloudflare.com/bots/ Bot Management: https://developers.cloudflare.com/bots/get-started/bot-management/ Bot scores: https://developers.cloudflare.com/bots/concepts/bot-score/ More about Cloudflare Build and deploy on Cloudflare's global network: https://www.cloudflare.com/ Developer docs: https://developers.cloudflare.com/ Create a free account: https://dash.cloudflare.com/sign-up Join us at Cloudflare Connect 2027: https://www.cloudflare.com/connect/#2027 Follow Cloudflare Developers X: https://x.com/CloudflareDev Discord: https://discord.cloudflare.com Chapters 00:00 Introduction: Chris Pope and Adaptive Intelligence 00:33 Are you who you say you are 01:43 Automation and humans blur together 04:17 Attackers get faster with LLMs 05:20 Persistent attackers and static defenses 07:22 An asymmetric adversarial game 08:21 Why the asymmetry favors attackers 12:03 Rebuilding around three insights 12:51 Speed and faster model updates 14:11 Closing gaps: residential proxies and client signals 16:29 Silent signals and baselines 18:21 Disposable detections 19:25 Takeaways and rollout",
       "source": "api",
       "first_seen_at": "2026-12-15T03:00:23Z",
-      "summary_status": "pending",
-      "summary_mode": null,
-      "status_reason": "daily_quota",
-      "status_detail": "Waiting for the free AI quota. It resets daily; the summary will be written then.",
-      "attempts": 0,
-      "last_attempt_at": null,
-      "summary": null,
+      "summary_status": "ok",
+      "summary_mode": "video",
+      "status_reason": null,
+      "status_detail": null,
+      "attempts": 1,
+      "last_attempt_at": "2026-12-15T08:00:26Z",
+      "summary": {
+        "tldr": "Cloudflare Adaptive Intelligence mitigates persistent bot attacks by continuously retraining detection models on live traffic and deploying disposable rules to disrupt attacker economics.",
+        "key_points": [
+          {
+            "text": "Static bot defenses fail against persistent attackers because automated tools allow them to quickly adapt whenever blocked.",
+            "t": 405
+          },
+          {
+            "text": "Defenders must treat bot mitigation as an asymmetric game, lowering defense costs while withholding feedback from attackers.",
+            "t": 630
+          },
+          {
+            "text": "Cloudflare Adaptive Intelligence continuously retrains detection models on live traffic, shrinking update cycles from months to days.",
+            "t": 780
+          },
+          {
+            "text": "Combining network signals with browser-level behavior closes structural gaps like residential proxy spoofing.",
+            "t": 852
+          },
+          {
+            "text": "Disposable rules and silent signals increase attacker adaptation costs by spoiling quick reverse-engineering of bot detection logic.",
+            "t": 1101
+          }
+        ],
+        "tools": [
+          "Cloudflare",
+          "Chrome",
+          "Gemini Pro",
+          "Claude",
+          "OpenAI",
+          "Codex",
+          "Discord"
+        ],
+        "topic": "Dev tooling",
+        "watch_if": "Watch if you need to defend web applications against persistent bot traffic using dynamic threat detection.",
+        "model": "gemini-3.6-flash",
+        "created_at": "2026-12-15T08:00:26Z",
+        "coverage": null
+      },
       "stats": {
-        "views": 144,
+        "views": 169,
         "likes": 0,
         "comments": 0,
-        "as_of": "2026-12-15T07:00:27Z"
+        "as_of": "2026-12-15T08:00:26Z"
       }
     },
     {
@@ -66,18 +140,55 @@
       "description": "Tell good bots and agents from bad ones, and decide how much access to give them, when the person behind a request could be anyone or anything. Bryan Becker, Director of Product, Integrity & Trust at Cloudflare, and Tiago Sada, Chief Product Officer at Tools for Humanity, cover verified bots, Cloudflare's adaptive intelligence detection engine, proof of human, reputation, and the Trusted Agent Delegation framework they propose for agents acting for users. If you run a site facing fraud and personal-agent traffic, this covers why old signals break, how agents sit between users and sites, the intermediation principle and what site owners can do next. Recorded at Cloudflare Connect 2026. Relevant links Official session and full transcript: https://www.cloudflare.com/connect/2026/session/after-human-how-to-think-about-fraud-and-abuse-when-anyone-could-be-anything Bryan Becker: https://www.cloudflare.com/connect/speakers/2470580 Tiago Sada: https://www.cloudflare.com/connect/speakers/2633202 Manage bots and agents on Cloudflare Cloudflare bots: https://developers.cloudflare.com/bots/ Verified bots policy: https://developers.cloudflare.com/bots/concepts/bot/verified-bots/policy/ Web Bot Auth: https://developers.cloudflare.com/bots/reference/bot-verification/web-bot-auth/ Signed agents: https://developers.cloudflare.com/bots/concepts/bot/signed-agents/ More about Cloudflare Build and deploy on Cloudflare's global network: https://www.cloudflare.com/ Developer docs: https://developers.cloudflare.com/ Create a free account: https://dash.cloudflare.com/sign-up Join us at Cloudflare Connect 2027: https://www.cloudflare.com/connect/#2027 Follow Cloudflare Developers X: https://x.com/CloudflareDev Discord: https://discord.cloudflare.com Chapters 00:00 Introduction: bots, agents and fraud 02:18 Verified bots and agents 03:39 Persistent attackers and the cost of adapting 06:35 Adaptive intelligence 08:21 Why old signals break 10:20 New signals: proof of human 12:17 Reputation and history 15:39 Personal agents as intermediaries 18:49 Lock down or ask for more data 20:23 The intermediation principle 22:45 What people have tried 24:42 Trusted Agent Delegation 27:56 What Cloudflare and World ID do next",
       "source": "api",
       "first_seen_at": "2026-12-15T02:00:24Z",
-      "summary_status": "pending",
-      "summary_mode": null,
-      "status_reason": "daily_quota",
-      "status_detail": "Waiting for the free AI quota. It resets daily; the summary will be written then.",
-      "attempts": 0,
-      "last_attempt_at": null,
-      "summary": null,
+      "summary_status": "ok",
+      "summary_mode": "video",
+      "status_reason": null,
+      "status_detail": null,
+      "attempts": 1,
+      "last_attempt_at": "2026-12-15T08:00:26Z",
+      "summary": {
+        "tldr": "Cloudflare and Tools for Humanity proposed Trusted Agent Delegation to maintain user identity, reputation, and accountability when AI agents interact with web applications.",
+        "key_points": [
+          {
+            "text": "Cloudflare reports over 51% of current internet traffic is automated, projecting bot traffic will eventually reach 99%.",
+            "t": 24
+          },
+          {
+            "text": "Cloudflare's BotBase tracks over 800 verified bots, letting site owners configure access rules based on verified operator identities.",
+            "t": 165
+          },
+          {
+            "text": "Cloudflare introduced Adaptive Intelligence to fingerprint global traffic and continuously update detection as attackers iterate their code.",
+            "t": 396
+          },
+          {
+            "text": "World ID uses hardware-verified physical signals to provide privacy-preserving proof of human identity against AI deepfakes.",
+            "t": 600
+          },
+          {
+            "text": "Trusted Agent Delegation (TAD) creates a framework for AI agents to pass persistent user identifiers and reputation to web services.",
+            "t": 1485
+          }
+        ],
+        "tools": [
+          "Cloudflare",
+          "BotBase",
+          "Web Bot Auth",
+          "World ID",
+          "Zoom",
+          "Tinder"
+        ],
+        "topic": "Dev tooling",
+        "watch_if": "Watch if you manage web infrastructure facing automated agent traffic, bot abuse, or failing identity verification.",
+        "model": "gemini-3.6-flash",
+        "created_at": "2026-12-15T08:00:26Z",
+        "coverage": null
+      },
       "stats": {
         "views": 135,
         "likes": 2,
         "comments": 0,
-        "as_of": "2026-12-15T07:00:27Z"
+        "as_of": "2026-12-15T08:00:26Z"
       }
     },
     {
@@ -94,16 +205,16 @@
       "first_seen_at": "2026-12-15T01:00:26Z",
       "summary_status": "pending",
       "summary_mode": null,
-      "status_reason": "daily_quota",
-      "status_detail": "Waiting for the free AI quota. It resets daily; the summary will be written then.",
+      "status_reason": "llm_error",
+      "status_detail": "The AI service was too busy. It will try again on the next run.",
       "attempts": 0,
-      "last_attempt_at": null,
+      "last_attempt_at": "2026-12-15T08:00:26Z",
       "summary": null,
       "stats": {
-        "views": 156,
+        "views": 178,
         "likes": 2,
         "comments": 0,
-        "as_of": "2026-12-15T07:00:27Z"
+        "as_of": "2026-12-15T08:00:26Z"
       }
     },
     {
@@ -120,16 +231,16 @@
       "first_seen_at": "2026-12-15T00:00:23Z",
       "summary_status": "pending",
       "summary_mode": null,
-      "status_reason": "daily_quota",
-      "status_detail": "Waiting for the free AI quota. It resets daily; the summary will be written then.",
+      "status_reason": "llm_error",
+      "status_detail": "The AI service was too busy. It will try again on the next run.",
       "attempts": 0,
-      "last_attempt_at": null,
+      "last_attempt_at": "2026-12-15T08:00:26Z",
       "summary": null,
       "stats": {
         "views": 358,
         "likes": 5,
         "comments": 0,
-        "as_of": "2026-12-15T07:00:27Z"
+        "as_of": "2026-12-15T08:00:26Z"
       }
     },
     {
@@ -146,16 +257,16 @@
       "first_seen_at": "2026-12-14T20:00:26Z",
       "summary_status": "pending",
       "summary_mode": null,
-      "status_reason": "daily_quota",
-      "status_detail": "Waiting for the free AI quota. It resets daily; the summary will be written then.",
+      "status_reason": "not_started",
+      "status_detail": "Summary queued for a later run.",
       "attempts": 0,
       "last_attempt_at": null,
       "summary": null,
       "stats": {
-        "views": 863,
+        "views": 892,
         "likes": 6,
         "comments": 3,
-        "as_of": "2026-12-15T07:00:27Z"
+        "as_of": "2026-12-15T08:00:26Z"
       }
     },
     {
@@ -172,16 +283,16 @@
       "first_seen_at": "2026-12-14T19:00:29Z",
       "summary_status": "pending",
       "summary_mode": null,
-      "status_reason": "daily_quota",
-      "status_detail": "Waiting for the free AI quota. It resets daily; the summary will be written then.",
+      "status_reason": "not_started",
+      "status_detail": "Summary queued for a later run.",
       "attempts": 0,
       "last_attempt_at": null,
       "summary": null,
       "stats": {
-        "views": 7403,
+        "views": 7777,
         "likes": 117,
         "comments": 12,
-        "as_of": "2026-12-15T07:00:26Z"
+        "as_of": "2026-12-15T08:00:25Z"
       }
     },
     {
@@ -198,16 +309,16 @@
       "first_seen_at": "2026-12-14T19:00:29Z",
       "summary_status": "pending",
       "summary_mode": null,
-      "status_reason": "daily_quota",
-      "status_detail": "Waiting for the free AI quota. It resets daily; the summary will be written then.",
+      "status_reason": "not_started",
+      "status_detail": "Summary queued for a later run.",
       "attempts": 0,
       "last_attempt_at": null,
       "summary": null,
       "stats": {
-        "views": 539,
+        "views": 551,
         "likes": 6,
         "comments": 1,
-        "as_of": "2026-12-15T07:00:27Z"
+        "as_of": "2026-12-15T08:00:26Z"
       }
     },
     {
@@ -263,10 +374,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1074975,
-        "likes": 20457,
-        "comments": 1129,
-        "as_of": "2026-12-15T07:00:24Z"
+        "views": 1115775,
+        "likes": 21053,
+        "comments": 1159,
+        "as_of": "2026-12-15T08:00:23Z"
       }
     },
     {
@@ -317,10 +428,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 12238,
-        "likes": 214,
-        "comments": 29,
-        "as_of": "2026-12-15T07:00:25Z"
+        "views": 12499,
+        "likes": 217,
+        "comments": 31,
+        "as_of": "2026-12-15T08:00:24Z"
       }
     },
     {
@@ -378,10 +489,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 14050,
-        "likes": 225,
+        "views": 14314,
+        "likes": 229,
         "comments": 19,
-        "as_of": "2026-12-15T07:00:25Z"
+        "as_of": "2026-12-15T08:00:24Z"
       }
     },
     {
@@ -440,10 +551,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 3392,
+        "views": 3424,
         "likes": 40,
         "comments": 3,
-        "as_of": "2026-12-15T07:00:26Z"
+        "as_of": "2026-12-15T08:00:25Z"
       }
     },
     {
@@ -504,10 +615,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 382569,
-        "likes": 6605,
-        "comments": 1418,
-        "as_of": "2026-12-15T07:00:24Z"
+        "views": 385124,
+        "likes": 6637,
+        "comments": 1431,
+        "as_of": "2026-12-15T08:00:23Z"
       }
     },
     {
@@ -562,10 +673,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 20083,
-        "likes": 327,
+        "views": 20176,
+        "likes": 328,
         "comments": 41,
-        "as_of": "2026-12-15T07:00:25Z"
+        "as_of": "2026-12-15T08:00:24Z"
       }
     },
     {
@@ -625,10 +736,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 6870,
+        "views": 6908,
         "likes": 161,
         "comments": 18,
-        "as_of": "2026-12-15T07:00:26Z"
+        "as_of": "2026-12-15T08:00:25Z"
       }
     },
     {
@@ -692,10 +803,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 7261,
+        "views": 7287,
         "likes": 104,
         "comments": 21,
-        "as_of": "2026-12-15T07:00:26Z"
+        "as_of": "2026-12-15T08:00:25Z"
       }
     },
     {
@@ -757,10 +868,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 260387,
-        "likes": 4105,
+        "views": 260834,
+        "likes": 4107,
         "comments": 572,
-        "as_of": "2026-12-15T07:00:24Z"
+        "as_of": "2026-12-15T08:00:23Z"
       }
     },
     {
@@ -812,10 +923,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 902,
+        "views": 901,
         "likes": 12,
         "comments": 1,
-        "as_of": "2026-12-15T07:00:27Z"
+        "as_of": "2026-12-15T08:00:26Z"
       }
     },
     {
@@ -875,10 +986,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 2832,
+        "views": 2834,
         "likes": 50,
         "comments": 2,
-        "as_of": "2026-12-15T07:00:27Z"
+        "as_of": "2026-12-15T08:00:26Z"
       }
     },
     {
@@ -937,10 +1048,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 25279,
-        "likes": 384,
+        "views": 25442,
+        "likes": 389,
         "comments": 24,
-        "as_of": "2026-12-15T07:00:27Z"
+        "as_of": "2026-12-15T08:00:26Z"
       }
     },
     {
@@ -1000,10 +1111,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 18547,
+        "views": 18602,
         "likes": 270,
         "comments": 45,
-        "as_of": "2026-12-15T07:00:25Z"
+        "as_of": "2026-12-15T08:00:24Z"
       }
     },
     {
@@ -1060,10 +1171,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1592495,
-        "likes": 16131,
+        "views": 1594202,
+        "likes": 16148,
         "comments": 602,
-        "as_of": "2026-12-15T07:00:24Z"
+        "as_of": "2026-12-15T08:00:23Z"
       }
     },
     {
@@ -1114,10 +1225,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 35681,
+        "views": 35693,
         "likes": 568,
         "comments": 70,
-        "as_of": "2026-12-15T07:00:26Z"
+        "as_of": "2026-12-15T08:00:25Z"
       }
     },
     {
@@ -1171,10 +1282,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 57924,
-        "likes": 983,
+        "views": 58003,
+        "likes": 985,
         "comments": 65,
-        "as_of": "2026-12-15T07:00:26Z"
+        "as_of": "2026-12-15T08:00:25Z"
       }
     },
     {
@@ -1229,10 +1340,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 30413,
+        "views": 30526,
         "likes": 300,
         "comments": 8,
-        "as_of": "2026-12-15T07:00:26Z"
+        "as_of": "2026-12-15T08:00:25Z"
       }
     },
     {
@@ -1290,10 +1401,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 222870,
+        "views": 222936,
         "likes": 2899,
         "comments": 501,
-        "as_of": "2026-12-15T07:00:24Z"
+        "as_of": "2026-12-15T08:00:23Z"
       }
     },
     {
@@ -1349,10 +1460,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 17979,
+        "views": 17980,
         "likes": 219,
         "comments": 25,
-        "as_of": "2026-12-15T07:00:25Z"
+        "as_of": "2026-12-15T08:00:24Z"
       }
     },
     {
@@ -1406,10 +1517,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1292690,
-        "likes": 15037,
+        "views": 1293254,
+        "likes": 15041,
         "comments": 883,
-        "as_of": "2026-12-15T07:00:24Z"
+        "as_of": "2026-12-15T08:00:23Z"
       }
     },
     {
@@ -1471,10 +1582,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 15169,
+        "views": 15178,
         "likes": 170,
         "comments": 7,
-        "as_of": "2026-12-15T07:00:26Z"
+        "as_of": "2026-12-15T08:00:25Z"
       }
     },
     {
@@ -1538,10 +1649,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 84164,
+        "views": 84225,
         "likes": 1461,
         "comments": 70,
-        "as_of": "2026-12-15T07:00:25Z"
+        "as_of": "2026-12-15T08:00:24Z"
       }
     },
     {
@@ -1594,10 +1705,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 24846,
+        "views": 24847,
         "likes": 306,
         "comments": 55,
-        "as_of": "2026-12-15T07:00:25Z"
+        "as_of": "2026-12-15T08:00:24Z"
       }
     },
     {
@@ -1659,10 +1770,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1193599,
-        "likes": 16658,
+        "views": 1193914,
+        "likes": 16662,
         "comments": 1005,
-        "as_of": "2026-12-15T07:00:24Z"
+        "as_of": "2026-12-15T08:00:23Z"
       }
     },
     {
@@ -1724,10 +1835,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 139765,
-        "likes": 2266,
+        "views": 139804,
+        "likes": 2267,
         "comments": 390,
-        "as_of": "2026-12-15T07:00:24Z"
+        "as_of": "2026-12-15T08:00:24Z"
       }
     },
     {
@@ -1786,10 +1897,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 127501,
-        "likes": 1281,
+        "views": 127622,
+        "likes": 1282,
         "comments": 283,
-        "as_of": "2026-12-15T07:00:25Z"
+        "as_of": "2026-12-15T08:00:24Z"
       }
     }
   ],

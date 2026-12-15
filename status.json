@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "last_run_at": "2026-12-15T07:00:27Z",
-  "last_run_url": "https://github.com/ibetyourvegan/dev-tech-digest/actions/runs/49484046413",
+  "last_run_at": "2026-12-15T08:08:56Z",
+  "last_run_url": "https://github.com/ibetyourvegan/dev-tech-digest/actions/runs/49493094304",
   "schedule": "hourly",
   "counts": {
     "videos": 34,
-    "ok": 26,
-    "pending": 8,
+    "ok": 29,
+    "pending": 5,
     "failed": 0
   },
   "youtube": {
@@ -15,16 +15,13 @@
     "message": null
   },
   "llm": {
-    "state": "daily_quota",
-    "message": "Today's free AI quota is used up. New summaries continue after the reset (midnight US Pacific time).",
-    "model": null,
-    "day": "2026-12-14",
-    "requests_today": 69,
-    "video_seconds_today": 24903,
-    "models_off": {
-      "gemini-3.8-flash": "daily_quota",
-      "gemini-4-hydrogen": "daily_quota"
-    }
+    "state": "error",
+    "message": "The AI service was too busy in this run. Summaries will be tried again on the next run.",
+    "model": "gemini-3.6-flash",
+    "day": "2026-12-15",
+    "requests_today": 9,
+    "video_seconds_today": 4218,
+    "models_off": {}
   },
   "channels": [
     {
@@ -33,7 +30,7 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-15T07:00:24Z",
+      "last_checked_at": "2026-12-15T08:00:23Z",
       "new_videos": 0
     },
     {
@@ -42,8 +39,8 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-15T07:00:24Z",
-      "new_videos": 1
+      "last_checked_at": "2026-12-15T08:00:23Z",
+      "new_videos": 0
     },
     {
       "id": "UCNJ1Ymd5yFuUPtn21xtRbbw",
@@ -51,7 +48,7 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-15T07:00:24Z",
+      "last_checked_at": "2026-12-15T08:00:24Z",
       "new_videos": 0
     },
     {
@@ -60,7 +57,7 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-15T07:00:25Z",
+      "last_checked_at": "2026-12-15T08:00:24Z",
       "new_videos": 0
     },
     {
@@ -69,7 +66,7 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-15T07:00:25Z",
+      "last_checked_at": "2026-12-15T08:00:24Z",
       "new_videos": 0
     },
     {
@@ -78,7 +75,7 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-15T07:00:25Z",
+      "last_checked_at": "2026-12-15T08:00:24Z",
       "new_videos": 0
     },
     {
@@ -87,7 +84,7 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-15T07:00:26Z",
+      "last_checked_at": "2026-12-15T08:00:25Z",
       "new_videos": 0
     },
     {
@@ -96,7 +93,7 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-15T07:00:26Z",
+      "last_checked_at": "2026-12-15T08:00:25Z",
       "new_videos": 0
     },
     {
@@ -105,7 +102,7 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-15T07:00:26Z",
+      "last_checked_at": "2026-12-15T08:00:25Z",
       "new_videos": 0
     },
     {
@@ -114,14 +111,14 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-15T07:00:27Z",
+      "last_checked_at": "2026-12-15T08:00:26Z",
       "new_videos": 0
     }
   ],
   "notices": [
     {
       "level": "warning",
-      "text": "Today's free AI quota is used up. New summaries continue after the reset (midnight US Pacific time)."
+      "text": "The AI service was too busy in this run. Summaries will be tried again on the next run."
     }
   ]
 }
