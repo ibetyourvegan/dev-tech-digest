@@ -3,16 +3,16 @@
   "days": [
     {
       "date": "2026-12-15",
-      "headline": "Cloudflare AI security and agent updates lead as DeepSeek V4.1 Flash climbs KingBench 4",
+      "headline": "Security strategies evolve to secure AI agents, mitigate automated exploits, and orchestrate workflows.",
       "bullets": [
-        "DeepSeek V4.1 Flash 1214 jumped to 5th on KingBench 4 (35.3/60), beating Claude Opus 5.5, though runs took over twice as long.",
-        "Cloudflare One secures AI agents by monitoring MCP servers and restricting package registries, while Trusted Agent Delegation maintains user identity and accountability.",
-        "With AI lowering exploit costs, teams need assume-breach server egress limits, WAF maturity, certificate transparency discovery, and LLM-generated virtual patching.",
-        "Cloudflare Adaptive Intelligence mitigates persistent bot attacks by continuously retraining detection models on live traffic and deploying disposable rules.",
-        "Streamer xQc demonstrated AI game development workflows combining continuous voice dictation, parallel sub-agent swarming, and video-based motion capture."
+        "Cloudflare and Tools for Humanity proposed Trusted Agent Delegation to preserve user identity and accountability during AI agent web interactions.",
+        "Cloudflare One secures AI agents by inspecting MCP servers and package registries, alongside Adaptive Intelligence for real-time bot defense.",
+        "Production AI agents require durable orchestration to manage multi-tenant state, control token burn, and evaluate delayed real-world outcomes via webhooks.",
+        "With AI lowering exploit discovery costs, teams require assume-breach egress controls and automated LLM-generated virtual patching for WAFs.",
+        "DeepSeek V4.1 Flash 1214 climbed to fifth on KingBench 4, outperforming Claude Opus 5.5 despite taking twice as long."
       ],
-      "video_count": 7,
-      "created_at": "2026-12-15T21:50:22Z"
+      "video_count": 8,
+      "created_at": "2026-12-15T22:50:20Z"
     },
     {
       "date": "2026-12-14",
