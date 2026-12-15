@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-15T08:28:52Z",
+  "updated_at": "2026-12-15T09:31:03Z",
   "videos": [
     {
       "id": "I_DQY3v5Hfo",
@@ -18,50 +18,50 @@
       "summary_mode": "video",
       "status_reason": null,
       "status_detail": null,
-      "attempts": 1,
-      "last_attempt_at": "2026-12-15T08:00:26Z",
+      "attempts": 2,
+      "last_attempt_at": "2026-12-15T09:30:30Z",
       "summary": {
-        "tldr": "xQc builds playable games by shouting voice prompts at AI coding agents, demonstrating how conversational debugging and spatial instructions speed up development.",
+        "tldr": "Streamer xQc demonstrates novel AI prompting workflows, including continuous voice dictation, parallel sub-agent swarming, and video-based motion capture for rapid game development.",
         "key_points": [
           {
-            "text": "xQc uses voice input exclusively to prompt AI agents, allowing natural thought flow and real-time correction as ideas evolve.",
-            "t": 152
+            "text": "Continuous voice dictation lets users refine prompts on the fly without deleting text or overthinking syntax.",
+            "t": 111
           },
           {
-            "text": "xQc adopts aggressive prompting techniques, such as demanding 10x reductions in memory footprint to force significant performance gains.",
-            "t": 438
+            "text": "Prompting AI agents with extreme targets, such as a 10x memory reduction, achieves substantial performance gains.",
+            "t": 257
           },
           {
-            "text": "Tibo suggests configuring system settings to allow 128 subagents in persistent mode, though it risks rapid quota exhaustion.",
-            "t": 927
+            "text": "Spawning up to 128 parallel sub-agents in Codex accelerates complex, multi-task game development workflows.",
+            "t": 628
           },
           {
-            "text": "xQc physically records his own body movements on video and feeds the clips into AI agents to generate custom character animation states.",
-            "t": null
+            "text": "Uploading physical movement videos into AI coding tools generates corresponding 3D character animations in-game.",
+            "t": 940
           }
         ],
         "tools": [
           "Roblox Studio",
-          "Unreal Engine",
-          "Visual Studio",
+          "Codex",
+          "Claude",
           "Blender",
           "ChatGPT",
-          "Claude",
-          "Grok",
           "Firecrawl",
-          "Gemini"
+          "Git",
+          "GitHub",
+          "Astra 6.3"
         ],
         "topic": "AI coding tools",
-        "watch_if": "Watch if you want to see how streaming personality xQc uses conversational AI agents and voice prompting to build functional games from scratch.",
-        "model": "gemini-3.5-flash-lite",
-        "created_at": "2026-12-15T08:00:26Z",
+        "watch_if": "Watch if you want to learn practical voice dictation, agent swarming, and video-prompting workflows for AI game development.",
+        "model": "gemini-3.6-flash",
+        "created_at": "2026-12-15T09:30:30Z",
         "coverage": null
       },
       "stats": {
-        "views": 7564,
-        "likes": 468,
-        "comments": 83,
-        "as_of": "2026-12-15T08:26:34Z"
+        "views": 16040,
+        "likes": 782,
+        "comments": 136,
+        "as_of": "2026-12-15T09:30:26Z"
       }
     },
     {
@@ -122,10 +122,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 169,
-        "likes": 0,
+        "views": 180,
+        "likes": 1,
         "comments": 0,
-        "as_of": "2026-12-15T08:26:36Z"
+        "as_of": "2026-12-15T09:30:29Z"
       }
     },
     {
@@ -185,10 +185,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 135,
+        "views": 197,
         "likes": 2,
         "comments": 0,
-        "as_of": "2026-12-15T08:26:36Z"
+        "as_of": "2026-12-15T09:30:29Z"
       }
     },
     {
@@ -250,7 +250,7 @@
         "views": 180,
         "likes": 2,
         "comments": 0,
-        "as_of": "2026-12-15T08:26:36Z"
+        "as_of": "2026-12-15T09:30:29Z"
       }
     },
     {
@@ -310,7 +310,7 @@
         "views": 438,
         "likes": 5,
         "comments": 0,
-        "as_of": "2026-12-15T08:26:36Z"
+        "as_of": "2026-12-15T09:30:29Z"
       }
     },
     {
@@ -369,10 +369,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 892,
+        "views": 934,
         "likes": 6,
         "comments": 3,
-        "as_of": "2026-12-15T08:26:36Z"
+        "as_of": "2026-12-15T09:30:29Z"
       }
     },
     {
@@ -430,10 +430,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 7930,
-        "likes": 119,
-        "comments": 12,
-        "as_of": "2026-12-15T08:26:36Z"
+        "views": 8267,
+        "likes": 123,
+        "comments": 13,
+        "as_of": "2026-12-15T09:30:27Z"
       }
     },
     {
@@ -492,7 +492,7 @@
         "views": 551,
         "likes": 6,
         "comments": 1,
-        "as_of": "2026-12-15T08:26:36Z"
+        "as_of": "2026-12-15T09:30:29Z"
       }
     },
     {
@@ -550,10 +550,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1137907,
-        "likes": 21342,
-        "comments": 1170,
-        "as_of": "2026-12-15T08:26:34Z"
+        "views": 1175333,
+        "likes": 21937,
+        "comments": 1200,
+        "as_of": "2026-12-15T09:30:26Z"
       }
     },
     {
@@ -604,10 +604,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 12639,
-        "likes": 219,
-        "comments": 32,
-        "as_of": "2026-12-15T08:26:35Z"
+        "views": 12912,
+        "likes": 222,
+        "comments": 33,
+        "as_of": "2026-12-15T09:30:27Z"
       }
     },
     {
@@ -665,10 +665,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 14424,
-        "likes": 230,
+        "views": 14620,
+        "likes": 231,
         "comments": 20,
-        "as_of": "2026-12-15T08:26:35Z"
+        "as_of": "2026-12-15T09:30:26Z"
       }
     },
     {
@@ -727,10 +727,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 3449,
+        "views": 3486,
         "likes": 40,
         "comments": 3,
-        "as_of": "2026-12-15T08:26:36Z"
+        "as_of": "2026-12-15T09:30:27Z"
       }
     },
     {
@@ -791,10 +791,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 386524,
-        "likes": 6647,
-        "comments": 1432,
-        "as_of": "2026-12-15T08:26:34Z"
+        "views": 388932,
+        "likes": 6685,
+        "comments": 1437,
+        "as_of": "2026-12-15T09:30:26Z"
       }
     },
     {
@@ -849,10 +849,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 20222,
+        "views": 20274,
         "likes": 328,
         "comments": 42,
-        "as_of": "2026-12-15T08:26:35Z"
+        "as_of": "2026-12-15T09:30:27Z"
       }
     },
     {
@@ -912,10 +912,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 6926,
+        "views": 6961,
         "likes": 162,
         "comments": 18,
-        "as_of": "2026-12-15T08:26:36Z"
+        "as_of": "2026-12-15T09:30:27Z"
       }
     },
     {
@@ -979,10 +979,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 7286,
-        "likes": 104,
+        "views": 7294,
+        "likes": 105,
         "comments": 21,
-        "as_of": "2026-12-15T08:26:36Z"
+        "as_of": "2026-12-15T09:30:27Z"
       }
     },
     {
@@ -1044,10 +1044,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 261039,
-        "likes": 4111,
+        "views": 261325,
+        "likes": 4117,
         "comments": 573,
-        "as_of": "2026-12-15T08:26:34Z"
+        "as_of": "2026-12-15T09:30:26Z"
       }
     },
     {
@@ -1102,7 +1102,7 @@
         "views": 905,
         "likes": 12,
         "comments": 1,
-        "as_of": "2026-12-15T08:26:36Z"
+        "as_of": "2026-12-15T09:30:29Z"
       }
     },
     {
@@ -1165,7 +1165,7 @@
         "views": 2838,
         "likes": 50,
         "comments": 2,
-        "as_of": "2026-12-15T08:26:36Z"
+        "as_of": "2026-12-15T09:30:29Z"
       }
     },
     {
@@ -1224,10 +1224,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 25541,
-        "likes": 393,
+        "views": 25789,
+        "likes": 396,
         "comments": 24,
-        "as_of": "2026-12-15T08:26:36Z"
+        "as_of": "2026-12-15T09:30:29Z"
       }
     },
     {
@@ -1287,10 +1287,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 18626,
-        "likes": 270,
+        "views": 18643,
+        "likes": 271,
         "comments": 45,
-        "as_of": "2026-12-15T08:26:35Z"
+        "as_of": "2026-12-15T09:30:27Z"
       }
     },
     {
@@ -1347,10 +1347,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1595049,
-        "likes": 16155,
+        "views": 1596879,
+        "likes": 16175,
         "comments": 602,
-        "as_of": "2026-12-15T08:26:34Z"
+        "as_of": "2026-12-15T09:30:26Z"
       }
     },
     {
@@ -1401,10 +1401,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 35812,
-        "likes": 568,
+        "views": 35899,
+        "likes": 570,
         "comments": 71,
-        "as_of": "2026-12-15T08:26:35Z"
+        "as_of": "2026-12-15T09:30:27Z"
       }
     },
     {
@@ -1458,10 +1458,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 58036,
-        "likes": 986,
+        "views": 58106,
+        "likes": 988,
         "comments": 65,
-        "as_of": "2026-12-15T08:26:35Z"
+        "as_of": "2026-12-15T09:30:27Z"
       }
     },
     {
@@ -1516,10 +1516,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 30574,
-        "likes": 300,
+        "views": 30674,
+        "likes": 301,
         "comments": 8,
-        "as_of": "2026-12-15T08:26:36Z"
+        "as_of": "2026-12-15T09:30:28Z"
       }
     },
     {
@@ -1577,10 +1577,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 222961,
-        "likes": 2899,
+        "views": 223012,
+        "likes": 2901,
         "comments": 501,
-        "as_of": "2026-12-15T08:26:34Z"
+        "as_of": "2026-12-15T09:30:26Z"
       }
     },
     {
@@ -1639,7 +1639,7 @@
         "views": 17980,
         "likes": 219,
         "comments": 25,
-        "as_of": "2026-12-15T08:26:35Z"
+        "as_of": "2026-12-15T09:30:27Z"
       }
     },
     {
@@ -1693,10 +1693,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1293591,
-        "likes": 15043,
+        "views": 1294172,
+        "likes": 15051,
         "comments": 884,
-        "as_of": "2026-12-15T08:26:34Z"
+        "as_of": "2026-12-15T09:30:26Z"
       }
     },
     {
@@ -1758,10 +1758,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 15178,
+        "views": 15221,
         "likes": 170,
         "comments": 7,
-        "as_of": "2026-12-15T08:26:36Z"
+        "as_of": "2026-12-15T09:30:28Z"
       }
     },
     {
@@ -1825,10 +1825,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 84261,
-        "likes": 1461,
+        "views": 84303,
+        "likes": 1462,
         "comments": 70,
-        "as_of": "2026-12-15T08:26:35Z"
+        "as_of": "2026-12-15T09:30:27Z"
       }
     },
     {
@@ -1884,7 +1884,7 @@
         "views": 24847,
         "likes": 306,
         "comments": 55,
-        "as_of": "2026-12-15T08:26:35Z"
+        "as_of": "2026-12-15T09:30:27Z"
       }
     },
     {
@@ -1946,10 +1946,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1194069,
-        "likes": 16665,
+        "views": 1194445,
+        "likes": 16667,
         "comments": 1005,
-        "as_of": "2026-12-15T08:26:34Z"
+        "as_of": "2026-12-15T09:30:26Z"
       }
     },
     {
@@ -2011,10 +2011,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 139833,
-        "likes": 2267,
-        "comments": 390,
-        "as_of": "2026-12-15T08:26:34Z"
+        "views": 139890,
+        "likes": 2269,
+        "comments": 391,
+        "as_of": "2026-12-15T09:30:26Z"
       }
     },
     {
@@ -2073,10 +2073,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 127684,
-        "likes": 1282,
+        "views": 127762,
+        "likes": 1284,
         "comments": 283,
-        "as_of": "2026-12-15T08:26:35Z"
+        "as_of": "2026-12-15T09:30:26Z"
       }
     }
   ],
