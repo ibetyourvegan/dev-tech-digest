@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-15T09:31:03Z",
+  "updated_at": "2026-12-15T10:32:55Z",
   "videos": [
     {
       "id": "I_DQY3v5Hfo",
@@ -58,10 +58,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 16040,
-        "likes": 782,
-        "comments": 136,
-        "as_of": "2026-12-15T09:30:26Z"
+        "views": 31201,
+        "likes": 1007,
+        "comments": 187,
+        "as_of": "2026-12-15T10:30:32Z"
       }
     },
     {
@@ -122,10 +122,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 180,
-        "likes": 1,
+        "views": 220,
+        "likes": 2,
         "comments": 0,
-        "as_of": "2026-12-15T09:30:29Z"
+        "as_of": "2026-12-15T10:30:33Z"
       }
     },
     {
@@ -185,10 +185,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 197,
+        "views": 201,
         "likes": 2,
         "comments": 0,
-        "as_of": "2026-12-15T09:30:29Z"
+        "as_of": "2026-12-15T10:30:33Z"
       }
     },
     {
@@ -250,7 +250,7 @@
         "views": 180,
         "likes": 2,
         "comments": 0,
-        "as_of": "2026-12-15T09:30:29Z"
+        "as_of": "2026-12-15T10:30:33Z"
       }
     },
     {
@@ -307,10 +307,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 438,
+        "views": 439,
         "likes": 5,
         "comments": 0,
-        "as_of": "2026-12-15T09:30:29Z"
+        "as_of": "2026-12-15T10:30:33Z"
       }
     },
     {
@@ -369,10 +369,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 934,
+        "views": 968,
         "likes": 6,
         "comments": 3,
-        "as_of": "2026-12-15T09:30:29Z"
+        "as_of": "2026-12-15T10:30:33Z"
       }
     },
     {
@@ -430,10 +430,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 8267,
-        "likes": 123,
+        "views": 8584,
+        "likes": 126,
         "comments": 13,
-        "as_of": "2026-12-15T09:30:27Z"
+        "as_of": "2026-12-15T10:30:33Z"
       }
     },
     {
@@ -489,10 +489,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 551,
+        "views": 592,
         "likes": 6,
         "comments": 1,
-        "as_of": "2026-12-15T09:30:29Z"
+        "as_of": "2026-12-15T10:30:33Z"
       }
     },
     {
@@ -550,10 +550,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1175333,
-        "likes": 21937,
-        "comments": 1200,
-        "as_of": "2026-12-15T09:30:26Z"
+        "views": 1225026,
+        "likes": 22538,
+        "comments": 1222,
+        "as_of": "2026-12-15T10:30:32Z"
       }
     },
     {
@@ -572,42 +572,44 @@
       "summary_mode": "video",
       "status_reason": null,
       "status_detail": null,
-      "attempts": 1,
-      "last_attempt_at": "2026-12-14T14:41:25Z",
+      "attempts": 2,
+      "last_attempt_at": "2026-12-15T10:30:34Z",
       "summary": {
-        "tldr": "Comparing Nanbeige4.3-3B and MiniCPM5-15B-A2.5B shows how a smaller file size does not always mean faster inference or lower memory usage due to underlying architectural differences.",
+        "tldr": "MiniCPM5-15B outperforms Nanbeige4.3-3B in agent tasks because its sparse MoE architecture yields faster generation, fewer reasoning tokens, and smaller KV cache memory at long context.",
         "key_points": [
           {
-            "text": "Nanbeige4.3-3B uses a looped transformer architecture running 22 layers twice, while MiniCPM5 15B is a mixture of experts model with 2.5B active parameters per token.",
-            "t": 226
+            "text": "MiniCPM5-15B achieves 335 tokens/sec versus Nanbeige4.3-3B's 198 tokens/sec because Nanbeige loops 22 dense layers twice per token.",
+            "t": 383
           },
           {
-            "text": "In raw speed tests on an RTX PRO 6000 GPU, MiniCPM5 achieved 335.32 tokens per second compared to Nanbeige's 198.37 tokens per second.",
-            "t": 624
+            "text": "In reasoning and agent tool-chain evals, Nanbeige generated roughly double the tokens, taking up to 12.7 times longer to finish.",
+            "t": 625
           },
           {
-            "text": "MiniCPM5 scored 15 out of 15 on reasoning tests with a median answer time of 1.6s, while Nanbeige scored 14 out of 15 taking 5.8s.",
-            "t": 725
+            "text": "On CPU, MiniCPM5 finished a coding agent task in 2m 9s, while Nanbeige took 13m 42s.",
+            "t": 744
           },
           {
-            "text": "Nanbeige's KV cache memory consumption grows significantly faster at larger context windows due to its attention configuration and looped execution.",
-            "t": null
+            "text": "At 64k context, Nanbeige requires 15.8 GB VRAM versus MiniCPM5's 11.8 GB due to looped KV caches and eight KV heads.",
+            "t": 831
           }
         ],
         "tools": [
+          "Nanbeige4.3-3B",
+          "MiniCPM5-15B-A2.5B",
           "llama.cpp"
         ],
         "topic": "AI models",
-        "watch_if": "Watch if you are evaluating small open-weights models for local agentic workflows and want to understand the performance trade-offs between looped transformers and mixture of experts architectures.",
-        "model": "gemini-3.5-flash-lite",
-        "created_at": "2026-12-14T14:41:25Z",
+        "watch_if": "Watch if you are choosing a small local open-weights model to run sub-agents on constrained GPU or CPU hardware.",
+        "model": "gemini-3.8-flash",
+        "created_at": "2026-12-15T10:30:34Z",
         "coverage": null
       },
       "stats": {
-        "views": 12912,
-        "likes": 222,
+        "views": 13211,
+        "likes": 224,
         "comments": 33,
-        "as_of": "2026-12-15T09:30:27Z"
+        "as_of": "2026-12-15T10:30:33Z"
       }
     },
     {
@@ -665,10 +667,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 14620,
-        "likes": 231,
+        "views": 14843,
+        "likes": 237,
         "comments": 20,
-        "as_of": "2026-12-15T09:30:26Z"
+        "as_of": "2026-12-15T10:30:32Z"
       }
     },
     {
@@ -727,10 +729,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 3486,
+        "views": 3508,
         "likes": 40,
         "comments": 3,
-        "as_of": "2026-12-15T09:30:27Z"
+        "as_of": "2026-12-15T10:30:33Z"
       }
     },
     {
@@ -791,10 +793,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 388932,
-        "likes": 6685,
-        "comments": 1437,
-        "as_of": "2026-12-15T09:30:26Z"
+        "views": 391530,
+        "likes": 6715,
+        "comments": 1444,
+        "as_of": "2026-12-15T10:30:32Z"
       }
     },
     {
@@ -849,10 +851,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 20274,
-        "likes": 328,
+        "views": 20356,
+        "likes": 330,
         "comments": 42,
-        "as_of": "2026-12-15T09:30:27Z"
+        "as_of": "2026-12-15T10:30:33Z"
       }
     },
     {
@@ -912,10 +914,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 6961,
+        "views": 6991,
         "likes": 162,
         "comments": 18,
-        "as_of": "2026-12-15T09:30:27Z"
+        "as_of": "2026-12-15T10:30:33Z"
       }
     },
     {
@@ -982,7 +984,7 @@
         "views": 7294,
         "likes": 105,
         "comments": 21,
-        "as_of": "2026-12-15T09:30:27Z"
+        "as_of": "2026-12-15T10:30:33Z"
       }
     },
     {
@@ -1044,10 +1046,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 261325,
-        "likes": 4117,
+        "views": 261752,
+        "likes": 4121,
         "comments": 573,
-        "as_of": "2026-12-15T09:30:26Z"
+        "as_of": "2026-12-15T10:30:32Z"
       }
     },
     {
@@ -1099,10 +1101,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 905,
+        "views": 910,
         "likes": 12,
         "comments": 1,
-        "as_of": "2026-12-15T09:30:29Z"
+        "as_of": "2026-12-15T10:30:33Z"
       }
     },
     {
@@ -1165,7 +1167,7 @@
         "views": 2838,
         "likes": 50,
         "comments": 2,
-        "as_of": "2026-12-15T09:30:29Z"
+        "as_of": "2026-12-15T10:30:33Z"
       }
     },
     {
@@ -1224,10 +1226,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 25789,
-        "likes": 396,
+        "views": 26094,
+        "likes": 399,
         "comments": 24,
-        "as_of": "2026-12-15T09:30:29Z"
+        "as_of": "2026-12-15T10:30:33Z"
       }
     },
     {
@@ -1290,7 +1292,7 @@
         "views": 18643,
         "likes": 271,
         "comments": 45,
-        "as_of": "2026-12-15T09:30:27Z"
+        "as_of": "2026-12-15T10:30:32Z"
       }
     },
     {
@@ -1347,10 +1349,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1596879,
-        "likes": 16175,
+        "views": 1599032,
+        "likes": 16191,
         "comments": 602,
-        "as_of": "2026-12-15T09:30:26Z"
+        "as_of": "2026-12-15T10:30:32Z"
       }
     },
     {
@@ -1401,10 +1403,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 35899,
-        "likes": 570,
+        "views": 35991,
+        "likes": 572,
         "comments": 71,
-        "as_of": "2026-12-15T09:30:27Z"
+        "as_of": "2026-12-15T10:30:33Z"
       }
     },
     {
@@ -1458,10 +1460,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 58106,
-        "likes": 988,
+        "views": 58189,
+        "likes": 990,
         "comments": 65,
-        "as_of": "2026-12-15T09:30:27Z"
+        "as_of": "2026-12-15T10:30:33Z"
       }
     },
     {
@@ -1516,10 +1518,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 30674,
-        "likes": 301,
+        "views": 30786,
+        "likes": 304,
         "comments": 8,
-        "as_of": "2026-12-15T09:30:28Z"
+        "as_of": "2026-12-15T10:30:33Z"
       }
     },
     {
@@ -1577,10 +1579,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 223012,
-        "likes": 2901,
+        "views": 223064,
+        "likes": 2902,
         "comments": 501,
-        "as_of": "2026-12-15T09:30:26Z"
+        "as_of": "2026-12-15T10:30:32Z"
       }
     },
     {
@@ -1636,10 +1638,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 17980,
+        "views": 18007,
         "likes": 219,
         "comments": 25,
-        "as_of": "2026-12-15T09:30:27Z"
+        "as_of": "2026-12-15T10:30:32Z"
       }
     },
     {
@@ -1693,10 +1695,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1294172,
-        "likes": 15051,
+        "views": 1294922,
+        "likes": 15054,
         "comments": 884,
-        "as_of": "2026-12-15T09:30:26Z"
+        "as_of": "2026-12-15T10:30:32Z"
       }
     },
     {
@@ -1761,7 +1763,7 @@
         "views": 15221,
         "likes": 170,
         "comments": 7,
-        "as_of": "2026-12-15T09:30:28Z"
+        "as_of": "2026-12-15T10:30:33Z"
       }
     },
     {
@@ -1825,10 +1827,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 84303,
+        "views": 84324,
         "likes": 1462,
         "comments": 70,
-        "as_of": "2026-12-15T09:30:27Z"
+        "as_of": "2026-12-15T10:30:33Z"
       }
     },
     {
@@ -1881,10 +1883,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 24847,
+        "views": 24873,
         "likes": 306,
         "comments": 55,
-        "as_of": "2026-12-15T09:30:27Z"
+        "as_of": "2026-12-15T10:30:32Z"
       }
     },
     {
@@ -1946,10 +1948,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1194445,
-        "likes": 16667,
+        "views": 1194765,
+        "likes": 16670,
         "comments": 1005,
-        "as_of": "2026-12-15T09:30:26Z"
+        "as_of": "2026-12-15T10:30:32Z"
       }
     },
     {
@@ -2011,10 +2013,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 139890,
+        "views": 139952,
         "likes": 2269,
         "comments": 391,
-        "as_of": "2026-12-15T09:30:26Z"
+        "as_of": "2026-12-15T10:30:32Z"
       }
     },
     {
@@ -2073,10 +2075,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 127762,
+        "views": 127857,
         "likes": 1284,
         "comments": 283,
-        "as_of": "2026-12-15T09:30:26Z"
+        "as_of": "2026-12-15T10:30:32Z"
       }
     }
   ],
