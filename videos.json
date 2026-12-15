@@ -1,7 +1,67 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-15T20:54:35Z",
+  "updated_at": "2026-12-15T21:51:17Z",
   "videos": [
+    {
+      "id": "_jvcsQWjy5w",
+      "url": "https://www.youtube.com/watch?v=_jvcsQWjy5w",
+      "title": "Deploying a WAF vs. running a WAF program: The missing manual (Connect 2026)",
+      "channel_id": "UC3QIolTSR29ba4_u15vtEUQ",
+      "channel_name": "Cloudflare Developers",
+      "published_at": "2026-12-15T21:01:29Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/_jvcsQWjy5w/maxresdefault.jpg",
+      "duration_seconds": 1260,
+      "description": "Turn a WAF deployment into a WAF program that covers every public asset, blocks instead of just watching and keeps up with new vulnerabilities. Billy Hoffman, Field CTO at IONIX, and Justin Tibbs, Vice President, Cybersecurity at Presidio, walk through a crawl, walk and run maturity model, asset discovery with certificate transparency logs, prioritizing by criticality, and using LLMs to draft virtual patch WAF rules. If you own or audit a WAF, this covers common falsehoods about WAFs, defining scope and policy, closing gaps and responding to new threats. Recorded at Cloudflare Connect 2026. Relevant links Official session and full transcript: https://www.cloudflare.com/connect/2026/session/deploying-a-waf-vs-running-a-waf-program-the-missing-manual Billy Hoffman: https://www.cloudflare.com/connect/speakers/2421530 Justin Tibbs: https://www.cloudflare.com/connect/speakers/2483243 IONIX: https://www.ionix.io/ Presidio: https://www.presidio.com/ Run a WAF program on Cloudflare Cloudflare WAF: https://developers.cloudflare.com/waf/ Custom rules: https://developers.cloudflare.com/waf/custom-rules/ Managed rules: https://developers.cloudflare.com/waf/managed-rules/ More about Cloudflare Build and deploy on Cloudflare's global network: https://www.cloudflare.com/ Developer docs: https://developers.cloudflare.com/ Create a free account: https://dash.cloudflare.com/sign-up Join us at Cloudflare Connect 2027: https://www.cloudflare.com/connect/#2027 Follow Cloudflare Developers X: https://x.com/CloudflareDev Discord: https://discord.cloudflare.com Chapters 00:00 Introduction: Billy Hoffman and Justin Tibbs 00:30 The golden age of the WAF 01:29 Falsehoods about WAFs 03:16 Who owns the WAF 04:39 The WAF program maturity model 05:42 Crawl, walk and run 09:53 Crawl: seeing your public attack surface 12:57 Certificate transparency and fast discovery 14:33 Implementing the plan and prioritizing 17:00 Preventing drift and emerging threats 18:05 LLM-written WAF rules and virtual patching 20:03 Recap and self-assessment quiz",
+      "source": "api",
+      "first_seen_at": "2026-12-15T21:50:22Z",
+      "summary_status": "ok",
+      "summary_mode": "video",
+      "status_reason": null,
+      "status_detail": null,
+      "attempts": 1,
+      "last_attempt_at": "2026-12-15T21:50:22Z",
+      "summary": {
+        "tldr": "Operating an effective WAF requires a Crawl-Walk-Run maturity model, continuous attack surface discovery using certificate transparency logs, and automated LLM-generated virtual patching.",
+        "key_points": [
+          {
+            "text": "WAF posture management fails when teams assume deployment is binary, set-and-forget, or exclusively owned by security teams.",
+            "t": 86
+          },
+          {
+            "text": "A Crawl-Walk-Run maturity model moves organizations from asset visibility and policy definition to automated drift prevention.",
+            "t": 282
+          },
+          {
+            "text": "Certificate transparency logs publicly expose new web assets within seconds, requiring automated discovery to maintain WAF coverage.",
+            "t": 789
+          },
+          {
+            "text": "Agentic LLM workflows can generate and validate custom virtual patching WAF rules for new CVEs in under five minutes.",
+            "t": 1089
+          }
+        ],
+        "tools": [
+          "Cloudflare",
+          "Akamai",
+          "Imperva",
+          "ModSecurity",
+          "crt.sh",
+          "AWS",
+          "Claude"
+        ],
+        "topic": "Dev tooling",
+        "watch_if": "Watch if you manage web application firewalls and need a framework to expand asset coverage and automate virtual patching.",
+        "model": "gemini-3.6-flash",
+        "created_at": "2026-12-15T21:50:22Z",
+        "coverage": null
+      },
+      "stats": {
+        "views": 12,
+        "likes": 3,
+        "comments": 0,
+        "as_of": "2026-12-15T21:50:22Z"
+      }
+    },
     {
       "id": "UqHdfFoC0QI",
       "url": "https://www.youtube.com/watch?v=UqHdfFoC0QI",
@@ -51,10 +111,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 8,
+        "views": 11,
         "likes": 0,
         "comments": 0,
-        "as_of": "2026-12-15T20:50:21Z"
+        "as_of": "2026-12-15T21:50:22Z"
       }
     },
     {
@@ -118,10 +178,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 3991,
-        "likes": 76,
+        "views": 4291,
+        "likes": 78,
         "comments": 9,
-        "as_of": "2026-12-15T20:50:20Z"
+        "as_of": "2026-12-15T21:50:21Z"
       }
     },
     {
@@ -180,10 +240,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 154096,
-        "likes": 3074,
-        "comments": 510,
-        "as_of": "2026-12-15T20:50:18Z"
+        "views": 169250,
+        "likes": 3290,
+        "comments": 539,
+        "as_of": "2026-12-15T21:50:19Z"
       }
     },
     {
@@ -247,7 +307,7 @@
         "views": 394,
         "likes": 4,
         "comments": 0,
-        "as_of": "2026-12-15T20:50:21Z"
+        "as_of": "2026-12-15T21:50:22Z"
       }
     },
     {
@@ -307,10 +367,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 405,
+        "views": 410,
         "likes": 5,
         "comments": 0,
-        "as_of": "2026-12-15T20:50:21Z"
+        "as_of": "2026-12-15T21:50:22Z"
       }
     },
     {
@@ -369,10 +429,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 290,
+        "views": 293,
         "likes": 2,
         "comments": 0,
-        "as_of": "2026-12-15T20:50:21Z"
+        "as_of": "2026-12-15T21:50:22Z"
       }
     },
     {
@@ -432,7 +492,7 @@
         "views": 599,
         "likes": 6,
         "comments": 0,
-        "as_of": "2026-12-15T20:50:21Z"
+        "as_of": "2026-12-15T21:50:22Z"
       }
     },
     {
@@ -494,7 +554,7 @@
         "views": 1438,
         "likes": 13,
         "comments": 4,
-        "as_of": "2026-12-15T20:50:21Z"
+        "as_of": "2026-12-15T21:50:22Z"
       }
     },
     {
@@ -552,10 +612,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 11062,
-        "likes": 140,
+        "views": 11242,
+        "likes": 141,
         "comments": 13,
-        "as_of": "2026-12-15T20:50:20Z"
+        "as_of": "2026-12-15T21:50:21Z"
       }
     },
     {
@@ -614,7 +674,7 @@
         "views": 814,
         "likes": 9,
         "comments": 2,
-        "as_of": "2026-12-15T20:50:21Z"
+        "as_of": "2026-12-15T21:50:22Z"
       }
     },
     {
@@ -672,10 +732,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1587153,
-        "likes": 26164,
-        "comments": 1335,
-        "as_of": "2026-12-15T20:50:18Z"
+        "views": 1610908,
+        "likes": 26400,
+        "comments": 1348,
+        "as_of": "2026-12-15T21:50:19Z"
       }
     },
     {
@@ -728,10 +788,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 15694,
-        "likes": 256,
-        "comments": 37,
-        "as_of": "2026-12-15T20:50:19Z"
+        "views": 15923,
+        "likes": 257,
+        "comments": 38,
+        "as_of": "2026-12-15T21:50:21Z"
       }
     },
     {
@@ -789,10 +849,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 16481,
-        "likes": 257,
+        "views": 16614,
+        "likes": 259,
         "comments": 22,
-        "as_of": "2026-12-15T20:50:19Z"
+        "as_of": "2026-12-15T21:50:20Z"
       }
     },
     {
@@ -851,10 +911,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 3599,
-        "likes": 40,
+        "views": 3667,
+        "likes": 41,
         "comments": 4,
-        "as_of": "2026-12-15T20:50:20Z"
+        "as_of": "2026-12-15T21:50:21Z"
       }
     },
     {
@@ -915,10 +975,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 424972,
-        "likes": 7160,
-        "comments": 1523,
-        "as_of": "2026-12-15T20:50:18Z"
+        "views": 428747,
+        "likes": 7210,
+        "comments": 1524,
+        "as_of": "2026-12-15T21:50:19Z"
       }
     },
     {
@@ -973,10 +1033,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 21047,
+        "views": 21103,
         "likes": 336,
         "comments": 42,
-        "as_of": "2026-12-15T20:50:19Z"
+        "as_of": "2026-12-15T21:50:21Z"
       }
     },
     {
@@ -1036,10 +1096,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 7223,
-        "likes": 165,
+        "views": 7257,
+        "likes": 166,
         "comments": 18,
-        "as_of": "2026-12-15T20:50:20Z"
+        "as_of": "2026-12-15T21:50:21Z"
       }
     },
     {
@@ -1103,10 +1163,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 7365,
+        "views": 7371,
         "likes": 106,
         "comments": 21,
-        "as_of": "2026-12-15T20:50:20Z"
+        "as_of": "2026-12-15T21:50:21Z"
       }
     },
     {
@@ -1168,10 +1228,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 265454,
-        "likes": 4178,
-        "comments": 575,
-        "as_of": "2026-12-15T20:50:18Z"
+        "views": 266002,
+        "likes": 4183,
+        "comments": 576,
+        "as_of": "2026-12-15T21:50:19Z"
       }
     },
     {
@@ -1226,7 +1286,7 @@
         "views": 938,
         "likes": 13,
         "comments": 1,
-        "as_of": "2026-12-15T20:50:21Z"
+        "as_of": "2026-12-15T21:50:22Z"
       }
     },
     {
@@ -1289,7 +1349,7 @@
         "views": 2881,
         "likes": 50,
         "comments": 2,
-        "as_of": "2026-12-15T20:50:21Z"
+        "as_of": "2026-12-15T21:50:22Z"
       }
     },
     {
@@ -1348,10 +1408,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 29206,
-        "likes": 421,
+        "views": 29446,
+        "likes": 422,
         "comments": 28,
-        "as_of": "2026-12-15T20:50:21Z"
+        "as_of": "2026-12-15T21:50:22Z"
       }
     },
     {
@@ -1411,10 +1471,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 19242,
+        "views": 19296,
         "likes": 274,
         "comments": 48,
-        "as_of": "2026-12-15T20:50:19Z"
+        "as_of": "2026-12-15T21:50:20Z"
       }
     },
     {
@@ -1471,10 +1531,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1619664,
-        "likes": 16365,
-        "comments": 604,
-        "as_of": "2026-12-15T20:50:18Z"
+        "views": 1621596,
+        "likes": 16374,
+        "comments": 605,
+        "as_of": "2026-12-15T21:50:19Z"
       }
     },
     {
@@ -1525,10 +1585,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 37116,
+        "views": 37274,
         "likes": 583,
-        "comments": 74,
-        "as_of": "2026-12-15T20:50:20Z"
+        "comments": 73,
+        "as_of": "2026-12-15T21:50:21Z"
       }
     },
     {
@@ -1582,10 +1642,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 59022,
-        "likes": 997,
+        "views": 59120,
+        "likes": 998,
         "comments": 65,
-        "as_of": "2026-12-15T20:50:20Z"
+        "as_of": "2026-12-15T21:50:21Z"
       }
     },
     {
@@ -1640,10 +1700,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 32127,
-        "likes": 316,
+        "views": 32302,
+        "likes": 317,
         "comments": 8,
-        "as_of": "2026-12-15T20:50:20Z"
+        "as_of": "2026-12-15T21:50:21Z"
       }
     },
     {
@@ -1701,10 +1761,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 223686,
+        "views": 223761,
         "likes": 2906,
         "comments": 502,
-        "as_of": "2026-12-15T20:50:18Z"
+        "as_of": "2026-12-15T21:50:19Z"
       }
     },
     {
@@ -1760,10 +1820,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 18105,
+        "views": 18142,
         "likes": 219,
         "comments": 25,
-        "as_of": "2026-12-15T20:50:19Z"
+        "as_of": "2026-12-15T21:50:20Z"
       }
     },
     {
@@ -1817,10 +1877,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1303060,
-        "likes": 15122,
-        "comments": 886,
-        "as_of": "2026-12-15T20:50:18Z"
+        "views": 1303960,
+        "likes": 15127,
+        "comments": 887,
+        "as_of": "2026-12-15T21:50:19Z"
       }
     },
     {
@@ -1882,10 +1942,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 15484,
+        "views": 15483,
         "likes": 171,
         "comments": 7,
-        "as_of": "2026-12-15T20:50:20Z"
+        "as_of": "2026-12-15T21:50:21Z"
       }
     },
     {
@@ -1949,10 +2009,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 84813,
-        "likes": 1472,
+        "views": 84856,
+        "likes": 1473,
         "comments": 70,
-        "as_of": "2026-12-15T20:50:19Z"
+        "as_of": "2026-12-15T21:50:21Z"
       }
     },
     {
@@ -2008,7 +2068,7 @@
         "views": 24974,
         "likes": 308,
         "comments": 55,
-        "as_of": "2026-12-15T20:50:19Z"
+        "as_of": "2026-12-15T21:50:20Z"
       }
     },
     {
@@ -2070,10 +2130,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1198956,
-        "likes": 16714,
-        "comments": 1005,
-        "as_of": "2026-12-15T20:50:18Z"
+        "views": 1199413,
+        "likes": 16716,
+        "comments": 1008,
+        "as_of": "2026-12-15T21:50:19Z"
       }
     },
     {
@@ -2135,10 +2195,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 140573,
+        "views": 140629,
         "likes": 2276,
         "comments": 392,
-        "as_of": "2026-12-15T20:50:19Z"
+        "as_of": "2026-12-15T21:50:19Z"
       }
     },
     {
@@ -2197,10 +2257,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 128955,
-        "likes": 1292,
+        "views": 129083,
+        "likes": 1293,
         "comments": 283,
-        "as_of": "2026-12-15T20:50:19Z"
+        "as_of": "2026-12-15T21:50:20Z"
       }
     }
   ],
