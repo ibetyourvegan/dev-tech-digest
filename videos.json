@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-16T08:02:13Z",
+  "updated_at": "2026-12-16T09:09:06Z",
   "videos": [
     {
       "id": "ZfyBFVLaGDo",
@@ -62,7 +62,7 @@
         "views": 269,
         "likes": 5,
         "comments": 3,
-        "as_of": "2026-12-16T08:00:25Z"
+        "as_of": "2026-12-16T09:00:25Z"
       }
     },
     {
@@ -131,7 +131,7 @@
         "views": 162,
         "likes": 0,
         "comments": 0,
-        "as_of": "2026-12-16T08:00:25Z"
+        "as_of": "2026-12-16T09:00:25Z"
       }
     },
     {
@@ -189,10 +189,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 2300,
-        "likes": 38,
+        "views": 2526,
+        "likes": 42,
         "comments": 3,
-        "as_of": "2026-12-16T08:00:25Z"
+        "as_of": "2026-12-16T09:00:25Z"
       }
     },
     {
@@ -258,10 +258,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 2484,
+        "views": 2696,
         "likes": 26,
-        "comments": 8,
-        "as_of": "2026-12-16T08:00:24Z"
+        "comments": 9,
+        "as_of": "2026-12-16T09:00:24Z"
       }
     },
     {
@@ -318,10 +318,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 289,
-        "likes": 6,
+        "views": 326,
+        "likes": 7,
         "comments": 0,
-        "as_of": "2026-12-16T08:00:25Z"
+        "as_of": "2026-12-16T09:00:25Z"
       }
     },
     {
@@ -340,43 +340,57 @@
       "summary_mode": "video",
       "status_reason": null,
       "status_detail": null,
-      "attempts": 1,
-      "last_attempt_at": "2026-12-15T20:50:21Z",
+      "attempts": 2,
+      "last_attempt_at": "2026-12-16T09:00:25Z",
       "summary": {
-        "tldr": "AI lowers the cost of finding exploits, meaning patching alone is no longer enough and assume-breach controls like limiting server egress are required.",
+        "tldr": "Assume-breach security using egress-only servers, no-origin cloudflared tunnels, and governed AI gateways limits RCE and agent blast radius as AI lowers exploit costs.",
         "key_points": [
           {
-            "text": "Frontier models enable anyone to find exploitable vulnerabilities cheaply, ending the era of fake compliance and checkbox security.",
-            "t": 323
+            "text": "Frontier models like Mythos lower exploit discovery costs, putting smaller targets at risk and making checkbox SOC 2 reports ineffective.",
+            "t": 102
           },
           {
-            "text": "Assume-breach and red-team methodology must be the standard for production servers, expecting remote code execution vulnerabilities.",
-            "t": 815
+            "text": "Patching fails against pre-disclosure exploits; disabling server outbound egress breaks RCE callbacks and payload downloads seen in Struts and Log4j.",
+            "t": 355
           },
           {
-            "text": "Most servers do not need internet egress access; blocking outbound traffic prevents data exfiltration and reverse shells.",
-            "t": 935
+            "text": "Sandboxed Claude Code and OpenCode agents should route model and MCP calls through AI Gateway and MCP portals for PII guardrails.",
+            "t": 940
           },
           {
-            "text": "Running server origins behind Cloudflare Tunnel eliminates origin IP exposure and protects against DDoS and chain exploits.",
-            "t": null
+            "text": "No-origin designs remove public origin IPs by locking AWS workloads to egress-only ports for cloudflared reverse tunnels.",
+            "t": 1111
+          },
+          {
+            "text": "Teams must standardize risk definitions, SLAs, and system-of-record workflows before automating security operations tasks with AI agents.",
+            "t": 1239
           }
         ],
         "tools": [
-          "Cloudflare Tunnel",
-          "AI Gateway"
+          "Cloudflare",
+          "cloudflared",
+          "AI Gateway",
+          "MCP portals",
+          "Mythos",
+          "Claude Code",
+          "Claude Desktop",
+          "OpenCode",
+          "ChatGPT",
+          "AWS",
+          "GCP",
+          "Zscaler"
         ],
         "topic": "Dev tooling",
-        "watch_if": "Watch if you are a security or platform engineer wanting to secure applications and AI tooling against automated attacks.",
-        "model": "gemini-3.5-flash-lite",
-        "created_at": "2026-12-15T20:50:21Z",
+        "watch_if": "Watch if you run internet-facing workloads or AI coding agents and want practical egress, tunnel, and gateway controls beyond compliance checklists.",
+        "model": "gemini-4-hydrogen",
+        "created_at": "2026-12-16T09:00:25Z",
         "coverage": null
       },
       "stats": {
         "views": 194,
         "likes": 1,
         "comments": 0,
-        "as_of": "2026-12-16T08:00:25Z"
+        "as_of": "2026-12-16T09:00:25Z"
       }
     },
     {
@@ -440,10 +454,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 5733,
-        "likes": 87,
+        "views": 5824,
+        "likes": 88,
         "comments": 10,
-        "as_of": "2026-12-16T08:00:25Z"
+        "as_of": "2026-12-16T09:00:24Z"
       }
     },
     {
@@ -502,10 +516,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 259325,
-        "likes": 4538,
-        "comments": 675,
-        "as_of": "2026-12-16T08:00:23Z"
+        "views": 266052,
+        "likes": 4644,
+        "comments": 684,
+        "as_of": "2026-12-16T09:00:23Z"
       }
     },
     {
@@ -569,7 +583,7 @@
         "views": 501,
         "likes": 4,
         "comments": 0,
-        "as_of": "2026-12-16T08:00:25Z"
+        "as_of": "2026-12-16T09:00:25Z"
       }
     },
     {
@@ -632,7 +646,7 @@
         "views": 456,
         "likes": 5,
         "comments": 0,
-        "as_of": "2026-12-16T08:00:25Z"
+        "as_of": "2026-12-16T09:00:25Z"
       }
     },
     {
@@ -694,7 +708,7 @@
         "views": 339,
         "likes": 2,
         "comments": 0,
-        "as_of": "2026-12-16T08:00:25Z"
+        "as_of": "2026-12-16T09:00:25Z"
       }
     },
     {
@@ -754,7 +768,7 @@
         "views": 659,
         "likes": 6,
         "comments": 0,
-        "as_of": "2026-12-16T08:00:25Z"
+        "as_of": "2026-12-16T09:00:25Z"
       }
     },
     {
@@ -816,7 +830,7 @@
         "views": 1672,
         "likes": 13,
         "comments": 5,
-        "as_of": "2026-12-16T08:00:25Z"
+        "as_of": "2026-12-16T09:00:25Z"
       }
     },
     {
@@ -874,10 +888,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 11803,
+        "views": 11854,
         "likes": 145,
         "comments": 13,
-        "as_of": "2026-12-16T08:00:25Z"
+        "as_of": "2026-12-16T09:00:24Z"
       }
     },
     {
@@ -933,10 +947,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 908,
+        "views": 914,
         "likes": 9,
         "comments": 2,
-        "as_of": "2026-12-16T08:00:25Z"
+        "as_of": "2026-12-16T09:00:25Z"
       }
     },
     {
@@ -994,10 +1008,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1761922,
-        "likes": 27729,
-        "comments": 1404,
-        "as_of": "2026-12-16T08:00:23Z"
+        "views": 1774410,
+        "likes": 27843,
+        "comments": 1406,
+        "as_of": "2026-12-16T09:00:23Z"
       }
     },
     {
@@ -1050,10 +1064,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 17336,
-        "likes": 274,
+        "views": 17466,
+        "likes": 276,
         "comments": 40,
-        "as_of": "2026-12-16T08:00:24Z"
+        "as_of": "2026-12-16T09:00:24Z"
       }
     },
     {
@@ -1072,49 +1086,57 @@
       "summary_mode": "video",
       "status_reason": null,
       "status_detail": null,
-      "attempts": 1,
-      "last_attempt_at": "2026-12-14T14:41:25Z",
+      "attempts": 2,
+      "last_attempt_at": "2026-12-16T09:00:25Z",
       "summary": {
-        "tldr": "Migrate your stack to post-quantum cryptography immediately using automated migration tools because frontier AI models are exploiting classical encryption today.",
+        "tldr": "Audit your dev stack with the open-source pq-migrate agent skill to replace vulnerable classical RSA and elliptic-curve encryption with hybrid post-quantum algorithms like ML-KEM.",
         "key_points": [
           {
-            "text": "Every major tech company warned engineers to migrate to post-quantum cryptography immediately due to AI-discovered flaws in classical encryption.",
-            "t": 21
+            "text": "Anthropic and OpenAI frontier models found flaws in classical RSA and elliptic-curve math, pulling forward the 2029 quantum threat.",
+            "t": 118
           },
           {
-            "text": "Google patched Chromium to support hybrid post-quantum signatures 11 days before the joint security statement was issued.",
-            "t": 328
+            "text": "Attackers record encrypted traffic now to decrypt later, requiring immediate migration of key exchanges to hybrid X25519MLKEM768.",
+            "t": 428
           },
           {
-            "text": "Attackers are already executing harvest-now-decrypt-later attacks, saving encrypted traffic today to break it once quantum computers or powerful models arrive.",
-            "t": 724
+            "text": "The read-only pq-migrate skill sweeps local machines, repos, and cloud CLIs via Claude Code or Pi to produce a fix scorecard.",
+            "t": 596
           },
           {
-            "text": "The presenter demonstrates a post-quantum cryptography migrator skill using Claude Code and the Pi coding agent to audit and fix infrastructure.",
-            "t": 1010
+            "text": "A live sweep on macOS flags curl, OpenSSH, Python, Ruby, and Bun endpoints needing hybrid upgrades and lists exact remediation commands.",
+            "t": 832
+          },
+          {
+            "text": "A Kanban agent UI automates OpenSSH config backups, switches to mlkem768x25519-sha256, verifies against GitHub, and schedules recurring cron security audits.",
+            "t": 1122
           }
         ],
         "tools": [
+          "post-quantum-cryptography-migrator",
           "Claude Code",
-          "Chromium",
+          "Pi coding agent",
+          "Opus 5.5",
+          "DeepSeek",
           "OpenSSH",
-          "Node.js",
-          "Kubernetes",
+          "Chromium",
+          "Tailscale",
+          "curl",
           "Python",
-          "GitHub",
-          "Docker"
+          "Bun",
+          "GitHub"
         ],
         "topic": "Dev tooling",
-        "watch_if": "Watch if you are a software engineer or DevOps professional needing to audit and upgrade your tech stack to post-quantum cryptography.",
-        "model": "gemini-3.5-flash-lite",
-        "created_at": "2026-12-14T14:41:25Z",
+        "watch_if": "Watch if you want an automated AI-agent workflow to audit your dev machines and configs for weak classical cryptography.",
+        "model": "gemini-4-hydrogen",
+        "created_at": "2026-12-16T09:00:25Z",
         "coverage": null
       },
       "stats": {
-        "views": 17508,
-        "likes": 267,
+        "views": 17594,
+        "likes": 268,
         "comments": 23,
-        "as_of": "2026-12-16T08:00:24Z"
+        "as_of": "2026-12-16T09:00:23Z"
       }
     },
     {
@@ -1176,7 +1198,7 @@
         "views": 3744,
         "likes": 41,
         "comments": 4,
-        "as_of": "2026-12-16T08:00:25Z"
+        "as_of": "2026-12-16T09:00:24Z"
       }
     },
     {
@@ -1237,10 +1259,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 447479,
-        "likes": 7393,
-        "comments": 1551,
-        "as_of": "2026-12-16T08:00:23Z"
+        "views": 448381,
+        "likes": 7402,
+        "comments": 1553,
+        "as_of": "2026-12-16T09:00:23Z"
       }
     },
     {
@@ -1295,10 +1317,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 21664,
+        "views": 21689,
         "likes": 341,
         "comments": 41,
-        "as_of": "2026-12-16T08:00:24Z"
+        "as_of": "2026-12-16T09:00:24Z"
       }
     },
     {
@@ -1361,7 +1383,7 @@
         "views": 7351,
         "likes": 168,
         "comments": 18,
-        "as_of": "2026-12-16T08:00:25Z"
+        "as_of": "2026-12-16T09:00:24Z"
       }
     },
     {
@@ -1425,10 +1447,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 7428,
+        "views": 7435,
         "likes": 106,
         "comments": 21,
-        "as_of": "2026-12-16T08:00:25Z"
+        "as_of": "2026-12-16T09:00:24Z"
       }
     },
     {
@@ -1447,53 +1469,56 @@
       "summary_mode": "video",
       "status_reason": null,
       "status_detail": null,
-      "attempts": 3,
-      "last_attempt_at": "2026-12-14T15:42:30Z",
+      "attempts": 4,
+      "last_attempt_at": "2026-12-16T09:00:25Z",
       "summary": {
-        "tldr": "OpenAI's Astra 6.3 model outperforms previous versions across coding and reasoning benchmarks while maintaining lower API pricing and adding video and audio understanding.",
+        "tldr": "GPT-6.3 Astra matches top frontier coding benchmarks at a fraction of the cost and adds 24-hour persistent mode, though it can be overly proactive across local files.",
         "key_points": [
           {
-            "text": "Astra 6.3 provides 3x higher rate limits compared to earlier versions of the model.",
-            "t": 201
+            "text": "Builds playable 3D browser games and interactive dioramas from brief prompts or video links, though complex physics required iterative prompting.",
+            "t": 134
           },
           {
-            "text": "The model achieved 67.3% on Terminal-Bench 4.1, beating Claude Fable 5.2 while costing a tenth of the price.",
-            "t": 2102
+            "text": "Scores 67.3% on Terminal-Bench 4.1 at $4.40 per task, beating Claude Fable 5.2's 65.8% at $49.98.",
+            "t": 1156
           },
           {
-            "text": "Astra 6.3 pricing remains at $8 per million input tokens and $40 per million output tokens.",
-            "t": null
+            "text": "Exhibits overly proactive behavior, pulling files from unrelated local projects and suggesting unprompted integrations like Linear.",
+            "t": 1804
           },
           {
-            "text": "New features include persistent mode for extended tasks and native audio and video understanding.",
-            "t": null
+            "text": "Engineered a custom GPU video renderer for Scarlet that exports 4K benchmarks 29.3% faster than FFmpeg.",
+            "t": 1914
+          },
+          {
+            "text": "Adds 24-hour persistent mode and native audio/video understanding, though it made 165 timeline reads versus Gemini 4 Neon's 11.",
+            "t": 1981
           }
         ],
         "tools": [
-          "Astra 6.3",
-          "Claude Fable 5.2",
+          "GPT-6.3 Astra",
+          "GPT-6.2 Astra",
           "Gemini 4 Neon",
-          "Opus 5.5",
-          "Railcraft",
-          "Afterlight",
-          "Pieceful",
-          "Powderline",
-          "Periapsis",
-          "Starflag",
-          "Relativity",
-          "Stillwater Voyage"
+          "Claude Opus 5.5",
+          "Claude Fable 5.2",
+          "ChatGPT",
+          "Codex",
+          "Scarlet",
+          "FFmpeg",
+          "GitHub",
+          "Linear"
         ],
         "topic": "AI models",
-        "watch_if": "Watch if you want to evaluate OpenAI's Astra 6.3 across coding, benchmarks, and creative browser game demos.",
-        "model": "gemini-3.5-flash-lite",
-        "created_at": "2026-12-14T15:42:30Z",
+        "watch_if": "Watch if you want 3D generation demos, cost-vs-competitor benchmarks, and real-world agentic coding quirks for GPT-6.3 Astra.",
+        "model": "gemini-4-hydrogen",
+        "created_at": "2026-12-16T09:00:25Z",
         "coverage": null
       },
       "stats": {
-        "views": 269405,
-        "likes": 4207,
+        "views": 269638,
+        "likes": 4211,
         "comments": 578,
-        "as_of": "2026-12-16T08:00:23Z"
+        "as_of": "2026-12-16T09:00:23Z"
       }
     },
     {
@@ -1512,43 +1537,51 @@
       "summary_mode": "video",
       "status_reason": null,
       "status_detail": null,
-      "attempts": 3,
-      "last_attempt_at": "2026-12-14T15:42:30Z",
+      "attempts": 4,
+      "last_attempt_at": "2026-12-16T09:00:25Z",
       "summary": {
-        "tldr": "Merkle Tree Certificates use certificate transparency logs to reduce post-quantum ML-DSA signature overhead in TLS handshakes.",
+        "tldr": "Merkle Tree Certificates shrink post-quantum TLS handshakes by replacing multiple 2.4 KB ML-DSA chain signatures with a sub-1 KB Certificate Transparency inclusion proof.",
         "key_points": [
           {
-            "text": "Post-quantum ML-DSA signatures are 2.4 KB, which creates a noticeable latency hit when added to TLS handshakes.",
-            "t": 436
+            "text": "Replacing 64-byte ECDSA signatures with 2.4 KB ML-DSA signatures adds 14.7 KB per TLS handshake, causing noticeable client latency.",
+            "t": 276
           },
           {
-            "text": "Merkle Tree Certificates use certificate transparency append-only logs and binary trees to keep handshake size down.",
-            "t": 745
+            "text": "MTCs move trust to Certificate Transparency logs, sending one key, one signature, and a sub-1 KB inclusion proof per handshake.",
+            "t": 525
           },
           {
-            "text": "Clients verify an inclusion proof of less than 1 KB instead of multiple large signatures.",
-            "t": null
+            "text": "A 2026 Cloudflare and Chrome experiment showed clients fall back to 4.8 KB standalone MTCs only 2% of the time.",
+            "t": 703
           },
           {
-            "text": "Chrome and Cloudflare feasibility tests showed about 2 percent client fallback rates when using MTCs.",
-            "t": null
+            "text": "Chrome will require MTC support for post-quantum roots, with Let's Encrypt and Cloudflare targeting production MTC issuance in Q1 2027.",
+            "t": 734
+          },
+          {
+            "text": "Server operators should verify their TLS servers can serve multiple certificates simultaneously, pairing ECDSA for legacy clients with ML-DSA.",
+            "t": 855
           }
         ],
         "tools": [
+          "Cloudflare",
           "Chrome",
+          "Firefox",
+          "OpenSSL",
+          "Let's Encrypt",
           "Cloudflare Tunnel"
         ],
         "topic": "Dev tooling",
-        "watch_if": "Watch if you manage servers, certificate authorities, or internal PKIs and need to prepare for post-quantum authentication.",
-        "model": "gemini-3.5-flash-lite",
-        "created_at": "2026-12-14T15:42:30Z",
+        "watch_if": "Watch if you run TLS servers, manage internal PKIs, or work at a certificate authority preparing for post-quantum authentication.",
+        "model": "gemini-4-hydrogen",
+        "created_at": "2026-12-16T09:00:25Z",
         "coverage": null
       },
       "stats": {
         "views": 962,
         "likes": 14,
         "comments": 2,
-        "as_of": "2026-12-16T08:00:25Z"
+        "as_of": "2026-12-16T09:00:25Z"
       }
     },
     {
@@ -1611,7 +1644,7 @@
         "views": 2901,
         "likes": 50,
         "comments": 2,
-        "as_of": "2026-12-16T08:00:25Z"
+        "as_of": "2026-12-16T09:00:25Z"
       }
     },
     {
@@ -1670,10 +1703,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 30911,
-        "likes": 433,
+        "views": 31081,
+        "likes": 434,
         "comments": 28,
-        "as_of": "2026-12-16T08:00:25Z"
+        "as_of": "2026-12-16T09:00:25Z"
       }
     },
     {
@@ -1692,51 +1725,54 @@
       "summary_mode": "video",
       "status_reason": null,
       "status_detail": null,
-      "attempts": 2,
-      "last_attempt_at": "2026-12-14T14:41:25Z",
+      "attempts": 3,
+      "last_attempt_at": "2026-12-16T09:00:25Z",
       "summary": {
-        "tldr": "Build an AI second brain in a single folder using Claude Code, saving 25 to 30 hours a week with markdown knowledge bases, MCP scripts, and scheduled cloud routines.",
+        "tldr": "A single Markdown folder with Claude Code hooks, custom CLI scripts, skills, and cloud scheduled tasks automates business workflows and saves 25 to 30 hours weekly.",
         "key_points": [
           {
-            "text": "The entire second brain is contained in a single folder with markdown files, hooks, and scripts, requiring no separate application.",
-            "t": 128
+            "text": "The entire system lives in one Claude Code folder of Markdown files, skills, and hooks, viewed alongside Obsidian.",
+            "t": 78
           },
           {
-            "text": "Context is organized using an LLM wiki index that loads at the start of every session to give the agent full layout awareness.",
-            "t": 315
+            "text": "A SessionStart hook loads index, SOUL.md, USER.md, REPOSITORIES.md, and MEMORY.md upfront, while SessionEnd hooks save conversation summaries to daily logs.",
+            "t": 364
           },
           {
-            "text": "Daily logs use a hook to summarize conversation outputs and get analyzed by a reflection routine to keep memory files current.",
-            "t": 756
+            "text": "Custom CLI scripts restrict tool access when querying Gmail, Google Calendar, Slack, and tasks, such as allowing email drafts without sending.",
+            "t": 580
           },
           {
-            "text": "Connections pull data from Gmail, calendar, Slack, and tasks through small Python CLI scripts referenced by agent skills.",
-            "t": 981
+            "text": "Claude Code skills combine memory rules, past examples, and CLI connections to automate workflows like inbox check-ins and email drafting.",
+            "t": 680
           },
           {
-            "text": "Scheduled tasks in the desktop app run agent skills autonomously in the cloud on a set cadence.",
-            "t": null
+            "text": "Using Opus 5.5 plan mode, a weekly-review skill is built live and scheduled as a cloud routine in Claude Desktop.",
+            "t": 836
           }
         ],
         "tools": [
           "Claude Code",
+          "Claude Desktop",
           "Obsidian",
-          "GitHub",
+          "Opus 5.5",
           "Gmail",
           "Google Calendar",
-          "Slack"
+          "Slack",
+          "MCP",
+          "Python"
         ],
         "topic": "AI coding tools",
-        "watch_if": "Watch if you want to build a personalized AI second brain and automate workflows using Claude Code.",
-        "model": "gemini-3.5-flash-lite",
-        "created_at": "2026-12-14T14:41:25Z",
+        "watch_if": "Watch if you want a concrete blueprint for organizing Markdown memory, hooks, CLI integrations, and scheduled skills in Claude Code.",
+        "model": "gemini-4-hydrogen",
+        "created_at": "2026-12-16T09:00:25Z",
         "coverage": null
       },
       "stats": {
-        "views": 19654,
-        "likes": 277,
+        "views": 19676,
+        "likes": 278,
         "comments": 48,
-        "as_of": "2026-12-16T08:00:24Z"
+        "as_of": "2026-12-16T09:00:24Z"
       }
     },
     {
@@ -1793,10 +1829,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1633856,
-        "likes": 16452,
+        "views": 1634905,
+        "likes": 16459,
         "comments": 607,
-        "as_of": "2026-12-16T08:00:23Z"
+        "as_of": "2026-12-16T09:00:23Z"
       }
     },
     {
@@ -1815,42 +1851,48 @@
       "summary_mode": "video",
       "status_reason": null,
       "status_detail": null,
-      "attempts": 2,
-      "last_attempt_at": "2026-12-14T14:41:25Z",
+      "attempts": 3,
+      "last_attempt_at": "2026-12-16T09:00:25Z",
       "summary": {
-        "tldr": "Anthropic researchers are building multi-agent AI systems to automate molecular biology research and accelerate scientific discovery.",
+        "tldr": "Anthropic developed a multi-agent system using Claude that autonomously discovered a novel gene family by analyzing genomic datasets and executing code.",
         "key_points": [
           {
-            "text": "Anthropic is building an automated biology discovery machine using teams of AI agents coordinated by a lead agent.",
-            "t": 1201
+            "text": "Anthropic built a multi-agent system where a coordinator agent spawns sub-agents to execute scientific analysis tasks.",
+            "t": 1248
           },
           {
-            "text": "The agent team uses specialized roles like the professor, sub-agents, and coders to search literature, write code, and run tests.",
-            "t": 1302
+            "text": "The AI agents autonomously execute code, search the web, and leave notes for each other to coordinate research efforts.",
+            "t": 1348
           },
           {
-            "text": "An AI agent discovered a novel repeat sequence in reverse transcriptase enzymes using literature search and iteration.",
-            "t": 1700
+            "text": "Claude discovered a novel gene family related to reverse transcriptase enzymes after analyzing genomic database sequences.",
+            "t": 1658
           },
           {
-            "text": "Advanced models make discoveries 95% of the time, compared to 5% for older models.",
+            "text": "Resetting the model's memory thousands of times showed newer Claude models consistently reproduced the discovery 95% of the time.",
+            "t": null
+          },
+          {
+            "text": "Anthropic's interpretability team probes intermediate model activations to understand how Claude forms reasoning representations during tasks.",
             "t": null
           }
         ],
         "tools": [
-          "CRISPR"
+          "Claude",
+          "Fable",
+          "Mythos"
         ],
-        "topic": "Frameworks",
-        "watch_if": "Watch if you want to see how multi-agent AI systems can automate wet-lab biology research and scientific discovery.",
-        "model": "gemini-3.5-flash-lite",
-        "created_at": "2026-12-14T14:41:25Z",
+        "topic": "AI models",
+        "watch_if": "Watch if you want to see how multi-agent AI systems can automate scientific research and drive new biological discoveries.",
+        "model": "gemini-3.6-flash",
+        "created_at": "2026-12-16T09:00:25Z",
         "coverage": null
       },
       "stats": {
-        "views": 38162,
+        "views": 38261,
         "likes": 587,
         "comments": 74,
-        "as_of": "2026-12-16T08:00:24Z"
+        "as_of": "2026-12-16T09:00:24Z"
       }
     },
     {
@@ -1904,10 +1946,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 59783,
-        "likes": 1005,
+        "views": 59862,
+        "likes": 1007,
         "comments": 67,
-        "as_of": "2026-12-16T08:00:24Z"
+        "as_of": "2026-12-16T09:00:24Z"
       }
     },
     {
@@ -1962,10 +2004,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 33264,
+        "views": 33355,
         "likes": 326,
         "comments": 8,
-        "as_of": "2026-12-16T08:00:25Z"
+        "as_of": "2026-12-16T09:00:24Z"
       }
     },
     {
@@ -2023,10 +2065,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 224320,
+        "views": 224371,
         "likes": 2914,
         "comments": 502,
-        "as_of": "2026-12-16T08:00:23Z"
+        "as_of": "2026-12-16T09:00:23Z"
       }
     },
     {
@@ -2082,10 +2124,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 18235,
+        "views": 18237,
         "likes": 220,
         "comments": 25,
-        "as_of": "2026-12-16T08:00:24Z"
+        "as_of": "2026-12-16T09:00:24Z"
       }
     },
     {
@@ -2139,10 +2181,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1309979,
-        "likes": 15164,
+        "views": 1310570,
+        "likes": 15163,
         "comments": 885,
-        "as_of": "2026-12-16T08:00:23Z"
+        "as_of": "2026-12-16T09:00:23Z"
       }
     },
     {
@@ -2204,10 +2246,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 15650,
+        "views": 15652,
         "likes": 171,
         "comments": 7,
-        "as_of": "2026-12-16T08:00:25Z"
+        "as_of": "2026-12-16T09:00:24Z"
       }
     },
     {
@@ -2271,10 +2313,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 85275,
-        "likes": 1481,
+        "views": 85301,
+        "likes": 1482,
         "comments": 70,
-        "as_of": "2026-12-16T08:00:24Z"
+        "as_of": "2026-12-16T09:00:24Z"
       }
     },
     {
@@ -2330,7 +2372,7 @@
         "views": 25064,
         "likes": 308,
         "comments": 55,
-        "as_of": "2026-12-16T08:00:24Z"
+        "as_of": "2026-12-16T09:00:24Z"
       }
     },
     {
@@ -2392,10 +2434,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1202397,
+        "views": 1202679,
         "likes": 16737,
         "comments": 1008,
-        "as_of": "2026-12-16T08:00:23Z"
+        "as_of": "2026-12-16T09:00:23Z"
       }
     },
     {
@@ -2457,10 +2499,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 141215,
-        "likes": 2278,
+        "views": 141269,
+        "likes": 2280,
         "comments": 392,
-        "as_of": "2026-12-16T08:00:24Z"
+        "as_of": "2026-12-16T09:00:23Z"
       }
     },
     {
@@ -2519,10 +2561,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 130222,
-        "likes": 1306,
-        "comments": 290,
-        "as_of": "2026-12-16T08:00:24Z"
+        "views": 130280,
+        "likes": 1308,
+        "comments": 291,
+        "as_of": "2026-12-16T09:00:23Z"
       }
     }
   ],
