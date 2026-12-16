@@ -3,15 +3,14 @@
   "days": [
     {
       "date": "2026-12-16",
-      "headline": "Cloudflare deploys security triage agents and details hybrid post-quantum encryption implementation strategies.",
+      "headline": "Addy Osmani shares Claude Code tips, while Cloudflare cuts SOC triage times and details post-quantum security.",
       "bullets": [
-        "Cloudflare built three specialized security agents using deterministic code for reconnaissance and evidence-cited models for inference.",
-        "The specialized agents cut security operations center alert triage from 10 minutes to under 3 minutes.",
-        "Implement hybrid post-quantum encryption with X25519MLKEM768 today to protect against harvest-now-decrypt-later attacks.",
-        "Follow post-quantum encryption with post-quantum authentication deployments across TLS and JWTs."
+        "Cloudflare built three security agents combining deterministic code and inference models, reducing SOC alert triage from 10 minutes to under 3.",
+        "Developers can prepare for quantum threats today using hybrid post-quantum encryption to protect against harvest-now-decrypt-later attacks.",
+        "Addy Osmani outlined ten tips for Claude Code, including structuring prompts, using subagents, automated testing, and cloud sessions."
       ],
-      "video_count": 2,
-      "created_at": "2026-12-16T00:50:22Z"
+      "video_count": 3,
+      "created_at": "2026-12-16T12:00:28Z"
     },
     {
       "date": "2026-12-15",
