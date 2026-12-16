@@ -1,7 +1,64 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-16T10:00:33Z",
+  "updated_at": "2026-12-16T11:05:48Z",
   "videos": [
+    {
+      "id": "ZI-ptTg3tDE",
+      "url": "https://www.youtube.com/watch?v=ZI-ptTg3tDE",
+      "title": "Claude Code's Product Lead just open-sourced his Factory setup!",
+      "channel_id": "UC0m81bQuthaQZmFbXEY9QSw",
+      "channel_name": "AICodeKing",
+      "published_at": "2026-12-16T10:49:43Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/ZI-ptTg3tDE/maxresdefault.jpg",
+      "duration_seconds": 775,
+      "description": "Join this channel to get access to perks: https://www.youtube.com/channel/@aicodeking/join In this video, I'll go through Addy Osmani's new X article, \"How I use Claude Code to build apps\", which he built around Shred The Halls, a Christmas snowboarding game he made with Claude Code. First, I'll show the coolest part: Claude gave itself a way to play the game, did 36 runs in about 10 seconds, and found that 2 of the 4 riders win by just holding the up arrow. Then I'll walk through all 10 tips: asking for the whole build, one coordinator running threads, a verify skill so Claude checks its own work, artifacts, subagents that argue, TLA+, cloud sessions, local sessions as an inbox, compaction and Claude-built mods like Blast Radius and Token Weather plus a nightly ski patrol. I'll finish with my verdict, including the caveats about newer features and token usage. 0:00 Intro: Shred The Halls 0:53 Claude plays its own game 1:34 Tip 1: Be ambitious, ask for the whole build 3:00 Tip 2: Talk to one Claude, let it run the others 4:01 Tip 3: Build the app so Claude can use it 5:22 Tip 4: Make decisions in artifacts 6:11 Tip 5: Have subagents argue 7:19 Tip 6: Point TLA+ at your state machines 8:31 Tip 7: Close the laptop 9:25 Tip 8: Treat local sessions like an inbox 10:21 Tip 9: Let it compact 11:19 Tip 10: Have Claude build your setup 12:06 Verdict 12:39 Outro",
+      "source": "api",
+      "first_seen_at": "2026-12-16T11:00:26Z",
+      "summary_status": "ok",
+      "summary_mode": "video",
+      "status_reason": null,
+      "status_detail": null,
+      "attempts": 1,
+      "last_attempt_at": "2026-12-16T11:00:27Z",
+      "summary": {
+        "tldr": "Addy Osmani's 10 tips for building apps with Claude Code cover structuring prompts, using subagents, testing automatically, and leveraging cloud sessions.",
+        "key_points": [
+          {
+            "text": "Ask Claude for the entire build in one prompt instead of breaking it down into tiny pieces.",
+            "t": 135
+          },
+          {
+            "text": "Build test mechanisms into the app so Claude can run and verify its own work automatically.",
+            "t": 401
+          },
+          {
+            "text": "Use TLA+ or property-based testing to model state machines and catch edge-case bugs.",
+            "t": 719
+          },
+          {
+            "text": "Leverage cloud sessions to run background tasks and playtests while your laptop is closed.",
+            "t": null
+          }
+        ],
+        "tools": [
+          "Claude Code",
+          "Opus 5.5",
+          "TLA+",
+          "Lean"
+        ],
+        "topic": "AI coding tools",
+        "watch_if": "Watch if you want practical workflows for building full applications using Claude Code.",
+        "model": "gemini-3.5-flash-lite",
+        "created_at": "2026-12-16T11:00:27Z",
+        "coverage": null
+      },
+      "stats": {
+        "views": 48,
+        "likes": 2,
+        "comments": 0,
+        "as_of": "2026-12-16T11:00:26Z"
+      }
+    },
     {
       "id": "ZfyBFVLaGDo",
       "url": "https://www.youtube.com/watch?v=ZfyBFVLaGDo",
@@ -59,10 +116,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 269,
+        "views": 355,
         "likes": 5,
         "comments": 3,
-        "as_of": "2026-12-16T10:00:25Z"
+        "as_of": "2026-12-16T11:00:27Z"
       }
     },
     {
@@ -128,10 +185,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 162,
+        "views": 214,
         "likes": 0,
         "comments": 0,
-        "as_of": "2026-12-16T10:00:25Z"
+        "as_of": "2026-12-16T11:00:27Z"
       }
     },
     {
@@ -189,10 +246,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 2766,
-        "likes": 44,
+        "views": 2973,
+        "likes": 43,
         "comments": 3,
-        "as_of": "2026-12-16T10:00:25Z"
+        "as_of": "2026-12-16T11:00:27Z"
       }
     },
     {
@@ -258,10 +315,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 2898,
-        "likes": 29,
+        "views": 3085,
+        "likes": 30,
         "comments": 9,
-        "as_of": "2026-12-16T10:00:24Z"
+        "as_of": "2026-12-16T11:00:25Z"
       }
     },
     {
@@ -321,7 +378,7 @@
         "views": 328,
         "likes": 6,
         "comments": 0,
-        "as_of": "2026-12-16T10:00:25Z"
+        "as_of": "2026-12-16T11:00:27Z"
       }
     },
     {
@@ -390,7 +447,7 @@
         "views": 225,
         "likes": 1,
         "comments": 0,
-        "as_of": "2026-12-16T10:00:25Z"
+        "as_of": "2026-12-16T11:00:27Z"
       }
     },
     {
@@ -454,10 +511,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 5892,
+        "views": 5955,
         "likes": 90,
         "comments": 10,
-        "as_of": "2026-12-16T10:00:24Z"
+        "as_of": "2026-12-16T11:00:26Z"
       }
     },
     {
@@ -516,10 +573,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 272964,
-        "likes": 4752,
-        "comments": 698,
-        "as_of": "2026-12-16T10:00:23Z"
+        "views": 281009,
+        "likes": 4878,
+        "comments": 720,
+        "as_of": "2026-12-16T11:00:25Z"
       }
     },
     {
@@ -580,10 +637,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 498,
+        "views": 506,
         "likes": 4,
         "comments": 0,
-        "as_of": "2026-12-16T10:00:25Z"
+        "as_of": "2026-12-16T11:00:27Z"
       }
     },
     {
@@ -643,10 +700,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 459,
+        "views": 464,
         "likes": 5,
         "comments": 0,
-        "as_of": "2026-12-16T10:00:25Z"
+        "as_of": "2026-12-16T11:00:27Z"
       }
     },
     {
@@ -705,10 +762,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 342,
+        "views": 341,
         "likes": 2,
         "comments": 0,
-        "as_of": "2026-12-16T10:00:25Z"
+        "as_of": "2026-12-16T11:00:27Z"
       }
     },
     {
@@ -765,10 +822,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 659,
+        "views": 666,
         "likes": 6,
         "comments": 0,
-        "as_of": "2026-12-16T10:00:25Z"
+        "as_of": "2026-12-16T11:00:27Z"
       }
     },
     {
@@ -830,7 +887,7 @@
         "views": 1710,
         "likes": 13,
         "comments": 5,
-        "as_of": "2026-12-16T10:00:25Z"
+        "as_of": "2026-12-16T11:00:27Z"
       }
     },
     {
@@ -888,10 +945,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 11929,
+        "views": 11941,
         "likes": 145,
         "comments": 13,
-        "as_of": "2026-12-16T10:00:24Z"
+        "as_of": "2026-12-16T11:00:26Z"
       }
     },
     {
@@ -950,7 +1007,7 @@
         "views": 915,
         "likes": 9,
         "comments": 2,
-        "as_of": "2026-12-16T10:00:25Z"
+        "as_of": "2026-12-16T11:00:27Z"
       }
     },
     {
@@ -1008,10 +1065,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1788236,
-        "likes": 27981,
-        "comments": 1410,
-        "as_of": "2026-12-16T10:00:23Z"
+        "views": 1802689,
+        "likes": 28117,
+        "comments": 1414,
+        "as_of": "2026-12-16T11:00:24Z"
       }
     },
     {
@@ -1064,10 +1121,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 17571,
-        "likes": 280,
+        "views": 17657,
+        "likes": 283,
         "comments": 40,
-        "as_of": "2026-12-16T10:00:24Z"
+        "as_of": "2026-12-16T11:00:26Z"
       }
     },
     {
@@ -1133,10 +1190,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 17664,
-        "likes": 269,
+        "views": 17750,
+        "likes": 270,
         "comments": 23,
-        "as_of": "2026-12-16T10:00:23Z"
+        "as_of": "2026-12-16T11:00:25Z"
       }
     },
     {
@@ -1198,7 +1255,7 @@
         "views": 3756,
         "likes": 42,
         "comments": 4,
-        "as_of": "2026-12-16T10:00:24Z"
+        "as_of": "2026-12-16T11:00:26Z"
       }
     },
     {
@@ -1259,10 +1316,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 449238,
-        "likes": 7419,
-        "comments": 1555,
-        "as_of": "2026-12-16T10:00:23Z"
+        "views": 450056,
+        "likes": 7433,
+        "comments": 1556,
+        "as_of": "2026-12-16T11:00:25Z"
       }
     },
     {
@@ -1317,10 +1374,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 21717,
-        "likes": 341,
+        "views": 21752,
+        "likes": 342,
         "comments": 41,
-        "as_of": "2026-12-16T10:00:24Z"
+        "as_of": "2026-12-16T11:00:26Z"
       }
     },
     {
@@ -1380,10 +1437,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 7349,
+        "views": 7374,
         "likes": 168,
         "comments": 18,
-        "as_of": "2026-12-16T10:00:24Z"
+        "as_of": "2026-12-16T11:00:26Z"
       }
     },
     {
@@ -1447,10 +1504,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 7427,
+        "views": 7436,
         "likes": 106,
         "comments": 21,
-        "as_of": "2026-12-16T10:00:24Z"
+        "as_of": "2026-12-16T11:00:26Z"
       }
     },
     {
@@ -1515,10 +1572,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 269968,
-        "likes": 4212,
-        "comments": 578,
-        "as_of": "2026-12-16T10:00:23Z"
+        "views": 270284,
+        "likes": 4215,
+        "comments": 579,
+        "as_of": "2026-12-16T11:00:25Z"
       }
     },
     {
@@ -1581,7 +1638,7 @@
         "views": 965,
         "likes": 14,
         "comments": 2,
-        "as_of": "2026-12-16T10:00:25Z"
+        "as_of": "2026-12-16T11:00:27Z"
       }
     },
     {
@@ -1644,7 +1701,7 @@
         "views": 2906,
         "likes": 50,
         "comments": 2,
-        "as_of": "2026-12-16T10:00:25Z"
+        "as_of": "2026-12-16T11:00:27Z"
       }
     },
     {
@@ -1703,10 +1760,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 31281,
-        "likes": 435,
+        "views": 31493,
+        "likes": 436,
         "comments": 28,
-        "as_of": "2026-12-16T10:00:25Z"
+        "as_of": "2026-12-16T11:00:27Z"
       }
     },
     {
@@ -1769,10 +1826,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 19705,
+        "views": 19727,
         "likes": 279,
         "comments": 48,
-        "as_of": "2026-12-16T10:00:24Z"
+        "as_of": "2026-12-16T11:00:25Z"
       }
     },
     {
@@ -1829,10 +1886,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1636179,
-        "likes": 16471,
+        "views": 1637421,
+        "likes": 16482,
         "comments": 607,
-        "as_of": "2026-12-16T10:00:23Z"
+        "as_of": "2026-12-16T11:00:24Z"
       }
     },
     {
@@ -1889,10 +1946,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 38333,
+        "views": 38408,
         "likes": 588,
         "comments": 74,
-        "as_of": "2026-12-16T10:00:24Z"
+        "as_of": "2026-12-16T11:00:26Z"
       }
     },
     {
@@ -1946,10 +2003,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 59934,
-        "likes": 1007,
+        "views": 59999,
+        "likes": 1008,
         "comments": 67,
-        "as_of": "2026-12-16T10:00:24Z"
+        "as_of": "2026-12-16T11:00:26Z"
       }
     },
     {
@@ -1968,8 +2025,8 @@
       "summary_mode": "video",
       "status_reason": null,
       "status_detail": null,
-      "attempts": 1,
-      "last_attempt_at": "2026-12-14T14:41:25Z",
+      "attempts": 2,
+      "last_attempt_at": "2026-12-16T11:00:27Z",
       "summary": {
         "tldr": "Manage multiple parallel agent sessions in Visual Studio Code to delegate coding tasks while reviewing code changes and testing in the integrated browser.",
         "key_points": [
@@ -2004,10 +2061,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 33479,
+        "views": 33571,
         "likes": 326,
         "comments": 8,
-        "as_of": "2026-12-16T10:00:25Z"
+        "as_of": "2026-12-16T11:00:26Z"
       }
     },
     {
@@ -2065,10 +2122,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 224405,
+        "views": 224450,
         "likes": 2914,
         "comments": 502,
-        "as_of": "2026-12-16T10:00:23Z"
+        "as_of": "2026-12-16T11:00:25Z"
       }
     },
     {
@@ -2127,7 +2184,7 @@
         "views": 18252,
         "likes": 221,
         "comments": 25,
-        "as_of": "2026-12-16T10:00:24Z"
+        "as_of": "2026-12-16T11:00:25Z"
       }
     },
     {
@@ -2181,10 +2238,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1311234,
+        "views": 1311874,
         "likes": 15167,
         "comments": 885,
-        "as_of": "2026-12-16T10:00:23Z"
+        "as_of": "2026-12-16T11:00:24Z"
       }
     },
     {
@@ -2246,10 +2303,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 15680,
+        "views": 15683,
         "likes": 172,
         "comments": 7,
-        "as_of": "2026-12-16T10:00:25Z"
+        "as_of": "2026-12-16T11:00:26Z"
       }
     },
     {
@@ -2313,10 +2370,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 85367,
-        "likes": 1482,
-        "comments": 70,
-        "as_of": "2026-12-16T10:00:24Z"
+        "views": 85406,
+        "likes": 1483,
+        "comments": 71,
+        "as_of": "2026-12-16T11:00:26Z"
       }
     },
     {
@@ -2372,7 +2429,7 @@
         "views": 25085,
         "likes": 308,
         "comments": 55,
-        "as_of": "2026-12-16T10:00:24Z"
+        "as_of": "2026-12-16T11:00:25Z"
       }
     },
     {
@@ -2434,10 +2491,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1202972,
-        "likes": 16739,
+        "views": 1203325,
+        "likes": 16741,
         "comments": 1008,
-        "as_of": "2026-12-16T10:00:23Z"
+        "as_of": "2026-12-16T11:00:24Z"
       }
     },
     {
@@ -2499,10 +2556,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 141341,
-        "likes": 2280,
+        "views": 141401,
+        "likes": 2281,
         "comments": 392,
-        "as_of": "2026-12-16T10:00:23Z"
+        "as_of": "2026-12-16T11:00:25Z"
       }
     },
     {
@@ -2561,10 +2618,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 130378,
+        "views": 130459,
         "likes": 1308,
         "comments": 291,
-        "as_of": "2026-12-16T10:00:23Z"
+        "as_of": "2026-12-16T11:00:25Z"
       }
     }
   ],
