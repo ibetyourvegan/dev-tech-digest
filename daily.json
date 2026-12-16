@@ -3,14 +3,15 @@
   "days": [
     {
       "date": "2026-12-16",
-      "headline": "Addy Osmani shares Claude Code tips, while Cloudflare cuts SOC triage times and details post-quantum security.",
+      "headline": "Cloudflare deploys security agents to speed triage, while new encryption and AI tools launch.",
       "bullets": [
-        "Cloudflare built three security agents combining deterministic code and inference models, reducing SOC alert triage from 10 minutes to under 3.",
-        "Developers can prepare for quantum threats today using hybrid post-quantum encryption to protect against harvest-now-decrypt-later attacks.",
-        "Addy Osmani outlined ten tips for Claude Code, including structuring prompts, using subagents, automated testing, and cloud sessions."
+        "Cloudflare built three specialized security agents using deterministic code and models to cut SOC alert triage from ten minutes to under three minutes.",
+        "Prepare for quantum threats by implementing hybrid post-quantum encryption today to prevent attacks, followed by post-quantum authentication across TLS and JWTs.",
+        "Addy Osmani shared ten tips for building apps with Claude Code covering prompt structuring, subagents, automatic testing, and cloud sessions.",
+        "DeepSeek V4.1-Flash-1214 delivers strong agentic performance and computer control at a fraction of closed-source model costs."
       ],
-      "video_count": 3,
-      "created_at": "2026-12-16T12:00:28Z"
+      "video_count": 4,
+      "created_at": "2026-12-16T15:59:04Z"
     },
     {
       "date": "2026-12-15",
