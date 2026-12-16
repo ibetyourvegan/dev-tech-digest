@@ -3,15 +3,15 @@
   "days": [
     {
       "date": "2026-12-16",
-      "headline": "DeepSeek V4.1-Flash-1214 delivers low-cost computer control, plus Claude Code tips and Cloudflare security updates.",
+      "headline": "Cloudflare advances security automation while new AI tools and post-quantum encryption emerge for developers.",
       "bullets": [
-        "DeepSeek V4.1-Flash-1214 delivers agentic performance and computer control at a fraction of closed-source model costs.",
-        "Addy Osmani's 10 tips for building apps with Claude Code cover structuring prompts, subagents, testing automatically, and cloud sessions.",
-        "Implement hybrid post-quantum encryption (X25519MLKEM768) today to prevent harvest-now-decrypt-later attacks, followed by post-quantum authentication across TLS and JWTs.",
-        "Cloudflare cuts SOC alert triage to under 3 minutes with three security agents, and scores threats using its Argus LLM platform."
+        "Cloudflare introduced Argus and three specialized security agents to automate threat scoring and cut alert triage times below three minutes.",
+        "Developers should adopt hybrid post-quantum encryption (X25519MLKEM768) and post-quantum authentication to defend against harvest-now-decrypt-later attacks.",
+        "Centralize developer AI traffic via gateways, track shadow AI with telemetry, and block unapproved tools, harnesses, and MCP servers.",
+        "DeepSeek V4.1-Flash-1214 provides low-cost computer control, while Addy Osmani outlined ten tips for app development using Claude Code."
       ],
-      "video_count": 5,
-      "created_at": "2026-12-16T20:00:25Z"
+      "video_count": 6,
+      "created_at": "2026-12-16T21:00:25Z"
     },
     {
       "date": "2026-12-15",

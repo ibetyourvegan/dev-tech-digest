@@ -1,7 +1,72 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-16T20:03:58Z",
+  "updated_at": "2026-12-16T21:01:13Z",
   "videos": [
+    {
+      "id": "TApD_KSKafM",
+      "url": "https://www.youtube.com/watch?v=TApD_KSKafM",
+      "title": "The rogue agent problem: When AI adoption outpaces your security (Connect 2026)",
+      "channel_id": "UC3QIolTSR29ba4_u15vtEUQ",
+      "channel_name": "Cloudflare Developers",
+      "published_at": "2026-12-16T20:11:24Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/TApD_KSKafM/maxresdefault.jpg",
+      "duration_seconds": 852,
+      "description": "Find and control unapproved AI tools, harnesses and MCP servers before shadow AI turns into a security incident. Milo Gilad, Incident Response Engineer at Cloudflare, explains how fast-moving AI adoption is outpacing security practices, and how his team responds by centralizing AI usage through AI Gateway, building baselines from endpoint and network telemetry and blocking unapproved domains and applications. If you're responsible for security where developers keep adopting new AI tools, this covers shadow AI risks, unauthorized MCP servers and skills, unsandboxed agents, response actions and spotting anomalous AI spend. Recorded at Cloudflare Connect 2026. Relevant links Official session and full transcript: https://www.cloudflare.com/connect/2026/session/the-rogue-agent-problem-when-ai-adoption-outpaces-your-security Milo Gilad: https://www.cloudflare.com/connect/speakers/2421462 Centralize and monitor AI usage AI Gateway: https://developers.cloudflare.com/ai-gateway/ Shadow IT discovery: https://developers.cloudflare.com/cloudflare-one/insights/analytics/shadow-it-discovery/ Gateway HTTP policies: https://developers.cloudflare.com/cloudflare-one/traffic-policies/http-policies/ More about Cloudflare Build and deploy on Cloudflare's global network: https://www.cloudflare.com/ Developer docs: https://developers.cloudflare.com/ Create a free account: https://dash.cloudflare.com/sign-up Join us at Cloudflare Connect 2027: https://www.cloudflare.com/connect/#2027 Follow Cloudflare Developers X: https://x.com/CloudflareDev Discord: https://discord.cloudflare.com Chapters 00:00 Introduction: Milo and incident response 00:47 Before and after AI adoption 02:10 Which AI tools are approved and which are in use 03:33 Harnesses, MCP servers, plugins and skills 04:11 AI in SaaS products and local models 05:44 The cost of shadow AI 07:00 Unauthorized MCP servers and unsandboxed agents 08:30 Centralize your AI infrastructure 09:52 AI Gateway in practice 10:50 Response actions: baselines and blocking 12:42 Learning from incidents 13:10 Detecting misuse and anomalous spend",
+      "source": "api",
+      "first_seen_at": "2026-12-16T21:00:25Z",
+      "summary_status": "ok",
+      "summary_mode": "video",
+      "status_reason": null,
+      "status_detail": null,
+      "attempts": 1,
+      "last_attempt_at": "2026-12-16T21:00:25Z",
+      "summary": {
+        "tldr": "Centralize developer AI traffic through an owned gateway, baseline shadow AI via endpoint and network telemetry, and block unapproved tools, harnesses, and MCP servers.",
+        "key_points": [
+          {
+            "text": "AI development introduces monthly architecture shifts alongside unauthorized harnesses, public endpoints, and employees bringing personal subscriptions.",
+            "t": 41
+          },
+          {
+            "text": "Unvetted plugins, public skills, unauthorized MCP servers, and SaaS AI features like Agentforce risk silent data exfiltration.",
+            "t": 213
+          },
+          {
+            "text": "IBM's report links shadow AI to $670K higher breach costs, while unsandboxed agents enable prompt injection attacks.",
+            "t": 347
+          },
+          {
+            "text": "Cloudflare routes approved harnesses, Workers AI, and frontier models through AI Gateway to centralize usage and spend visibility.",
+            "t": 590
+          },
+          {
+            "text": "Practical defenses use endpoint and network telemetry to drive domain bans, application blocklists, EDR rules, and spend anomaly alerts.",
+            "t": 654
+          }
+        ],
+        "tools": [
+          "AI Gateway",
+          "Workers AI",
+          "Salesforce",
+          "Agentforce",
+          "ChatGPT",
+          "DeepSeek",
+          "OpenCode",
+          "Hermes"
+        ],
+        "topic": "Dev tooling",
+        "watch_if": "Watch if you secure engineering teams and need concrete patterns to detect, govern, and block shadow AI, MCP servers, and coding harnesses.",
+        "model": "gemini-4-hydrogen",
+        "created_at": "2026-12-16T21:00:25Z",
+        "coverage": null
+      },
+      "stats": {
+        "views": 9,
+        "likes": 0,
+        "comments": 0,
+        "as_of": "2026-12-16T21:00:25Z"
+      }
+    },
     {
       "id": "CCv2emP3uLs",
       "url": "https://www.youtube.com/watch?v=CCv2emP3uLs",
@@ -68,7 +133,7 @@
         "views": 11,
         "likes": 0,
         "comments": 0,
-        "as_of": "2026-12-16T20:00:25Z"
+        "as_of": "2026-12-16T21:00:25Z"
       }
     },
     {
@@ -126,10 +191,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 50314,
-        "likes": 1052,
-        "comments": 157,
-        "as_of": "2026-12-16T20:00:22Z"
+        "views": 69101,
+        "likes": 1232,
+        "comments": 181,
+        "as_of": "2026-12-16T21:00:22Z"
       }
     },
     {
@@ -183,10 +248,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 3769,
-        "likes": 72,
+        "views": 4022,
+        "likes": 75,
         "comments": 8,
-        "as_of": "2026-12-16T20:00:24Z"
+        "as_of": "2026-12-16T21:00:24Z"
       }
     },
     {
@@ -249,7 +314,7 @@
         "views": 544,
         "likes": 7,
         "comments": 3,
-        "as_of": "2026-12-16T20:00:25Z"
+        "as_of": "2026-12-16T21:00:25Z"
       }
     },
     {
@@ -315,10 +380,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 285,
+        "views": 305,
         "likes": 0,
         "comments": 0,
-        "as_of": "2026-12-16T20:00:25Z"
+        "as_of": "2026-12-16T21:00:25Z"
       }
     },
     {
@@ -376,10 +441,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 4048,
-        "likes": 48,
+        "views": 4124,
+        "likes": 50,
         "comments": 3,
-        "as_of": "2026-12-16T20:00:25Z"
+        "as_of": "2026-12-16T21:00:25Z"
       }
     },
     {
@@ -445,10 +510,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 4124,
+        "views": 4213,
         "likes": 41,
         "comments": 17,
-        "as_of": "2026-12-16T20:00:23Z"
+        "as_of": "2026-12-16T21:00:23Z"
       }
     },
     {
@@ -508,7 +573,7 @@
         "views": 418,
         "likes": 6,
         "comments": 1,
-        "as_of": "2026-12-16T20:00:25Z"
+        "as_of": "2026-12-16T21:00:25Z"
       }
     },
     {
@@ -574,10 +639,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 276,
+        "views": 287,
         "likes": 1,
         "comments": 1,
-        "as_of": "2026-12-16T20:00:25Z"
+        "as_of": "2026-12-16T21:00:25Z"
       }
     },
     {
@@ -641,10 +706,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 6269,
+        "views": 6371,
         "likes": 96,
         "comments": 10,
-        "as_of": "2026-12-16T20:00:24Z"
+        "as_of": "2026-12-16T21:00:24Z"
       }
     },
     {
@@ -703,10 +768,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 321824,
-        "likes": 5533,
-        "comments": 784,
-        "as_of": "2026-12-16T20:00:22Z"
+        "views": 326070,
+        "likes": 5604,
+        "comments": 796,
+        "as_of": "2026-12-16T21:00:22Z"
       }
     },
     {
@@ -770,7 +835,7 @@
         "views": 532,
         "likes": 4,
         "comments": 1,
-        "as_of": "2026-12-16T20:00:25Z"
+        "as_of": "2026-12-16T21:00:25Z"
       }
     },
     {
@@ -833,7 +898,7 @@
         "views": 468,
         "likes": 4,
         "comments": 1,
-        "as_of": "2026-12-16T20:00:25Z"
+        "as_of": "2026-12-16T21:00:25Z"
       }
     },
     {
@@ -895,7 +960,7 @@
         "views": 362,
         "likes": 2,
         "comments": 1,
-        "as_of": "2026-12-16T20:00:25Z"
+        "as_of": "2026-12-16T21:00:25Z"
       }
     },
     {
@@ -955,7 +1020,7 @@
         "views": 679,
         "likes": 6,
         "comments": 0,
-        "as_of": "2026-12-16T20:00:25Z"
+        "as_of": "2026-12-16T21:00:25Z"
       }
     },
     {
@@ -1014,10 +1079,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1924,
+        "views": 1936,
         "likes": 19,
         "comments": 5,
-        "as_of": "2026-12-16T20:00:25Z"
+        "as_of": "2026-12-16T21:00:25Z"
       }
     },
     {
@@ -1075,10 +1140,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 12318,
+        "views": 12376,
         "likes": 147,
         "comments": 13,
-        "as_of": "2026-12-16T20:00:24Z"
+        "as_of": "2026-12-16T21:00:24Z"
       }
     },
     {
@@ -1137,7 +1202,7 @@
         "views": 943,
         "likes": 9,
         "comments": 2,
-        "as_of": "2026-12-16T20:00:25Z"
+        "as_of": "2026-12-16T21:00:25Z"
       }
     },
     {
@@ -1195,10 +1260,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1929607,
-        "likes": 29084,
-        "comments": 1455,
-        "as_of": "2026-12-16T20:00:22Z"
+        "views": 1947285,
+        "likes": 29221,
+        "comments": 1459,
+        "as_of": "2026-12-16T21:00:22Z"
       }
     },
     {
@@ -1251,10 +1316,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 18425,
-        "likes": 298,
+        "views": 18505,
+        "likes": 299,
         "comments": 41,
-        "as_of": "2026-12-16T20:00:23Z"
+        "as_of": "2026-12-16T21:00:23Z"
       }
     },
     {
@@ -1320,10 +1385,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 18247,
-        "likes": 277,
+        "views": 18300,
+        "likes": 278,
         "comments": 23,
-        "as_of": "2026-12-16T20:00:23Z"
+        "as_of": "2026-12-16T21:00:23Z"
       }
     },
     {
@@ -1382,10 +1447,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 3805,
+        "views": 3822,
         "likes": 42,
         "comments": 4,
-        "as_of": "2026-12-16T20:00:24Z"
+        "as_of": "2026-12-16T21:00:24Z"
       }
     },
     {
@@ -1446,10 +1511,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 459807,
-        "likes": 7587,
-        "comments": 1570,
-        "as_of": "2026-12-16T20:00:22Z"
+        "views": 461389,
+        "likes": 7618,
+        "comments": 1571,
+        "as_of": "2026-12-16T21:00:22Z"
       }
     },
     {
@@ -1504,10 +1569,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 21917,
+        "views": 21992,
         "likes": 342,
         "comments": 41,
-        "as_of": "2026-12-16T20:00:23Z"
+        "as_of": "2026-12-16T21:00:23Z"
       }
     },
     {
@@ -1567,10 +1632,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 7416,
+        "views": 7429,
         "likes": 168,
         "comments": 18,
-        "as_of": "2026-12-16T20:00:24Z"
+        "as_of": "2026-12-16T21:00:24Z"
       }
     },
     {
@@ -1637,7 +1702,7 @@
         "views": 7470,
         "likes": 106,
         "comments": 21,
-        "as_of": "2026-12-16T20:00:24Z"
+        "as_of": "2026-12-16T21:00:24Z"
       }
     },
     {
@@ -1702,10 +1767,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 273321,
-        "likes": 4246,
+        "views": 273737,
+        "likes": 4248,
         "comments": 580,
-        "as_of": "2026-12-16T20:00:22Z"
+        "as_of": "2026-12-16T21:00:22Z"
       }
     },
     {
@@ -1765,10 +1830,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 989,
+        "views": 990,
         "likes": 14,
         "comments": 2,
-        "as_of": "2026-12-16T20:00:25Z"
+        "as_of": "2026-12-16T21:00:25Z"
       }
     },
     {
@@ -1828,10 +1893,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 2920,
-        "likes": 51,
+        "views": 2923,
+        "likes": 52,
         "comments": 2,
-        "as_of": "2026-12-16T20:00:25Z"
+        "as_of": "2026-12-16T21:00:25Z"
       }
     },
     {
@@ -1890,10 +1955,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 33200,
+        "views": 33433,
         "likes": 457,
         "comments": 29,
-        "as_of": "2026-12-16T20:00:25Z"
+        "as_of": "2026-12-16T21:01:13Z"
       }
     },
     {
@@ -1956,10 +2021,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 20094,
-        "likes": 285,
+        "views": 20134,
+        "likes": 286,
         "comments": 48,
-        "as_of": "2026-12-16T20:00:23Z"
+        "as_of": "2026-12-16T21:00:23Z"
       }
     },
     {
@@ -2016,10 +2081,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1649266,
-        "likes": 16574,
+        "views": 1650666,
+        "likes": 16584,
         "comments": 609,
-        "as_of": "2026-12-16T20:00:22Z"
+        "as_of": "2026-12-16T21:00:22Z"
       }
     },
     {
@@ -2076,10 +2141,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 39282,
-        "likes": 601,
+        "views": 39420,
+        "likes": 602,
         "comments": 75,
-        "as_of": "2026-12-16T20:00:24Z"
+        "as_of": "2026-12-16T21:00:24Z"
       }
     },
     {
@@ -2133,10 +2198,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 60632,
-        "likes": 1021,
+        "views": 60696,
+        "likes": 1022,
         "comments": 71,
-        "as_of": "2026-12-16T20:00:24Z"
+        "as_of": "2026-12-16T21:00:24Z"
       }
     },
     {
@@ -2191,10 +2256,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 34625,
-        "likes": 334,
+        "views": 34774,
+        "likes": 336,
         "comments": 8,
-        "as_of": "2026-12-16T20:00:24Z"
+        "as_of": "2026-12-16T21:00:24Z"
       }
     },
     {
@@ -2252,10 +2317,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 224908,
-        "likes": 2920,
+        "views": 224990,
+        "likes": 2919,
         "comments": 502,
-        "as_of": "2026-12-16T20:00:22Z"
+        "as_of": "2026-12-16T21:00:22Z"
       }
     },
     {
@@ -2311,10 +2376,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 18319,
+        "views": 18356,
         "likes": 221,
         "comments": 25,
-        "as_of": "2026-12-16T20:00:23Z"
+        "as_of": "2026-12-16T21:00:23Z"
       }
     },
     {
@@ -2368,10 +2433,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1318497,
-        "likes": 15205,
+        "views": 1319503,
+        "likes": 15209,
         "comments": 885,
-        "as_of": "2026-12-16T20:00:22Z"
+        "as_of": "2026-12-16T21:00:22Z"
       }
     },
     {
@@ -2436,7 +2501,7 @@
         "views": 15849,
         "likes": 172,
         "comments": 7,
-        "as_of": "2026-12-16T20:00:24Z"
+        "as_of": "2026-12-16T21:00:24Z"
       }
     },
     {
@@ -2503,7 +2568,7 @@
         "views": 85713,
         "likes": 1488,
         "comments": 72,
-        "as_of": "2026-12-16T20:00:23Z"
+        "as_of": "2026-12-16T21:00:23Z"
       }
     },
     {
@@ -2559,7 +2624,7 @@
         "views": 25164,
         "likes": 308,
         "comments": 55,
-        "as_of": "2026-12-16T20:00:23Z"
+        "as_of": "2026-12-16T21:00:23Z"
       }
     },
     {
@@ -2621,10 +2686,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1206789,
-        "likes": 16774,
+        "views": 1207290,
+        "likes": 16776,
         "comments": 1010,
-        "as_of": "2026-12-16T20:00:22Z"
+        "as_of": "2026-12-16T21:00:22Z"
       }
     },
     {
@@ -2686,10 +2751,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 141932,
+        "views": 141999,
         "likes": 2283,
         "comments": 392,
-        "as_of": "2026-12-16T20:00:23Z"
+        "as_of": "2026-12-16T21:00:22Z"
       }
     },
     {
@@ -2748,10 +2813,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 131265,
-        "likes": 1317,
+        "views": 131406,
+        "likes": 1319,
         "comments": 293,
-        "as_of": "2026-12-16T20:00:23Z"
+        "as_of": "2026-12-16T21:00:23Z"
       }
     }
   ],
