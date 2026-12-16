@@ -3,15 +3,15 @@
   "days": [
     {
       "date": "2026-12-16",
-      "headline": "Cloudflare deploys security agents to speed triage, while new encryption and AI tools launch.",
+      "headline": "DeepSeek V4.1-Flash-1214 delivers low-cost computer control, plus Claude Code tips and Cloudflare security updates.",
       "bullets": [
-        "Cloudflare built three specialized security agents using deterministic code and models to cut SOC alert triage from ten minutes to under three minutes.",
-        "Prepare for quantum threats by implementing hybrid post-quantum encryption today to prevent attacks, followed by post-quantum authentication across TLS and JWTs.",
-        "Addy Osmani shared ten tips for building apps with Claude Code covering prompt structuring, subagents, automatic testing, and cloud sessions.",
-        "DeepSeek V4.1-Flash-1214 delivers strong agentic performance and computer control at a fraction of closed-source model costs."
+        "DeepSeek V4.1-Flash-1214 delivers agentic performance and computer control at a fraction of closed-source model costs.",
+        "Addy Osmani's 10 tips for building apps with Claude Code cover structuring prompts, subagents, testing automatically, and cloud sessions.",
+        "Implement hybrid post-quantum encryption (X25519MLKEM768) today to prevent harvest-now-decrypt-later attacks, followed by post-quantum authentication across TLS and JWTs.",
+        "Cloudflare cuts SOC alert triage to under 3 minutes with three security agents, and scores threats using its Argus LLM platform."
       ],
-      "video_count": 4,
-      "created_at": "2026-12-16T15:59:04Z"
+      "video_count": 5,
+      "created_at": "2026-12-16T20:00:25Z"
     },
     {
       "date": "2026-12-15",
