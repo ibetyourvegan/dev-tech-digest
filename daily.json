@@ -2,6 +2,18 @@
   "schema_version": 1,
   "days": [
     {
+      "date": "2026-12-16",
+      "headline": "Cloudflare deploys security triage agents and details hybrid post-quantum encryption implementation strategies.",
+      "bullets": [
+        "Cloudflare built three specialized security agents using deterministic code for reconnaissance and evidence-cited models for inference.",
+        "The specialized agents cut security operations center alert triage from 10 minutes to under 3 minutes.",
+        "Implement hybrid post-quantum encryption with X25519MLKEM768 today to protect against harvest-now-decrypt-later attacks.",
+        "Follow post-quantum encryption with post-quantum authentication deployments across TLS and JWTs."
+      ],
+      "video_count": 2,
+      "created_at": "2026-12-16T00:50:22Z"
+    },
+    {
       "date": "2026-12-15",
       "headline": "Cloudflare introduces AI agent security tools while DeepSeek V4.1 Flash climbs KingBench 4",
       "bullets": [
