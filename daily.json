@@ -3,14 +3,15 @@
   "days": [
     {
       "date": "2026-12-17",
-      "headline": "Anthropic launches Claude Conjectures biology catalog, while Perplexity unveils Hydra 1 Flash.",
+      "headline": "Anthropic launches Claude Conjectures biology catalog, Perplexity debuts Hydra 1 Flash, and new Mac developer agents release.",
       "bullets": [
+        "Anthropic's biology team uses 24/7 Claude agents to generate hundreds of genomic conjectures, and introduced Claude Conjectures, an open catalog backed by $100 million in grants.",
         "Perplexity's open Hydra 1 Flash model uses pure multi-agent reinforcement learning to coordinate research swarms that complete web research nearly three times faster than solo agents.",
-        "PandaDive is an open-source Mac agent that favors direct API, shell, and MCP tool execution over slower, cursor-hijacking pixel automation.",
-        "Apply product management principles to AI coding agents by defining a single problem and measurable success criteria in your PRD to avoid feature bloat."
+        "GPT-6.3 Astra leads on benchmarks like BounceBench and Vals Index v2.3, while research papers project rapid capability takeoff by 2028.",
+        "PandaDive is an open-source Mac agent favoring direct API, shell, and MCP tool execution over slower pixel automation, while product management principles improve AI coding agent workflows."
       ],
-      "video_count": 5,
-      "created_at": "2026-12-17T17:40:26Z"
+      "video_count": 6,
+      "created_at": "2026-12-17T18:40:24Z"
     },
     {
       "date": "2026-12-16",
