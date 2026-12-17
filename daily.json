@@ -3,14 +3,14 @@
   "days": [
     {
       "date": "2026-12-17",
-      "headline": "Apply product management principles to AI coding agents and automate Mac tasks.",
+      "headline": "Dev Tech Digest: PandaDive automation agent, AI coding PRDs, and Hydra 1 Flash research swarms.",
       "bullets": [
-        "Apply product management principles to AI coding agents like Claude Code and Eney by defining a single problem and measurable success criteria in your PRD.",
-        "PandaDive is an open Mac app using tools like Bambooed, PandaComputer-1, DeepSeek V4.1 Flash, GUI-Owl, Claude Code, Codex, and Gemini to automate tasks.",
-        "PandaDive uses direct CLI tools and MCP to automate tasks before falling back to screen-driving computer use."
+        "PandaDive is a lightweight Mac desktop agent that prioritizes MCP tool calls, AppleScript, and shell commands over pure screen pixel driving for faster computer automation.",
+        "Apply product management principles to AI coding agents by defining a single problem and measurable success criteria in your PRD to avoid feature bloat.",
+        "Perplexity's open Hydra 1 Flash model uses pure multi-agent reinforcement learning to coordinate research swarms that complete web research nearly three times faster than solo agents."
       ],
-      "video_count": 2,
-      "created_at": "2026-12-17T09:20:20Z"
+      "video_count": 3,
+      "created_at": "2026-12-17T15:00:35Z"
     },
     {
       "date": "2026-12-16",
