@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T07:20:30Z",
+  "updated_at": "2026-12-17T08:24:14Z",
   "videos": [
     {
       "id": "PZLC3WKuvK8",
@@ -55,10 +55,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 2193,
-        "likes": 31,
-        "comments": 10,
-        "as_of": "2026-12-17T07:20:29Z"
+        "views": 2653,
+        "likes": 33,
+        "comments": 13,
+        "as_of": "2026-12-17T08:20:20Z"
       }
     },
     {
@@ -124,10 +124,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 788104,
-        "likes": 13014,
-        "comments": 726,
-        "as_of": "2026-12-17T07:20:28Z"
+        "views": 842498,
+        "likes": 13767,
+        "comments": 750,
+        "as_of": "2026-12-17T08:20:19Z"
       }
     },
     {
@@ -192,7 +192,7 @@
         "views": 265,
         "likes": 0,
         "comments": 0,
-        "as_of": "2026-12-17T07:20:30Z"
+        "as_of": "2026-12-17T08:20:21Z"
       }
     },
     {
@@ -258,10 +258,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 220,
+        "views": 217,
         "likes": 1,
         "comments": 0,
-        "as_of": "2026-12-17T07:20:30Z"
+        "as_of": "2026-12-17T08:20:21Z"
       }
     },
     {
@@ -319,10 +319,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 151296,
-        "likes": 2084,
-        "comments": 309,
-        "as_of": "2026-12-17T07:20:28Z"
+        "views": 155668,
+        "likes": 2145,
+        "comments": 314,
+        "as_of": "2026-12-17T08:20:19Z"
       }
     },
     {
@@ -341,45 +341,51 @@
       "summary_mode": "video",
       "status_reason": null,
       "status_detail": null,
-      "attempts": 1,
-      "last_attempt_at": "2026-12-16T11:00:27Z",
+      "attempts": 2,
+      "last_attempt_at": "2026-12-17T08:20:21Z",
       "summary": {
-        "tldr": "Addy Osmani's 10 tips for building apps with Claude Code cover structuring prompts, using subagents, testing automatically, and leveraging cloud sessions.",
+        "tldr": "Prompting Claude Code with full-app specifications and enabling automated headless verification loops allows autonomous development of complex applications without constant human intervention.",
         "key_points": [
           {
-            "text": "Ask Claude for the entire build in one prompt instead of breaking it down into tiny pieces.",
-            "t": 135
+            "text": "Prompt Claude Code with complete high-level feature requirements instead of breaking tasks into tiny manual steps.",
+            "t": 94
           },
           {
-            "text": "Build test mechanisms into the app so Claude can run and verify its own work automatically.",
-            "t": 401
+            "text": "Build automated test verification skills so Claude can play, test, and verify app state headlessly before committing changes.",
+            "t": 241
           },
           {
-            "text": "Use TLA+ or property-based testing to model state machines and catch edge-case bugs.",
-            "t": 719
+            "text": "Limit reviewer subagent loops to three rounds before stepping in to rethink the implementation strategy.",
+            "t": 419
           },
           {
-            "text": "Leverage cloud sessions to run background tasks and playtests while your laptop is closed.",
-            "t": null
+            "text": "Use formal specification tools like TLA+ or property testing libraries to catch state machine bugs automatically.",
+            "t": 439
+          },
+          {
+            "text": "Store persistent design context in CLAUDE.md because it reloads automatically when context window compaction occurs.",
+            "t": 659
           }
         ],
         "tools": [
           "Claude Code",
-          "Opus 5.5",
+          "Claude",
           "TLA+",
+          "fast-check",
+          "Hypothesis",
           "Lean"
         ],
         "topic": "AI coding tools",
-        "watch_if": "Watch if you want practical workflows for building full applications using Claude Code.",
-        "model": "gemini-3.5-flash-lite",
-        "created_at": "2026-12-16T11:00:27Z",
+        "watch_if": "Watch if you use Claude Code and want concrete workflows for orchestrating multi-agent tasks, automated verification, and context management.",
+        "model": "gemini-3.6-flash",
+        "created_at": "2026-12-17T08:20:21Z",
         "coverage": null
       },
       "stats": {
-        "views": 5173,
-        "likes": 89,
+        "views": 5213,
+        "likes": 91,
         "comments": 8,
-        "as_of": "2026-12-17T07:20:29Z"
+        "as_of": "2026-12-17T08:20:20Z"
       }
     },
     {
@@ -442,7 +448,7 @@
         "views": 688,
         "likes": 9,
         "comments": 3,
-        "as_of": "2026-12-17T07:20:30Z"
+        "as_of": "2026-12-17T08:20:21Z"
       }
     },
     {
@@ -511,7 +517,7 @@
         "views": 349,
         "likes": 0,
         "comments": 0,
-        "as_of": "2026-12-17T07:20:30Z"
+        "as_of": "2026-12-17T08:20:21Z"
       }
     },
     {
@@ -569,10 +575,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 4801,
+        "views": 4856,
         "likes": 56,
         "comments": 3,
-        "as_of": "2026-12-17T07:20:30Z"
+        "as_of": "2026-12-17T08:20:21Z"
       }
     },
     {
@@ -638,10 +644,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 4946,
+        "views": 4951,
         "likes": 45,
         "comments": 17,
-        "as_of": "2026-12-17T07:20:29Z"
+        "as_of": "2026-12-17T08:20:20Z"
       }
     },
     {
@@ -701,7 +707,7 @@
         "views": 455,
         "likes": 6,
         "comments": 1,
-        "as_of": "2026-12-17T07:20:30Z"
+        "as_of": "2026-12-17T08:20:21Z"
       }
     },
     {
@@ -770,7 +776,7 @@
         "views": 304,
         "likes": 1,
         "comments": 1,
-        "as_of": "2026-12-17T07:20:30Z"
+        "as_of": "2026-12-17T08:20:21Z"
       }
     },
     {
@@ -834,10 +840,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 6599,
+        "views": 6597,
         "likes": 99,
         "comments": 10,
-        "as_of": "2026-12-17T07:20:29Z"
+        "as_of": "2026-12-17T08:20:20Z"
       }
     },
     {
@@ -896,10 +902,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 360086,
-        "likes": 6150,
-        "comments": 835,
-        "as_of": "2026-12-17T07:20:28Z"
+        "views": 362469,
+        "likes": 6190,
+        "comments": 839,
+        "as_of": "2026-12-17T08:20:19Z"
       }
     },
     {
@@ -960,10 +966,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 545,
+        "views": 549,
         "likes": 4,
         "comments": 1,
-        "as_of": "2026-12-17T07:20:30Z"
+        "as_of": "2026-12-17T08:20:21Z"
       }
     },
     {
@@ -1023,10 +1029,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 484,
+        "views": 485,
         "likes": 4,
         "comments": 1,
-        "as_of": "2026-12-17T07:20:30Z"
+        "as_of": "2026-12-17T08:20:21Z"
       }
     },
     {
@@ -1085,10 +1091,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 374,
+        "views": 372,
         "likes": 2,
         "comments": 1,
-        "as_of": "2026-12-17T07:20:30Z"
+        "as_of": "2026-12-17T08:20:21Z"
       }
     },
     {
@@ -1145,10 +1151,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 686,
+        "views": 691,
         "likes": 6,
         "comments": 0,
-        "as_of": "2026-12-17T07:20:30Z"
+        "as_of": "2026-12-17T08:20:21Z"
       }
     },
     {
@@ -1207,10 +1213,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 2085,
+        "views": 2144,
         "likes": 20,
         "comments": 5,
-        "as_of": "2026-12-17T07:20:30Z"
+        "as_of": "2026-12-17T08:20:21Z"
       }
     },
     {
@@ -1271,7 +1277,7 @@
         "views": 12676,
         "likes": 147,
         "comments": 13,
-        "as_of": "2026-12-17T07:20:29Z"
+        "as_of": "2026-12-17T08:20:20Z"
       }
     },
     {
@@ -1327,10 +1333,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 966,
+        "views": 976,
         "likes": 9,
         "comments": 2,
-        "as_of": "2026-12-17T07:20:30Z"
+        "as_of": "2026-12-17T08:20:21Z"
       }
     },
     {
@@ -1388,10 +1394,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 2048229,
-        "likes": 29930,
-        "comments": 1469,
-        "as_of": "2026-12-17T07:20:28Z"
+        "views": 2057235,
+        "likes": 30002,
+        "comments": 1474,
+        "as_of": "2026-12-17T08:20:19Z"
       }
     },
     {
@@ -1444,10 +1450,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 19137,
-        "likes": 312,
+        "views": 19210,
+        "likes": 314,
         "comments": 41,
-        "as_of": "2026-12-17T07:20:29Z"
+        "as_of": "2026-12-17T08:20:20Z"
       }
     },
     {
@@ -1513,10 +1519,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 18673,
+        "views": 18704,
         "likes": 283,
         "comments": 23,
-        "as_of": "2026-12-17T07:20:29Z"
+        "as_of": "2026-12-17T08:20:19Z"
       }
     },
     {
@@ -1578,7 +1584,7 @@
         "views": 3863,
         "likes": 43,
         "comments": 4,
-        "as_of": "2026-12-17T07:20:29Z"
+        "as_of": "2026-12-17T08:20:20Z"
       }
     },
     {
@@ -1639,10 +1645,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 472903,
-        "likes": 7751,
+        "views": 473448,
+        "likes": 7753,
         "comments": 1586,
-        "as_of": "2026-12-17T07:20:28Z"
+        "as_of": "2026-12-17T08:20:19Z"
       }
     },
     {
@@ -1697,10 +1703,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 22310,
+        "views": 22334,
         "likes": 346,
         "comments": 41,
-        "as_of": "2026-12-17T07:20:29Z"
+        "as_of": "2026-12-17T08:20:20Z"
       }
     },
     {
@@ -1763,7 +1769,7 @@
         "views": 7480,
         "likes": 169,
         "comments": 18,
-        "as_of": "2026-12-17T07:20:29Z"
+        "as_of": "2026-12-17T08:20:20Z"
       }
     },
     {
@@ -1827,10 +1833,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 7504,
+        "views": 7503,
         "likes": 106,
         "comments": 21,
-        "as_of": "2026-12-17T07:20:29Z"
+        "as_of": "2026-12-17T08:20:20Z"
       }
     },
     {
@@ -1895,10 +1901,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 276503,
-        "likes": 4269,
-        "comments": 581,
-        "as_of": "2026-12-17T07:20:28Z"
+        "views": 276706,
+        "likes": 4270,
+        "comments": 582,
+        "as_of": "2026-12-17T08:20:19Z"
       }
     },
     {
@@ -1958,10 +1964,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1006,
+        "views": 1008,
         "likes": 14,
         "comments": 2,
-        "as_of": "2026-12-17T07:20:30Z"
+        "as_of": "2026-12-17T08:20:21Z"
       }
     },
     {
@@ -2021,10 +2027,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 2934,
+        "views": 2935,
         "likes": 52,
         "comments": 2,
-        "as_of": "2026-12-17T07:20:30Z"
+        "as_of": "2026-12-17T08:20:21Z"
       }
     },
     {
@@ -2083,10 +2089,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 34361,
-        "likes": 464,
+        "views": 34444,
+        "likes": 468,
         "comments": 29,
-        "as_of": "2026-12-17T07:20:30Z"
+        "as_of": "2026-12-17T08:24:14Z"
       }
     },
     {
@@ -2149,10 +2155,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 20476,
+        "views": 20552,
         "likes": 288,
         "comments": 48,
-        "as_of": "2026-12-17T07:20:29Z"
+        "as_of": "2026-12-17T08:20:20Z"
       }
     },
     {
@@ -2209,10 +2215,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1659978,
-        "likes": 16634,
+        "views": 1660643,
+        "likes": 16638,
         "comments": 609,
-        "as_of": "2026-12-17T07:20:28Z"
+        "as_of": "2026-12-17T08:20:19Z"
       }
     },
     {
@@ -2269,10 +2275,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 40344,
-        "likes": 616,
+        "views": 40429,
+        "likes": 618,
         "comments": 78,
-        "as_of": "2026-12-17T07:20:29Z"
+        "as_of": "2026-12-17T08:20:20Z"
       }
     },
     {
@@ -2326,10 +2332,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 61193,
+        "views": 61293,
         "likes": 1029,
         "comments": 73,
-        "as_of": "2026-12-17T07:20:29Z"
+        "as_of": "2026-12-17T08:20:20Z"
       }
     },
     {
@@ -2384,10 +2390,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 35608,
+        "views": 35594,
         "likes": 341,
         "comments": 8,
-        "as_of": "2026-12-17T07:20:30Z"
+        "as_of": "2026-12-17T08:20:21Z"
       }
     },
     {
@@ -2445,10 +2451,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 225513,
+        "views": 225554,
         "likes": 2922,
         "comments": 502,
-        "as_of": "2026-12-17T07:20:28Z"
+        "as_of": "2026-12-17T08:20:19Z"
       }
     },
     {
@@ -2504,10 +2510,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 18428,
+        "views": 18426,
         "likes": 221,
         "comments": 25,
-        "as_of": "2026-12-17T07:20:29Z"
+        "as_of": "2026-12-17T08:20:20Z"
       }
     },
     {
@@ -2561,10 +2567,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1326724,
-        "likes": 15252,
+        "views": 1327209,
+        "likes": 15258,
         "comments": 886,
-        "as_of": "2026-12-17T07:20:28Z"
+        "as_of": "2026-12-17T08:20:19Z"
       }
     },
     {
@@ -2626,10 +2632,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 15959,
+        "views": 15955,
         "likes": 173,
         "comments": 7,
-        "as_of": "2026-12-17T07:20:30Z"
+        "as_of": "2026-12-17T08:20:21Z"
       }
     },
     {
@@ -2696,7 +2702,7 @@
         "views": 86154,
         "likes": 1494,
         "comments": 72,
-        "as_of": "2026-12-17T07:20:29Z"
+        "as_of": "2026-12-17T08:20:20Z"
       }
     },
     {
@@ -2749,10 +2755,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 25253,
+        "views": 25274,
         "likes": 309,
         "comments": 55,
-        "as_of": "2026-12-17T07:20:29Z"
+        "as_of": "2026-12-17T08:20:20Z"
       }
     },
     {
@@ -2814,10 +2820,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1210733,
-        "likes": 16803,
-        "comments": 1010,
-        "as_of": "2026-12-17T07:20:28Z"
+        "views": 1211002,
+        "likes": 16806,
+        "comments": 1011,
+        "as_of": "2026-12-17T08:20:19Z"
       }
     },
     {
@@ -2879,10 +2885,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 142541,
+        "views": 142583,
         "likes": 2285,
         "comments": 394,
-        "as_of": "2026-12-17T07:20:28Z"
+        "as_of": "2026-12-17T08:20:19Z"
       }
     },
     {
@@ -2941,10 +2947,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 132488,
-        "likes": 1327,
+        "views": 132574,
+        "likes": 1329,
         "comments": 295,
-        "as_of": "2026-12-17T07:20:29Z"
+        "as_of": "2026-12-17T08:20:19Z"
       }
     }
   ],
