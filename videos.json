@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T10:07:45Z",
+  "updated_at": "2026-12-17T11:09:23Z",
   "videos": [
     {
       "id": "i6Z0oLwGB7Q",
@@ -18,49 +18,55 @@
       "summary_mode": "video",
       "status_reason": null,
       "status_detail": null,
-      "attempts": 1,
-      "last_attempt_at": "2026-12-17T09:20:20Z",
+      "attempts": 2,
+      "last_attempt_at": "2026-12-17T11:00:29Z",
       "summary": {
-        "tldr": "PandaDive is an open Mac app that automates tasks using direct CLI tools and MCP before falling back to screen-driving computer use.",
+        "tldr": "PandaDive is a lightweight Mac desktop agent that prioritizes MCP tool calls, AppleScript, and shell commands over pure screen pixel driving for faster computer automation.",
         "key_points": [
           {
-            "text": "OpenAI's Skydive streams live video of your desktop into a model and reacts up to 26x faster than default.",
-            "t": 26
+            "text": "OpenAI Skydive streams desktop video to GPT-6.1 Terra, but relying purely on screen pixels slows down automation and locks the cursor.",
+            "t": 49
           },
           {
-            "text": "PandaDive uses MCP, shell scripts, and AppleScript to run commands directly rather than relying solely on screen clicks.",
-            "t": 343
+            "text": "PandaDive combines MCP tools, AppleScript, and shell commands, using screen-driving pixel control only as a last resort.",
+            "t": 206
           },
           {
-            "text": "PandaComputer-1 is a fine-tune of DeepSeek V4.1 Flash running at 250 tokens per second with ZDR data privacy compliance.",
-            "t": 408
+            "text": "PandaComputer-1 fine-tunes DeepSeek V4.1 Flash 1214 to process WebRTC screen streams and tool calls at 250 tokens per second.",
+            "t": 248
           },
           {
-            "text": "PandaDive shrank from 311 MB as a Chromium browser bundle down to under 2 MB by going native.",
-            "t": null
+            "text": "PandaDive connects to CLI tools like Claude Code, Codex, and Gemini CLI using MCP with safety approval prompts for file changes.",
+            "t": 313
+          },
+          {
+            "text": "Replacing a bundled Chromium browser with native Mac code reduced PandaDive's app bundle size from 311 MB to 1.9 MB.",
+            "t": 476
           }
         ],
         "tools": [
           "PandaDive",
-          "Bambooed",
-          "PandaComputer-1",
-          "DeepSeek V4.1 Flash",
+          "Skydive",
+          "GPT-6.1 Terra",
+          "DeepSeek V4.1 Flash 1214",
           "GUI-Owl",
           "Claude Code",
           "Codex",
-          "Gemini"
+          "Gemini CLI",
+          "AppleScript",
+          "OSWorld"
         ],
-        "topic": "AI coding tools",
-        "watch_if": "Watch if you want to build or use macOS AI automation agents that prefer direct tool calls over screen scraping.",
-        "model": "gemini-3.5-flash-lite",
-        "created_at": "2026-12-17T09:20:20Z",
+        "topic": "Dev tooling",
+        "watch_if": "Watch if you want to understand how hybrid tool calling and local models optimize macOS AI desktop automation over vision-only approaches.",
+        "model": "gemini-3.6-flash",
+        "created_at": "2026-12-17T11:00:29Z",
         "coverage": null
       },
       "stats": {
-        "views": 161,
-        "likes": 14,
-        "comments": 1,
-        "as_of": "2026-12-17T10:00:25Z"
+        "views": 357,
+        "likes": 33,
+        "comments": 3,
+        "as_of": "2026-12-17T11:00:28Z"
       }
     },
     {
@@ -116,10 +122,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 3237,
-        "likes": 37,
+        "views": 3536,
+        "likes": 40,
         "comments": 16,
-        "as_of": "2026-12-17T10:00:24Z"
+        "as_of": "2026-12-17T11:00:26Z"
       }
     },
     {
@@ -185,10 +191,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 934768,
-        "likes": 14852,
-        "comments": 790,
-        "as_of": "2026-12-17T10:00:23Z"
+        "views": 982700,
+        "likes": 15418,
+        "comments": 810,
+        "as_of": "2026-12-17T11:00:25Z"
       }
     },
     {
@@ -250,10 +256,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 303,
+        "views": 307,
         "likes": 0,
         "comments": 0,
-        "as_of": "2026-12-17T10:00:29Z"
+        "as_of": "2026-12-17T11:00:29Z"
       }
     },
     {
@@ -319,10 +325,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 254,
-        "likes": 1,
+        "views": 269,
+        "likes": 2,
         "comments": 0,
-        "as_of": "2026-12-17T10:00:29Z"
+        "as_of": "2026-12-17T11:00:29Z"
       }
     },
     {
@@ -384,10 +390,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 161407,
-        "likes": 2209,
-        "comments": 330,
-        "as_of": "2026-12-17T10:00:24Z"
+        "views": 164425,
+        "likes": 2245,
+        "comments": 339,
+        "as_of": "2026-12-17T11:00:25Z"
       }
     },
     {
@@ -447,10 +453,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 5297,
+        "views": 5349,
         "likes": 91,
         "comments": 9,
-        "as_of": "2026-12-17T10:00:25Z"
+        "as_of": "2026-12-17T11:00:28Z"
       }
     },
     {
@@ -510,10 +516,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 688,
+        "views": 705,
         "likes": 9,
         "comments": 3,
-        "as_of": "2026-12-17T10:00:29Z"
+        "as_of": "2026-12-17T11:00:29Z"
       }
     },
     {
@@ -579,10 +585,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 349,
+        "views": 359,
         "likes": 0,
         "comments": 0,
-        "as_of": "2026-12-17T10:00:29Z"
+        "as_of": "2026-12-17T11:00:29Z"
       }
     },
     {
@@ -640,10 +646,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 4957,
+        "views": 5019,
         "likes": 57,
         "comments": 3,
-        "as_of": "2026-12-17T10:00:29Z"
+        "as_of": "2026-12-17T11:00:29Z"
       }
     },
     {
@@ -712,7 +718,7 @@
         "views": 5021,
         "likes": 46,
         "comments": 17,
-        "as_of": "2026-12-17T10:00:24Z"
+        "as_of": "2026-12-17T11:00:26Z"
       }
     },
     {
@@ -769,10 +775,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 459,
+        "views": 465,
         "likes": 6,
         "comments": 1,
-        "as_of": "2026-12-17T10:00:29Z"
+        "as_of": "2026-12-17T11:00:29Z"
       }
     },
     {
@@ -838,10 +844,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 307,
+        "views": 311,
         "likes": 1,
         "comments": 1,
-        "as_of": "2026-12-17T10:00:29Z"
+        "as_of": "2026-12-17T11:00:29Z"
       }
     },
     {
@@ -905,10 +911,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 6642,
+        "views": 6649,
         "likes": 99,
         "comments": 10,
-        "as_of": "2026-12-17T10:00:25Z"
+        "as_of": "2026-12-17T11:00:28Z"
       }
     },
     {
@@ -967,10 +973,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 366760,
-        "likes": 6250,
+        "views": 369234,
+        "likes": 6285,
         "comments": 843,
-        "as_of": "2026-12-17T10:00:24Z"
+        "as_of": "2026-12-17T11:00:25Z"
       }
     },
     {
@@ -1034,7 +1040,7 @@
         "views": 549,
         "likes": 4,
         "comments": 1,
-        "as_of": "2026-12-17T10:00:29Z"
+        "as_of": "2026-12-17T11:00:29Z"
       }
     },
     {
@@ -1097,7 +1103,7 @@
         "views": 486,
         "likes": 4,
         "comments": 1,
-        "as_of": "2026-12-17T10:00:29Z"
+        "as_of": "2026-12-17T11:00:29Z"
       }
     },
     {
@@ -1156,10 +1162,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 374,
+        "views": 375,
         "likes": 2,
         "comments": 1,
-        "as_of": "2026-12-17T10:00:29Z"
+        "as_of": "2026-12-17T11:00:29Z"
       }
     },
     {
@@ -1219,7 +1225,7 @@
         "views": 691,
         "likes": 6,
         "comments": 0,
-        "as_of": "2026-12-17T10:00:29Z"
+        "as_of": "2026-12-17T11:00:29Z"
       }
     },
     {
@@ -1278,10 +1284,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 2146,
-        "likes": 20,
-        "comments": 5,
-        "as_of": "2026-12-17T10:00:29Z"
+        "views": 2183,
+        "likes": 21,
+        "comments": 6,
+        "as_of": "2026-12-17T11:00:29Z"
       }
     },
     {
@@ -1339,10 +1345,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 12742,
+        "views": 12744,
         "likes": 147,
         "comments": 13,
-        "as_of": "2026-12-17T10:00:25Z"
+        "as_of": "2026-12-17T11:00:28Z"
       }
     },
     {
@@ -1401,7 +1407,7 @@
         "views": 977,
         "likes": 9,
         "comments": 2,
-        "as_of": "2026-12-17T10:00:29Z"
+        "as_of": "2026-12-17T11:00:29Z"
       }
     },
     {
@@ -1459,10 +1465,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 2072727,
-        "likes": 30106,
-        "comments": 1478,
-        "as_of": "2026-12-17T10:00:23Z"
+        "views": 2082471,
+        "likes": 30168,
+        "comments": 1480,
+        "as_of": "2026-12-17T11:00:25Z"
       }
     },
     {
@@ -1515,10 +1521,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 19332,
-        "likes": 314,
+        "views": 19387,
+        "likes": 315,
         "comments": 41,
-        "as_of": "2026-12-17T10:00:24Z"
+        "as_of": "2026-12-17T11:00:26Z"
       }
     },
     {
@@ -1587,7 +1593,7 @@
         "views": 18732,
         "likes": 283,
         "comments": 23,
-        "as_of": "2026-12-17T10:00:24Z"
+        "as_of": "2026-12-17T11:00:26Z"
       }
     },
     {
@@ -1646,10 +1652,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 3868,
+        "views": 3869,
         "likes": 43,
         "comments": 4,
-        "as_of": "2026-12-17T10:00:25Z"
+        "as_of": "2026-12-17T11:00:28Z"
       }
     },
     {
@@ -1710,10 +1716,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 474187,
-        "likes": 7761,
+        "views": 474618,
+        "likes": 7769,
         "comments": 1588,
-        "as_of": "2026-12-17T10:00:24Z"
+        "as_of": "2026-12-17T11:00:25Z"
       }
     },
     {
@@ -1771,7 +1777,7 @@
         "views": 22363,
         "likes": 346,
         "comments": 41,
-        "as_of": "2026-12-17T10:00:24Z"
+        "as_of": "2026-12-17T11:00:26Z"
       }
     },
     {
@@ -1834,7 +1840,7 @@
         "views": 7493,
         "likes": 169,
         "comments": 18,
-        "as_of": "2026-12-17T10:00:25Z"
+        "as_of": "2026-12-17T11:00:28Z"
       }
     },
     {
@@ -1898,10 +1904,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 7512,
+        "views": 7514,
         "likes": 106,
         "comments": 21,
-        "as_of": "2026-12-17T10:00:25Z"
+        "as_of": "2026-12-17T11:00:28Z"
       }
     },
     {
@@ -1966,10 +1972,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 277092,
-        "likes": 4271,
+        "views": 277289,
+        "likes": 4272,
         "comments": 582,
-        "as_of": "2026-12-17T10:00:24Z"
+        "as_of": "2026-12-17T11:00:25Z"
       }
     },
     {
@@ -2032,7 +2038,7 @@
         "views": 1010,
         "likes": 14,
         "comments": 2,
-        "as_of": "2026-12-17T10:00:29Z"
+        "as_of": "2026-12-17T11:00:29Z"
       }
     },
     {
@@ -2095,7 +2101,7 @@
         "views": 2935,
         "likes": 52,
         "comments": 2,
-        "as_of": "2026-12-17T10:00:29Z"
+        "as_of": "2026-12-17T11:00:29Z"
       }
     },
     {
@@ -2154,10 +2160,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 34581,
-        "likes": 469,
+        "views": 34663,
+        "likes": 470,
         "comments": 29,
-        "as_of": "2026-12-17T10:07:45Z"
+        "as_of": "2026-12-17T11:09:23Z"
       }
     },
     {
@@ -2220,10 +2226,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 20600,
-        "likes": 288,
+        "views": 20627,
+        "likes": 290,
         "comments": 49,
-        "as_of": "2026-12-17T10:00:24Z"
+        "as_of": "2026-12-17T11:00:26Z"
       }
     },
     {
@@ -2280,10 +2286,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1661742,
-        "likes": 16646,
+        "views": 1662413,
+        "likes": 16654,
         "comments": 610,
-        "as_of": "2026-12-17T10:00:23Z"
+        "as_of": "2026-12-17T11:00:25Z"
       }
     },
     {
@@ -2340,10 +2346,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 40558,
+        "views": 40629,
         "likes": 618,
         "comments": 78,
-        "as_of": "2026-12-17T10:00:25Z"
+        "as_of": "2026-12-17T11:00:28Z"
       }
     },
     {
@@ -2397,10 +2403,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 61372,
-        "likes": 1031,
+        "views": 61392,
+        "likes": 1032,
         "comments": 73,
-        "as_of": "2026-12-17T10:00:25Z"
+        "as_of": "2026-12-17T11:00:28Z"
       }
     },
     {
@@ -2457,10 +2463,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 35804,
+        "views": 35907,
         "likes": 342,
         "comments": 9,
-        "as_of": "2026-12-17T10:00:29Z"
+        "as_of": "2026-12-17T11:00:28Z"
       }
     },
     {
@@ -2518,10 +2524,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 225562,
+        "views": 225671,
         "likes": 2922,
-        "comments": 502,
-        "as_of": "2026-12-17T10:00:24Z"
+        "comments": 501,
+        "as_of": "2026-12-17T11:00:25Z"
       }
     },
     {
@@ -2540,47 +2546,46 @@
       "summary_mode": "video",
       "status_reason": null,
       "status_detail": null,
-      "attempts": 2,
-      "last_attempt_at": "2026-12-14T14:41:25Z",
+      "attempts": 3,
+      "last_attempt_at": "2026-12-17T11:00:29Z",
       "summary": {
-        "tldr": "Protect AI coding agents from prompt injection and unauthorized file access by deploying honeytokens as a trap that immediately terminates the session upon touch.",
+        "tldr": "Planting decoy credentials, or honeytokens, alongside tool-interception hooks detects prompt injections and rogue AI agent behavior that bypass standard blocking guardrails.",
         "key_points": [
           {
-            "text": "Honeytokens are fake credentials or sensitive data placed in your environment to detect unauthorized access by AI agents.",
-            "t": 112
+            "text": "Honeytokens place fake credentials in obscure system paths to trigger intercepting hooks whenever an agent attempts to read them.",
+            "t": 80
           },
           {
-            "text": "An Anthropic evaluation found honeytokens would have stopped 93% of agent escapes from sandboxes with zero false positives.",
-            "t": 699
+            "text": "GitGuardian found over 31,000 exposed secrets in Claude Code settings files on public GitHub repositories, including 5,343 active keys.",
+            "t": 172
           },
           {
-            "text": "Honeytokens work alongside blocking hooks as a last resort when an agent bypasses deterministic guardrails.",
-            "t": 339
+            "text": "Honeytokens should complement existing blocking guardrails to provide defense-in-depth when agents find workarounds to complete tasks.",
+            "t": 219
           },
           {
-            "text": "Avoid placing honeytokens in files your agent normally reads for legitimate tasks to prevent false alarms.",
-            "t": null
+            "text": "Anthropic research demonstrated that honeytokens successfully stopped 93% of agent sandbox escapes with zero false alarms.",
+            "t": 419
           }
         ],
         "tools": [
           "Claude Code",
           "GitGuardian",
-          "Arcade",
-          "Firecracker",
-          "GitHub",
-          "Docker Hub"
+          "Rust",
+          "LangChain",
+          "Pydantic AI"
         ],
         "topic": "AI coding tools",
-        "watch_if": "Watch if you use AI coding agents and want to add honeytokens to secure them against prompt injection.",
-        "model": "gemini-3.5-flash-lite",
-        "created_at": "2026-12-14T14:41:25Z",
+        "watch_if": "Watch if you want to protect your AI coding agents against prompt injection and credential leaks using honeytokens.",
+        "model": "gemini-3.6-flash",
+        "created_at": "2026-12-17T11:00:29Z",
         "coverage": null
       },
       "stats": {
-        "views": 18428,
+        "views": 18447,
         "likes": 221,
         "comments": 25,
-        "as_of": "2026-12-17T10:00:24Z"
+        "as_of": "2026-12-17T11:00:26Z"
       }
     },
     {
@@ -2599,45 +2604,47 @@
       "summary_mode": "video",
       "status_reason": null,
       "status_detail": null,
-      "attempts": 1,
-      "last_attempt_at": "2026-12-14T15:42:30Z",
+      "attempts": 2,
+      "last_attempt_at": "2026-12-17T11:00:29Z",
       "summary": {
-        "tldr": "Mathematician Levent Alpoge used Claude to prove eight famous math problems, releasing 41 Lean proof files containing the word sorry.",
+        "tldr": "Anthropic mathematician Levent Alpoge released Lean formalizations claiming AI-assisted proofs for eight major mathematical problems, including the abc conjecture and the Skolem problem.",
         "key_points": [
           {
-            "text": "Levent Alpoge used Claude to prove the Generalized Riemann Hypothesis, releasing 175,187 lines of Lean proof across 175,187 files.",
-            "t": 101
+            "text": "Alpoge previously published a 17-million-line Lean proof assistant verification for the Generalized Riemann Hypothesis created using Claude.",
+            "t": 61
           },
           {
-            "text": "Alpoge published eight additional math proofs, including the abc conjecture, effective Roth, effective Mordell, and the Skolem problem.",
-            "t": 210
+            "text": "Alpoge claims to have proven the 1985 abc conjecture, which links integer addition to prime factor multiplication.",
+            "t": 81
           },
           {
-            "text": "Alpoge's Lean files use the sorry tactic as a temporary placeholder, telling the compiler to assume the proofs are true.",
-            "t": null
+            "text": "Alpoge claims effective proofs for Mordell's conjecture, providing explicit upper bounds that allow algorithms to determine solution limits.",
+            "t": 163
+          },
+          {
+            "text": "The decades-old Skolem problem on whether linear recurrence sequences ever hit zero is claimed to be solved.",
+            "t": 171
+          },
+          {
+            "text": "Alpoge published 41 Lean files using 'sorry' placeholders to prevent competitors from copying full proofs before official paper publication.",
+            "t": 218
           }
         ],
         "tools": [
-          "Lean",
           "Claude",
-          "Paper",
-          "Claude Code",
-          "Ramp",
-          "Lovable",
-          "Linear",
-          "Zed"
+          "Lean"
         ],
-        "topic": "AI coding tools",
-        "watch_if": "Watch if you want to know how mathematician Levent Alpoge used AI to tackle complex number theory problems.",
-        "model": "gemini-3.5-flash-lite",
-        "created_at": "2026-12-14T15:42:30Z",
+        "topic": "AI models",
+        "watch_if": "Watch if you want to understand Levent Alpoge's latest AI-assisted mathematical proof claims and Lean code releases.",
+        "model": "gemini-3.6-flash",
+        "created_at": "2026-12-17T11:00:29Z",
         "coverage": null
       },
       "stats": {
-        "views": 1328131,
-        "likes": 15265,
+        "views": 1328712,
+        "likes": 15268,
         "comments": 886,
-        "as_of": "2026-12-17T10:00:23Z"
+        "as_of": "2026-12-17T11:00:25Z"
       }
     },
     {
@@ -2656,53 +2663,48 @@
       "summary_mode": "video",
       "status_reason": null,
       "status_detail": null,
-      "attempts": 1,
-      "last_attempt_at": "2026-12-14T13:47:34Z",
+      "attempts": 2,
+      "last_attempt_at": "2026-12-17T11:00:29Z",
       "summary": {
-        "tldr": "Copilot Fusion ranks first on the Coding Agent Index with a score of 60 and 71 percent on Terminal-Bench 4.1.",
+        "tldr": "Copilot Fusion orchestrates multi-model execution in VS Code, achieving top benchmark scores while cutting task costs and token usage compared to single-model agent workflows.",
         "key_points": [
           {
-            "text": "Copilot Fusion achieved a score of 60 on the Coding Agent Index and 71 percent on Terminal-Bench 4.1.",
-            "t": 3
+            "text": "Copilot Fusion Max scored 60 on the Artificial Analysis Coding Agent Index and 71% on Terminal-Bench 4.1.",
+            "t": 0
           },
           {
-            "text": "Copilot Fusion costs 4.13 dollars per task and uses 7.7 million tokens, roughly a third of Claude Opus 5.5.",
+            "text": "Copilot Fusion averages $4.13 per task and 7.7M tokens, one-third the cost and half the tokens of Claude Opus 5.5.",
             "t": 16
           },
           {
-            "text": "Cascade execution pattern uses an efficient model to draft changes, a judge to review, and an escalated model when needed.",
-            "t": 37
+            "text": "Fusion coordinates models via execution patterns like Cascade, drafting code with efficient models and escalating to stronger models when needed.",
+            "t": 36
           },
           {
-            "text": "Compare Models runs multiple models in parallel in separate Git worktrees, allowing a judge model to pick the winner.",
-            "t": 53
+            "text": "The Compare Models feature runs prompts across models in parallel Git worktrees and uses an LLM judge to pick the winning implementation.",
+            "t": 51
           }
         ],
         "tools": [
+          "VS Code",
           "Copilot Fusion",
-          "GitHub Copilot CLI",
-          "Gemini 4 Neon",
-          "Claude Fable 5.2",
-          "Devin Fusion",
           "Claude Opus 5.5",
-          "Claude Code",
-          "Claude Haiku 5.5",
           "Claude Sonnet 5.5",
-          "GPT-6.1 Terra",
-          "Grok 4.7",
-          "MAI-Code-1.1-Flash"
+          "Claude Code",
+          "GPT-6.1 Sol",
+          "Git"
         ],
         "topic": "AI coding tools",
-        "watch_if": "Watch if you want to see how Copilot Fusion coordinates multiple models and compares outputs in VS Code.",
-        "model": "gemini-3.5-flash-lite",
-        "created_at": "2026-12-14T13:47:34Z",
+        "watch_if": "Watch if you want to evaluate multi-model agent execution and model comparisons inside VS Code.",
+        "model": "gemini-3.6-flash",
+        "created_at": "2026-12-17T11:00:29Z",
         "coverage": null
       },
       "stats": {
         "views": 15978,
         "likes": 173,
         "comments": 7,
-        "as_of": "2026-12-17T10:00:29Z"
+        "as_of": "2026-12-17T11:00:28Z"
       }
     },
     {
@@ -2721,8 +2723,8 @@
       "summary_mode": "video",
       "status_reason": null,
       "status_detail": null,
-      "attempts": 1,
-      "last_attempt_at": "2026-12-14T13:47:34Z",
+      "attempts": 2,
+      "last_attempt_at": "2026-12-17T11:00:29Z",
       "summary": {
         "tldr": "IBM released Granite Docling V2 in 2B and 500M parameter sizes, turning document page images into structured DocLang markup in a single pass.",
         "key_points": [
@@ -2766,10 +2768,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 86292,
-        "likes": 1495,
+        "views": 86332,
+        "likes": 1496,
         "comments": 72,
-        "as_of": "2026-12-17T10:00:24Z"
+        "as_of": "2026-12-17T11:00:26Z"
       }
     },
     {
@@ -2825,7 +2827,7 @@
         "views": 25293,
         "likes": 309,
         "comments": 55,
-        "as_of": "2026-12-17T10:00:24Z"
+        "as_of": "2026-12-17T11:00:26Z"
       }
     },
     {
@@ -2887,10 +2889,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1211546,
-        "likes": 16813,
+        "views": 1211837,
+        "likes": 16814,
         "comments": 1011,
-        "as_of": "2026-12-17T10:00:23Z"
+        "as_of": "2026-12-17T11:00:25Z"
       }
     },
     {
@@ -2952,10 +2954,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 142659,
+        "views": 142695,
         "likes": 2285,
         "comments": 396,
-        "as_of": "2026-12-17T10:00:24Z"
+        "as_of": "2026-12-17T11:00:25Z"
       }
     },
     {
@@ -3014,10 +3016,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 132721,
-        "likes": 1330,
+        "views": 132822,
+        "likes": 1333,
         "comments": 295,
-        "as_of": "2026-12-17T10:00:24Z"
+        "as_of": "2026-12-17T11:00:26Z"
       }
     }
   ],
