@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T11:09:23Z",
+  "updated_at": "2026-12-17T12:13:16Z",
   "videos": [
     {
       "id": "i6Z0oLwGB7Q",
@@ -63,10 +63,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 357,
-        "likes": 33,
-        "comments": 3,
-        "as_of": "2026-12-17T11:00:28Z"
+        "views": 733,
+        "likes": 56,
+        "comments": 4,
+        "as_of": "2026-12-17T12:00:31Z"
       }
     },
     {
@@ -122,10 +122,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 3536,
-        "likes": 40,
+        "views": 3835,
+        "likes": 42,
         "comments": 16,
-        "as_of": "2026-12-17T11:00:26Z"
+        "as_of": "2026-12-17T12:00:30Z"
       }
     },
     {
@@ -191,10 +191,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 982700,
-        "likes": 15418,
-        "comments": 810,
-        "as_of": "2026-12-17T11:00:25Z"
+        "views": 1024710,
+        "likes": 15804,
+        "comments": 824,
+        "as_of": "2026-12-17T12:00:29Z"
       }
     },
     {
@@ -256,10 +256,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 307,
-        "likes": 0,
+        "views": 322,
+        "likes": 1,
         "comments": 0,
-        "as_of": "2026-12-17T11:00:29Z"
+        "as_of": "2026-12-17T12:00:32Z"
       }
     },
     {
@@ -325,10 +325,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 269,
+        "views": 272,
         "likes": 2,
         "comments": 0,
-        "as_of": "2026-12-17T11:00:29Z"
+        "as_of": "2026-12-17T12:00:32Z"
       }
     },
     {
@@ -390,10 +390,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 164425,
-        "likes": 2245,
-        "comments": 339,
-        "as_of": "2026-12-17T11:00:25Z"
+        "views": 166601,
+        "likes": 2254,
+        "comments": 341,
+        "as_of": "2026-12-17T12:00:29Z"
       }
     },
     {
@@ -453,10 +453,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 5349,
-        "likes": 91,
-        "comments": 9,
-        "as_of": "2026-12-17T11:00:28Z"
+        "views": 5390,
+        "likes": 93,
+        "comments": 10,
+        "as_of": "2026-12-17T12:00:31Z"
       }
     },
     {
@@ -516,10 +516,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 705,
+        "views": 707,
         "likes": 9,
         "comments": 3,
-        "as_of": "2026-12-17T11:00:29Z"
+        "as_of": "2026-12-17T12:00:32Z"
       }
     },
     {
@@ -585,10 +585,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 359,
+        "views": 361,
         "likes": 0,
         "comments": 0,
-        "as_of": "2026-12-17T11:00:29Z"
+        "as_of": "2026-12-17T12:00:32Z"
       }
     },
     {
@@ -646,10 +646,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 5019,
+        "views": 5059,
         "likes": 57,
         "comments": 3,
-        "as_of": "2026-12-17T11:00:29Z"
+        "as_of": "2026-12-17T12:00:32Z"
       }
     },
     {
@@ -715,10 +715,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 5021,
+        "views": 6095,
         "likes": 46,
         "comments": 17,
-        "as_of": "2026-12-17T11:00:26Z"
+        "as_of": "2026-12-17T12:00:30Z"
       }
     },
     {
@@ -778,7 +778,7 @@
         "views": 465,
         "likes": 6,
         "comments": 1,
-        "as_of": "2026-12-17T11:00:29Z"
+        "as_of": "2026-12-17T12:00:32Z"
       }
     },
     {
@@ -847,7 +847,7 @@
         "views": 311,
         "likes": 1,
         "comments": 1,
-        "as_of": "2026-12-17T11:00:29Z"
+        "as_of": "2026-12-17T12:00:32Z"
       }
     },
     {
@@ -911,10 +911,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 6649,
-        "likes": 99,
+        "views": 6671,
+        "likes": 100,
         "comments": 10,
-        "as_of": "2026-12-17T11:00:28Z"
+        "as_of": "2026-12-17T12:00:31Z"
       }
     },
     {
@@ -973,10 +973,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 369234,
-        "likes": 6285,
-        "comments": 843,
-        "as_of": "2026-12-17T11:00:25Z"
+        "views": 371475,
+        "likes": 6311,
+        "comments": 844,
+        "as_of": "2026-12-17T12:00:29Z"
       }
     },
     {
@@ -1037,10 +1037,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 549,
+        "views": 552,
         "likes": 4,
         "comments": 1,
-        "as_of": "2026-12-17T11:00:29Z"
+        "as_of": "2026-12-17T12:00:32Z"
       }
     },
     {
@@ -1103,7 +1103,7 @@
         "views": 486,
         "likes": 4,
         "comments": 1,
-        "as_of": "2026-12-17T11:00:29Z"
+        "as_of": "2026-12-17T12:00:32Z"
       }
     },
     {
@@ -1165,7 +1165,7 @@
         "views": 375,
         "likes": 2,
         "comments": 1,
-        "as_of": "2026-12-17T11:00:29Z"
+        "as_of": "2026-12-17T12:00:32Z"
       }
     },
     {
@@ -1225,7 +1225,7 @@
         "views": 691,
         "likes": 6,
         "comments": 0,
-        "as_of": "2026-12-17T11:00:29Z"
+        "as_of": "2026-12-17T12:00:32Z"
       }
     },
     {
@@ -1284,10 +1284,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 2183,
+        "views": 2184,
         "likes": 21,
         "comments": 6,
-        "as_of": "2026-12-17T11:00:29Z"
+        "as_of": "2026-12-17T12:00:32Z"
       }
     },
     {
@@ -1348,7 +1348,7 @@
         "views": 12744,
         "likes": 147,
         "comments": 13,
-        "as_of": "2026-12-17T11:00:28Z"
+        "as_of": "2026-12-17T12:00:31Z"
       }
     },
     {
@@ -1404,10 +1404,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 977,
+        "views": 979,
         "likes": 9,
         "comments": 2,
-        "as_of": "2026-12-17T11:00:29Z"
+        "as_of": "2026-12-17T12:00:32Z"
       }
     },
     {
@@ -1465,10 +1465,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 2082471,
-        "likes": 30168,
-        "comments": 1480,
-        "as_of": "2026-12-17T11:00:25Z"
+        "views": 2091001,
+        "likes": 30209,
+        "comments": 1483,
+        "as_of": "2026-12-17T12:00:29Z"
       }
     },
     {
@@ -1521,10 +1521,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 19387,
-        "likes": 315,
+        "views": 19434,
+        "likes": 316,
         "comments": 41,
-        "as_of": "2026-12-17T11:00:26Z"
+        "as_of": "2026-12-17T12:00:30Z"
       }
     },
     {
@@ -1590,10 +1590,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 18732,
-        "likes": 283,
+        "views": 18780,
+        "likes": 284,
         "comments": 23,
-        "as_of": "2026-12-17T11:00:26Z"
+        "as_of": "2026-12-17T12:00:30Z"
       }
     },
     {
@@ -1655,7 +1655,7 @@
         "views": 3869,
         "likes": 43,
         "comments": 4,
-        "as_of": "2026-12-17T11:00:28Z"
+        "as_of": "2026-12-17T12:00:31Z"
       }
     },
     {
@@ -1716,10 +1716,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 474618,
-        "likes": 7769,
+        "views": 475237,
+        "likes": 7776,
         "comments": 1588,
-        "as_of": "2026-12-17T11:00:25Z"
+        "as_of": "2026-12-17T12:00:29Z"
       }
     },
     {
@@ -1777,7 +1777,7 @@
         "views": 22363,
         "likes": 346,
         "comments": 41,
-        "as_of": "2026-12-17T11:00:26Z"
+        "as_of": "2026-12-17T12:00:30Z"
       }
     },
     {
@@ -1840,7 +1840,7 @@
         "views": 7493,
         "likes": 169,
         "comments": 18,
-        "as_of": "2026-12-17T11:00:28Z"
+        "as_of": "2026-12-17T12:00:31Z"
       }
     },
     {
@@ -1907,7 +1907,7 @@
         "views": 7514,
         "likes": 106,
         "comments": 21,
-        "as_of": "2026-12-17T11:00:28Z"
+        "as_of": "2026-12-17T12:00:31Z"
       }
     },
     {
@@ -1972,10 +1972,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 277289,
+        "views": 277468,
         "likes": 4272,
         "comments": 582,
-        "as_of": "2026-12-17T11:00:25Z"
+        "as_of": "2026-12-17T12:00:29Z"
       }
     },
     {
@@ -2035,10 +2035,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1010,
+        "views": 1015,
         "likes": 14,
         "comments": 2,
-        "as_of": "2026-12-17T11:00:29Z"
+        "as_of": "2026-12-17T12:00:32Z"
       }
     },
     {
@@ -2098,10 +2098,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 2935,
+        "views": 2943,
         "likes": 52,
         "comments": 2,
-        "as_of": "2026-12-17T11:00:29Z"
+        "as_of": "2026-12-17T12:00:32Z"
       }
     },
     {
@@ -2160,10 +2160,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 34663,
-        "likes": 470,
+        "views": 34791,
+        "likes": 471,
         "comments": 29,
-        "as_of": "2026-12-17T11:09:23Z"
+        "as_of": "2026-12-17T12:13:16Z"
       }
     },
     {
@@ -2226,10 +2226,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 20627,
+        "views": 20662,
         "likes": 290,
         "comments": 49,
-        "as_of": "2026-12-17T11:00:26Z"
+        "as_of": "2026-12-17T12:00:30Z"
       }
     },
     {
@@ -2286,10 +2286,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1662413,
-        "likes": 16654,
+        "views": 1663005,
+        "likes": 16658,
         "comments": 610,
-        "as_of": "2026-12-17T11:00:25Z"
+        "as_of": "2026-12-17T12:00:29Z"
       }
     },
     {
@@ -2346,10 +2346,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 40629,
+        "views": 40683,
         "likes": 618,
         "comments": 78,
-        "as_of": "2026-12-17T11:00:28Z"
+        "as_of": "2026-12-17T12:00:31Z"
       }
     },
     {
@@ -2406,7 +2406,7 @@
         "views": 61392,
         "likes": 1032,
         "comments": 73,
-        "as_of": "2026-12-17T11:00:28Z"
+        "as_of": "2026-12-17T12:00:31Z"
       }
     },
     {
@@ -2463,10 +2463,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 35907,
+        "views": 36000,
         "likes": 342,
         "comments": 9,
-        "as_of": "2026-12-17T11:00:28Z"
+        "as_of": "2026-12-17T12:00:31Z"
       }
     },
     {
@@ -2524,10 +2524,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 225671,
+        "views": 225677,
         "likes": 2922,
         "comments": 501,
-        "as_of": "2026-12-17T11:00:25Z"
+        "as_of": "2026-12-17T12:00:29Z"
       }
     },
     {
@@ -2585,7 +2585,7 @@
         "views": 18447,
         "likes": 221,
         "comments": 25,
-        "as_of": "2026-12-17T11:00:26Z"
+        "as_of": "2026-12-17T12:00:30Z"
       }
     },
     {
@@ -2641,10 +2641,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1328712,
-        "likes": 15268,
+        "views": 1329241,
+        "likes": 15267,
         "comments": 886,
-        "as_of": "2026-12-17T11:00:25Z"
+        "as_of": "2026-12-17T12:00:29Z"
       }
     },
     {
@@ -2704,7 +2704,7 @@
         "views": 15978,
         "likes": 173,
         "comments": 7,
-        "as_of": "2026-12-17T11:00:28Z"
+        "as_of": "2026-12-17T12:00:31Z"
       }
     },
     {
@@ -2768,10 +2768,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 86332,
-        "likes": 1496,
+        "views": 86351,
+        "likes": 1497,
         "comments": 72,
-        "as_of": "2026-12-17T11:00:26Z"
+        "as_of": "2026-12-17T12:00:30Z"
       }
     },
     {
@@ -2790,44 +2790,54 @@
       "summary_mode": "video",
       "status_reason": null,
       "status_detail": null,
-      "attempts": 1,
-      "last_attempt_at": "2026-12-14T13:47:34Z",
+      "attempts": 2,
+      "last_attempt_at": "2026-12-17T12:00:32Z",
       "summary": {
-        "tldr": "New LLMs render parts of your AI layer dead weight; run the new harness audit skill in Claude Code to find and remove obsolete configurations.",
+        "tldr": "Run Claude Code's built-in `/claude-api harness-audit` skill to find and A/B-test outdated skills, hooks, and rules that newer models no longer need.",
         "key_points": [
           {
-            "text": "Every rule, skill, and subagent in your coding assistant setup encodes an assumption that the model cannot do something on its own.",
-            "t": 100
+            "text": "Anthropic advises verification prompts for Haiku 5.5, but warns they cause over-verification and wasted tokens on Opus 5.",
+            "t": 159
           },
           {
-            "text": "Anthropic added the harness-audit skill to Claude Code to help audit and clean up outdated AI layer scaffolding.",
-            "t": 37
+            "text": "Run `/claude-api harness-audit` in Claude Code to sort CLAUDE.md, hooks, skills, and subagents into four actionable buckets.",
+            "t": 345
           },
           {
-            "text": "The audit categorizes setup components into four buckets: things the model now does on its own, retune targets, measurements, and project-specific knowledge.",
-            "t": 596
+            "text": "Auditing a 20-skill repo took 5 minutes and returned ~20 findings; run it three times to filter nitpicks.",
+            "t": 451
           },
           {
-            "text": "Running the audit on a real codebase returned around 20 findings, identifying redundant prompts and out-of-date model versions.",
-            "t": 738
+            "text": "It flagged redundant test loops, a subagent pinned to retired Opus 4.1, and old crutches while keeping security hooks.",
+            "t": 500
+          },
+          {
+            "text": "Ignore the audit's advice to rely on auto-compaction; keep fresh per-step sessions and A/B-test flagged items before removing them.",
+            "t": 653
           }
         ],
         "tools": [
           "Claude Code",
-          "Sonar",
-          "SonarQube Cloud"
+          "Claude Sonnet 4.5",
+          "Claude Opus 4.5",
+          "Claude Haiku 5.5",
+          "Claude Opus 5",
+          "Claude Opus 5.5",
+          "Claude Opus 4.1",
+          "GitHub",
+          "ablate-ai-layer"
         ],
         "topic": "AI coding tools",
-        "watch_if": "Watch if you use Claude Code and want to clean up outdated rules, skills, and subagents as newer models release.",
-        "model": "gemini-3.5-flash-lite",
-        "created_at": "2026-12-14T13:47:34Z",
+        "watch_if": "Watch if you maintain a complex Claude Code setup and want to see how `/claude-api harness-audit` finds and tests stale rules.",
+        "model": "gemini-4-hydrogen",
+        "created_at": "2026-12-17T12:00:32Z",
         "coverage": null
       },
       "stats": {
         "views": 25293,
         "likes": 309,
         "comments": 55,
-        "as_of": "2026-12-17T11:00:26Z"
+        "as_of": "2026-12-17T12:00:30Z"
       }
     },
     {
@@ -2846,53 +2856,57 @@
       "summary_mode": "video",
       "status_reason": null,
       "status_detail": null,
-      "attempts": 1,
-      "last_attempt_at": "2026-12-14T13:47:34Z",
+      "attempts": 2,
+      "last_attempt_at": "2026-12-17T12:00:32Z",
       "summary": {
-        "tldr": "Taylor Otwell built Laravel Rust, delivering 18x higher throughput than Laravel PHP under identical workloads, sparking a broader trend of developer tooling rewrites in Rust.",
+        "tldr": "Taylor Otwell rebuilt Laravel in Rust and Go in two months using AI agents, highlighting a broader shift toward Rust-based developer tooling.",
         "key_points": [
           {
-            "text": "Laravel Rust achieved 1,774 requests per second in benchmarks, compared to 97 requests per second for Laravel PHP.",
-            "t": 152
+            "text": "Taylor Otwell built Laravel Rust in two months using cloud agents, renaming the original framework Laravel PHP and adding Laravel Go.",
+            "t": 0
           },
           {
-            "text": "Laravel PHP burned 52 percent more CPU than Laravel Rust during benchmark tests at 50 requests per second.",
-            "t": 224
+            "text": "Built on Axum and Tokio, Laravel Rust compiles to a single binary with compile-time checks, dropping Composer, Blade, and Livewire.",
+            "t": 64
           },
           {
-            "text": "Cold builds on Rust take about 3 minutes, compared to 27 seconds for PHP and 37 seconds for Django.",
-            "t": 239
+            "text": "Laravel Rust peaked at 1,774 req/s versus PHP's 97 req/s, though Rust cold builds take 3 minutes versus PHP's 27 seconds.",
+            "t": 104
           },
           {
-            "text": "Python projects like UV and Ruff, JavaScript tools like Vite and Next.js, and Tailwind CSS have all adopted Rust components.",
-            "t": 316
+            "text": "Tooling like uv, Ruff, Vite, Tailwind v4, and Bun adopted Rust, with Bun spending $165,000 in tokens for a 2% gain.",
+            "t": 193
+          },
+          {
+            "text": "Not every stack prefers Rust: TypeScript ported its compiler to Go, and Prisma moved from Rust to TypeScript over serialization overhead.",
+            "t": 276
           }
         ],
         "tools": [
           "Laravel Rust",
           "Laravel PHP",
-          "Rocket",
-          "Beego",
           "Laravel Go",
-          "Rails",
-          "Django",
+          "Rust",
+          "PHP",
+          "Go",
+          "Axum",
+          "Tokio",
           "FrankenPHP",
-          "UV",
+          "uv",
           "Ruff",
-          "Vite",
-          "Next.js"
+          "Bun"
         ],
         "topic": "Dev tooling",
-        "watch_if": "Watch if you want to understand the performance tradeoffs and migration trends of rewriting major backend frameworks in Rust.",
-        "model": "gemini-3.5-flash-lite",
-        "created_at": "2026-12-14T13:47:34Z",
+        "watch_if": "Watch if you work with Laravel, PHP, or web tooling and want the benchmarks and trade-offs behind recent Rust rewrites.",
+        "model": "gemini-4-hydrogen",
+        "created_at": "2026-12-17T12:00:32Z",
         "coverage": null
       },
       "stats": {
-        "views": 1211837,
-        "likes": 16814,
+        "views": 1212110,
+        "likes": 16813,
         "comments": 1011,
-        "as_of": "2026-12-17T11:00:25Z"
+        "as_of": "2026-12-17T12:00:29Z"
       }
     },
     {
@@ -2911,8 +2925,8 @@
       "summary_mode": "video",
       "status_reason": null,
       "status_detail": null,
-      "attempts": 1,
-      "last_attempt_at": "2026-12-14T13:47:34Z",
+      "attempts": 2,
+      "last_attempt_at": "2026-12-17T12:00:32Z",
       "summary": {
         "tldr": "Major AI labs have paused sensitive cryptography research and are debating capability caps to slow frontier AI progress amid NSA scrutiny.",
         "key_points": [
@@ -2954,10 +2968,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 142695,
-        "likes": 2285,
-        "comments": 396,
-        "as_of": "2026-12-17T11:00:25Z"
+        "views": 142728,
+        "likes": 2287,
+        "comments": 397,
+        "as_of": "2026-12-17T12:00:29Z"
       }
     },
     {
@@ -3016,10 +3030,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 132822,
-        "likes": 1333,
+        "views": 132930,
+        "likes": 1336,
         "comments": 295,
-        "as_of": "2026-12-17T11:00:26Z"
+        "as_of": "2026-12-17T12:00:30Z"
       }
     }
   ],
