@@ -1,7 +1,68 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T08:24:14Z",
+  "updated_at": "2026-12-17T09:24:07Z",
   "videos": [
+    {
+      "id": "i6Z0oLwGB7Q",
+      "url": "https://www.youtube.com/watch?v=i6Z0oLwGB7Q",
+      "title": "Built My Own Skydive for Mac and it beats OpenAI's Skydive (really)",
+      "channel_id": "UC0m81bQuthaQZmFbXEY9QSw",
+      "channel_name": "AICodeKing",
+      "published_at": "2026-12-17T09:15:07Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/i6Z0oLwGB7Q/maxresdefault.jpg",
+      "duration_seconds": 514,
+      "description": "Try PandaDive on Mac — https://github.com/aicodeking/PandaDive Bambooed (PandaComputer-1 is available on API through here) — https://bambooed.ai/ In this video, I’ll show you why watching OpenAI’s Skydive race through a Mac made me want to build an agent that barely touches the mouse. I’ll revisit Sky, the Mac app OpenAI bought, and show you how my app, PandaDive, can finish a job faster by calling a tool directly. I’m training PandaComputer-1 to choose between tools and screen actions at around 250 tokens per second, and you can try an early checkpoint through Bambooed while I get the open weights ready. Then I’ll try the 2048, email, RSS and website demos and show you how I shrank the app from 311 MB to under 2 MB. -- Key Takeaways: 🚀 Skydive can start working on your Mac while you’re still describing the task. ⏳ Even a fast agent has to wait for slow websites when it works through the screen. 💻 Sky let you add your own Mac tools with Shortcuts, shell scripts and AppleScript. 🐼 PandaDive can run a command, edit a file or fetch a page before it ever needs the mouse. ⚡ An early checkpoint of PandaComputer-1 is available through Bambooed, with open weights coming soon. 🔌 You can run GUI-Owl offline for free or connect a coding CLI like Claude Code, Codex or Gemini. 🎮 Skydive wins on speed in 2048, where the agent has to read the board and press keys. ✉️ PandaDive opens a draft in Apple Mail and leaves the Send button to you. 🐠 PandaDive builds the fish website in two steps by writing the file and opening it in a browser. 🎯 For everyday Mac work, I’d reach for a tool first and save the mouse for jobs that need it.",
+      "source": "api",
+      "first_seen_at": "2026-12-17T09:20:19Z",
+      "summary_status": "ok",
+      "summary_mode": "video",
+      "status_reason": null,
+      "status_detail": null,
+      "attempts": 1,
+      "last_attempt_at": "2026-12-17T09:20:20Z",
+      "summary": {
+        "tldr": "PandaDive is an open Mac app that automates tasks using direct CLI tools and MCP before falling back to screen-driving computer use.",
+        "key_points": [
+          {
+            "text": "OpenAI's Skydive streams live video of your desktop into a model and reacts up to 26x faster than default.",
+            "t": 26
+          },
+          {
+            "text": "PandaDive uses MCP, shell scripts, and AppleScript to run commands directly rather than relying solely on screen clicks.",
+            "t": 343
+          },
+          {
+            "text": "PandaComputer-1 is a fine-tune of DeepSeek V4.1 Flash running at 250 tokens per second with ZDR data privacy compliance.",
+            "t": 408
+          },
+          {
+            "text": "PandaDive shrank from 311 MB as a Chromium browser bundle down to under 2 MB by going native.",
+            "t": null
+          }
+        ],
+        "tools": [
+          "PandaDive",
+          "Bambooed",
+          "PandaComputer-1",
+          "DeepSeek V4.1 Flash",
+          "GUI-Owl",
+          "Claude Code",
+          "Codex",
+          "Gemini"
+        ],
+        "topic": "AI coding tools",
+        "watch_if": "Watch if you want to build or use macOS AI automation agents that prefer direct tool calls over screen scraping.",
+        "model": "gemini-3.5-flash-lite",
+        "created_at": "2026-12-17T09:20:20Z",
+        "coverage": null
+      },
+      "stats": {
+        "views": 24,
+        "likes": 1,
+        "comments": 0,
+        "as_of": "2026-12-17T09:20:19Z"
+      }
+    },
     {
       "id": "PZLC3WKuvK8",
       "url": "https://www.youtube.com/watch?v=PZLC3WKuvK8",
@@ -55,10 +116,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 2653,
-        "likes": 33,
-        "comments": 13,
-        "as_of": "2026-12-17T08:20:20Z"
+        "views": 2966,
+        "likes": 36,
+        "comments": 14,
+        "as_of": "2026-12-17T09:20:18Z"
       }
     },
     {
@@ -124,10 +185,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 842498,
-        "likes": 13767,
-        "comments": 750,
-        "as_of": "2026-12-17T08:20:19Z"
+        "views": 887229,
+        "likes": 14451,
+        "comments": 776,
+        "as_of": "2026-12-17T09:20:17Z"
       }
     },
     {
@@ -192,7 +253,7 @@
         "views": 265,
         "likes": 0,
         "comments": 0,
-        "as_of": "2026-12-17T08:20:21Z"
+        "as_of": "2026-12-17T09:20:19Z"
       }
     },
     {
@@ -258,10 +319,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 217,
+        "views": 254,
         "likes": 1,
         "comments": 0,
-        "as_of": "2026-12-17T08:20:21Z"
+        "as_of": "2026-12-17T09:20:19Z"
       }
     },
     {
@@ -280,49 +341,53 @@
       "summary_mode": "video",
       "status_reason": null,
       "status_detail": null,
-      "attempts": 1,
-      "last_attempt_at": "2026-12-16T15:59:04Z",
+      "attempts": 2,
+      "last_attempt_at": "2026-12-17T09:20:20Z",
       "summary": {
-        "tldr": "DeepSeek V4.1-Flash-1214 delivers strong agentic performance and computer control at a fraction of closed-source model costs.",
+        "tldr": "DeepSeek V4.1 Flash 1214 delivers near-frontier computer-use capabilities and improved agentic coding while operating at a fraction of proprietary API costs.",
         "key_points": [
           {
-            "text": "DeepSeek V4.1-Flash-1214 improves agentic capabilities, tool calls, and execution speed over previous versions.",
-            "t": 24
-          },
-          {
-            "text": "The model can control desktop applications like Blender and Photoshop directly from visual and text prompts.",
+            "text": "DeepSeek V4.1 Flash demonstrates autonomous computer control, generating 3D scenes in Blender and editing layouts in Photoshop.",
             "t": 52
           },
           {
-            "text": "DeepSeek-V4.1-Flash-1214 scored 61.1 on Terminal-Bench 4.1, coming close to Claude Opus 5.5 and GPT 6.2 Sol.",
-            "t": 712
+            "text": "The model focuses on recursive self-improvement, showing a 65.3% pass rate writing GPU kernels for Huawei Ascend 950DT hardware.",
+            "t": 224
           },
           {
-            "text": "Direct API pricing is 15 cents per million input tokens and 60 cents per million output tokens.",
-            "t": null
+            "text": "On the OSWorld benchmark, V4.1 Flash scores 83.3%, surpassing GPT 6.2 Sol and nearing Claude Opus 5.5.",
+            "t": 466
           },
           {
-            "text": "Running the unquantized model locally requires around 614 GB of VRAM, but GGUF quantizations are available.",
-            "t": null
+            "text": "Hosted API rates start at $0.15 per million input tokens and $0.60 per million output tokens across providers.",
+            "t": 534
+          },
+          {
+            "text": "OpenUncensored and quantized GGUF variants are available on Hugging Face for local deployment through LM Studio.",
+            "t": 728
           }
         ],
         "tools": [
+          "DeepSeek V4.1 Flash",
           "Blender",
-          "Photoshop",
-          "Zapier",
-          "LM Studio"
+          "Adobe Photoshop",
+          "Hugging Face",
+          "LM Studio",
+          "Unsloth",
+          "OpenRouter",
+          "Zapier"
         ],
         "topic": "AI models",
-        "watch_if": "Watch if you want to evaluate DeepSeek V4.1-Flash for local deployment, API cost savings, or agentic automation.",
-        "model": "gemini-3.5-flash-lite",
-        "created_at": "2026-12-16T15:59:04Z",
+        "watch_if": "Watch if you want to evaluate DeepSeek V4.1 Flash's benchmark performance, API pricing, and local hardware requirements.",
+        "model": "gemini-3.8-flash",
+        "created_at": "2026-12-17T09:20:20Z",
         "coverage": null
       },
       "stats": {
-        "views": 155668,
-        "likes": 2145,
-        "comments": 314,
-        "as_of": "2026-12-17T08:20:19Z"
+        "views": 158612,
+        "likes": 2181,
+        "comments": 318,
+        "as_of": "2026-12-17T09:20:18Z"
       }
     },
     {
@@ -382,10 +447,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 5213,
-        "likes": 91,
-        "comments": 8,
-        "as_of": "2026-12-17T08:20:20Z"
+        "views": 5261,
+        "likes": 92,
+        "comments": 9,
+        "as_of": "2026-12-17T09:20:19Z"
       }
     },
     {
@@ -448,7 +513,7 @@
         "views": 688,
         "likes": 9,
         "comments": 3,
-        "as_of": "2026-12-17T08:20:21Z"
+        "as_of": "2026-12-17T09:20:19Z"
       }
     },
     {
@@ -517,7 +582,7 @@
         "views": 349,
         "likes": 0,
         "comments": 0,
-        "as_of": "2026-12-17T08:20:21Z"
+        "as_of": "2026-12-17T09:20:19Z"
       }
     },
     {
@@ -575,10 +640,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 4856,
-        "likes": 56,
+        "views": 4910,
+        "likes": 57,
         "comments": 3,
-        "as_of": "2026-12-17T08:20:21Z"
+        "as_of": "2026-12-17T09:20:19Z"
       }
     },
     {
@@ -644,10 +709,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 4951,
+        "views": 4994,
         "likes": 45,
         "comments": 17,
-        "as_of": "2026-12-17T08:20:20Z"
+        "as_of": "2026-12-17T09:20:18Z"
       }
     },
     {
@@ -704,10 +769,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 455,
+        "views": 462,
         "likes": 6,
         "comments": 1,
-        "as_of": "2026-12-17T08:20:21Z"
+        "as_of": "2026-12-17T09:20:19Z"
       }
     },
     {
@@ -773,10 +838,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 304,
+        "views": 311,
         "likes": 1,
         "comments": 1,
-        "as_of": "2026-12-17T08:20:21Z"
+        "as_of": "2026-12-17T09:20:19Z"
       }
     },
     {
@@ -843,7 +908,7 @@
         "views": 6597,
         "likes": 99,
         "comments": 10,
-        "as_of": "2026-12-17T08:20:20Z"
+        "as_of": "2026-12-17T09:20:19Z"
       }
     },
     {
@@ -902,10 +967,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 362469,
-        "likes": 6190,
-        "comments": 839,
-        "as_of": "2026-12-17T08:20:19Z"
+        "views": 364538,
+        "likes": 6216,
+        "comments": 843,
+        "as_of": "2026-12-17T09:20:18Z"
       }
     },
     {
@@ -969,7 +1034,7 @@
         "views": 549,
         "likes": 4,
         "comments": 1,
-        "as_of": "2026-12-17T08:20:21Z"
+        "as_of": "2026-12-17T09:20:19Z"
       }
     },
     {
@@ -1029,10 +1094,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 485,
+        "views": 486,
         "likes": 4,
         "comments": 1,
-        "as_of": "2026-12-17T08:20:21Z"
+        "as_of": "2026-12-17T09:20:19Z"
       }
     },
     {
@@ -1094,7 +1159,7 @@
         "views": 372,
         "likes": 2,
         "comments": 1,
-        "as_of": "2026-12-17T08:20:21Z"
+        "as_of": "2026-12-17T09:20:19Z"
       }
     },
     {
@@ -1154,7 +1219,7 @@
         "views": 691,
         "likes": 6,
         "comments": 0,
-        "as_of": "2026-12-17T08:20:21Z"
+        "as_of": "2026-12-17T09:20:19Z"
       }
     },
     {
@@ -1216,7 +1281,7 @@
         "views": 2144,
         "likes": 20,
         "comments": 5,
-        "as_of": "2026-12-17T08:20:21Z"
+        "as_of": "2026-12-17T09:20:19Z"
       }
     },
     {
@@ -1274,10 +1339,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 12676,
+        "views": 12742,
         "likes": 147,
         "comments": 13,
-        "as_of": "2026-12-17T08:20:20Z"
+        "as_of": "2026-12-17T09:20:19Z"
       }
     },
     {
@@ -1336,7 +1401,7 @@
         "views": 976,
         "likes": 9,
         "comments": 2,
-        "as_of": "2026-12-17T08:20:21Z"
+        "as_of": "2026-12-17T09:20:19Z"
       }
     },
     {
@@ -1394,10 +1459,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 2057235,
-        "likes": 30002,
+        "views": 2064632,
+        "likes": 30060,
         "comments": 1474,
-        "as_of": "2026-12-17T08:20:19Z"
+        "as_of": "2026-12-17T09:20:17Z"
       }
     },
     {
@@ -1450,10 +1515,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 19210,
+        "views": 19267,
         "likes": 314,
         "comments": 41,
-        "as_of": "2026-12-17T08:20:20Z"
+        "as_of": "2026-12-17T09:20:18Z"
       }
     },
     {
@@ -1519,10 +1584,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 18704,
+        "views": 18732,
         "likes": 283,
         "comments": 23,
-        "as_of": "2026-12-17T08:20:19Z"
+        "as_of": "2026-12-17T09:20:18Z"
       }
     },
     {
@@ -1581,10 +1646,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 3863,
+        "views": 3868,
         "likes": 43,
         "comments": 4,
-        "as_of": "2026-12-17T08:20:20Z"
+        "as_of": "2026-12-17T09:20:19Z"
       }
     },
     {
@@ -1645,10 +1710,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 473448,
-        "likes": 7753,
-        "comments": 1586,
-        "as_of": "2026-12-17T08:20:19Z"
+        "views": 473842,
+        "likes": 7760,
+        "comments": 1587,
+        "as_of": "2026-12-17T09:20:18Z"
       }
     },
     {
@@ -1703,10 +1768,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 22334,
+        "views": 22358,
         "likes": 346,
         "comments": 41,
-        "as_of": "2026-12-17T08:20:20Z"
+        "as_of": "2026-12-17T09:20:18Z"
       }
     },
     {
@@ -1766,10 +1831,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 7480,
+        "views": 7490,
         "likes": 169,
         "comments": 18,
-        "as_of": "2026-12-17T08:20:20Z"
+        "as_of": "2026-12-17T09:20:19Z"
       }
     },
     {
@@ -1836,7 +1901,7 @@
         "views": 7503,
         "likes": 106,
         "comments": 21,
-        "as_of": "2026-12-17T08:20:20Z"
+        "as_of": "2026-12-17T09:20:19Z"
       }
     },
     {
@@ -1901,10 +1966,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 276706,
-        "likes": 4270,
+        "views": 276891,
+        "likes": 4271,
         "comments": 582,
-        "as_of": "2026-12-17T08:20:19Z"
+        "as_of": "2026-12-17T09:20:18Z"
       }
     },
     {
@@ -1967,7 +2032,7 @@
         "views": 1008,
         "likes": 14,
         "comments": 2,
-        "as_of": "2026-12-17T08:20:21Z"
+        "as_of": "2026-12-17T09:20:19Z"
       }
     },
     {
@@ -2030,7 +2095,7 @@
         "views": 2935,
         "likes": 52,
         "comments": 2,
-        "as_of": "2026-12-17T08:20:21Z"
+        "as_of": "2026-12-17T09:20:19Z"
       }
     },
     {
@@ -2089,10 +2154,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 34444,
-        "likes": 468,
+        "views": 34506,
+        "likes": 469,
         "comments": 29,
-        "as_of": "2026-12-17T08:24:14Z"
+        "as_of": "2026-12-17T09:24:07Z"
       }
     },
     {
@@ -2155,10 +2220,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 20552,
+        "views": 20575,
         "likes": 288,
         "comments": 48,
-        "as_of": "2026-12-17T08:20:20Z"
+        "as_of": "2026-12-17T09:20:18Z"
       }
     },
     {
@@ -2215,10 +2280,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1660643,
-        "likes": 16638,
-        "comments": 609,
-        "as_of": "2026-12-17T08:20:19Z"
+        "views": 1661137,
+        "likes": 16642,
+        "comments": 610,
+        "as_of": "2026-12-17T09:20:17Z"
       }
     },
     {
@@ -2275,10 +2340,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 40429,
+        "views": 40491,
         "likes": 618,
         "comments": 78,
-        "as_of": "2026-12-17T08:20:20Z"
+        "as_of": "2026-12-17T09:20:19Z"
       }
     },
     {
@@ -2332,10 +2397,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 61293,
-        "likes": 1029,
+        "views": 61333,
+        "likes": 1030,
         "comments": 73,
-        "as_of": "2026-12-17T08:20:20Z"
+        "as_of": "2026-12-17T09:20:19Z"
       }
     },
     {
@@ -2354,46 +2419,48 @@
       "summary_mode": "video",
       "status_reason": null,
       "status_detail": null,
-      "attempts": 2,
-      "last_attempt_at": "2026-12-16T11:00:27Z",
+      "attempts": 3,
+      "last_attempt_at": "2026-12-17T09:20:20Z",
       "summary": {
-        "tldr": "Manage multiple parallel agent sessions in Visual Studio Code to delegate coding tasks while reviewing code changes and testing in the integrated browser.",
+        "tldr": "VS Code's Agents window enables running parallel coding tasks with fine-grained permissions, git worktree isolation, live markdown editing, and integrated browser DOM element selection.",
         "key_points": [
           {
-            "text": "Open the Agents window in VS Code to run multiple agent sessions in parallel on the same project.",
-            "t": 18
+            "text": "The Agents window supports parallel tasks with configurable autonomy modes, risk-based permissions, and model selection via Copilot Fusion.",
+            "t": 78
           },
           {
-            "text": "Configure agent permissions using Assisted permissions, which evaluates tool actions for risk before running them.",
-            "t": 137
+            "text": "Separate Git worktrees isolate file edits when running multiple concurrent agent sessions on the same project.",
+            "t": 187
           },
           {
-            "text": "Use the Markdown Editor to view rendered Markdown while editing and making inline changes directly.",
-            "t": 350
+            "text": "The inline Markdown Editor allows editing documentation directly while previewing rendered output alongside running agents.",
+            "t": 226
           },
           {
-            "text": "Use the integrated browser to test locally hosted apps and browse external sites alongside agent sessions.",
-            "t": 437
+            "text": "The integrated browser's element picker shares specific DOM elements directly into agent prompts for targeted UI fixes.",
+            "t": 343
           },
           {
-            "text": "Share specific DOM elements with an agent using the element picker to provide exact UI context for bug fixes.",
-            "t": null
+            "text": "Inspect agent changes via side-by-side Git diffs and file browsers, switching back to standard editor view anytime.",
+            "t": 400
           }
         ],
         "tools": [
-          "Visual Studio Code"
+          "VS Code",
+          "GitHub Copilot",
+          "Copilot Fusion"
         ],
         "topic": "AI coding tools",
-        "watch_if": "Watch if you want to use Visual Studio Code agents for parallel task execution and inline code reviews.",
-        "model": "gemini-3.5-flash-lite",
-        "created_at": "2026-12-14T14:41:25Z",
+        "watch_if": "Watch if you want to orchestrate parallel AI coding sessions and debug UI changes directly inside VS Code.",
+        "model": "gemini-3.8-flash",
+        "created_at": "2026-12-17T09:20:20Z",
         "coverage": null
       },
       "stats": {
-        "views": 35594,
-        "likes": 341,
+        "views": 35727,
+        "likes": 342,
         "comments": 8,
-        "as_of": "2026-12-17T08:20:21Z"
+        "as_of": "2026-12-17T09:20:19Z"
       }
     },
     {
@@ -2451,10 +2518,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 225554,
+        "views": 225562,
         "likes": 2922,
         "comments": 502,
-        "as_of": "2026-12-17T08:20:19Z"
+        "as_of": "2026-12-17T09:20:18Z"
       }
     },
     {
@@ -2513,7 +2580,7 @@
         "views": 18426,
         "likes": 221,
         "comments": 25,
-        "as_of": "2026-12-17T08:20:20Z"
+        "as_of": "2026-12-17T09:20:18Z"
       }
     },
     {
@@ -2567,10 +2634,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1327209,
-        "likes": 15258,
+        "views": 1327621,
+        "likes": 15260,
         "comments": 886,
-        "as_of": "2026-12-17T08:20:19Z"
+        "as_of": "2026-12-17T09:20:17Z"
       }
     },
     {
@@ -2632,10 +2699,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 15955,
+        "views": 15975,
         "likes": 173,
         "comments": 7,
-        "as_of": "2026-12-17T08:20:21Z"
+        "as_of": "2026-12-17T09:20:19Z"
       }
     },
     {
@@ -2699,10 +2766,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 86154,
-        "likes": 1494,
+        "views": 86243,
+        "likes": 1495,
         "comments": 72,
-        "as_of": "2026-12-17T08:20:20Z"
+        "as_of": "2026-12-17T09:20:18Z"
       }
     },
     {
@@ -2758,7 +2825,7 @@
         "views": 25274,
         "likes": 309,
         "comments": 55,
-        "as_of": "2026-12-17T08:20:20Z"
+        "as_of": "2026-12-17T09:20:18Z"
       }
     },
     {
@@ -2820,10 +2887,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1211002,
-        "likes": 16806,
+        "views": 1211277,
+        "likes": 16809,
         "comments": 1011,
-        "as_of": "2026-12-17T08:20:19Z"
+        "as_of": "2026-12-17T09:20:17Z"
       }
     },
     {
@@ -2885,10 +2952,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 142583,
+        "views": 142619,
         "likes": 2285,
-        "comments": 394,
-        "as_of": "2026-12-17T08:20:19Z"
+        "comments": 395,
+        "as_of": "2026-12-17T09:20:18Z"
       }
     },
     {
@@ -2947,10 +3014,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 132574,
+        "views": 132635,
         "likes": 1329,
         "comments": 295,
-        "as_of": "2026-12-17T08:20:19Z"
+        "as_of": "2026-12-17T09:20:18Z"
       }
     }
   ],
