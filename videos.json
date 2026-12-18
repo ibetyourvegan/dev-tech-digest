@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-18T07:43:09Z",
+  "updated_at": "2026-12-18T08:46:14Z",
   "videos": [
     {
       "id": "5dOI_U5iAwo",
@@ -18,45 +18,57 @@
       "summary_mode": "video",
       "status_reason": null,
       "status_detail": null,
-      "attempts": 1,
-      "last_attempt_at": "2026-12-18T07:40:29Z",
+      "attempts": 2,
+      "last_attempt_at": "2026-12-18T08:40:28Z",
       "summary": {
-        "tldr": "Mistral 5 Flash and Nano are tested and compared across six coding tasks on KingBench 4 to evaluate performance, weight sizes, and Vibe Pro pricing.",
+        "tldr": "Mistral 5 Flash (422B/24B active) and Nano (95B/7B active) trailed DeepSeek V4.1 Flash and GLM-5.3 on KingBench 4, scoring 26.9 and 23.4 out of 60.",
         "key_points": [
           {
-            "text": "Mistral 5 Flash has 422 billion total parameters with 24 billion active, while Nano has 95 billion total with 7 billion active.",
-            "t": 26
+            "text": "Magnet links indicate MoE sizes of 422B/24B active for Flash (~224 GB MXFP4) and 95B/7B active for Nano (~50 GB).",
+            "t": 10
           },
           {
-            "text": "Both models support a context window of 1,048,576 tokens and auto-compact conversations at 400,000 tokens.",
-            "t": 113
+            "text": "Both hosted previews support vision, tool calling, three reasoning tiers, and 1,048,576 context tokens (auto-compacted at 400,000).",
+            "t": 73
           },
           {
-            "text": "Vibe Pro costs $14.99 per month and provides a $300 monthly API-equivalent allowance.",
-            "t": 40
+            "text": "The $14.99/month Vibe Pro plan provided a $300 API-equivalent allowance, with full benchmark testing consuming $4.51 (1.5%).",
+            "t": 146
           },
           {
-            "text": "On KingBench 4, Flash scored 26.9 out of 60 ranking 22nd, and Nano scored 23.4 ranking 24th out of 25 entries.",
-            "t": null
+            "text": "Across six KingBench 4 apps, both tied at 7.5/10 on a 3D room designer but scored 1.6 to 5.8 elsewhere.",
+            "t": 180
+          },
+          {
+            "text": "Flash ranked 22nd (26.9/60) and Nano 24th (23.4/60) on KingBench 4, behind DeepSeek V4.1 Flash (35.3) and GLM-5.3 (27.5).",
+            "t": 455
           }
         ],
         "tools": [
+          "Mistral 5 Flash",
+          "Mistral 5 Nano",
           "Mistral Vibe",
+          "DeepSeek V4.1 Flash",
+          "Kimi K3.1 Pro",
+          "GLM-5.3",
+          "Amazon Ergo",
+          "MiniMax M3.1 Flash",
+          "Rust",
           "Docker",
           "QMK",
-          "Fitbit"
+          "Mistral Large 4"
         ],
         "topic": "AI models",
-        "watch_if": "Watch if you want to see benchmarks and architectural details for Mistral 5 Flash and Nano on coding and agent tasks.",
-        "model": "gemini-3.5-flash-lite",
-        "created_at": "2026-12-18T07:40:29Z",
+        "watch_if": "Watch if you want concrete coding test breakdowns, Vibe Pro usage costs, and open-weight comparisons for Mistral 5 Flash and Nano.",
+        "model": "gemini-4-hydrogen",
+        "created_at": "2026-12-18T08:40:28Z",
         "coverage": null
       },
       "stats": {
-        "views": 119,
-        "likes": 6,
+        "views": 343,
+        "likes": 14,
         "comments": 1,
-        "as_of": "2026-12-18T07:40:28Z"
+        "as_of": "2026-12-18T08:40:27Z"
       }
     },
     {
@@ -75,8 +87,8 @@
       "summary_mode": "video",
       "status_reason": null,
       "status_detail": null,
-      "attempts": 1,
-      "last_attempt_at": "2026-12-17T18:40:24Z",
+      "attempts": 2,
+      "last_attempt_at": "2026-12-18T08:40:28Z",
       "summary": {
         "tldr": "GPT-6.3 Astra leads on benchmarks like BounceBench and Vals Index v2.3, while research papers project rapid capability takeoff by 2028.",
         "key_points": [
@@ -113,10 +125,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 118519,
-        "likes": 2383,
-        "comments": 377,
-        "as_of": "2026-12-18T07:40:27Z"
+        "views": 127331,
+        "likes": 2483,
+        "comments": 388,
+        "as_of": "2026-12-18T08:40:25Z"
       }
     },
     {
@@ -169,10 +181,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 55159,
-        "likes": 684,
-        "comments": 99,
-        "as_of": "2026-12-18T07:40:28Z"
+        "views": 59321,
+        "likes": 722,
+        "comments": 102,
+        "as_of": "2026-12-18T08:40:27Z"
       }
     },
     {
@@ -219,10 +231,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 161565,
-        "likes": 2581,
-        "comments": 317,
-        "as_of": "2026-12-18T07:40:28Z"
+        "views": 166916,
+        "likes": 2635,
+        "comments": 318,
+        "as_of": "2026-12-18T08:40:27Z"
       }
     },
     {
@@ -277,10 +289,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 15783,
-        "likes": 186,
+        "views": 16106,
+        "likes": 188,
         "comments": 24,
-        "as_of": "2026-12-18T07:40:28Z"
+        "as_of": "2026-12-18T08:40:26Z"
       }
     },
     {
@@ -339,10 +351,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 6954,
-        "likes": 139,
+        "views": 7055,
+        "likes": 141,
         "comments": 18,
-        "as_of": "2026-12-18T07:40:28Z"
+        "as_of": "2026-12-18T08:40:27Z"
       }
     },
     {
@@ -398,10 +410,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 6663,
+        "views": 6738,
         "likes": 66,
         "comments": 24,
-        "as_of": "2026-12-18T07:40:27Z"
+        "as_of": "2026-12-18T08:40:26Z"
       }
     },
     {
@@ -467,10 +479,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1487927,
-        "likes": 20678,
-        "comments": 998,
-        "as_of": "2026-12-18T07:40:27Z"
+        "views": 1498603,
+        "likes": 20806,
+        "comments": 1000,
+        "as_of": "2026-12-18T08:40:25Z"
       }
     },
     {
@@ -535,7 +547,7 @@
         "views": 487,
         "likes": 1,
         "comments": 0,
-        "as_of": "2026-12-18T07:40:28Z"
+        "as_of": "2026-12-18T08:40:28Z"
       }
     },
     {
@@ -604,7 +616,7 @@
         "views": 364,
         "likes": 3,
         "comments": 1,
-        "as_of": "2026-12-18T07:40:28Z"
+        "as_of": "2026-12-18T08:40:28Z"
       }
     },
     {
@@ -666,10 +678,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 194119,
-        "likes": 2543,
-        "comments": 382,
-        "as_of": "2026-12-18T07:40:27Z"
+        "views": 194853,
+        "likes": 2553,
+        "comments": 383,
+        "as_of": "2026-12-18T08:40:25Z"
       }
     },
     {
@@ -729,10 +741,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 6168,
+        "views": 6169,
         "likes": 100,
         "comments": 11,
-        "as_of": "2026-12-18T07:40:28Z"
+        "as_of": "2026-12-18T08:40:27Z"
       }
     },
     {
@@ -795,7 +807,7 @@
         "views": 781,
         "likes": 9,
         "comments": 4,
-        "as_of": "2026-12-18T07:40:28Z"
+        "as_of": "2026-12-18T08:40:28Z"
       }
     },
     {
@@ -864,7 +876,7 @@
         "views": 387,
         "likes": 0,
         "comments": 0,
-        "as_of": "2026-12-18T07:40:28Z"
+        "as_of": "2026-12-18T08:40:28Z"
       }
     },
     {
@@ -925,7 +937,7 @@
         "views": 5767,
         "likes": 68,
         "comments": 3,
-        "as_of": "2026-12-18T07:40:28Z"
+        "as_of": "2026-12-18T08:40:28Z"
       }
     },
     {
@@ -991,10 +1003,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 6579,
-        "likes": 49,
+        "views": 6593,
+        "likes": 50,
         "comments": 18,
-        "as_of": "2026-12-18T07:40:27Z"
+        "as_of": "2026-12-18T08:40:26Z"
       }
     },
     {
@@ -1054,7 +1066,7 @@
         "views": 494,
         "likes": 6,
         "comments": 1,
-        "as_of": "2026-12-18T07:40:28Z"
+        "as_of": "2026-12-18T08:40:28Z"
       }
     },
     {
@@ -1123,7 +1135,7 @@
         "views": 326,
         "likes": 1,
         "comments": 1,
-        "as_of": "2026-12-18T07:40:28Z"
+        "as_of": "2026-12-18T08:40:28Z"
       }
     },
     {
@@ -1190,7 +1202,7 @@
         "views": 6881,
         "likes": 102,
         "comments": 10,
-        "as_of": "2026-12-18T07:40:28Z"
+        "as_of": "2026-12-18T08:40:27Z"
       }
     },
     {
@@ -1249,10 +1261,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 401904,
-        "likes": 6809,
-        "comments": 892,
-        "as_of": "2026-12-18T07:40:27Z"
+        "views": 403183,
+        "likes": 6832,
+        "comments": 894,
+        "as_of": "2026-12-18T08:40:25Z"
       }
     },
     {
@@ -1316,7 +1328,7 @@
         "views": 559,
         "likes": 4,
         "comments": 1,
-        "as_of": "2026-12-18T07:40:28Z"
+        "as_of": "2026-12-18T08:40:28Z"
       }
     },
     {
@@ -1379,7 +1391,7 @@
         "views": 494,
         "likes": 5,
         "comments": 1,
-        "as_of": "2026-12-18T07:40:28Z"
+        "as_of": "2026-12-18T08:40:28Z"
       }
     },
     {
@@ -1441,7 +1453,7 @@
         "views": 393,
         "likes": 2,
         "comments": 1,
-        "as_of": "2026-12-18T07:40:28Z"
+        "as_of": "2026-12-18T08:40:28Z"
       }
     },
     {
@@ -1501,7 +1513,7 @@
         "views": 702,
         "likes": 6,
         "comments": 0,
-        "as_of": "2026-12-18T07:40:28Z"
+        "as_of": "2026-12-18T08:40:28Z"
       }
     },
     {
@@ -1563,7 +1575,7 @@
         "views": 2364,
         "likes": 22,
         "comments": 6,
-        "as_of": "2026-12-18T07:40:28Z"
+        "as_of": "2026-12-18T08:40:28Z"
       }
     },
     {
@@ -1624,7 +1636,7 @@
         "views": 13310,
         "likes": 149,
         "comments": 13,
-        "as_of": "2026-12-18T07:40:28Z"
+        "as_of": "2026-12-18T08:40:27Z"
       }
     },
     {
@@ -1683,7 +1695,7 @@
         "views": 1026,
         "likes": 9,
         "comments": 2,
-        "as_of": "2026-12-18T07:40:28Z"
+        "as_of": "2026-12-18T08:40:28Z"
       }
     },
     {
@@ -1741,10 +1753,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 2270704,
-        "likes": 31235,
-        "comments": 1508,
-        "as_of": "2026-12-18T07:40:27Z"
+        "views": 2276280,
+        "likes": 31272,
+        "comments": 1509,
+        "as_of": "2026-12-18T08:40:25Z"
       }
     },
     {
@@ -1797,10 +1809,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 20125,
+        "views": 20162,
         "likes": 322,
         "comments": 43,
-        "as_of": "2026-12-18T07:40:28Z"
+        "as_of": "2026-12-18T08:40:26Z"
       }
     },
     {
@@ -1866,10 +1878,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 19242,
-        "likes": 294,
+        "views": 19292,
+        "likes": 295,
         "comments": 25,
-        "as_of": "2026-12-18T07:40:27Z"
+        "as_of": "2026-12-18T08:40:26Z"
       }
     },
     {
@@ -1928,10 +1940,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 3966,
+        "views": 3969,
         "likes": 44,
         "comments": 4,
-        "as_of": "2026-12-18T07:40:28Z"
+        "as_of": "2026-12-18T08:40:27Z"
       }
     },
     {
@@ -1992,10 +2004,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 489774,
-        "likes": 7912,
-        "comments": 1612,
-        "as_of": "2026-12-18T07:40:27Z"
+        "views": 490261,
+        "likes": 7915,
+        "comments": 1613,
+        "as_of": "2026-12-18T08:40:25Z"
       }
     },
     {
@@ -2050,10 +2062,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 22699,
+        "views": 22735,
         "likes": 349,
         "comments": 42,
-        "as_of": "2026-12-18T07:40:28Z"
+        "as_of": "2026-12-18T08:40:26Z"
       }
     },
     {
@@ -2116,7 +2128,7 @@
         "views": 7675,
         "likes": 175,
         "comments": 18,
-        "as_of": "2026-12-18T07:40:28Z"
+        "as_of": "2026-12-18T08:40:27Z"
       }
     },
     {
@@ -2183,7 +2195,7 @@
         "views": 7553,
         "likes": 106,
         "comments": 21,
-        "as_of": "2026-12-18T07:40:28Z"
+        "as_of": "2026-12-18T08:40:27Z"
       }
     },
     {
@@ -2248,10 +2260,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 281403,
-        "likes": 4300,
+        "views": 281568,
+        "likes": 4302,
         "comments": 583,
-        "as_of": "2026-12-18T07:40:27Z"
+        "as_of": "2026-12-18T08:40:25Z"
       }
     },
     {
@@ -2314,7 +2326,7 @@
         "views": 1404,
         "likes": 21,
         "comments": 2,
-        "as_of": "2026-12-18T07:40:28Z"
+        "as_of": "2026-12-18T08:40:28Z"
       }
     },
     {
@@ -2377,7 +2389,7 @@
         "views": 3012,
         "likes": 55,
         "comments": 3,
-        "as_of": "2026-12-18T07:40:28Z"
+        "as_of": "2026-12-18T08:40:28Z"
       }
     },
     {
@@ -2436,10 +2448,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 36598,
-        "likes": 487,
+        "views": 36679,
+        "likes": 488,
         "comments": 31,
-        "as_of": "2026-12-18T07:43:09Z"
+        "as_of": "2026-12-18T08:46:14Z"
       }
     },
     {
@@ -2502,10 +2514,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 21344,
+        "views": 21365,
         "likes": 296,
         "comments": 49,
-        "as_of": "2026-12-18T07:40:27Z"
+        "as_of": "2026-12-18T08:40:26Z"
       }
     },
     {
@@ -2562,10 +2574,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1674973,
-        "likes": 16749,
+        "views": 1675455,
+        "likes": 16753,
         "comments": 615,
-        "as_of": "2026-12-18T07:40:27Z"
+        "as_of": "2026-12-18T08:40:25Z"
       }
     },
     {
@@ -2622,10 +2634,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 42354,
-        "likes": 634,
+        "views": 42428,
+        "likes": 635,
         "comments": 81,
-        "as_of": "2026-12-18T07:40:28Z"
+        "as_of": "2026-12-18T08:40:27Z"
       }
     },
     {
@@ -2679,10 +2691,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 62592,
-        "likes": 1054,
+        "views": 62634,
+        "likes": 1055,
         "comments": 74,
-        "as_of": "2026-12-18T07:40:28Z"
+        "as_of": "2026-12-18T08:40:27Z"
       }
     },
     {
@@ -2739,10 +2751,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 37889,
-        "likes": 355,
+        "views": 37973,
+        "likes": 356,
         "comments": 9,
-        "as_of": "2026-12-18T07:40:28Z"
+        "as_of": "2026-12-18T08:40:27Z"
       }
     },
     {
@@ -2800,10 +2812,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 226319,
+        "views": 226394,
         "likes": 2926,
-        "comments": 501,
-        "as_of": "2026-12-18T07:40:27Z"
+        "comments": 502,
+        "as_of": "2026-12-18T08:40:25Z"
       }
     },
     {
@@ -2861,7 +2873,7 @@
         "views": 18549,
         "likes": 222,
         "comments": 25,
-        "as_of": "2026-12-18T07:40:27Z"
+        "as_of": "2026-12-18T08:40:26Z"
       }
     },
     {
@@ -2917,10 +2929,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1338885,
-        "likes": 15330,
+        "views": 1339224,
+        "likes": 15331,
         "comments": 889,
-        "as_of": "2026-12-18T07:40:27Z"
+        "as_of": "2026-12-18T08:40:25Z"
       }
     },
     {
@@ -2980,7 +2992,7 @@
         "views": 16287,
         "likes": 175,
         "comments": 7,
-        "as_of": "2026-12-18T07:40:28Z"
+        "as_of": "2026-12-18T08:40:27Z"
       }
     },
     {
@@ -3036,10 +3048,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 87303,
+        "views": 87359,
         "likes": 1512,
         "comments": 72,
-        "as_of": "2026-12-18T07:40:28Z"
+        "as_of": "2026-12-18T08:40:26Z"
       }
     },
     {
@@ -3102,10 +3114,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 25423,
+        "views": 25437,
         "likes": 308,
         "comments": 55,
-        "as_of": "2026-12-18T07:40:27Z"
+        "as_of": "2026-12-18T08:40:26Z"
       }
     },
     {
@@ -3171,10 +3183,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1218428,
-        "likes": 16852,
+        "views": 1218740,
+        "likes": 16853,
         "comments": 1012,
-        "as_of": "2026-12-18T07:40:27Z"
+        "as_of": "2026-12-18T08:40:25Z"
       }
     },
     {
@@ -3236,10 +3248,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 143731,
+        "views": 143755,
         "likes": 2297,
         "comments": 397,
-        "as_of": "2026-12-18T07:40:27Z"
+        "as_of": "2026-12-18T08:40:25Z"
       }
     },
     {
@@ -3296,10 +3308,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 135082,
-        "likes": 1351,
-        "comments": 295,
-        "as_of": "2026-12-18T07:40:27Z"
+        "views": 135180,
+        "likes": 1353,
+        "comments": 296,
+        "as_of": "2026-12-18T08:40:26Z"
       }
     }
   ],
