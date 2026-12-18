@@ -3,14 +3,14 @@
   "days": [
     {
       "date": "2026-12-18",
-      "headline": "Streamers build games live with AI tools while Mistral 5 trails competitors on KingBench 4.",
+      "headline": "Hugging Face releases SmolSwarm-9B while Mistral 5 models trail competitors on KingBench 4.",
       "bullets": [
-        "Popular Twitch streamers are building playable games live on stream using AI coding tools like Claude and Codex.",
-        "Streamers generate these playable games live by interacting with AI tools through voice and video prompts.",
-        "Mistral 5 Flash and Nano scored 26.9 and 23.4 out of 60 on KingBench 4, trailing DeepSeek V4.1 Flash and GLM-5.3."
+        "Hugging Face released SmolSwarm-9B, fine-tuning Qwen3.5-9B so four collaborating agents outperform 16 base agents using five times fewer tokens.",
+        "Mistral 5 Flash and Nano scored 26.9 and 23.4 out of 60 on KingBench 4, trailing DeepSeek V4.1 Flash and GLM-5.3.",
+        "Streamers xQc and Asmongold drive vibe coding adoption by generating playable games live using multi-agent AI prompting."
       ],
-      "video_count": 2,
-      "created_at": "2026-12-18T09:40:42Z"
+      "video_count": 3,
+      "created_at": "2026-12-18T15:00:28Z"
     },
     {
       "date": "2026-12-17",
