@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-18T11:45:59Z",
+  "updated_at": "2026-12-18T12:48:16Z",
   "videos": [
     {
       "id": "b4uvP8CrK6o",
@@ -18,26 +18,26 @@
       "summary_mode": "video",
       "status_reason": null,
       "status_detail": null,
-      "attempts": 2,
-      "last_attempt_at": "2026-12-18T10:40:21Z",
+      "attempts": 3,
+      "last_attempt_at": "2026-12-18T12:40:25Z",
       "summary": {
-        "tldr": "Popular Twitch streamers are using AI coding tools like Claude and Codex to build playable games live on stream using voice and video prompts.",
+        "tldr": "Popular streamers like xQc and Asmongold are driving mainstream adoption of vibe coding by generating playable games live using multi-agent AI prompting.",
         "key_points": [
           {
-            "text": "Streamer xQc prompted Claude to implement character roll mechanics by providing a video recording of himself performing the motion.",
-            "t": 105
+            "text": "Streamers like xQc use Claude and Codex to generate game logic and translate real-life video movement into character animations.",
+            "t": 60
           },
           {
-            "text": "Streamers are employing multi-agent setups with up to 16 concurrent agents to build different game components simultaneously.",
-            "t": 138
-          },
-          {
-            "text": "Asmongold generated a playable 2D browser game, Roach Raid, live on stream using natural language prompts in OpenAI Codex.",
+            "text": "Asmongold used Codex with multi-agent swarming to build and launch a fully playable browser game live on stream.",
             "t": 206
           },
           {
-            "text": "Developer Crunch built Smash Bros netcode using AI agent swarms, initiating community debate on open-source code reuse and AI.",
+            "text": "Smash champion Hungrybox retracted anti-AI statements after learning community netcode project Brawlback relied on AI-assisted development.",
             "t": 492
+          },
+          {
+            "text": "Former Call of Duty map designer Dr Disrespect entered live vibe coding to build rapid game prototypes with AI agents.",
+            "t": 583
           }
         ],
         "tools": [
@@ -45,19 +45,20 @@
           "Claude",
           "Codex",
           "Skydive",
-          "Claude Max"
+          "Unreal Engine",
+          "Blender"
         ],
         "topic": "AI coding tools",
-        "watch_if": "Watch if you want to see how non-technical creators use AI coding agents and multimodal prompts to rapidly prototype games.",
-        "model": "gemini-3.6-flash",
-        "created_at": "2026-12-18T09:40:42Z",
+        "watch_if": "Watch if you want to see how non-developers use multi-agent AI tools to rapidly prototype and test games live.",
+        "model": "gemini-3.8-flash",
+        "created_at": "2026-12-18T12:40:25Z",
         "coverage": null
       },
       "stats": {
-        "views": 11947,
-        "likes": 486,
-        "comments": 153,
-        "as_of": "2026-12-18T11:40:21Z"
+        "views": 20786,
+        "likes": 638,
+        "comments": 197,
+        "as_of": "2026-12-18T12:40:23Z"
       }
     },
     {
@@ -123,10 +124,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 2123,
-        "likes": 33,
+        "views": 2933,
+        "likes": 43,
         "comments": 2,
-        "as_of": "2026-12-18T11:40:22Z"
+        "as_of": "2026-12-18T12:40:24Z"
       }
     },
     {
@@ -183,10 +184,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 150068,
-        "likes": 2780,
-        "comments": 418,
-        "as_of": "2026-12-18T11:40:21Z"
+        "views": 156727,
+        "likes": 2821,
+        "comments": 429,
+        "as_of": "2026-12-18T12:40:23Z"
       }
     },
     {
@@ -237,10 +238,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 67820,
-        "likes": 799,
-        "comments": 110,
-        "as_of": "2026-12-18T11:40:22Z"
+        "views": 70041,
+        "likes": 819,
+        "comments": 109,
+        "as_of": "2026-12-18T12:40:24Z"
       }
     },
     {
@@ -287,10 +288,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 179599,
-        "likes": 2799,
-        "comments": 329,
-        "as_of": "2026-12-18T11:40:22Z"
+        "views": 182846,
+        "likes": 2822,
+        "comments": 333,
+        "as_of": "2026-12-18T12:40:24Z"
       }
     },
     {
@@ -345,10 +346,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 16678,
+        "views": 16838,
         "likes": 195,
-        "comments": 24,
-        "as_of": "2026-12-18T11:40:22Z"
+        "comments": 25,
+        "as_of": "2026-12-18T12:40:24Z"
       }
     },
     {
@@ -407,10 +408,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 7272,
-        "likes": 145,
-        "comments": 20,
-        "as_of": "2026-12-18T11:40:22Z"
+        "views": 7336,
+        "likes": 143,
+        "comments": 23,
+        "as_of": "2026-12-18T12:40:24Z"
       }
     },
     {
@@ -429,47 +430,42 @@
       "summary_mode": "video",
       "status_reason": null,
       "status_detail": null,
-      "attempts": 1,
-      "last_attempt_at": "2026-12-17T01:10:35Z",
+      "attempts": 2,
+      "last_attempt_at": "2026-12-18T12:40:25Z",
       "summary": {
-        "tldr": "Apply product management principles to AI coding agents by defining a single problem and measurable success criteria in your PRD to avoid feature bloat.",
+        "tldr": "Avoid overengineering with AI coding agents by scoping releases to a single user problem, defining production success metrics upfront, and measuring impact before adding features.",
         "key_points": [
           {
-            "text": "Fast AI code generation tempts developers into over-engineering unvalidated features instead of shipping core application value.",
-            "t": 45
+            "text": "AI coding agents make feature creep frictionless, creating a slop machine that delays shipping core functionality.",
+            "t": 37
           },
           {
-            "text": "Explicitly define the single user problem and its success metric at the top of your PRD to guide coding agents.",
+            "text": "Scope releases to one specific user problem and define measurable production success criteria upfront in a PRD.",
             "t": 268
           },
           {
-            "text": "Plan telemetry queries or A/B tests beforehand to measure feature impact immediately after deploying to production.",
-            "t": 445
+            "text": "Write database queries or tracking code to verify success metrics before shipping any new feature implementation.",
+            "t": 446
           },
           {
-            "text": "Evaluate internal tools by usage over time and scrap features that lose personal utility after two weeks.",
-            "t": 531
-          },
-          {
-            "text": "Filter incoming issues by assessing who encounters the problem and the severity of impact before adding work to queue.",
+            "text": "Filter agent-reported bugs and refactoring suggestions by asking who encounters them and what negative outcome occurs.",
             "t": 593
           }
         ],
         "tools": [
-          "Claude Code",
-          "Eney"
+          "Claude Code"
         ],
         "topic": "AI coding tools",
-        "watch_if": "Watch if you use AI coding agents but struggle to ship finished products due to constant feature creep.",
-        "model": "gemini-3.6-flash",
-        "created_at": "2026-12-17T01:10:35Z",
+        "watch_if": "Watch if you find yourself overengineering features and struggling to ship completed applications when using AI coding agents.",
+        "model": "gemini-3.8-flash",
+        "created_at": "2026-12-18T12:40:25Z",
         "coverage": null
       },
       "stats": {
-        "views": 6781,
-        "likes": 66,
+        "views": 6959,
+        "likes": 65,
         "comments": 24,
-        "as_of": "2026-12-18T11:40:22Z"
+        "as_of": "2026-12-18T12:40:24Z"
       }
     },
     {
@@ -535,10 +531,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1529163,
-        "likes": 21127,
-        "comments": 937,
-        "as_of": "2026-12-18T11:40:21Z"
+        "views": 1539034,
+        "likes": 21075,
+        "comments": 936,
+        "as_of": "2026-12-18T12:40:23Z"
       }
     },
     {
@@ -600,10 +596,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 495,
+        "views": 496,
         "likes": 1,
         "comments": 0,
-        "as_of": "2026-12-18T11:40:23Z"
+        "as_of": "2026-12-18T12:40:25Z"
       }
     },
     {
@@ -669,10 +665,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 367,
+        "views": 379,
         "likes": 3,
         "comments": 1,
-        "as_of": "2026-12-18T11:40:23Z"
+        "as_of": "2026-12-18T12:40:25Z"
       }
     },
     {
@@ -734,10 +730,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 196886,
-        "likes": 2573,
-        "comments": 384,
-        "as_of": "2026-12-18T11:40:21Z"
+        "views": 197459,
+        "likes": 2578,
+        "comments": 385,
+        "as_of": "2026-12-18T12:40:23Z"
       }
     },
     {
@@ -756,51 +752,51 @@
       "summary_mode": "video",
       "status_reason": null,
       "status_detail": null,
-      "attempts": 2,
-      "last_attempt_at": "2026-12-17T08:20:21Z",
+      "attempts": 3,
+      "last_attempt_at": "2026-12-18T12:40:25Z",
       "summary": {
-        "tldr": "Prompting Claude Code with full-app specifications and enabling automated headless verification loops allows autonomous development of complex applications without constant human intervention.",
+        "tldr": "Scale Claude Code workflows by automating verification loops, orchestrating multi-agent tasks across Git worktrees, and writing TLA+ specs to validate complex state machines.",
         "key_points": [
           {
-            "text": "Prompt Claude Code with complete high-level feature requirements instead of breaking tasks into tiny manual steps.",
-            "t": 94
+            "text": "Prompt Claude for complete features and demand before-and-after video recordings to force the agent to run and test the UI.",
+            "t": 136
           },
           {
-            "text": "Build automated test verification skills so Claude can play, test, and verify app state headlessly before committing changes.",
+            "text": "Build headless test modes, seeded clocks, and a dedicated verify skill so Claude can test hundreds of runs autonomously.",
             "t": 241
           },
           {
-            "text": "Limit reviewer subagent loops to three rounds before stepping in to rethink the implementation strategy.",
-            "t": 419
-          },
-          {
-            "text": "Use formal specification tools like TLA+ or property testing libraries to catch state machine bugs automatically.",
+            "text": "Prompt Claude to write TLA+ specifications to find state machine edge cases and race conditions unit tests miss.",
             "t": 439
           },
           {
-            "text": "Store persistent design context in CLAUDE.md because it reloads automatically when context window compaction occurs.",
-            "t": 659
+            "text": "Enforce strict CI guardrails because cloud-based Claude project threads do not execute local Git hooks or permission rules.",
+            "t": 543
+          },
+          {
+            "text": "Isolate parallel local agent sessions in separate Git worktrees configured with individual database instances and local dev ports.",
+            "t": 596
           }
         ],
         "tools": [
           "Claude Code",
-          "Claude",
           "TLA+",
+          "Lean",
           "fast-check",
           "Hypothesis",
-          "Lean"
+          "Git"
         ],
         "topic": "AI coding tools",
-        "watch_if": "Watch if you use Claude Code and want concrete workflows for orchestrating multi-agent tasks, automated verification, and context management.",
-        "model": "gemini-3.6-flash",
-        "created_at": "2026-12-17T08:20:21Z",
+        "watch_if": "Watch if you want practical workflows for managing multi-agent tasks, compaction, and autonomous verification with Claude Code.",
+        "model": "gemini-3.8-flash",
+        "created_at": "2026-12-18T12:40:25Z",
         "coverage": null
       },
       "stats": {
-        "views": 6225,
-        "likes": 100,
+        "views": 6260,
+        "likes": 99,
         "comments": 12,
-        "as_of": "2026-12-18T11:40:22Z"
+        "as_of": "2026-12-18T12:40:24Z"
       }
     },
     {
@@ -863,7 +859,7 @@
         "views": 796,
         "likes": 10,
         "comments": 4,
-        "as_of": "2026-12-18T11:40:23Z"
+        "as_of": "2026-12-18T12:40:25Z"
       }
     },
     {
@@ -929,10 +925,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 390,
+        "views": 394,
         "likes": 0,
         "comments": 0,
-        "as_of": "2026-12-18T11:40:23Z"
+        "as_of": "2026-12-18T12:40:25Z"
       }
     },
     {
@@ -993,7 +989,7 @@
         "views": 5880,
         "likes": 69,
         "comments": 3,
-        "as_of": "2026-12-18T11:40:23Z"
+        "as_of": "2026-12-18T12:40:25Z"
       }
     },
     {
@@ -1059,10 +1055,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 7231,
+        "views": 7641,
         "likes": 51,
         "comments": 18,
-        "as_of": "2026-12-18T11:40:22Z"
+        "as_of": "2026-12-18T12:40:24Z"
       }
     },
     {
@@ -1119,10 +1115,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 499,
+        "views": 500,
         "likes": 6,
         "comments": 1,
-        "as_of": "2026-12-18T11:40:23Z"
+        "as_of": "2026-12-18T12:40:25Z"
       }
     },
     {
@@ -1188,10 +1184,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 330,
+        "views": 333,
         "likes": 1,
         "comments": 1,
-        "as_of": "2026-12-18T11:40:23Z"
+        "as_of": "2026-12-18T12:40:25Z"
       }
     },
     {
@@ -1255,10 +1251,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 6895,
-        "likes": 102,
+        "views": 6908,
+        "likes": 101,
         "comments": 10,
-        "as_of": "2026-12-18T11:40:22Z"
+        "as_of": "2026-12-18T12:40:24Z"
       }
     },
     {
@@ -1277,8 +1273,8 @@
       "summary_mode": "video",
       "status_reason": null,
       "status_detail": null,
-      "attempts": 2,
-      "last_attempt_at": "2026-12-15T09:30:30Z",
+      "attempts": 3,
+      "last_attempt_at": "2026-12-18T12:40:25Z",
       "summary": {
         "tldr": "Streamer xQc demonstrates novel AI prompting workflows, including continuous voice dictation, parallel sub-agent swarming, and video-based motion capture for rapid game development.",
         "key_points": [
@@ -1317,10 +1313,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 406830,
-        "likes": 6903,
-        "comments": 902,
-        "as_of": "2026-12-18T11:40:21Z"
+        "views": 407992,
+        "likes": 6912,
+        "comments": 903,
+        "as_of": "2026-12-18T12:40:23Z"
       }
     },
     {
@@ -1381,10 +1377,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 560,
+        "views": 563,
         "likes": 4,
         "comments": 1,
-        "as_of": "2026-12-18T11:40:23Z"
+        "as_of": "2026-12-18T12:40:25Z"
       }
     },
     {
@@ -1444,10 +1440,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 494,
+        "views": 496,
         "likes": 5,
         "comments": 1,
-        "as_of": "2026-12-18T11:40:23Z"
+        "as_of": "2026-12-18T12:40:25Z"
       }
     },
     {
@@ -1506,10 +1502,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 397,
+        "views": 399,
         "likes": 2,
         "comments": 1,
-        "as_of": "2026-12-18T11:40:23Z"
+        "as_of": "2026-12-18T12:40:25Z"
       }
     },
     {
@@ -1569,7 +1565,7 @@
         "views": 702,
         "likes": 6,
         "comments": 0,
-        "as_of": "2026-12-18T11:40:23Z"
+        "as_of": "2026-12-18T12:40:25Z"
       }
     },
     {
@@ -1628,10 +1624,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 2370,
+        "views": 2378,
         "likes": 22,
         "comments": 6,
-        "as_of": "2026-12-18T11:40:23Z"
+        "as_of": "2026-12-18T12:40:25Z"
       }
     },
     {
@@ -1689,10 +1685,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 13361,
-        "likes": 149,
+        "views": 13397,
+        "likes": 150,
         "comments": 13,
-        "as_of": "2026-12-18T11:40:22Z"
+        "as_of": "2026-12-18T12:40:24Z"
       }
     },
     {
@@ -1751,7 +1747,7 @@
         "views": 1031,
         "likes": 9,
         "comments": 2,
-        "as_of": "2026-12-18T11:40:23Z"
+        "as_of": "2026-12-18T12:40:25Z"
       }
     },
     {
@@ -1809,10 +1805,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 2292449,
-        "likes": 31384,
-        "comments": 1513,
-        "as_of": "2026-12-18T11:40:21Z"
+        "views": 2298134,
+        "likes": 31397,
+        "comments": 1515,
+        "as_of": "2026-12-18T12:40:23Z"
       }
     },
     {
@@ -1868,7 +1864,7 @@
         "views": 20212,
         "likes": 322,
         "comments": 43,
-        "as_of": "2026-12-18T11:40:22Z"
+        "as_of": "2026-12-18T12:40:24Z"
       }
     },
     {
@@ -1934,10 +1930,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 19376,
-        "likes": 296,
+        "views": 19396,
+        "likes": 295,
         "comments": 25,
-        "as_of": "2026-12-18T11:40:21Z"
+        "as_of": "2026-12-18T12:40:23Z"
       }
     },
     {
@@ -1996,10 +1992,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 3983,
+        "views": 3980,
         "likes": 44,
         "comments": 4,
-        "as_of": "2026-12-18T11:40:22Z"
+        "as_of": "2026-12-18T12:40:24Z"
       }
     },
     {
@@ -2060,10 +2056,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 491738,
-        "likes": 7928,
+        "views": 492168,
+        "likes": 7934,
         "comments": 1613,
-        "as_of": "2026-12-18T11:40:21Z"
+        "as_of": "2026-12-18T12:40:23Z"
       }
     },
     {
@@ -2118,10 +2114,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 22735,
+        "views": 22767,
         "likes": 349,
         "comments": 42,
-        "as_of": "2026-12-18T11:40:22Z"
+        "as_of": "2026-12-18T12:40:24Z"
       }
     },
     {
@@ -2184,7 +2180,7 @@
         "views": 7687,
         "likes": 175,
         "comments": 18,
-        "as_of": "2026-12-18T11:40:22Z"
+        "as_of": "2026-12-18T12:40:24Z"
       }
     },
     {
@@ -2248,10 +2244,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 7558,
+        "views": 7560,
         "likes": 106,
         "comments": 21,
-        "as_of": "2026-12-18T11:40:22Z"
+        "as_of": "2026-12-18T12:40:24Z"
       }
     },
     {
@@ -2316,10 +2312,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 282105,
-        "likes": 4306,
+        "views": 282312,
+        "likes": 4305,
         "comments": 583,
-        "as_of": "2026-12-18T11:40:21Z"
+        "as_of": "2026-12-18T12:40:23Z"
       }
     },
     {
@@ -2379,10 +2375,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1718,
-        "likes": 21,
+        "views": 1747,
+        "likes": 22,
         "comments": 4,
-        "as_of": "2026-12-18T11:40:23Z"
+        "as_of": "2026-12-18T12:40:25Z"
       }
     },
     {
@@ -2442,10 +2438,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 3028,
+        "views": 3038,
         "likes": 55,
         "comments": 3,
-        "as_of": "2026-12-18T11:40:23Z"
+        "as_of": "2026-12-18T12:40:25Z"
       }
     },
     {
@@ -2504,10 +2500,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 36843,
+        "views": 36903,
         "likes": 488,
         "comments": 31,
-        "as_of": "2026-12-18T11:45:59Z"
+        "as_of": "2026-12-18T12:48:16Z"
       }
     },
     {
@@ -2570,10 +2566,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 21431,
+        "views": 21465,
         "likes": 296,
         "comments": 49,
-        "as_of": "2026-12-18T11:40:22Z"
+        "as_of": "2026-12-18T12:40:24Z"
       }
     },
     {
@@ -2630,10 +2626,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1676926,
-        "likes": 16756,
+        "views": 1677490,
+        "likes": 16755,
         "comments": 615,
-        "as_of": "2026-12-18T11:40:21Z"
+        "as_of": "2026-12-18T12:40:23Z"
       }
     },
     {
@@ -2690,10 +2686,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 42599,
-        "likes": 638,
+        "views": 42657,
+        "likes": 639,
         "comments": 81,
-        "as_of": "2026-12-18T11:40:22Z"
+        "as_of": "2026-12-18T12:40:24Z"
       }
     },
     {
@@ -2747,10 +2743,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 62777,
+        "views": 62825,
         "likes": 1056,
         "comments": 74,
-        "as_of": "2026-12-18T11:40:22Z"
+        "as_of": "2026-12-18T12:40:24Z"
       }
     },
     {
@@ -2807,10 +2803,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 38194,
+        "views": 38243,
         "likes": 356,
         "comments": 9,
-        "as_of": "2026-12-18T11:40:23Z"
+        "as_of": "2026-12-18T12:40:25Z"
       }
     },
     {
@@ -2868,10 +2864,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 226471,
-        "likes": 2927,
+        "views": 226481,
+        "likes": 2928,
         "comments": 502,
-        "as_of": "2026-12-18T11:40:21Z"
+        "as_of": "2026-12-18T12:40:23Z"
       }
     },
     {
@@ -2926,10 +2922,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 18562,
+        "views": 18567,
         "likes": 222,
         "comments": 25,
-        "as_of": "2026-12-18T11:40:22Z"
+        "as_of": "2026-12-18T12:40:24Z"
       }
     },
     {
@@ -2985,10 +2981,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1340390,
+        "views": 1340765,
         "likes": 15339,
         "comments": 889,
-        "as_of": "2026-12-18T11:40:21Z"
+        "as_of": "2026-12-18T12:40:23Z"
       }
     },
     {
@@ -3045,10 +3041,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 16315,
+        "views": 16316,
         "likes": 175,
         "comments": 7,
-        "as_of": "2026-12-18T11:40:23Z"
+        "as_of": "2026-12-18T12:40:25Z"
       }
     },
     {
@@ -3104,10 +3100,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 87486,
-        "likes": 1513,
+        "views": 87534,
+        "likes": 1514,
         "comments": 72,
-        "as_of": "2026-12-18T11:40:22Z"
+        "as_of": "2026-12-18T12:40:24Z"
       }
     },
     {
@@ -3170,10 +3166,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 25455,
+        "views": 25465,
         "likes": 308,
         "comments": 55,
-        "as_of": "2026-12-18T11:40:22Z"
+        "as_of": "2026-12-18T12:40:24Z"
       }
     },
     {
@@ -3239,10 +3235,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1219843,
-        "likes": 16859,
+        "views": 1220246,
+        "likes": 16858,
         "comments": 1012,
-        "as_of": "2026-12-18T11:40:21Z"
+        "as_of": "2026-12-18T12:40:23Z"
       }
     },
     {
@@ -3303,7 +3299,7 @@
         "views": 143828,
         "likes": 2298,
         "comments": 397,
-        "as_of": "2026-12-18T11:40:21Z"
+        "as_of": "2026-12-18T12:40:23Z"
       }
     },
     {
@@ -3360,10 +3356,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 135392,
-        "likes": 1354,
+        "views": 135463,
+        "likes": 1355,
         "comments": 296,
-        "as_of": "2026-12-18T11:40:21Z"
+        "as_of": "2026-12-18T12:40:23Z"
       }
     }
   ],
