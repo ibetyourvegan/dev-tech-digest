@@ -3,15 +3,16 @@
   "days": [
     {
       "date": "2026-12-18",
-      "headline": "Hugging Face releases SmolSwarm-9B while Mistral 5 Flash and Nano trail on KingBench 4",
+      "headline": "AI agent capabilities double every 3.5 months while new models and tools emerge.",
       "bullets": [
-        "Hugging Face released SmolSwarm-9B, fine-tuning Qwen3.5-9B via self-distillation so four agents outperform 16 base agents using five times fewer tokens.",
-        "Mistral 5 Flash and Nano scored 26.9 and 23.4 out of 60 on KingBench 4, trailing DeepSeek V4.1 Flash and GLM-5.3.",
-        "AI agent capabilities are doubling every 3.5 months, pushing developers toward software factories, orchestrator agents, and computer-use automation.",
-        "Streamers including xQc and Asmongold are driving mainstream vibe coding adoption by generating playable games live with multi-agent AI prompting."
+        "AI agent capabilities double every 3.5 months, driving adoption of software factories, orchestrator agents, and computer-use automation.",
+        "Hugging Face released SmolSwarm-9B, letting four collaborating agents outperform 16 base agents using five times fewer tokens.",
+        "Streamers like xQc and Asmongold push vibe coding mainstream by generating playable games live using multi-agent AI prompting.",
+        "Mistral 5 Flash and Nano trailed DeepSeek V4.1 Flash and GLM-5.3 on KingBench 4, scoring 26.9 and 23.4.",
+        "The Year 2038 problem risks legacy system failures by overflowing signed 32-bit Unix timestamps unless migrated to 64-bit time."
       ],
-      "video_count": 4,
-      "created_at": "2026-12-18T17:00:30Z"
+      "video_count": 5,
+      "created_at": "2026-12-18T18:00:26Z"
     },
     {
       "date": "2026-12-17",
