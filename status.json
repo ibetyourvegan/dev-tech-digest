@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "last_run_at": "2026-12-18T12:48:16Z",
-  "last_run_url": "https://github.com/ibetyourvegan/dev-tech-digest/actions/runs/50297198766",
+  "last_run_at": "2026-12-18T13:40:41Z",
+  "last_run_url": "https://github.com/ibetyourvegan/dev-tech-digest/actions/runs/50307076010",
   "schedule": "hourly",
   "counts": {
     "videos": 54,
@@ -17,10 +17,10 @@
   "llm": {
     "state": "ok",
     "message": null,
-    "model": "gemini-3.8-flash",
+    "model": null,
     "day": "2026-12-18",
-    "requests_today": 29,
-    "video_seconds_today": 8368,
+    "requests_today": 33,
+    "video_seconds_today": 7498,
     "models_off": {}
   },
   "channels": [
@@ -30,7 +30,7 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-18T12:40:23Z",
+      "last_checked_at": "2026-12-18T13:40:22Z",
       "new_videos": 0
     },
     {
@@ -39,7 +39,7 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-18T12:40:23Z",
+      "last_checked_at": "2026-12-18T13:40:22Z",
       "new_videos": 0
     },
     {
@@ -48,7 +48,7 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-18T12:40:23Z",
+      "last_checked_at": "2026-12-18T13:40:22Z",
       "new_videos": 0
     },
     {
@@ -57,7 +57,7 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-18T12:40:23Z",
+      "last_checked_at": "2026-12-18T13:40:23Z",
       "new_videos": 0
     },
     {
@@ -66,7 +66,7 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-18T12:40:24Z",
+      "last_checked_at": "2026-12-18T13:40:23Z",
       "new_videos": 0
     },
     {
@@ -75,7 +75,7 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-18T12:40:24Z",
+      "last_checked_at": "2026-12-18T13:40:23Z",
       "new_videos": 0
     },
     {
@@ -84,7 +84,7 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-18T12:40:24Z",
+      "last_checked_at": "2026-12-18T13:40:24Z",
       "new_videos": 0
     },
     {
@@ -93,7 +93,7 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-18T12:40:24Z",
+      "last_checked_at": "2026-12-18T13:40:24Z",
       "new_videos": 0
     },
     {
@@ -102,7 +102,7 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-18T12:40:25Z",
+      "last_checked_at": "2026-12-18T13:40:24Z",
       "new_videos": 0
     },
     {
@@ -111,7 +111,7 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-18T12:40:25Z",
+      "last_checked_at": "2026-12-18T13:40:25Z",
       "new_videos": 0
     }
   ],
