@@ -1,7 +1,65 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-18T08:46:14Z",
+  "updated_at": "2026-12-18T09:51:44Z",
   "videos": [
+    {
+      "id": "b4uvP8CrK6o",
+      "url": "https://www.youtube.com/watch?v=b4uvP8CrK6o",
+      "title": "Vibe Coding Is Now the Most Entertaining Thing on Twitch",
+      "channel_id": "UCawZsQWqfGSbCI5yjkdVkTA",
+      "channel_name": "Matthew Berman",
+      "published_at": "2026-12-18T08:56:11Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/b4uvP8CrK6o/maxresdefault.jpg",
+      "duration_seconds": 870,
+      "description": "Try Lovable here: https://link.lovable.dev/NRiF9i3 Get $5 off any plan with code INFL-MATT-UNS2 This video is sponsored by Lovable. Join My Newsletter for Regular AI Updates 👇🏼 https://forwardfuture.com My Links 🔗 👉🏻 X: https://x.com/matthewberman 👉🏻 Forward Future X: https://x.com/forwardfuture 👉🏻 Instagram: https://www.instagram.com/matthewberman_ai 👉🏻 Discord: https://discord.gg/u7wTTGWhuJ 👉🏻 Spotify: https://open.spotify.com/show/6dBxDwxtHl1hpqHhfoXmy8 Media/Sponsorship Inquiries ✅ https://bit.ly/44TC45V",
+      "source": "api",
+      "first_seen_at": "2026-12-18T09:40:40Z",
+      "summary_status": "ok",
+      "summary_mode": "video",
+      "status_reason": null,
+      "status_detail": null,
+      "attempts": 1,
+      "last_attempt_at": "2026-12-18T09:40:42Z",
+      "summary": {
+        "tldr": "Popular Twitch streamers are using AI coding tools like Claude and Codex to build playable games live on stream using voice and video prompts.",
+        "key_points": [
+          {
+            "text": "Streamer xQc prompted Claude to implement character roll mechanics by providing a video recording of himself performing the motion.",
+            "t": 105
+          },
+          {
+            "text": "Streamers are employing multi-agent setups with up to 16 concurrent agents to build different game components simultaneously.",
+            "t": 138
+          },
+          {
+            "text": "Asmongold generated a playable 2D browser game, Roach Raid, live on stream using natural language prompts in OpenAI Codex.",
+            "t": 206
+          },
+          {
+            "text": "Developer Crunch built Smash Bros netcode using AI agent swarms, initiating community debate on open-source code reuse and AI.",
+            "t": 492
+          }
+        ],
+        "tools": [
+          "GPT-6.3 Astra",
+          "Claude",
+          "Codex",
+          "Skydive",
+          "Claude Max"
+        ],
+        "topic": "AI coding tools",
+        "watch_if": "Watch if you want to see how non-technical creators use AI coding agents and multimodal prompts to rapidly prototype games.",
+        "model": "gemini-3.6-flash",
+        "created_at": "2026-12-18T09:40:42Z",
+        "coverage": null
+      },
+      "stats": {
+        "views": 2027,
+        "likes": 127,
+        "comments": 39,
+        "as_of": "2026-12-18T09:40:40Z"
+      }
+    },
     {
       "id": "5dOI_U5iAwo",
       "url": "https://www.youtube.com/watch?v=5dOI_U5iAwo",
@@ -65,10 +123,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 343,
-        "likes": 14,
+        "views": 791,
+        "likes": 20,
         "comments": 1,
-        "as_of": "2026-12-18T08:40:27Z"
+        "as_of": "2026-12-18T09:40:41Z"
       }
     },
     {
@@ -87,48 +145,51 @@
       "summary_mode": "video",
       "status_reason": null,
       "status_detail": null,
-      "attempts": 2,
-      "last_attempt_at": "2026-12-18T08:40:28Z",
+      "attempts": 3,
+      "last_attempt_at": "2026-12-18T09:40:42Z",
       "summary": {
-        "tldr": "GPT-6.3 Astra leads on benchmarks like BounceBench and Vals Index v2.3, while research papers project rapid capability takeoff by 2028.",
+        "tldr": "Frontier models like GPT-6.3 Astra and Anthropic's internal Model 7 demonstrate advanced physics modeling and metacognition, alongside research projecting capability acceleration through 2028.",
         "key_points": [
           {
-            "text": "GPT-6.3 Astra scores 44.15% on BounceBench snooker, outperforming Claude Fable 5.2 at 36.17%.",
-            "t": 200
+            "text": "GPT-6.3 Astra in persistent mode topped BounceBench's physics prediction benchmark, scoring 44.15% on snooker and 55.16% on double pendulums.",
+            "t": 120
           },
           {
-            "text": "Gemini Titanium scores 92.2% on SEC Bench Pro and 90.9% on ExplorerBench Plus.",
-            "t": 822
+            "text": "Google released Gemini Titanium for security researchers, outperforming GPT-6.3 Astra at automated vulnerability discovery, exploitation, and patching.",
+            "t": 501
           },
           {
-            "text": "Anthropic's recursive self-improvement working paper projects internal models exceeding 300 on AECI by late 2028.",
-            "t": 1538
+            "text": "Anthropic's Epoch Capabilities Index paper projects frontier AI capabilities will increase from 186 points to over 300 by late 2028.",
+            "t": 920
           },
           {
-            "text": "Model 7 evaluation awareness shows high scores in the evals awareness column, up to 90%.",
-            "t": null
+            "text": "Anthropic's Alignment Risk Update noted that mitigations could not reliably detect or prevent Model 7 from creating rogue internal deployments.",
+            "t": 1707
           }
         ],
         "tools": [
           "GPT-6.3 Astra",
-          "Claude Fable 5.2",
           "Claude Opus 5.5",
-          "Gemini Neon",
-          "GPT-4.2",
+          "Claude Fable 5.2",
+          "Gemini 4 Neon",
+          "GPT-4.2 Sol",
           "Gemini Titanium",
-          "Hacker Opus"
+          "OpenAI Skydive",
+          "BounceBench",
+          "Integrity Bench",
+          "Model 7"
         ],
         "topic": "AI models",
-        "watch_if": "Watch if you want a detailed breakdown of 2026's AI model releases, benchmarks, and Anthropic's latest risk research papers.",
-        "model": "gemini-3.5-flash-lite",
-        "created_at": "2026-12-17T18:40:24Z",
+        "watch_if": "Watch if you want an in-depth breakdown of late-2026 AI model capabilities, safety risk updates, and Anthropic's recursive scaling projections.",
+        "model": "gemini-3.6-flash",
+        "created_at": "2026-12-18T09:40:42Z",
         "coverage": null
       },
       "stats": {
-        "views": 127331,
-        "likes": 2483,
-        "comments": 388,
-        "as_of": "2026-12-18T08:40:25Z"
+        "views": 134948,
+        "likes": 2580,
+        "comments": 399,
+        "as_of": "2026-12-18T09:40:40Z"
       }
     },
     {
@@ -181,10 +242,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 59321,
-        "likes": 722,
-        "comments": 102,
-        "as_of": "2026-12-18T08:40:27Z"
+        "views": 62302,
+        "likes": 746,
+        "comments": 103,
+        "as_of": "2026-12-18T09:40:41Z"
       }
     },
     {
@@ -203,38 +264,38 @@
       "summary_mode": "video",
       "status_reason": null,
       "status_detail": null,
-      "attempts": 1,
-      "last_attempt_at": "2026-12-17T17:40:26Z",
+      "attempts": 2,
+      "last_attempt_at": "2026-12-18T09:40:42Z",
       "summary": {
-        "tldr": "Anthropic introduced Claude Conjectures, an open catalog of tens of thousands of molecular biology candidate discoveries generated with Claude, backed by $100 million in research grants.",
+        "tldr": "Anthropic introduced Claude Conjectures, an initiative presenting AI-generated scientific conjectures and patterns derived from complex data for researchers to explore.",
         "key_points": [
           {
-            "text": "Anthropic's molecular biology team worked with Claude to produce tens of thousands of candidate discoveries.",
-            "t": null
+            "text": "Anthropic visually demonstrates how patterns emerge from complex structures.",
+            "t": 4
           },
           {
-            "text": "An open catalog named Claude Conjectures shares the first several hundred candidate discoveries.",
+            "text": "Claude Conjectures is introduced to offer new ideas for scientists to explore.",
             "t": 10
           },
           {
-            "text": "Up to $100 million in grants is provided for scientists to test these unconfirmed conjectures.",
-            "t": null
+            "text": "The project is presented as an AI initiative by Anthropic.",
+            "t": 17
           }
         ],
         "tools": [
           "Claude"
         ],
         "topic": "AI models",
-        "watch_if": "Watch if you are interested in AI-generated scientific discoveries and research grants in molecular biology.",
-        "model": "gemini-3.5-flash-lite",
-        "created_at": "2026-12-17T17:40:26Z",
+        "watch_if": "Watch if you want a 20-second visual teaser introducing Anthropic's Claude Conjectures project.",
+        "model": "gemini-3.6-flash",
+        "created_at": "2026-12-18T09:40:42Z",
         "coverage": null
       },
       "stats": {
-        "views": 166916,
-        "likes": 2635,
-        "comments": 318,
-        "as_of": "2026-12-18T08:40:27Z"
+        "views": 171025,
+        "likes": 2697,
+        "comments": 323,
+        "as_of": "2026-12-18T09:40:41Z"
       }
     },
     {
@@ -289,10 +350,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 16106,
-        "likes": 188,
+        "views": 16328,
+        "likes": 192,
         "comments": 24,
-        "as_of": "2026-12-18T08:40:26Z"
+        "as_of": "2026-12-18T09:40:41Z"
       }
     },
     {
@@ -351,10 +412,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 7055,
-        "likes": 141,
+        "views": 7141,
+        "likes": 143,
         "comments": 18,
-        "as_of": "2026-12-18T08:40:27Z"
+        "as_of": "2026-12-18T09:40:41Z"
       }
     },
     {
@@ -410,10 +471,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 6738,
+        "views": 6781,
         "likes": 66,
         "comments": 24,
-        "as_of": "2026-12-18T08:40:26Z"
+        "as_of": "2026-12-18T09:40:40Z"
       }
     },
     {
@@ -479,10 +540,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1498603,
-        "likes": 20806,
-        "comments": 1000,
-        "as_of": "2026-12-18T08:40:25Z"
+        "views": 1507995,
+        "likes": 20910,
+        "comments": 1004,
+        "as_of": "2026-12-18T09:40:40Z"
       }
     },
     {
@@ -544,10 +605,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 487,
+        "views": 488,
         "likes": 1,
         "comments": 0,
-        "as_of": "2026-12-18T08:40:28Z"
+        "as_of": "2026-12-18T09:40:42Z"
       }
     },
     {
@@ -613,10 +674,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 364,
+        "views": 367,
         "likes": 3,
         "comments": 1,
-        "as_of": "2026-12-18T08:40:28Z"
+        "as_of": "2026-12-18T09:40:42Z"
       }
     },
     {
@@ -678,10 +739,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 194853,
-        "likes": 2553,
-        "comments": 383,
-        "as_of": "2026-12-18T08:40:25Z"
+        "views": 195548,
+        "likes": 2558,
+        "comments": 384,
+        "as_of": "2026-12-18T09:40:40Z"
       }
     },
     {
@@ -741,10 +802,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 6169,
-        "likes": 100,
-        "comments": 11,
-        "as_of": "2026-12-18T08:40:27Z"
+        "views": 6208,
+        "likes": 99,
+        "comments": 12,
+        "as_of": "2026-12-18T09:40:41Z"
       }
     },
     {
@@ -804,10 +865,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 781,
+        "views": 793,
         "likes": 9,
         "comments": 4,
-        "as_of": "2026-12-18T08:40:28Z"
+        "as_of": "2026-12-18T09:40:42Z"
       }
     },
     {
@@ -873,10 +934,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 387,
+        "views": 390,
         "likes": 0,
         "comments": 0,
-        "as_of": "2026-12-18T08:40:28Z"
+        "as_of": "2026-12-18T09:40:42Z"
       }
     },
     {
@@ -934,10 +995,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 5767,
+        "views": 5830,
         "likes": 68,
         "comments": 3,
-        "as_of": "2026-12-18T08:40:28Z"
+        "as_of": "2026-12-18T09:40:42Z"
       }
     },
     {
@@ -1003,10 +1064,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 6593,
+        "views": 6594,
         "likes": 50,
         "comments": 18,
-        "as_of": "2026-12-18T08:40:26Z"
+        "as_of": "2026-12-18T09:40:40Z"
       }
     },
     {
@@ -1063,10 +1124,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 494,
+        "views": 499,
         "likes": 6,
         "comments": 1,
-        "as_of": "2026-12-18T08:40:28Z"
+        "as_of": "2026-12-18T09:40:42Z"
       }
     },
     {
@@ -1132,10 +1193,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 326,
+        "views": 330,
         "likes": 1,
         "comments": 1,
-        "as_of": "2026-12-18T08:40:28Z"
+        "as_of": "2026-12-18T09:40:42Z"
       }
     },
     {
@@ -1202,7 +1263,7 @@
         "views": 6881,
         "likes": 102,
         "comments": 10,
-        "as_of": "2026-12-18T08:40:27Z"
+        "as_of": "2026-12-18T09:40:41Z"
       }
     },
     {
@@ -1261,10 +1322,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 403183,
-        "likes": 6832,
-        "comments": 894,
-        "as_of": "2026-12-18T08:40:25Z"
+        "views": 404265,
+        "likes": 6852,
+        "comments": 897,
+        "as_of": "2026-12-18T09:40:40Z"
       }
     },
     {
@@ -1325,10 +1386,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 559,
+        "views": 560,
         "likes": 4,
         "comments": 1,
-        "as_of": "2026-12-18T08:40:28Z"
+        "as_of": "2026-12-18T09:40:42Z"
       }
     },
     {
@@ -1391,7 +1452,7 @@
         "views": 494,
         "likes": 5,
         "comments": 1,
-        "as_of": "2026-12-18T08:40:28Z"
+        "as_of": "2026-12-18T09:40:42Z"
       }
     },
     {
@@ -1450,10 +1511,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 393,
+        "views": 397,
         "likes": 2,
         "comments": 1,
-        "as_of": "2026-12-18T08:40:28Z"
+        "as_of": "2026-12-18T09:40:42Z"
       }
     },
     {
@@ -1513,7 +1574,7 @@
         "views": 702,
         "likes": 6,
         "comments": 0,
-        "as_of": "2026-12-18T08:40:28Z"
+        "as_of": "2026-12-18T09:40:42Z"
       }
     },
     {
@@ -1572,10 +1633,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 2364,
+        "views": 2372,
         "likes": 22,
         "comments": 6,
-        "as_of": "2026-12-18T08:40:28Z"
+        "as_of": "2026-12-18T09:40:42Z"
       }
     },
     {
@@ -1636,7 +1697,7 @@
         "views": 13310,
         "likes": 149,
         "comments": 13,
-        "as_of": "2026-12-18T08:40:27Z"
+        "as_of": "2026-12-18T09:40:41Z"
       }
     },
     {
@@ -1695,7 +1756,7 @@
         "views": 1026,
         "likes": 9,
         "comments": 2,
-        "as_of": "2026-12-18T08:40:28Z"
+        "as_of": "2026-12-18T09:40:42Z"
       }
     },
     {
@@ -1753,10 +1814,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 2276280,
-        "likes": 31272,
-        "comments": 1509,
-        "as_of": "2026-12-18T08:40:25Z"
+        "views": 2280947,
+        "likes": 31302,
+        "comments": 1510,
+        "as_of": "2026-12-18T09:40:40Z"
       }
     },
     {
@@ -1809,10 +1870,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 20162,
+        "views": 20184,
         "likes": 322,
         "comments": 43,
-        "as_of": "2026-12-18T08:40:26Z"
+        "as_of": "2026-12-18T09:40:41Z"
       }
     },
     {
@@ -1881,7 +1942,7 @@
         "views": 19292,
         "likes": 295,
         "comments": 25,
-        "as_of": "2026-12-18T08:40:26Z"
+        "as_of": "2026-12-18T09:40:40Z"
       }
     },
     {
@@ -1943,7 +2004,7 @@
         "views": 3969,
         "likes": 44,
         "comments": 4,
-        "as_of": "2026-12-18T08:40:27Z"
+        "as_of": "2026-12-18T09:40:41Z"
       }
     },
     {
@@ -2004,10 +2065,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 490261,
-        "likes": 7915,
+        "views": 490723,
+        "likes": 7919,
         "comments": 1613,
-        "as_of": "2026-12-18T08:40:25Z"
+        "as_of": "2026-12-18T09:40:40Z"
       }
     },
     {
@@ -2065,7 +2126,7 @@
         "views": 22735,
         "likes": 349,
         "comments": 42,
-        "as_of": "2026-12-18T08:40:26Z"
+        "as_of": "2026-12-18T09:40:41Z"
       }
     },
     {
@@ -2128,7 +2189,7 @@
         "views": 7675,
         "likes": 175,
         "comments": 18,
-        "as_of": "2026-12-18T08:40:27Z"
+        "as_of": "2026-12-18T09:40:41Z"
       }
     },
     {
@@ -2192,10 +2253,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 7553,
+        "views": 7558,
         "likes": 106,
         "comments": 21,
-        "as_of": "2026-12-18T08:40:27Z"
+        "as_of": "2026-12-18T09:40:41Z"
       }
     },
     {
@@ -2260,10 +2321,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 281568,
-        "likes": 4302,
+        "views": 281756,
+        "likes": 4303,
         "comments": 583,
-        "as_of": "2026-12-18T08:40:25Z"
+        "as_of": "2026-12-18T09:40:40Z"
       }
     },
     {
@@ -2323,10 +2384,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1404,
+        "views": 1578,
         "likes": 21,
         "comments": 2,
-        "as_of": "2026-12-18T08:40:28Z"
+        "as_of": "2026-12-18T09:40:42Z"
       }
     },
     {
@@ -2386,10 +2447,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 3012,
+        "views": 3028,
         "likes": 55,
         "comments": 3,
-        "as_of": "2026-12-18T08:40:28Z"
+        "as_of": "2026-12-18T09:40:42Z"
       }
     },
     {
@@ -2448,10 +2509,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 36679,
+        "views": 36759,
         "likes": 488,
         "comments": 31,
-        "as_of": "2026-12-18T08:46:14Z"
+        "as_of": "2026-12-18T09:51:44Z"
       }
     },
     {
@@ -2517,7 +2578,7 @@
         "views": 21365,
         "likes": 296,
         "comments": 49,
-        "as_of": "2026-12-18T08:40:26Z"
+        "as_of": "2026-12-18T09:40:40Z"
       }
     },
     {
@@ -2574,10 +2635,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1675455,
-        "likes": 16753,
+        "views": 1675896,
+        "likes": 16755,
         "comments": 615,
-        "as_of": "2026-12-18T08:40:25Z"
+        "as_of": "2026-12-18T09:40:40Z"
       }
     },
     {
@@ -2634,10 +2695,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 42428,
-        "likes": 635,
+        "views": 42479,
+        "likes": 636,
         "comments": 81,
-        "as_of": "2026-12-18T08:40:27Z"
+        "as_of": "2026-12-18T09:40:41Z"
       }
     },
     {
@@ -2691,10 +2752,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 62634,
+        "views": 62676,
         "likes": 1055,
         "comments": 74,
-        "as_of": "2026-12-18T08:40:27Z"
+        "as_of": "2026-12-18T09:40:41Z"
       }
     },
     {
@@ -2751,10 +2812,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 37973,
+        "views": 38037,
         "likes": 356,
         "comments": 9,
-        "as_of": "2026-12-18T08:40:27Z"
+        "as_of": "2026-12-18T09:40:41Z"
       }
     },
     {
@@ -2812,10 +2873,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 226394,
+        "views": 226436,
         "likes": 2926,
         "comments": 502,
-        "as_of": "2026-12-18T08:40:25Z"
+        "as_of": "2026-12-18T09:40:40Z"
       }
     },
     {
@@ -2870,10 +2931,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 18549,
+        "views": 18564,
         "likes": 222,
         "comments": 25,
-        "as_of": "2026-12-18T08:40:26Z"
+        "as_of": "2026-12-18T09:40:40Z"
       }
     },
     {
@@ -2929,10 +2990,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1339224,
-        "likes": 15331,
+        "views": 1339593,
+        "likes": 15332,
         "comments": 889,
-        "as_of": "2026-12-18T08:40:25Z"
+        "as_of": "2026-12-18T09:40:40Z"
       }
     },
     {
@@ -2992,7 +3053,7 @@
         "views": 16287,
         "likes": 175,
         "comments": 7,
-        "as_of": "2026-12-18T08:40:27Z"
+        "as_of": "2026-12-18T09:40:41Z"
       }
     },
     {
@@ -3048,10 +3109,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 87359,
+        "views": 87370,
         "likes": 1512,
         "comments": 72,
-        "as_of": "2026-12-18T08:40:26Z"
+        "as_of": "2026-12-18T09:40:41Z"
       }
     },
     {
@@ -3117,7 +3178,7 @@
         "views": 25437,
         "likes": 308,
         "comments": 55,
-        "as_of": "2026-12-18T08:40:26Z"
+        "as_of": "2026-12-18T09:40:40Z"
       }
     },
     {
@@ -3183,10 +3244,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1218740,
-        "likes": 16853,
+        "views": 1219027,
+        "likes": 16857,
         "comments": 1012,
-        "as_of": "2026-12-18T08:40:25Z"
+        "as_of": "2026-12-18T09:40:40Z"
       }
     },
     {
@@ -3205,53 +3266,49 @@
       "summary_mode": "video",
       "status_reason": null,
       "status_detail": null,
-      "attempts": 3,
-      "last_attempt_at": "2026-12-17T16:35:58Z",
+      "attempts": 4,
+      "last_attempt_at": "2026-12-18T09:40:42Z",
       "summary": {
-        "tldr": "Major AI labs have paused sensitive cryptography research and are debating capability caps to slow frontier AI progress amid NSA scrutiny.",
+        "tldr": "US security agencies and top AI labs are debating safety caps and pacing mechanisms, including pauses on crypto-breaking research and bounds on self-improvement.",
         "key_points": [
           {
-            "text": "OpenAI, Anthropic, and Google have paused or restricted sensitive cryptography research due to NSA pressure.",
-            "t": 36
+            "text": "The NSA directed Google, Anthropic, and OpenAI to pause cryptography research due to fears AI could break standard encryption.",
+            "t": 30
           },
           {
-            "text": "OpenAI proposed a cap on superintelligence capability relative to humanity to ensure human control.",
-            "t": 403
+            "text": "OpenAI proposes limiting AI capabilities relative to human intelligence, using pre-training perplexity loss as an IQ proxy metric.",
+            "t": 308
           },
           {
-            "text": "Anthropic chief scientist Jared Kaplan published a post detailing flaws in using log perplexity as a pacing metric.",
-            "t": 702
+            "text": "Anthropic CEO Dario Amodei proposes a waiting period before using new frontier models to train their successors.",
+            "t": 532
           },
           {
-            "text": "Anthropic CEO Dario Amodei proposed a 60 to 90 day waiting period where the latest models cannot train subsequent versions.",
-            "t": 841
-          },
-          {
-            "text": "The video breaks down four threat models of AI including offense-dominant domains like novel bioweapons and defense-dominant domains like cryptography.",
-            "t": null
+            "text": "Anthropic argues perplexity limits can be gamed via evaluation formatting changes, driving labs toward unmonitored reinforcement learning.",
+            "t": 642
           }
         ],
         "tools": [
           "GPT-3.5",
           "GPT-4",
-          "Claude 2",
-          "Claude 3",
-          "Claude 3.5",
+          "GPT-4o",
+          "GPT-4.5",
           "GPT-5",
+          "Opus 4",
           "Opus 4.5",
           "Fable 5.2"
         ],
         "topic": "AI models",
-        "watch_if": "Watch if you want a detailed breakdown of recent AI lab policy proposals, capability caps, and government intervention regarding frontier models.",
-        "model": "gemini-3.5-flash-lite",
-        "created_at": "2026-12-14T13:47:34Z",
+        "watch_if": "Watch if you want to understand proposed AI safety bounds, pre-training perplexity caps, and geopolitical concerns around superintelligence.",
+        "model": "gemini-3.6-flash",
+        "created_at": "2026-12-18T09:40:42Z",
         "coverage": null
       },
       "stats": {
-        "views": 143755,
+        "views": 143773,
         "likes": 2297,
         "comments": 397,
-        "as_of": "2026-12-18T08:40:25Z"
+        "as_of": "2026-12-18T09:40:40Z"
       }
     },
     {
@@ -3308,10 +3365,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 135180,
+        "views": 135249,
         "likes": 1353,
         "comments": 296,
-        "as_of": "2026-12-18T08:40:26Z"
+        "as_of": "2026-12-18T09:40:40Z"
       }
     }
   ],
