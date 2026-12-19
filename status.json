@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "last_run_at": "2026-12-19T14:12:01Z",
-  "last_run_url": "https://github.com/ibetyourvegan/dev-tech-digest/actions/runs/50497238968",
+  "last_run_at": "2026-12-19T15:13:28Z",
+  "last_run_url": "https://github.com/ibetyourvegan/dev-tech-digest/actions/runs/50503119599",
   "schedule": "hourly",
   "counts": {
-    "videos": 58,
-    "ok": 58,
+    "videos": 59,
+    "ok": 59,
     "pending": 0,
     "failed": 0
   },
@@ -17,11 +17,13 @@
   "llm": {
     "state": "ok",
     "message": null,
-    "model": null,
+    "model": "gemini-3.8-flash",
     "day": "2026-12-19",
-    "requests_today": 36,
-    "video_seconds_today": 5462,
-    "models_off": {}
+    "requests_today": 44,
+    "video_seconds_today": 7050,
+    "models_off": {
+      "gemini-3.8-flash": "daily_quota"
+    }
   },
   "channels": [
     {
@@ -30,7 +32,7 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-19T14:11:22Z",
+      "last_checked_at": "2026-12-19T15:10:24Z",
       "new_videos": 0
     },
     {
@@ -39,7 +41,7 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-19T14:11:23Z",
+      "last_checked_at": "2026-12-19T15:10:24Z",
       "new_videos": 0
     },
     {
@@ -48,7 +50,7 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-19T14:11:23Z",
+      "last_checked_at": "2026-12-19T15:10:24Z",
       "new_videos": 0
     },
     {
@@ -57,7 +59,7 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-19T14:11:23Z",
+      "last_checked_at": "2026-12-19T15:10:25Z",
       "new_videos": 0
     },
     {
@@ -66,7 +68,7 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-19T14:11:23Z",
+      "last_checked_at": "2026-12-19T15:10:25Z",
       "new_videos": 0
     },
     {
@@ -75,8 +77,8 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-19T14:11:24Z",
-      "new_videos": 0
+      "last_checked_at": "2026-12-19T15:10:25Z",
+      "new_videos": 1
     },
     {
       "id": "UCrDwWp7EBBv4NwvScIpBDOA",
@@ -84,7 +86,7 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-19T14:11:24Z",
+      "last_checked_at": "2026-12-19T15:10:25Z",
       "new_videos": 0
     },
     {
@@ -93,7 +95,7 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-19T14:11:24Z",
+      "last_checked_at": "2026-12-19T15:10:26Z",
       "new_videos": 0
     },
     {
@@ -102,7 +104,7 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-19T14:11:25Z",
+      "last_checked_at": "2026-12-19T15:10:26Z",
       "new_videos": 0
     },
     {
@@ -111,9 +113,14 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-19T14:11:25Z",
+      "last_checked_at": "2026-12-19T15:10:26Z",
       "new_videos": 0
     }
   ],
-  "notices": []
+  "notices": [
+    {
+      "level": "info",
+      "text": "gemini-3.8-flash has used up its free quota for today, so the next model in line writes the summaries. The quota resets at midnight US Pacific time."
+    }
+  ]
 }
