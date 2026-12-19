@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-19T12:03:59Z",
+  "updated_at": "2026-12-19T13:10:10Z",
   "videos": [
     {
       "id": "Ri_Mdxh_KPM",
@@ -57,10 +57,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 445,
-        "likes": 19,
+        "views": 1015,
+        "likes": 40,
         "comments": 1,
-        "as_of": "2026-12-19T12:00:31Z"
+        "as_of": "2026-12-19T13:00:23Z"
       }
     },
     {
@@ -118,10 +118,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 970432,
-        "likes": 14141,
-        "comments": 835,
-        "as_of": "2026-12-19T12:00:29Z"
+        "views": 996432,
+        "likes": 14402,
+        "comments": 853,
+        "as_of": "2026-12-19T13:00:21Z"
       }
     },
     {
@@ -140,45 +140,49 @@
       "summary_mode": "video",
       "status_reason": null,
       "status_detail": null,
-      "attempts": 3,
-      "last_attempt_at": "2026-12-19T12:00:32Z",
+      "attempts": 4,
+      "last_attempt_at": "2026-12-19T13:00:24Z",
       "summary": {
-        "tldr": "AI agent capabilities are doubling every 3.5 months, pushing developers toward software factories, orchestrator agents, and computer-use automation.",
+        "tldr": "Developer roles will shift from writing code to building agent harnesses and supervising automated software factories through a single orchestrating agent.",
         "key_points": [
           {
-            "text": "METR research shows frontier AI agents can complete tasks taking humans 40 hours, doubling in capability every 3.5 months.",
-            "t": 118
+            "text": "METR research shows frontier AI task horizons reaching 40 human hours, with capabilities doubling roughly every 3.5 months.",
+            "t": 78
           },
           {
-            "text": "Software factories act as harnesses that let coding agents plan, build, and review software autonomously under human guidance.",
-            "t": 210
+            "text": "Software factories will replace direct coding, shifting developer effort to building harnesses, specifications, and automated validation.",
+            "t": 120
           },
           {
-            "text": "Harvard studies across 655 companies show AI agents increase commits and PRs, but code review becomes the bottleneck.",
-            "t": 398
+            "text": "A Harvard study shows AI increases commits by over 30%, shifting the engineering bottleneck to code review.",
+            "t": 232
           },
           {
-            "text": "Developers are shifting from human-in-the-loop to human-on-the-loop, managing multiple parallel coding agent sessions via an orchestrator.",
-            "t": 646
+            "text": "Engineering workflows will transition to human-on-the-loop supervision managed by a single orchestrator delegating tasks to sub-agents.",
+            "t": 400
+          },
+          {
+            "text": "Frontier proprietary models will continue outperforming open-weight models for complex multi-step agentic software development.",
+            "t": 725
           }
         ],
         "tools": [
-          "Verity",
-          "Archon",
+          "Claude Code",
+          "OpenAI Skydive",
           "Freefall",
-          "Codacy"
+          "Archon"
         ],
         "topic": "AI coding tools",
-        "watch_if": "Watch if you want to know which software engineering skills and architectures to invest in as AI agents evolve toward 2027.",
-        "model": "gemini-3.5-flash-lite",
-        "created_at": "2026-12-18T17:00:30Z",
+        "watch_if": "Watch if you want a strategic roadmap for adapting your software engineering skills to agentic coding and autonomous software factories.",
+        "model": "gemini-3.8-flash",
+        "created_at": "2026-12-19T13:00:24Z",
         "coverage": null
       },
       "stats": {
-        "views": 9878,
-        "likes": 125,
-        "comments": 25,
-        "as_of": "2026-12-19T12:00:30Z"
+        "views": 10040,
+        "likes": 127,
+        "comments": 26,
+        "as_of": "2026-12-19T13:00:22Z"
       }
     },
     {
@@ -197,47 +201,50 @@
       "summary_mode": "video",
       "status_reason": null,
       "status_detail": null,
-      "attempts": 1,
-      "last_attempt_at": "2026-12-18T15:00:28Z",
+      "attempts": 2,
+      "last_attempt_at": "2026-12-19T13:00:24Z",
       "summary": {
-        "tldr": "Hugging Face released SmolSwarm-9B, fine-tuning Qwen3.5-9B via self-distillation so four collaborating agents outperform a team of 16 base agents using five times fewer tokens.",
+        "tldr": "Hugging Face's SmolSwarm-9B demonstrates that models can learn multi-agent collaboration via self-distillation, allowing four trained agents to outperform 16 untrained agents using 80% fewer tokens.",
         "key_points": [
           {
-            "text": "A specialized team prompt forcing agents to share approaches and check claims reduced silent agents from 84% to 37%.",
-            "t": 249
+            "text": "SmolSwarm-9B fine-tunes Qwen3.5-9B for collaboration, enabling four trained agents to beat 16 base agents on competition math benchmarks.",
+            "t": 63
           },
           {
-            "text": "SmolSwarm-9B was fine-tuned in 13 GPU hours on 4,119 filtered, successful multi-agent math trajectories.",
-            "t": 333
+            "text": "Structuring prompts to enforce early sharing and peer verification reduced silent agent rates from 84% to 37% before any training.",
+            "t": 248
           },
           {
-            "text": "Four trained SmolSwarm-9B agents achieved 76% math accuracy using ~75,600 tokens, outperforming 16 untrained agents using ~360,000 tokens.",
-            "t": 393
+            "text": "Hugging Face trained the model in 13 GPU hours on 4,119 filtered collaborative traces, calculating loss only on agent turns.",
+            "t": 298
           },
           {
-            "text": "Fine-tuning on solo solutions improved single-agent performance but made the model 9.2% worse when deployed in multi-agent teams.",
-            "t": 455
+            "text": "A control model trained only on solo solving became a worse teammate, confirming collaborative behavior is encoded directly into weights.",
+            "t": 457
+          },
+          {
+            "text": "Multi-agent teams can run locally on a single GPU by sharing one model in memory across llama-server parallel execution slots.",
+            "t": 593
           }
         ],
         "tools": [
           "SmolSwarm-9B",
           "Qwen3.5-9B",
-          "Hugging Face",
-          "Pi",
-          "llama.cpp",
-          "RTX PRO 6000"
+          "Hydra",
+          "llama-server",
+          "Pi"
         ],
         "topic": "AI models",
-        "watch_if": "Watch if you want to fine-tune open-weight models for multi-agent workflows on a single GPU.",
-        "model": "gemini-3.6-flash",
-        "created_at": "2026-12-18T15:00:28Z",
+        "watch_if": "Watch if you build multi-agent LLM systems and want to reduce swarm token overhead without sacrificing problem-solving accuracy.",
+        "model": "gemini-3.8-flash",
+        "created_at": "2026-12-19T13:00:24Z",
         "coverage": null
       },
       "stats": {
-        "views": 54539,
-        "likes": 1023,
-        "comments": 61,
-        "as_of": "2026-12-19T12:00:30Z"
+        "views": 55545,
+        "likes": 1042,
+        "comments": 63,
+        "as_of": "2026-12-19T13:00:22Z"
       }
     },
     {
@@ -293,10 +300,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 99120,
-        "likes": 1760,
-        "comments": 434,
-        "as_of": "2026-12-19T12:00:29Z"
+        "views": 100029,
+        "likes": 1774,
+        "comments": 437,
+        "as_of": "2026-12-19T13:00:21Z"
       }
     },
     {
@@ -362,10 +369,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 10551,
+        "views": 10651,
         "likes": 90,
         "comments": 9,
-        "as_of": "2026-12-19T12:00:31Z"
+        "as_of": "2026-12-19T13:00:23Z"
       }
     },
     {
@@ -422,10 +429,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 244735,
-        "likes": 3617,
-        "comments": 515,
-        "as_of": "2026-12-19T12:00:29Z"
+        "views": 247544,
+        "likes": 3641,
+        "comments": 520,
+        "as_of": "2026-12-19T13:00:21Z"
       }
     },
     {
@@ -476,10 +483,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 98407,
-        "likes": 1092,
-        "comments": 136,
-        "as_of": "2026-12-19T12:00:31Z"
+        "views": 98779,
+        "likes": 1096,
+        "comments": 137,
+        "as_of": "2026-12-19T13:00:23Z"
       }
     },
     {
@@ -526,10 +533,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 232829,
-        "likes": 3367,
-        "comments": 368,
-        "as_of": "2026-12-19T12:00:31Z"
+        "views": 233742,
+        "likes": 3387,
+        "comments": 369,
+        "as_of": "2026-12-19T13:00:23Z"
       }
     },
     {
@@ -584,10 +591,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 19561,
+        "views": 19635,
         "likes": 243,
-        "comments": 28,
-        "as_of": "2026-12-19T12:00:30Z"
+        "comments": 27,
+        "as_of": "2026-12-19T13:00:22Z"
       }
     },
     {
@@ -646,10 +653,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 8113,
+        "views": 8107,
         "likes": 154,
         "comments": 23,
-        "as_of": "2026-12-19T12:00:31Z"
+        "as_of": "2026-12-19T13:00:23Z"
       }
     },
     {
@@ -700,10 +707,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 7581,
-        "likes": 70,
+        "views": 7595,
+        "likes": 71,
         "comments": 24,
-        "as_of": "2026-12-19T12:00:30Z"
+        "as_of": "2026-12-19T13:00:22Z"
       }
     },
     {
@@ -769,10 +776,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1693417,
-        "likes": 22388,
+        "views": 1697908,
+        "likes": 22422,
         "comments": 970,
-        "as_of": "2026-12-19T12:00:29Z"
+        "as_of": "2026-12-19T13:00:21Z"
       }
     },
     {
@@ -837,7 +844,7 @@
         "views": 575,
         "likes": 1,
         "comments": 1,
-        "as_of": "2026-12-19T12:00:32Z"
+        "as_of": "2026-12-19T13:00:23Z"
       }
     },
     {
@@ -906,7 +913,7 @@
         "views": 423,
         "likes": 4,
         "comments": 1,
-        "as_of": "2026-12-19T12:00:32Z"
+        "as_of": "2026-12-19T13:00:23Z"
       }
     },
     {
@@ -968,10 +975,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 207026,
-        "likes": 2665,
-        "comments": 395,
-        "as_of": "2026-12-19T12:00:29Z"
+        "views": 207283,
+        "likes": 2669,
+        "comments": 396,
+        "as_of": "2026-12-19T13:00:21Z"
       }
     },
     {
@@ -1031,10 +1038,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 6655,
-        "likes": 103,
+        "views": 6686,
+        "likes": 104,
         "comments": 12,
-        "as_of": "2026-12-19T12:00:31Z"
+        "as_of": "2026-12-19T13:00:23Z"
       }
     },
     {
@@ -1094,10 +1101,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 833,
+        "views": 836,
         "likes": 10,
         "comments": 4,
-        "as_of": "2026-12-19T12:00:32Z"
+        "as_of": "2026-12-19T13:00:23Z"
       }
     },
     {
@@ -1166,7 +1173,7 @@
         "views": 411,
         "likes": 0,
         "comments": 0,
-        "as_of": "2026-12-19T12:00:32Z"
+        "as_of": "2026-12-19T13:00:23Z"
       }
     },
     {
@@ -1224,10 +1231,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 6264,
+        "views": 6284,
         "likes": 75,
-        "comments": 5,
-        "as_of": "2026-12-19T12:00:32Z"
+        "comments": 6,
+        "as_of": "2026-12-19T13:00:23Z"
       }
     },
     {
@@ -1293,10 +1300,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 8970,
-        "likes": 56,
+        "views": 9337,
+        "likes": 57,
         "comments": 20,
-        "as_of": "2026-12-19T12:00:30Z"
+        "as_of": "2026-12-19T13:00:22Z"
       }
     },
     {
@@ -1356,7 +1363,7 @@
         "views": 526,
         "likes": 7,
         "comments": 1,
-        "as_of": "2026-12-19T12:00:32Z"
+        "as_of": "2026-12-19T13:00:23Z"
       }
     },
     {
@@ -1425,7 +1432,7 @@
         "views": 344,
         "likes": 1,
         "comments": 1,
-        "as_of": "2026-12-19T12:00:32Z"
+        "as_of": "2026-12-19T13:00:23Z"
       }
     },
     {
@@ -1489,10 +1496,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 7093,
+        "views": 7091,
         "likes": 105,
         "comments": 10,
-        "as_of": "2026-12-19T12:00:31Z"
+        "as_of": "2026-12-19T13:00:23Z"
       }
     },
     {
@@ -1551,10 +1558,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 435512,
-        "likes": 7447,
-        "comments": 937,
-        "as_of": "2026-12-19T12:00:29Z"
+        "views": 436963,
+        "likes": 7482,
+        "comments": 944,
+        "as_of": "2026-12-19T13:00:21Z"
       }
     },
     {
@@ -1573,52 +1580,49 @@
       "summary_mode": "video",
       "status_reason": null,
       "status_detail": null,
-      "attempts": 1,
-      "last_attempt_at": "2026-12-15T08:00:26Z",
+      "attempts": 2,
+      "last_attempt_at": "2026-12-19T13:00:24Z",
       "summary": {
-        "tldr": "Cloudflare Adaptive Intelligence mitigates persistent bot attacks by continuously retraining detection models on live traffic and deploying disposable rules to disrupt attacker economics.",
+        "tldr": "Cloudflare Adaptive Intelligence counters sophisticated bot attacks by continuously retraining models, using silent signals, and deploying disposable rules to maximize attacker reverse-engineering costs.",
         "key_points": [
           {
-            "text": "Static bot defenses fail against persistent attackers because automated tools allow them to quickly adapt whenever blocked.",
-            "t": 405
+            "text": "LLMs and automation kits lower entry barriers and accelerate how quickly persistent attackers reverse-engineer bot defenses.",
+            "t": 270
           },
           {
-            "text": "Defenders must treat bot mitigation as an asymmetric game, lowering defense costs while withholding feedback from attackers.",
-            "t": 630
+            "text": "Immediate blocking provides clear feedback to attackers, historically allowing one day of adaptation to buy weeks of successful attacks.",
+            "t": 504
           },
           {
-            "text": "Cloudflare Adaptive Intelligence continuously retrains detection models on live traffic, shrinking update cycles from months to days.",
+            "text": "Adaptive Intelligence retrains models continuously on live traffic, shifting defense update cycles from months to the next day.",
             "t": 780
           },
           {
-            "text": "Combining network signals with browser-level behavior closes structural gaps like residential proxy spoofing.",
-            "t": 852
+            "text": "Silent signals decouple detection from enforcement to track fingerprints without revealing to attackers which telemetry caught them.",
+            "t": 990
           },
           {
-            "text": "Disposable rules and silent signals increase attacker adaptation costs by spoiling quick reverse-engineering of bot detection logic.",
-            "t": 1101
+            "text": "Disposable detection rules rotate and retire at random intervals, making attacker reverse-engineering efforts obsolete before they can execute.",
+            "t": 1102
           }
         ],
         "tools": [
           "Cloudflare",
           "Chrome",
-          "Gemini Pro",
           "Claude",
-          "OpenAI",
-          "Codex",
           "Discord"
         ],
         "topic": "Dev tooling",
-        "watch_if": "Watch if you need to defend web applications against persistent bot traffic using dynamic threat detection.",
-        "model": "gemini-3.6-flash",
-        "created_at": "2026-12-15T08:00:26Z",
+        "watch_if": "Watch if you manage bot mitigation and want to understand how game theory and ephemeral rules neutralize automated attacker reverse-engineering.",
+        "model": "gemini-3.8-flash",
+        "created_at": "2026-12-19T13:00:24Z",
         "coverage": null
       },
       "stats": {
-        "views": 570,
+        "views": 572,
         "likes": 4,
         "comments": 1,
-        "as_of": "2026-12-19T12:00:32Z"
+        "as_of": "2026-12-19T13:00:23Z"
       }
     },
     {
@@ -1681,7 +1685,7 @@
         "views": 501,
         "likes": 5,
         "comments": 1,
-        "as_of": "2026-12-19T12:00:32Z"
+        "as_of": "2026-12-19T13:00:23Z"
       }
     },
     {
@@ -1740,10 +1744,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 409,
+        "views": 408,
         "likes": 2,
         "comments": 1,
-        "as_of": "2026-12-19T12:00:32Z"
+        "as_of": "2026-12-19T13:00:23Z"
       }
     },
     {
@@ -1803,7 +1807,7 @@
         "views": 709,
         "likes": 6,
         "comments": 0,
-        "as_of": "2026-12-19T12:00:32Z"
+        "as_of": "2026-12-19T13:00:23Z"
       }
     },
     {
@@ -1862,10 +1866,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 2435,
+        "views": 2441,
         "likes": 24,
         "comments": 6,
-        "as_of": "2026-12-19T12:00:32Z"
+        "as_of": "2026-12-19T13:00:23Z"
       }
     },
     {
@@ -1923,10 +1927,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 13754,
+        "views": 13780,
         "likes": 151,
         "comments": 13,
-        "as_of": "2026-12-19T12:00:31Z"
+        "as_of": "2026-12-19T13:00:23Z"
       }
     },
     {
@@ -1985,7 +1989,7 @@
         "views": 1052,
         "likes": 10,
         "comments": 2,
-        "as_of": "2026-12-19T12:00:32Z"
+        "as_of": "2026-12-19T13:00:23Z"
       }
     },
     {
@@ -2043,10 +2047,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 2416405,
-        "likes": 32022,
+        "views": 2420149,
+        "likes": 32043,
         "comments": 1533,
-        "as_of": "2026-12-19T12:00:29Z"
+        "as_of": "2026-12-19T13:00:21Z"
       }
     },
     {
@@ -2102,7 +2106,7 @@
         "views": 20937,
         "likes": 331,
         "comments": 43,
-        "as_of": "2026-12-19T12:00:30Z"
+        "as_of": "2026-12-19T13:00:22Z"
       }
     },
     {
@@ -2171,7 +2175,7 @@
         "views": 19833,
         "likes": 299,
         "comments": 25,
-        "as_of": "2026-12-19T12:00:30Z"
+        "as_of": "2026-12-19T13:00:22Z"
       }
     },
     {
@@ -2230,10 +2234,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 4099,
+        "views": 4095,
         "likes": 45,
         "comments": 4,
-        "as_of": "2026-12-19T12:00:31Z"
+        "as_of": "2026-12-19T13:00:23Z"
       }
     },
     {
@@ -2294,10 +2298,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 500951,
-        "likes": 8002,
+        "views": 501175,
+        "likes": 8005,
         "comments": 1620,
-        "as_of": "2026-12-19T12:00:29Z"
+        "as_of": "2026-12-19T13:00:21Z"
       }
     },
     {
@@ -2355,7 +2359,7 @@
         "views": 23333,
         "likes": 363,
         "comments": 42,
-        "as_of": "2026-12-19T12:00:30Z"
+        "as_of": "2026-12-19T13:00:22Z"
       }
     },
     {
@@ -2415,10 +2419,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 7750,
+        "views": 7748,
         "likes": 175,
         "comments": 18,
-        "as_of": "2026-12-19T12:00:31Z"
+        "as_of": "2026-12-19T13:00:23Z"
       }
     },
     {
@@ -2485,7 +2489,7 @@
         "views": 7619,
         "likes": 106,
         "comments": 21,
-        "as_of": "2026-12-19T12:00:31Z"
+        "as_of": "2026-12-19T13:00:23Z"
       }
     },
     {
@@ -2550,10 +2554,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 285556,
-        "likes": 4328,
+        "views": 285626,
+        "likes": 4329,
         "comments": 584,
-        "as_of": "2026-12-19T12:00:29Z"
+        "as_of": "2026-12-19T13:00:21Z"
       }
     },
     {
@@ -2613,10 +2617,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 2236,
+        "views": 2239,
         "likes": 27,
         "comments": 4,
-        "as_of": "2026-12-19T12:00:32Z"
+        "as_of": "2026-12-19T13:00:23Z"
       }
     },
     {
@@ -2679,7 +2683,7 @@
         "views": 3122,
         "likes": 58,
         "comments": 3,
-        "as_of": "2026-12-19T12:00:32Z"
+        "as_of": "2026-12-19T13:00:23Z"
       }
     },
     {
@@ -2738,10 +2742,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 38349,
+        "views": 38383,
         "likes": 503,
         "comments": 32,
-        "as_of": "2026-12-19T12:03:58Z"
+        "as_of": "2026-12-19T13:10:10Z"
       }
     },
     {
@@ -2804,10 +2808,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 22050,
+        "views": 22118,
         "likes": 301,
         "comments": 51,
-        "as_of": "2026-12-19T12:00:30Z"
+        "as_of": "2026-12-19T13:00:22Z"
       }
     },
     {
@@ -2864,10 +2868,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1685853,
-        "likes": 16815,
+        "views": 1686100,
+        "likes": 16821,
         "comments": 615,
-        "as_of": "2026-12-19T12:00:29Z"
+        "as_of": "2026-12-19T13:00:21Z"
       }
     },
     {
@@ -2924,10 +2928,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 43905,
-        "likes": 663,
-        "comments": 83,
-        "as_of": "2026-12-19T12:00:31Z"
+        "views": 43952,
+        "likes": 664,
+        "comments": 84,
+        "as_of": "2026-12-19T13:00:23Z"
       }
     },
     {
@@ -2981,10 +2985,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 63541,
+        "views": 63560,
         "likes": 1065,
-        "comments": 74,
-        "as_of": "2026-12-19T12:00:31Z"
+        "comments": 75,
+        "as_of": "2026-12-19T13:00:23Z"
       }
     },
     {
@@ -3041,10 +3045,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 39730,
-        "likes": 362,
+        "views": 39801,
+        "likes": 363,
         "comments": 9,
-        "as_of": "2026-12-19T12:00:31Z"
+        "as_of": "2026-12-19T13:00:23Z"
       }
     },
     {
@@ -3105,7 +3109,7 @@
         "views": 226957,
         "likes": 2933,
         "comments": 503,
-        "as_of": "2026-12-19T12:00:29Z"
+        "as_of": "2026-12-19T13:00:21Z"
       }
     },
     {
@@ -3160,10 +3164,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 18673,
+        "views": 18686,
         "likes": 222,
         "comments": 25,
-        "as_of": "2026-12-19T12:00:30Z"
+        "as_of": "2026-12-19T13:00:22Z"
       }
     },
     {
@@ -3219,10 +3223,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1349502,
-        "likes": 15385,
+        "views": 1349809,
+        "likes": 15389,
         "comments": 889,
-        "as_of": "2026-12-19T12:00:29Z"
+        "as_of": "2026-12-19T13:00:21Z"
       }
     },
     {
@@ -3279,10 +3283,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 16601,
-        "likes": 175,
+        "views": 16605,
+        "likes": 176,
         "comments": 7,
-        "as_of": "2026-12-19T12:00:31Z"
+        "as_of": "2026-12-19T13:00:23Z"
       }
     },
     {
@@ -3338,10 +3342,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 88402,
-        "likes": 1532,
+        "views": 88479,
+        "likes": 1533,
         "comments": 73,
-        "as_of": "2026-12-19T12:00:30Z"
+        "as_of": "2026-12-19T13:00:22Z"
       }
     },
     {
@@ -3404,10 +3408,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 25611,
+        "views": 25610,
         "likes": 309,
         "comments": 56,
-        "as_of": "2026-12-19T12:00:30Z"
+        "as_of": "2026-12-19T13:00:22Z"
       }
     },
     {
@@ -3473,10 +3477,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1228089,
-        "likes": 16902,
+        "views": 1228371,
+        "likes": 16905,
         "comments": 1013,
-        "as_of": "2026-12-19T12:00:29Z"
+        "as_of": "2026-12-19T13:00:21Z"
       }
     },
     {
@@ -3534,10 +3538,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 144418,
-        "likes": 2305,
+        "views": 144447,
+        "likes": 2306,
         "comments": 402,
-        "as_of": "2026-12-19T12:00:29Z"
+        "as_of": "2026-12-19T13:00:21Z"
       }
     },
     {
@@ -3594,10 +3598,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 137183,
-        "likes": 1377,
+        "views": 137419,
+        "likes": 1378,
         "comments": 299,
-        "as_of": "2026-12-19T12:00:30Z"
+        "as_of": "2026-12-19T13:00:22Z"
       }
     }
   ],
