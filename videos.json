@@ -1,7 +1,306 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T20:02:00Z",
+  "updated_at": "2026-12-21T21:01:33Z",
   "videos": [
+    {
+      "id": "Wb9WI3hGEfM",
+      "url": "https://www.youtube.com/watch?v=Wb9WI3hGEfM",
+      "title": "Connecting Cloudflare One data protection and secure AI (Connect 2026)",
+      "channel_id": "UC3QIolTSR29ba4_u15vtEUQ",
+      "channel_name": "Cloudflare Developers",
+      "published_at": "2026-12-21T20:56:09Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/Wb9WI3hGEfM/maxresdefault.jpg",
+      "duration_seconds": 1280,
+      "description": "See which AI applications and MCP servers your users rely on, then block, isolate or protect them with Cloudflare One policies. Abe Carryl, Senior Manager, Product Management, and Rob Danz, Principal Specialist Solutions Engineer, both at Cloudflare, explain the application library, Shadow AI and MCP discovery and data protection for AI prompts, then demo a see, decide and protect workflow with HTTP policies, browser isolation and DLP. If you're governing AI use at work, this covers discovery, approving and blocking apps, isolating apps under review, stopping sensitive data from reaching a model and checking the logs. Recorded at Cloudflare Connect 2026. Relevant links Official session and full transcript: https://www.cloudflare.com/connect/2026/session/connecting-cloudflare-one-data-protection-and-secure-ai Abe Carryl: https://www.cloudflare.com/connect/speakers/2463607 Rob Danz: https://www.cloudflare.com/connect/speakers/2490383 Protect AI use with Cloudflare One Data loss prevention: https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/ HTTP policies: https://developers.cloudflare.com/cloudflare-one/traffic-policies/http-policies/ Browser isolation: https://developers.cloudflare.com/cloudflare-one/remote-browser-isolation/ Application library: https://developers.cloudflare.com/cloudflare-one/applications/app-library/ More about Cloudflare Build and deploy on Cloudflare's global network: https://www.cloudflare.com/ Developer docs: https://developers.cloudflare.com/ Create a free account: https://dash.cloudflare.com/sign-up Join us at Cloudflare Connect 2027: https://www.cloudflare.com/connect/#2027 Follow Cloudflare Developers X: https://x.com/CloudflareDev Discord: https://discord.cloudflare.com Chapters 00:00 Introduction: Cloudflare One and AI 03:38 On-ramps, policies and off-ramps 05:56 The application library 07:09 MCP discovery and sanctioned status 08:54 Demo: see, decide and protect 10:47 Deciding which AI apps to approve 13:49 HTTP policies and a custom block page 14:47 Isolating apps that are under review 15:45 A DLP policy for finance data 16:34 The end user experience 18:35 Blocking credit card numbers in prompts 19:30 Admin view: HTTP request logs",
+      "source": "api",
+      "first_seen_at": "2026-12-21T21:00:27Z",
+      "summary_status": "ok",
+      "summary_mode": "video",
+      "status_reason": null,
+      "status_detail": null,
+      "attempts": 1,
+      "last_attempt_at": "2026-12-21T21:00:27Z",
+      "summary": {
+        "tldr": "Secure enterprise AI adoption by discovering Shadow AI and MCP servers, and enforcing Zero Trust HTTP and DLP policies with Cloudflare One.",
+        "key_points": [
+          {
+            "text": "Cloudflare One provides discovery reports for Shadow AI, MCP servers, and SaaS applications to monitor employee tool usage.",
+            "t": 968
+          },
+          {
+            "text": "The application library assigns generative AI confidence scores evaluating compliance, data management, and security controls.",
+            "t": null
+          },
+          {
+            "text": "HTTP firewall policies can block, allow, or redirect traffic based on application status and artificial intelligence categorization.",
+            "t": null
+          },
+          {
+            "text": "Browser isolation permits users to view unapproved AI applications while disabling copy and paste actions to prevent data exfiltration.",
+            "t": null
+          },
+          {
+            "text": "DLP profiles inspect prompts for sensitive data like credit card numbers, blocking transmission and notifying both user and SIEM.",
+            "t": null
+          }
+        ],
+        "tools": [
+          "Cloudflare One"
+        ],
+        "topic": "Dev tooling",
+        "watch_if": "Watch if you need to secure and govern employee AI and MCP tool usage in your organization.",
+        "model": "gemini-3.5-flash-lite",
+        "created_at": "2026-12-21T21:00:27Z",
+        "coverage": null
+      },
+      "stats": {
+        "views": 0,
+        "likes": 0,
+        "comments": 0,
+        "as_of": "2026-12-21T21:00:27Z"
+      }
+    },
+    {
+      "id": "LUknbl8bMIQ",
+      "url": "https://www.youtube.com/watch?v=LUknbl8bMIQ",
+      "title": "THIS Is What Separates Great AI Agents From Bad Ones (Agent Experience)",
+      "channel_id": "UCMwVTLZIRRUyyVrkjDpn4pA",
+      "channel_name": "Cole Medin",
+      "published_at": "2026-12-21T20:42:06Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/LUknbl8bMIQ/maxresdefault.jpg",
+      "duration_seconds": 1304,
+      "description": "A lot of AI agents pass every eval and still leave customers frustrated, because most evals grade one response at a time. The customer has to repeat themselves, correct the agent, or give up and find what they wanted on the site themselves, and every single turn still scores great. So I show you how to evaluate the agent experience, the whole conversation, with a skill you can give Claude Code or any agent to find these failures in your own production conversations. And once you're at tens of thousands of conversations a week, I'll show you how Conviva does it at scale with Agent Experience Insights! ~~~~~~~~~~~~~~~~~~~~~~~~~~ - Learn more about Conviva's Agent Experience Insights: http://conviva.ai/aei?utm_source=youtube&utm_medium=social&utm_campaign=ColeMedin - Request a demo of Agent Experience Insights: http://conviva.ai/get-started?utm_source=youtube&utm_medium=social&utm_campaign=ColeMedin Thanks to Conviva for working with me on this video! ~~~~~~~~~~~~~~~~~~~~~~~~~~ - The full AI Software Factory bootcamp is available in Dynamous: https://dynamous.ai/ai-software-factory-bootcamp - The agent experience skill from the video (give this link to your coding agent): https://github.com/coleam00/skills/tree/main/.claude/skills/agent-experience ~~~~~~~~~~~~~~~~~~~~~~~~~~ 0:00 Your Evals Pass, Your Users Still Struggle 1:58 The Example Agent, Traced in Langfuse 3:20 What the Customers Actually Did 5:27 Measuring the Whole Experience 6:55 A Skill That Reads the Whole Conversation 8:51 Running the Skill on Ten Conversations 12:19 Down to the Trace, and the Fix 13:19 Every Conversation, and a Bug in My Fix 15:48 Where This Stops Working 17:14 How Conviva Measures It at Scale 17:58 Lesson One: Every Conversation, Grouped by What They Wanted 18:26 Lesson Two: Note It Once, Then Just Count 19:28 Lesson Three: Break It Into Groups, Then Go to the Trace 20:08 Conviva Uses It on Their Own Agent 20:53 Final Thoughts ~~~~~~~~~~~~~~~~~~~~~~~~~~ Join me as I push the limits of what is possible with AI. I'll be uploading videos weekly - at least every Wednesday at 7:00 PM CDT!",
+      "source": "api",
+      "first_seen_at": "2026-12-21T21:00:25Z",
+      "summary_status": "ok",
+      "summary_mode": "video",
+      "status_reason": null,
+      "status_detail": null,
+      "attempts": 1,
+      "last_attempt_at": "2026-12-21T21:00:27Z",
+      "summary": {
+        "tldr": "Traditional per-turn AI evals miss end-user friction, so evaluate full conversation traces using specialized agent skills and tools like Langfuse.",
+        "key_points": [
+          {
+            "text": "Traditional turn-by-turn evals often pass even when the overall customer conversation fails and the user leaves without buying.",
+            "t": 16
+          },
+          {
+            "text": "An agent skill can be given to coding agents to read random production conversation samples from evaluation platforms and report on agent experience.",
+            "t": 644
+          },
+          {
+            "text": "Evaluated conversations are categorized into four buckets: confirmed success, success with a grind, failure, and other.",
+            "t": 826
+          },
+          {
+            "text": "Scaling evaluations to tens of thousands of weekly conversations requires dedicated infrastructure like Conviva to track intents and dimensions without sampling errors.",
+            "t": null
+          }
+        ],
+        "tools": [
+          "Langfuse",
+          "Claude Code",
+          "Conviva",
+          "Dynamous"
+        ],
+        "topic": "Dev tooling",
+        "watch_if": "Watch if you build production AI agents and want to evaluate real user experiences beyond per-turn prompt scoring.",
+        "model": "gemini-3.5-flash-lite",
+        "created_at": "2026-12-21T21:00:27Z",
+        "coverage": null
+      },
+      "stats": {
+        "views": 52,
+        "likes": 4,
+        "comments": 2,
+        "as_of": "2026-12-21T21:00:25Z"
+      }
+    },
+    {
+      "id": "83odEyFjsD0",
+      "url": "https://www.youtube.com/watch?v=83odEyFjsD0",
+      "title": "Ready for shopping season: Verifying and authorizing buying agents (Connect 2026)",
+      "channel_id": "UC3QIolTSR29ba4_u15vtEUQ",
+      "channel_name": "Cloudflare Developers",
+      "published_at": "2026-12-21T20:16:11Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/83odEyFjsD0/maxresdefault.jpg",
+      "duration_seconds": 1094,
+      "description": "Verify and authorize AI shopping agents before they check out on your site. Tim Simeonov, VP, Innovation Engineering at Experian, walks through a live demo of Experian Agent Trust, built on Cloudflare, that checks a signed request with Web Bot Auth, binds the agent to a verified human with Know Your Agent (KYA) and issues a one-time payment credential with KYA Pay. If you run an e-commerce site or build buying agents, this covers six places agent trust can break, the verification steps and four failure cases: an unauthorized bot, cart drift, a replayed request and a low trust score. Recorded at Cloudflare Connect 2026. Relevant links Official session and full transcript: https://www.cloudflare.com/connect/2026/session/ready-for-shopping-season-verifying-and-authorizing-buying-agents Tim Simeonov: https://www.cloudflare.com/connect/speakers/2470579 Experian: https://www.experian.com/ KYA Pay: https://kyapay.org/ Build agent trust on Cloudflare Web Bot Auth: https://developers.cloudflare.com/bots/concepts/bot/verified-bots/web-bot-auth/ Durable Objects: https://developers.cloudflare.com/durable-objects/ Cloudflare Workers: https://developers.cloudflare.com/workers/ More about Cloudflare Build and deploy on Cloudflare's global network: https://www.cloudflare.com/ Developer docs: https://developers.cloudflare.com/ Create a free account: https://dash.cloudflare.com/sign-up Join us at Cloudflare Connect 2027: https://www.cloudflare.com/connect/#2027 Follow Cloudflare Developers X: https://x.com/CloudflareDev Discord: https://discord.cloudflare.com Chapters 00:00 Introduction: Experian Agent Trust 01:07 Six places agent trust can break 03:16 Recognize the agent, verify the human, bind them 05:18 Web Bot Auth, KYA, KYA Pay and trust score 06:47 Demo setup: shopping agent and activity console 07:51 Verifying the signed request with Web Bot Auth 08:48 Know Your Agent and human binding 11:27 KYA Pay and one-time credentials 13:00 Failure case: unauthorized bot and unverified human 13:55 Failure case: cart drift 15:08 Failure case: replay attack and nonces 15:58 Failure case: low trust score 17:23 Why Experian",
+      "source": "api",
+      "first_seen_at": "2026-12-21T21:00:27Z",
+      "summary_status": "ok",
+      "summary_mode": "video",
+      "status_reason": null,
+      "status_detail": null,
+      "attempts": 1,
+      "last_attempt_at": "2026-12-21T21:00:27Z",
+      "summary": {
+        "tldr": "Agentic commerce requires verifying identity, intent, and authorization through a chain of trust covering six potential failure points.",
+        "key_points": [
+          {
+            "text": "By 2030, US B2C retail market revenue from agentic commerce could reach $1 trillion, with bots already comprising 60% of internet traffic.",
+            "t": 22
+          },
+          {
+            "text": "Agents can break trust across six areas: identity, intent, visibility, authorization, risk, and liability.",
+            "t": 106
+          },
+          {
+            "text": "Web Bot Auth verifies cryptographically signed HTTP request headers from the agent provider.",
+            "t": 797
+          },
+          {
+            "text": "KYA binds the agent to a verified human using checks ranging from email and phone to document verification.",
+            "t": 919
+          },
+          {
+            "text": "KYA Pay issues a temporary, single-use virtual card number tied to the exact purchase amount and merchant.",
+            "t": null
+          }
+        ],
+        "tools": [
+          "Experian Agent Trust",
+          "Cloudflare Workers",
+          "Web Bot Auth",
+          "Durable Objects",
+          "KYA Pay"
+        ],
+        "topic": "Dev tooling",
+        "watch_if": "Watch if you are building e-commerce infrastructure or AI buying agents and need to handle agent authentication and payments.",
+        "model": "gemini-3.5-flash-lite",
+        "created_at": "2026-12-21T21:00:27Z",
+        "coverage": null
+      },
+      "stats": {
+        "views": 4,
+        "likes": 0,
+        "comments": 0,
+        "as_of": "2026-12-21T21:00:27Z"
+      }
+    },
+    {
+      "id": "04MpTEsSTHE",
+      "url": "https://www.youtube.com/watch?v=04MpTEsSTHE",
+      "title": "Did Anthropic just kill Rust?",
+      "channel_id": "UCsBjURrPoezykLs9EqgamOA",
+      "channel_name": "Fireship",
+      "published_at": "2026-12-21T20:12:46Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/04MpTEsSTHE/maxresdefault.jpg",
+      "duration_seconds": 319,
+      "description": "Greptile's AI code reviews now come included with your ChatGPT usage. Connect your account and get 100 free credits: https://greptile.com/go/fireship Anthropic just open-sourced Rattle, a Rust-like programming language built for AI agents that refuses to build your code until it's mathematically proven correct. But is it actually good? Let's dive in. Want more Fireship? 🗞️ Newsletter: https://bytes.dev 🧠 Courses: https://fireship.dev",
+      "source": "api",
+      "first_seen_at": "2026-12-21T21:00:24Z",
+      "summary_status": "ok",
+      "summary_mode": "video",
+      "status_reason": null,
+      "status_detail": null,
+      "attempts": 1,
+      "last_attempt_at": "2026-12-21T21:00:27Z",
+      "summary": {
+        "tldr": "Anthropic open-sourced Rattle, a dependently typed Rust-like programming language that halts builds until code correctness is mathematically proven by its custom proof checker.",
+        "key_points": [
+          {
+            "text": "Anthropic open-sourced Rattle, a Rust-like dependently typed programming language designed to fold formal verification into the build process.",
+            "t": 6
+          },
+          {
+            "text": "Rattle requires function contracts and proof obligations for operations like indexing and arithmetic, failing the build if unproven.",
+            "t": 11
+          },
+          {
+            "text": "The language relies on AnTT, a dependently typed proof assistant developed by Anthropic that uses Cartesian cubical type theory.",
+            "t": 251
+          },
+          {
+            "text": "Rattle's threat model acknowledges that contracts can say less than they appear to without warning, creating potential for water-downed proofs.",
+            "t": null
+          }
+        ],
+        "tools": [
+          "Rattle",
+          "AnTT",
+          "Lean",
+          "Rocq",
+          "Greptile",
+          "ChatGPT"
+        ],
+        "topic": "Dev tooling",
+        "watch_if": "Watch if you want to understand Anthropic's new Rattle programming language and its approach to mathematically verified AI-generated code.",
+        "model": "gemini-3.5-flash-lite",
+        "created_at": "2026-12-21T21:00:27Z",
+        "coverage": null
+      },
+      "stats": {
+        "views": 54280,
+        "likes": 2260,
+        "comments": 206,
+        "as_of": "2026-12-21T21:00:24Z"
+      }
+    },
+    {
+      "id": "gH06PX1Hqy8",
+      "url": "https://www.youtube.com/watch?v=gH06PX1Hqy8",
+      "title": "Get more from your agents in VS Code",
+      "channel_id": "UCs5Y5_7XK8HLDX0SLNwkd3w",
+      "channel_name": "Visual Studio Code",
+      "published_at": "2026-12-21T20:04:37Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/gH06PX1Hqy8/maxresdefault.jpg",
+      "duration_seconds": 612,
+      "description": "See how you can get the most from your agents in VS Code, while you stay in control of what ships. Learn how to bring feedback into an agent session with Copilot connectors, track work on a canvas, compare models on the same task, see which sessions need your attention in Inbox mode, and automate recurring project checks. 📖 Chapters: 0:00 Intro 1:00 Copilot Connectors 2:55 Create Canvas 4:23 Compare Models 5:49 Inbox Mode 8:38 Run Automation 9:41 Outro 🔗 Learn more: Agents window: https://code.visualstudio.com/docs/agents/run/agents-window Copilot connectors: https://code.visualstudio.com/docs/agent-customization/copilot-connectors Canvases: https://code.visualstudio.com/docs/agents/run/canvases Compare models: https://code.visualstudio.com/docs/agents/run/compare-models Inbox mode: https://code.visualstudio.com/docs/agents/run/sessions/organize-sessions#_triage-sessions-with-inbox-mode Automations: https://code.visualstudio.com/docs/agents/run/automations 📲 Follow VS Code: Instagram: https://www.instagram.com/vscode/ X: https://x.com/code Bluesky: https://bsky.app/profile/vscode.dev LinkedIn: https://aka.ms/VSCode/LinkedIn GitHub: https://github.com/microsoft/vscode #vscode #agentswindow",
+      "source": "api",
+      "first_seen_at": "2026-12-21T21:00:26Z",
+      "summary_status": "ok",
+      "summary_mode": "video",
+      "status_reason": null,
+      "status_detail": null,
+      "attempts": 1,
+      "last_attempt_at": "2026-12-21T21:00:27Z",
+      "summary": {
+        "tldr": "Leverage Copilot connectors, canvases, model comparisons, inbox mode, and recurring automations to manage and streamline coding agent workflows entirely inside VS Code.",
+        "key_points": [
+          {
+            "text": "Copilot connectors integrate feedback services like Slack into agent sessions without installing an MCP server manually.",
+            "t": 100
+          },
+          {
+            "text": "Canvases provide custom visual surfaces next to the agent, allowing management of Kanban boards and project cards directly.",
+            "t": 295
+          },
+          {
+            "text": "Compare Models runs multiple models in parallel on the same prompt with isolated worktrees to prevent overlapping changes.",
+            "t": 468
+          },
+          {
+            "text": "Inbox mode organizes active sessions by status, moving finished results into view and clearing them once acknowledged.",
+            "t": 549
+          },
+          {
+            "text": "Automations run saved prompt configurations on a schedule, executing agent tasks and generating status reports automatically.",
+            "t": null
+          }
+        ],
+        "tools": [
+          "VS Code",
+          "Slack",
+          "Copilot Fusion",
+          "Claude Opus 5.5",
+          "GPT-6.3 Astra",
+          "GPT-6.2 Sol"
+        ],
+        "topic": "AI coding tools",
+        "watch_if": "Watch if you use VS Code coding agents and want to learn advanced workflows like connectors, canvases, model comparisons, and automations.",
+        "model": "gemini-3.5-flash-lite",
+        "created_at": "2026-12-21T21:00:27Z",
+        "coverage": null
+      },
+      "stats": {
+        "views": 203,
+        "likes": 12,
+        "comments": 0,
+        "as_of": "2026-12-21T21:00:26Z"
+      }
+    },
     {
       "id": "8uLH3ik23T0",
       "url": "https://www.youtube.com/watch?v=8uLH3ik23T0",
@@ -53,10 +352,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 439,
-        "likes": 32,
-        "comments": 10,
-        "as_of": "2026-12-21T20:00:42Z"
+        "views": 9566,
+        "likes": 822,
+        "comments": 232,
+        "as_of": "2026-12-21T21:00:24Z"
       }
     },
     {
@@ -113,10 +412,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 10,
-        "likes": 2,
+        "views": 14,
+        "likes": 4,
         "comments": 0,
-        "as_of": "2026-12-21T20:00:44Z"
+        "as_of": "2026-12-21T21:00:27Z"
       }
     },
     {
@@ -172,10 +471,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 59,
+        "views": 131,
         "likes": 1,
         "comments": 0,
-        "as_of": "2026-12-21T20:00:44Z"
+        "as_of": "2026-12-21T21:00:27Z"
       }
     },
     {
@@ -228,10 +527,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 20,
+        "views": 126,
         "likes": 2,
         "comments": 0,
-        "as_of": "2026-12-21T20:00:44Z"
+        "as_of": "2026-12-21T21:00:27Z"
       }
     },
     {
@@ -288,10 +587,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 9092,
-        "likes": 127,
+        "views": 10481,
+        "likes": 141,
         "comments": 26,
-        "as_of": "2026-12-21T20:00:43Z"
+        "as_of": "2026-12-21T21:00:25Z"
       }
     },
     {
@@ -338,10 +637,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 3850,
-        "likes": 96,
-        "comments": 12,
-        "as_of": "2026-12-21T20:00:42Z"
+        "views": 4667,
+        "likes": 104,
+        "comments": 10,
+        "as_of": "2026-12-21T21:00:24Z"
       }
     },
     {
@@ -396,10 +695,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 6321,
-        "likes": 85,
-        "comments": 21,
-        "as_of": "2026-12-21T20:00:43Z"
+        "views": 6769,
+        "likes": 87,
+        "comments": 24,
+        "as_of": "2026-12-21T21:00:26Z"
       }
     },
     {
@@ -460,10 +759,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 18880,
-        "likes": 312,
+        "views": 18964,
+        "likes": 314,
         "comments": 26,
-        "as_of": "2026-12-21T20:00:43Z"
+        "as_of": "2026-12-21T21:00:25Z"
       }
     },
     {
@@ -525,10 +824,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 11582,
+        "views": 11612,
         "likes": 116,
         "comments": 11,
-        "as_of": "2026-12-21T20:00:43Z"
+        "as_of": "2026-12-21T21:00:26Z"
       }
     },
     {
@@ -587,10 +886,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 40124,
-        "likes": 537,
+        "views": 40282,
+        "likes": 542,
         "comments": 90,
-        "as_of": "2026-12-21T20:00:43Z"
+        "as_of": "2026-12-21T21:00:25Z"
       }
     },
     {
@@ -648,10 +947,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 12749,
+        "views": 12792,
         "likes": 165,
-        "comments": 12,
-        "as_of": "2026-12-21T20:00:43Z"
+        "comments": 13,
+        "as_of": "2026-12-21T21:00:26Z"
       }
     },
     {
@@ -709,10 +1008,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1797094,
-        "likes": 19903,
-        "comments": 1159,
-        "as_of": "2026-12-21T20:00:42Z"
+        "views": 1809424,
+        "likes": 19992,
+        "comments": 1171,
+        "as_of": "2026-12-21T21:00:24Z"
       }
     },
     {
@@ -770,10 +1069,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 15148,
+        "views": 15174,
         "likes": 186,
         "comments": 35,
-        "as_of": "2026-12-21T20:00:42Z"
+        "as_of": "2026-12-21T21:00:25Z"
       }
     },
     {
@@ -832,10 +1131,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 84386,
-        "likes": 1452,
+        "views": 84654,
+        "likes": 1457,
         "comments": 90,
-        "as_of": "2026-12-21T20:00:43Z"
+        "as_of": "2026-12-21T21:00:25Z"
       }
     },
     {
@@ -891,10 +1190,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 122936,
-        "likes": 2050,
-        "comments": 521,
-        "as_of": "2026-12-21T20:00:42Z"
+        "views": 123141,
+        "likes": 2051,
+        "comments": 522,
+        "as_of": "2026-12-21T21:00:24Z"
       }
     },
     {
@@ -960,10 +1259,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 12433,
+        "views": 12434,
         "likes": 97,
         "comments": 10,
-        "as_of": "2026-12-21T20:00:43Z"
+        "as_of": "2026-12-21T21:00:26Z"
       }
     },
     {
@@ -1020,10 +1319,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 330987,
-        "likes": 4366,
-        "comments": 576,
-        "as_of": "2026-12-21T20:00:42Z"
+        "views": 332283,
+        "likes": 4376,
+        "comments": 577,
+        "as_of": "2026-12-21T21:00:24Z"
       }
     },
     {
@@ -1074,10 +1373,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 109464,
-        "likes": 1182,
+        "views": 109672,
+        "likes": 1185,
         "comments": 142,
-        "as_of": "2026-12-21T20:00:43Z"
+        "as_of": "2026-12-21T21:00:25Z"
       }
     },
     {
@@ -1124,10 +1423,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 269529,
-        "likes": 3672,
+        "views": 270005,
+        "likes": 3675,
         "comments": 377,
-        "as_of": "2026-12-21T20:00:43Z"
+        "as_of": "2026-12-21T21:00:25Z"
       }
     },
     {
@@ -1182,10 +1481,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 21404,
-        "likes": 270,
+        "views": 21419,
+        "likes": 271,
         "comments": 32,
-        "as_of": "2026-12-21T20:00:43Z"
+        "as_of": "2026-12-21T21:00:25Z"
       }
     },
     {
@@ -1247,7 +1546,7 @@
         "views": 9273,
         "likes": 162,
         "comments": 22,
-        "as_of": "2026-12-21T20:00:43Z"
+        "as_of": "2026-12-21T21:00:26Z"
       }
     },
     {
@@ -1301,7 +1600,7 @@
         "views": 8147,
         "likes": 76,
         "comments": 25,
-        "as_of": "2026-12-21T20:00:42Z"
+        "as_of": "2026-12-21T21:00:25Z"
       }
     },
     {
@@ -1367,10 +1666,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1812197,
-        "likes": 23178,
+        "views": 1813621,
+        "likes": 23186,
         "comments": 975,
-        "as_of": "2026-12-21T20:00:42Z"
+        "as_of": "2026-12-21T21:00:24Z"
       }
     },
     {
@@ -1435,7 +1734,7 @@
         "views": 651,
         "likes": 3,
         "comments": 1,
-        "as_of": "2026-12-21T20:00:44Z"
+        "as_of": "2026-12-21T21:00:27Z"
       }
     },
     {
@@ -1501,10 +1800,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 495,
+        "views": 493,
         "likes": 5,
         "comments": 1,
-        "as_of": "2026-12-21T20:00:44Z"
+        "as_of": "2026-12-21T21:00:27Z"
       }
     },
     {
@@ -1566,10 +1865,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 220013,
-        "likes": 2768,
+        "views": 220234,
+        "likes": 2769,
         "comments": 412,
-        "as_of": "2026-12-21T20:00:42Z"
+        "as_of": "2026-12-21T21:00:24Z"
       }
     },
     {
@@ -1629,10 +1928,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 7406,
+        "views": 7408,
         "likes": 105,
         "comments": 12,
-        "as_of": "2026-12-21T20:00:43Z"
+        "as_of": "2026-12-21T21:00:26Z"
       }
     },
     {
@@ -1695,7 +1994,7 @@
         "views": 938,
         "likes": 11,
         "comments": 4,
-        "as_of": "2026-12-21T20:00:44Z"
+        "as_of": "2026-12-21T21:00:27Z"
       }
     },
     {
@@ -1764,7 +2063,7 @@
         "views": 444,
         "likes": 0,
         "comments": 0,
-        "as_of": "2026-12-21T20:00:44Z"
+        "as_of": "2026-12-21T21:00:27Z"
       }
     },
     {
@@ -1825,7 +2124,7 @@
         "views": 7068,
         "likes": 81,
         "comments": 6,
-        "as_of": "2026-12-21T20:00:44Z"
+        "as_of": "2026-12-21T21:00:27Z"
       }
     },
     {
@@ -1891,10 +2190,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 9818,
+        "views": 9832,
         "likes": 60,
         "comments": 21,
-        "as_of": "2026-12-21T20:00:42Z"
+        "as_of": "2026-12-21T21:00:25Z"
       }
     },
     {
@@ -1951,10 +2250,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 581,
+        "views": 580,
         "likes": 7,
         "comments": 1,
-        "as_of": "2026-12-21T20:00:44Z"
+        "as_of": "2026-12-21T21:00:27Z"
       }
     },
     {
@@ -2023,7 +2322,7 @@
         "views": 365,
         "likes": 1,
         "comments": 1,
-        "as_of": "2026-12-21T20:00:44Z"
+        "as_of": "2026-12-21T21:00:27Z"
       }
     },
     {
@@ -2090,7 +2389,7 @@
         "views": 7355,
         "likes": 108,
         "comments": 10,
-        "as_of": "2026-12-21T20:00:43Z"
+        "as_of": "2026-12-21T21:00:26Z"
       }
     },
     {
@@ -2149,10 +2448,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 526119,
-        "likes": 8675,
-        "comments": 1071,
-        "as_of": "2026-12-21T20:00:42Z"
+        "views": 527149,
+        "likes": 8687,
+        "comments": 1072,
+        "as_of": "2026-12-21T21:00:24Z"
       }
     },
     {
@@ -2210,10 +2509,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 611,
+        "views": 609,
         "likes": 4,
         "comments": 1,
-        "as_of": "2026-12-21T20:00:44Z"
+        "as_of": "2026-12-21T21:00:27Z"
       }
     },
     {
@@ -2275,7 +2574,7 @@
         "views": 525,
         "likes": 6,
         "comments": 1,
-        "as_of": "2026-12-21T20:00:44Z"
+        "as_of": "2026-12-21T21:00:27Z"
       }
     },
     {
@@ -2337,7 +2636,7 @@
         "views": 426,
         "likes": 2,
         "comments": 1,
-        "as_of": "2026-12-21T20:00:44Z"
+        "as_of": "2026-12-21T21:00:27Z"
       }
     },
     {
@@ -2399,7 +2698,7 @@
         "views": 719,
         "likes": 6,
         "comments": 0,
-        "as_of": "2026-12-21T20:00:44Z"
+        "as_of": "2026-12-21T21:01:32Z"
       }
     },
     {
@@ -2459,10 +2758,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 2551,
+        "views": 2553,
         "likes": 24,
         "comments": 6,
-        "as_of": "2026-12-21T20:00:44Z"
+        "as_of": "2026-12-21T21:01:32Z"
       }
     },
     {
@@ -2518,10 +2817,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 14389,
+        "views": 14393,
         "likes": 153,
         "comments": 13,
-        "as_of": "2026-12-21T20:00:43Z"
+        "as_of": "2026-12-21T21:00:26Z"
       }
     },
     {
@@ -2580,10 +2879,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1096,
+        "views": 1098,
         "likes": 10,
         "comments": 2,
-        "as_of": "2026-12-21T20:02:00Z"
+        "as_of": "2026-12-21T21:01:32Z"
       }
     },
     {
@@ -2641,10 +2940,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 2550650,
-        "likes": 32661,
-        "comments": 1525,
-        "as_of": "2026-12-21T20:00:42Z"
+        "views": 2552763,
+        "likes": 32672,
+        "comments": 1527,
+        "as_of": "2026-12-21T21:00:24Z"
       }
     },
     {
@@ -2697,10 +2996,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 22631,
+        "views": 22664,
         "likes": 361,
         "comments": 44,
-        "as_of": "2026-12-21T20:00:43Z"
+        "as_of": "2026-12-21T21:00:25Z"
       }
     },
     {
@@ -2769,7 +3068,7 @@
         "views": 20579,
         "likes": 305,
         "comments": 27,
-        "as_of": "2026-12-21T20:00:42Z"
+        "as_of": "2026-12-21T21:00:24Z"
       }
     },
     {
@@ -2831,7 +3130,7 @@
         "views": 4178,
         "likes": 46,
         "comments": 4,
-        "as_of": "2026-12-21T20:00:43Z"
+        "as_of": "2026-12-21T21:00:26Z"
       }
     },
     {
@@ -2892,10 +3191,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 532903,
-        "likes": 8310,
-        "comments": 1647,
-        "as_of": "2026-12-21T20:00:42Z"
+        "views": 533731,
+        "likes": 8318,
+        "comments": 1648,
+        "as_of": "2026-12-21T21:00:24Z"
       }
     },
     {
@@ -2953,7 +3252,7 @@
         "views": 24483,
         "likes": 373,
         "comments": 44,
-        "as_of": "2026-12-21T20:00:43Z"
+        "as_of": "2026-12-21T21:00:25Z"
       }
     },
     {
@@ -3013,10 +3312,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 7818,
+        "views": 7821,
         "likes": 176,
         "comments": 19,
-        "as_of": "2026-12-21T20:00:43Z"
+        "as_of": "2026-12-21T21:00:26Z"
       }
     },
     {
@@ -3083,7 +3382,7 @@
         "views": 7687,
         "likes": 106,
         "comments": 21,
-        "as_of": "2026-12-21T20:00:43Z"
+        "as_of": "2026-12-21T21:00:26Z"
       }
     },
     {
@@ -3148,10 +3447,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 289988,
-        "likes": 4366,
+        "views": 290054,
+        "likes": 4367,
         "comments": 585,
-        "as_of": "2026-12-21T20:00:42Z"
+        "as_of": "2026-12-21T21:00:24Z"
       }
     },
     {
@@ -3214,7 +3513,7 @@
         "views": 2482,
         "likes": 28,
         "comments": 4,
-        "as_of": "2026-12-21T20:02:00Z"
+        "as_of": "2026-12-21T21:01:32Z"
       }
     },
     {
@@ -3277,7 +3576,7 @@
         "views": 3207,
         "likes": 59,
         "comments": 3,
-        "as_of": "2026-12-21T20:02:00Z"
+        "as_of": "2026-12-21T21:01:32Z"
       }
     },
     {
@@ -3339,7 +3638,7 @@
         "views": 39674,
         "likes": 514,
         "comments": 32,
-        "as_of": "2026-12-21T20:02:00Z"
+        "as_of": "2026-12-21T21:01:32Z"
       }
     },
     {
@@ -3402,10 +3701,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 23632,
+        "views": 23675,
         "likes": 311,
         "comments": 55,
-        "as_of": "2026-12-21T20:00:42Z"
+        "as_of": "2026-12-21T21:00:25Z"
       }
     },
     {
@@ -3462,10 +3761,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1699853,
+        "views": 1700181,
         "likes": 16899,
         "comments": 616,
-        "as_of": "2026-12-21T20:00:42Z"
+        "as_of": "2026-12-21T21:00:24Z"
       }
     },
     {
@@ -3522,10 +3821,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 45568,
+        "views": 45573,
         "likes": 684,
         "comments": 86,
-        "as_of": "2026-12-21T20:00:43Z"
+        "as_of": "2026-12-21T21:00:25Z"
       }
     },
     {
@@ -3579,10 +3878,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 64456,
-        "likes": 1074,
+        "views": 64523,
+        "likes": 1075,
         "comments": 77,
-        "as_of": "2026-12-21T20:00:43Z"
+        "as_of": "2026-12-21T21:00:25Z"
       }
     },
     {
@@ -3639,10 +3938,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 42761,
-        "likes": 378,
+        "views": 42823,
+        "likes": 380,
         "comments": 12,
-        "as_of": "2026-12-21T20:00:43Z"
+        "as_of": "2026-12-21T21:00:26Z"
       }
     },
     {
@@ -3703,7 +4002,7 @@
         "views": 228056,
         "likes": 2940,
         "comments": 504,
-        "as_of": "2026-12-21T20:00:42Z"
+        "as_of": "2026-12-21T21:00:24Z"
       }
     },
     {
@@ -3761,7 +4060,7 @@
         "views": 18927,
         "likes": 222,
         "comments": 25,
-        "as_of": "2026-12-21T20:00:42Z"
+        "as_of": "2026-12-21T21:00:25Z"
       }
     },
     {
@@ -3817,10 +4116,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1367408,
-        "likes": 15466,
+        "views": 1367859,
+        "likes": 15465,
         "comments": 891,
-        "as_of": "2026-12-21T20:00:42Z"
+        "as_of": "2026-12-21T21:00:24Z"
       }
     },
     {
@@ -3877,10 +4176,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 17308,
+        "views": 17374,
         "likes": 182,
         "comments": 7,
-        "as_of": "2026-12-21T20:00:43Z"
+        "as_of": "2026-12-21T21:00:26Z"
       }
     },
     {
@@ -3936,10 +4235,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 90333,
-        "likes": 1567,
+        "views": 90367,
+        "likes": 1568,
         "comments": 74,
-        "as_of": "2026-12-21T20:00:43Z"
+        "as_of": "2026-12-21T21:00:25Z"
       }
     },
     {
@@ -4005,7 +4304,7 @@
         "views": 26018,
         "likes": 312,
         "comments": 57,
-        "as_of": "2026-12-21T20:00:42Z"
+        "as_of": "2026-12-21T21:00:25Z"
       }
     },
     {
@@ -4071,10 +4370,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1241876,
-        "likes": 16962,
+        "views": 1242153,
+        "likes": 16963,
         "comments": 1012,
-        "as_of": "2026-12-21T20:00:42Z"
+        "as_of": "2026-12-21T21:00:24Z"
       }
     },
     {
@@ -4135,7 +4434,7 @@
         "views": 145759,
         "likes": 2309,
         "comments": 395,
-        "as_of": "2026-12-21T20:00:42Z"
+        "as_of": "2026-12-21T21:00:24Z"
       }
     },
     {
@@ -4192,10 +4491,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 141394,
+        "views": 141442,
         "likes": 1409,
         "comments": 302,
-        "as_of": "2026-12-21T20:00:42Z"
+        "as_of": "2026-12-21T21:00:24Z"
       }
     }
   ],

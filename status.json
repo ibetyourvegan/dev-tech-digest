@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "last_run_at": "2026-12-21T20:02:00Z",
-  "last_run_url": "https://github.com/ibetyourvegan/dev-tech-digest/actions/runs/50886563574",
+  "last_run_at": "2026-12-21T21:01:33Z",
+  "last_run_url": "https://github.com/ibetyourvegan/dev-tech-digest/actions/runs/50897875192",
   "schedule": "hourly",
   "counts": {
-    "videos": 68,
-    "ok": 68,
+    "videos": 73,
+    "ok": 73,
     "pending": 0,
     "failed": 0
   },
@@ -19,8 +19,8 @@
     "message": null,
     "model": "gemini-3.5-flash-lite",
     "day": "2026-12-21",
-    "requests_today": 80,
-    "video_seconds_today": 9105,
+    "requests_today": 90,
+    "video_seconds_today": 13714,
     "models_off": {
       "gemini-3.8-flash": "daily_quota"
     }
@@ -32,8 +32,8 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-21T20:00:42Z",
-      "new_videos": 0
+      "last_checked_at": "2026-12-21T21:00:24Z",
+      "new_videos": 1
     },
     {
       "id": "UCawZsQWqfGSbCI5yjkdVkTA",
@@ -41,8 +41,8 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-21T20:00:42Z",
-      "new_videos": 1
+      "last_checked_at": "2026-12-21T21:00:24Z",
+      "new_videos": 0
     },
     {
       "id": "UCNJ1Ymd5yFuUPtn21xtRbbw",
@@ -50,7 +50,7 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-21T20:00:42Z",
+      "last_checked_at": "2026-12-21T21:00:24Z",
       "new_videos": 0
     },
     {
@@ -59,7 +59,7 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-21T20:00:42Z",
+      "last_checked_at": "2026-12-21T21:00:24Z",
       "new_videos": 0
     },
     {
@@ -68,8 +68,8 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-21T20:00:42Z",
-      "new_videos": 0
+      "last_checked_at": "2026-12-21T21:00:25Z",
+      "new_videos": 1
     },
     {
       "id": "UC55ODQSvARtgSyc8ThfiepQ",
@@ -77,7 +77,7 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-21T20:00:43Z",
+      "last_checked_at": "2026-12-21T21:00:25Z",
       "new_videos": 0
     },
     {
@@ -86,7 +86,7 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-21T20:00:43Z",
+      "last_checked_at": "2026-12-21T21:00:25Z",
       "new_videos": 0
     },
     {
@@ -95,7 +95,7 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-21T20:00:43Z",
+      "last_checked_at": "2026-12-21T21:00:26Z",
       "new_videos": 0
     },
     {
@@ -104,8 +104,8 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-21T20:00:43Z",
-      "new_videos": 0
+      "last_checked_at": "2026-12-21T21:00:26Z",
+      "new_videos": 1
     },
     {
       "id": "UC3QIolTSR29ba4_u15vtEUQ",
@@ -113,8 +113,8 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-21T20:00:44Z",
-      "new_videos": 1
+      "last_checked_at": "2026-12-21T21:00:27Z",
+      "new_videos": 2
     }
   ],
   "notices": [
