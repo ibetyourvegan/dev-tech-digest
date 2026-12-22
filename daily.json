@@ -3,15 +3,16 @@
   "days": [
     {
       "date": "2026-12-22",
-      "headline": "Opus 5.6 and Sonnet 5.6 tested, Anthropic releases Rattle, and new security tools emerge.",
+      "headline": "Anthropic releases Claude Opus 5.6 and Sonnet 5.6 alongside Cloudflare updates.",
       "bullets": [
-        "Opus 5.6 led overall in app tests primarily due to container runtime performance, while Sonnet offers better value.",
-        "Anthropic released Rattle, an experimental Rust-like programming language using formal verification to make AI prove code correctness.",
-        "Cloud Workload Security intercepts AWS and Cloudflare API calls inline to block misconfigurations before resource creation.",
-        "Decouple CDN intent and test assertions from provider implementations to let LLMs generate and validate Terraform configurations."
+        "Anthropic released Claude Opus 5.6 and Sonnet 5.6 with improved agentic coding and strict safeguards restricting malware, biology, cryptography, and pretraining research.",
+        "Anthropic released Rattle, an experimental Rust-like programming language using formal verification and the AnTT proof assistant for compile-time code correctness.",
+        "Cloudflare's Automatic Key Exchange prevents middlebox breakage during hybrid post-quantum TLS upgrades, while its workers provide secure isolation for AI agents.",
+        "AI agent traffic causes exponential request surges, but caching, connection reuse, dedicated IPs, and Cloud Workload Security proxies protect origin infrastructure.",
+        "Decouple CDN intent from provider implementations to let LLMs generate, deploy, and validate Terraform configurations across multi-CDN architectures."
       ],
-      "video_count": 5,
-      "created_at": "2026-12-22T17:50:35Z"
+      "video_count": 10,
+      "created_at": "2026-12-22T21:50:27Z"
     },
     {
       "date": "2026-12-21",
