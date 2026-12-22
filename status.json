@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "last_run_at": "2026-12-22T16:02:00Z",
-  "last_run_url": "https://github.com/ibetyourvegan/dev-tech-digest/actions/runs/51103202693",
+  "last_run_at": "2026-12-22T16:47:12Z",
+  "last_run_url": "https://github.com/ibetyourvegan/dev-tech-digest/actions/runs/51113839820",
   "schedule": "hourly",
   "counts": {
     "videos": 80,
-    "ok": 79,
-    "pending": 1,
+    "ok": 80,
+    "pending": 0,
     "failed": 0
   },
   "youtube": {
@@ -15,12 +15,12 @@
     "message": null
   },
   "llm": {
-    "state": "error",
-    "message": "The AI service was too busy in this run. Summaries will be tried again on the next run.",
+    "state": "ok",
+    "message": null,
     "model": "gemini-3.5-flash-lite",
     "day": "2026-12-22",
-    "requests_today": 59,
-    "video_seconds_today": 2603,
+    "requests_today": 67,
+    "video_seconds_today": 3435,
     "models_off": {}
   },
   "channels": [
@@ -30,7 +30,7 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-22T16:00:40Z",
+      "last_checked_at": "2026-12-22T16:46:42Z",
       "new_videos": 0
     },
     {
@@ -39,7 +39,7 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-22T16:00:41Z",
+      "last_checked_at": "2026-12-22T16:46:42Z",
       "new_videos": 0
     },
     {
@@ -48,7 +48,7 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-22T16:00:41Z",
+      "last_checked_at": "2026-12-22T16:46:43Z",
       "new_videos": 0
     },
     {
@@ -57,7 +57,7 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-22T16:00:41Z",
+      "last_checked_at": "2026-12-22T16:46:43Z",
       "new_videos": 0
     },
     {
@@ -66,7 +66,7 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-22T16:00:41Z",
+      "last_checked_at": "2026-12-22T16:46:43Z",
       "new_videos": 0
     },
     {
@@ -75,7 +75,7 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-22T16:00:41Z",
+      "last_checked_at": "2026-12-22T16:46:43Z",
       "new_videos": 0
     },
     {
@@ -84,7 +84,7 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-22T16:00:42Z",
+      "last_checked_at": "2026-12-22T16:46:44Z",
       "new_videos": 0
     },
     {
@@ -93,8 +93,8 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-22T16:00:42Z",
-      "new_videos": 1
+      "last_checked_at": "2026-12-22T16:46:44Z",
+      "new_videos": 0
     },
     {
       "id": "UCs5Y5_7XK8HLDX0SLNwkd3w",
@@ -102,7 +102,7 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-22T16:00:42Z",
+      "last_checked_at": "2026-12-22T16:46:44Z",
       "new_videos": 0
     },
     {
@@ -111,14 +111,9 @@
       "state": "ok",
       "source": "api",
       "message": null,
-      "last_checked_at": "2026-12-22T16:00:43Z",
+      "last_checked_at": "2026-12-22T16:46:44Z",
       "new_videos": 0
     }
   ],
-  "notices": [
-    {
-      "level": "warning",
-      "text": "The AI service was too busy in this run. Summaries will be tried again on the next run."
-    }
-  ]
+  "notices": []
 }
