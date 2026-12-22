@@ -3,16 +3,15 @@
   "days": [
     {
       "date": "2026-12-22",
-      "headline": "Anthropic releases Claude Opus 5.6 and Sonnet 5.6 alongside Cloudflare updates.",
+      "headline": "Cloudflare tools and Anthropic models lead software development updates.",
       "bullets": [
-        "Anthropic released Claude Opus 5.6 and Sonnet 5.6 with improved agentic coding and strict safeguards restricting malware, biology, cryptography, and pretraining research.",
-        "Anthropic released Rattle, an experimental Rust-like programming language using formal verification and the AnTT proof assistant for compile-time code correctness.",
-        "Cloudflare's Automatic Key Exchange prevents middlebox breakage during hybrid post-quantum TLS upgrades, while its workers provide secure isolation for AI agents.",
-        "AI agent traffic causes exponential request surges, but caching, connection reuse, dedicated IPs, and Cloud Workload Security proxies protect origin infrastructure.",
-        "Decouple CDN intent from provider implementations to let LLMs generate, deploy, and validate Terraform configurations across multi-CDN architectures."
+        "Anthropic released Claude Opus 5.6 and Sonnet 5.6 with improved agentic coding and strict new safeguards, alongside the experimental Rattle language.",
+        "Cloudflare Workers provides secure isolation and Node.js compatibility for AI agents, while automatic key exchange prevents middlebox breakage.",
+        "TanStack Start 1.0 is stable, offering a robust full-stack React framework and libraries designed to give AI coding agents reliable foundations.",
+        "Cloud Workload Security intercepts AWS and Cloudflare API calls inline via a customer proxy to block misconfigurations before creation."
       ],
-      "video_count": 10,
-      "created_at": "2026-12-22T21:50:27Z"
+      "video_count": 12,
+      "created_at": "2026-12-22T23:00:27Z"
     },
     {
       "date": "2026-12-21",
