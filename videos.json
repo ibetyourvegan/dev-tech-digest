@@ -1,7 +1,33 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-23T10:04:10Z",
+  "updated_at": "2026-12-23T11:00:51Z",
   "videos": [
+    {
+      "id": "fNANSWXFi_c",
+      "url": "https://www.youtube.com/watch?v=fNANSWXFi_c",
+      "title": "AI Agents Rooms are CRAZY! (Claude Code + Antigravity, Free & Open Source)",
+      "channel_id": "UC0m81bQuthaQZmFbXEY9QSw",
+      "channel_name": "AICodeKing",
+      "published_at": "2026-12-23T10:19:39Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/fNANSWXFi_c/maxresdefault.jpg",
+      "duration_seconds": 669,
+      "description": "Visit Switch: https://devtoolsacademy.link/AICK In this video, I'll show you Switch Rooms from Switch AI, which puts you, your teammates and the coding agents you already use into shared rooms, so the context stops living inside one agent's session. I install Switch Console 0.42.1 on my Mac, let switch-buddy set up a Bug Triage agent on Claude Code and a Fixer agent on Google Antigravity, and give the room shared instructions and a Coupon rules document. Then I run a real bug from report to fix: Bug Triage finds the root cause, I approve, a single @fixer mention hands it off, and npm test passes four out of four with nothing committed. After that, Maya from support gets the answer in Mattermost straight from the room's history, and I also cover Connectors, Templates, the rough edges, and my verdict. This video is sponsored by Switch. -- Key Takeaways: 🧠 Switch Rooms puts people and the agents they already run into shared rooms, so context lives with the room instead of one session. 🔀 It doesn't ship its own agent; it connects Claude Code, Codex, Antigravity, Cursor or OpenCode, so you switch the agent and keep the context. 💻 Switch Console 0.42.1 installs on macOS, Linux and Windows, and the \"On this computer\" first run took about a minute and a half. 🤖 switch-buddy sets up agents and rooms through chat, and even it has to ask for approval before creating anything. 👥 Bug Triage on Claude Code and Fixer on Antigravity fixed a real SAVE10 checkout bug together, handed off with one @fixer mention. ✅ Fixer's fix passed npm test four out of four with nothing committed or pushed, and I verified it myself in the terminal. 📊 Maya from support got the full answer in Mattermost from the linked room's history, without anyone copying or summarizing. ⚠️ Setting who can talk to your agent to Anyone also lets anyone in the room approve its commands, so keep the default unless you need it. 🚀 Connectors list 22 supported services, and 35 official Templates can rebuild a whole room, though attached documents don't carry over yet. 👍 Verdict: it has rough edges, but if your team juggles more than one agent, Switch Rooms is worth trying.",
+      "source": "api",
+      "first_seen_at": "2026-12-23T11:00:28Z",
+      "summary_status": "pending",
+      "summary_mode": null,
+      "status_reason": "llm_error",
+      "status_detail": "The AI service was too busy. It will try again on the next run.",
+      "attempts": 0,
+      "last_attempt_at": "2026-12-23T11:00:29Z",
+      "summary": null,
+      "stats": {
+        "views": 176,
+        "likes": 8,
+        "comments": 2,
+        "as_of": "2026-12-23T11:00:28Z"
+      }
+    },
     {
       "id": "9KsAA_GVtrM",
       "url": "https://www.youtube.com/watch?v=9KsAA_GVtrM",
@@ -55,10 +81,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 3819,
-        "likes": 52,
+        "views": 4523,
+        "likes": 57,
         "comments": 3,
-        "as_of": "2026-12-23T10:00:00Z"
+        "as_of": "2026-12-23T11:00:29Z"
       }
     },
     {
@@ -110,7 +136,7 @@
         "views": 127,
         "likes": 0,
         "comments": 0,
-        "as_of": "2026-12-23T10:00:00Z"
+        "as_of": "2026-12-23T11:00:29Z"
       }
     },
     {
@@ -171,7 +197,7 @@
         "views": 290,
         "likes": 5,
         "comments": 0,
-        "as_of": "2026-12-23T10:00:00Z"
+        "as_of": "2026-12-23T11:00:29Z"
       }
     },
     {
@@ -223,10 +249,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 357,
-        "likes": 5,
+        "views": 378,
+        "likes": 6,
         "comments": 0,
-        "as_of": "2026-12-23T10:00:00Z"
+        "as_of": "2026-12-23T11:00:29Z"
       }
     },
     {
@@ -283,7 +309,7 @@
         "views": 221,
         "likes": 1,
         "comments": 1,
-        "as_of": "2026-12-23T10:00:00Z"
+        "as_of": "2026-12-23T11:00:29Z"
       }
     },
     {
@@ -348,10 +374,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 2181,
-        "likes": 28,
+        "views": 2355,
+        "likes": 31,
         "comments": 3,
-        "as_of": "2026-12-23T10:00:00Z"
+        "as_of": "2026-12-23T11:00:29Z"
       }
     },
     {
@@ -409,10 +435,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1252,
+        "views": 1315,
         "likes": 20,
         "comments": 0,
-        "as_of": "2026-12-23T10:00:00Z"
+        "as_of": "2026-12-23T11:00:29Z"
       }
     },
     {
@@ -477,7 +503,7 @@
         "views": 218,
         "likes": 4,
         "comments": 0,
-        "as_of": "2026-12-23T10:00:00Z"
+        "as_of": "2026-12-23T11:00:29Z"
       }
     },
     {
@@ -537,10 +563,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1172952,
-        "likes": 18040,
-        "comments": 1065,
-        "as_of": "2026-12-23T09:59:58Z"
+        "views": 1234647,
+        "likes": 18634,
+        "comments": 1090,
+        "as_of": "2026-12-23T11:00:26Z"
       }
     },
     {
@@ -602,7 +628,7 @@
         "views": 212,
         "likes": 1,
         "comments": 0,
-        "as_of": "2026-12-23T10:00:00Z"
+        "as_of": "2026-12-23T11:00:29Z"
       }
     },
     {
@@ -659,10 +685,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 214452,
-        "likes": 7051,
-        "comments": 1976,
-        "as_of": "2026-12-23T09:59:58Z"
+        "views": 220074,
+        "likes": 7209,
+        "comments": 2021,
+        "as_of": "2026-12-23T11:00:27Z"
       }
     },
     {
@@ -723,7 +749,7 @@
         "views": 435,
         "likes": 4,
         "comments": 0,
-        "as_of": "2026-12-23T10:00:00Z"
+        "as_of": "2026-12-23T11:00:29Z"
       }
     },
     {
@@ -776,10 +802,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 9576,
+        "views": 9808,
         "likes": 97,
         "comments": 10,
-        "as_of": "2026-12-23T09:59:59Z"
+        "as_of": "2026-12-23T11:00:28Z"
       }
     },
     {
@@ -834,10 +860,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 15840,
-        "likes": 215,
+        "views": 16232,
+        "likes": 219,
         "comments": 34,
-        "as_of": "2026-12-23T09:59:59Z"
+        "as_of": "2026-12-23T11:00:28Z"
       }
     },
     {
@@ -895,7 +921,7 @@
         "views": 350,
         "likes": 3,
         "comments": 1,
-        "as_of": "2026-12-23T10:00:00Z"
+        "as_of": "2026-12-23T11:00:29Z"
       }
     },
     {
@@ -951,7 +977,7 @@
         "views": 365,
         "likes": 1,
         "comments": 2,
-        "as_of": "2026-12-23T10:00:00Z"
+        "as_of": "2026-12-23T11:00:29Z"
       }
     },
     {
@@ -1008,10 +1034,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 13911,
-        "likes": 151,
+        "views": 14213,
+        "likes": 152,
         "comments": 15,
-        "as_of": "2026-12-23T10:00:00Z"
+        "as_of": "2026-12-23T11:00:29Z"
       }
     },
     {
@@ -1068,10 +1094,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1388,
+        "views": 1406,
         "likes": 11,
         "comments": 0,
-        "as_of": "2026-12-23T10:00:00Z"
+        "as_of": "2026-12-23T11:00:29Z"
       }
     },
     {
@@ -1136,10 +1162,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 710,
+        "views": 725,
         "likes": 9,
         "comments": 0,
-        "as_of": "2026-12-23T10:00:00Z"
+        "as_of": "2026-12-23T11:00:29Z"
       }
     },
     {
@@ -1197,7 +1223,7 @@
         "views": 275,
         "likes": 3,
         "comments": 1,
-        "as_of": "2026-12-23T10:04:10Z"
+        "as_of": "2026-12-23T11:00:50Z"
       }
     },
     {
@@ -1251,10 +1277,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 6725,
+        "views": 7277,
         "likes": 77,
-        "comments": 16,
-        "as_of": "2026-12-23T09:59:59Z"
+        "comments": 17,
+        "as_of": "2026-12-23T11:00:27Z"
       }
     },
     {
@@ -1316,7 +1342,7 @@
         "views": 240,
         "likes": 1,
         "comments": 0,
-        "as_of": "2026-12-23T10:04:10Z"
+        "as_of": "2026-12-23T11:00:50Z"
       }
     },
     {
@@ -1372,10 +1398,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1668990,
-        "likes": 18821,
-        "comments": 1004,
-        "as_of": "2026-12-23T09:59:58Z"
+        "views": 1679031,
+        "likes": 18896,
+        "comments": 1006,
+        "as_of": "2026-12-23T11:00:26Z"
       }
     },
     {
@@ -1435,10 +1461,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 8924,
-        "likes": 94,
-        "comments": 7,
-        "as_of": "2026-12-23T10:00:00Z"
+        "views": 8998,
+        "likes": 96,
+        "comments": 8,
+        "as_of": "2026-12-23T11:00:28Z"
       }
     },
     {
@@ -1492,10 +1518,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 346049,
-        "likes": 5377,
+        "views": 346681,
+        "likes": 5386,
         "comments": 942,
-        "as_of": "2026-12-23T09:59:58Z"
+        "as_of": "2026-12-23T11:00:27Z"
       }
     },
     {
@@ -1555,7 +1581,7 @@
         "views": 349,
         "likes": 7,
         "comments": 1,
-        "as_of": "2026-12-23T10:04:10Z"
+        "as_of": "2026-12-23T11:00:50Z"
       }
     },
     {
@@ -1614,7 +1640,7 @@
         "views": 392,
         "likes": 2,
         "comments": 1,
-        "as_of": "2026-12-23T10:04:10Z"
+        "as_of": "2026-12-23T11:00:50Z"
       }
     },
     {
@@ -1670,7 +1696,7 @@
         "views": 333,
         "likes": 3,
         "comments": 2,
-        "as_of": "2026-12-23T10:04:10Z"
+        "as_of": "2026-12-23T11:00:50Z"
       }
     },
     {
@@ -1727,10 +1753,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 16340,
-        "likes": 184,
+        "views": 16399,
+        "likes": 185,
         "comments": 40,
-        "as_of": "2026-12-23T09:59:59Z"
+        "as_of": "2026-12-23T11:00:28Z"
       }
     },
     {
@@ -1777,10 +1803,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 14118,
+        "views": 14227,
         "likes": 199,
         "comments": 32,
-        "as_of": "2026-12-23T09:59:59Z"
+        "as_of": "2026-12-23T11:00:27Z"
       }
     },
     {
@@ -1835,10 +1861,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 11125,
+        "views": 11134,
         "likes": 120,
         "comments": 40,
-        "as_of": "2026-12-23T09:59:59Z"
+        "as_of": "2026-12-23T11:00:28Z"
       }
     },
     {
@@ -1902,7 +1928,7 @@
         "views": 20007,
         "likes": 328,
         "comments": 30,
-        "as_of": "2026-12-23T09:59:59Z"
+        "as_of": "2026-12-23T11:00:28Z"
       }
     },
     {
@@ -1964,10 +1990,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 12238,
+        "views": 12265,
         "likes": 122,
         "comments": 12,
-        "as_of": "2026-12-23T09:59:59Z"
+        "as_of": "2026-12-23T11:00:28Z"
       }
     },
     {
@@ -2026,10 +2052,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 42886,
-        "likes": 578,
+        "views": 42921,
+        "likes": 579,
         "comments": 94,
-        "as_of": "2026-12-23T09:59:59Z"
+        "as_of": "2026-12-23T11:00:28Z"
       }
     },
     {
@@ -2090,7 +2116,7 @@
         "views": 13865,
         "likes": 167,
         "comments": 13,
-        "as_of": "2026-12-23T09:59:59Z"
+        "as_of": "2026-12-23T11:00:28Z"
       }
     },
     {
@@ -2148,10 +2174,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 2146633,
-        "likes": 21653,
-        "comments": 1272,
-        "as_of": "2026-12-23T09:59:58Z"
+        "views": 2152572,
+        "likes": 21693,
+        "comments": 1273,
+        "as_of": "2026-12-23T11:00:26Z"
       }
     },
     {
@@ -2209,10 +2235,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 15924,
+        "views": 15957,
         "likes": 196,
         "comments": 36,
-        "as_of": "2026-12-23T09:59:59Z"
+        "as_of": "2026-12-23T11:00:27Z"
       }
     },
     {
@@ -2271,10 +2297,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 94012,
+        "views": 94225,
         "likes": 1592,
         "comments": 92,
-        "as_of": "2026-12-23T09:59:59Z"
+        "as_of": "2026-12-23T11:00:28Z"
       }
     },
     {
@@ -2330,10 +2356,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 127997,
+        "views": 128103,
         "likes": 2103,
         "comments": 537,
-        "as_of": "2026-12-23T09:59:58Z"
+        "as_of": "2026-12-23T11:00:27Z"
       }
     },
     {
@@ -2402,7 +2428,7 @@
         "views": 12776,
         "likes": 97,
         "comments": 10,
-        "as_of": "2026-12-23T09:59:59Z"
+        "as_of": "2026-12-23T11:00:28Z"
       }
     },
     {
@@ -2459,10 +2485,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 354854,
-        "likes": 4533,
+        "views": 355187,
+        "likes": 4539,
         "comments": 589,
-        "as_of": "2026-12-23T09:59:59Z"
+        "as_of": "2026-12-23T11:00:27Z"
       }
     },
     {
@@ -2513,10 +2539,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 114711,
-        "likes": 1207,
+        "views": 114794,
+        "likes": 1208,
         "comments": 147,
-        "as_of": "2026-12-23T09:59:59Z"
+        "as_of": "2026-12-23T11:00:28Z"
       }
     },
     {
@@ -2563,10 +2589,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 281439,
+        "views": 281619,
         "likes": 3732,
         "comments": 383,
-        "as_of": "2026-12-23T09:59:59Z"
+        "as_of": "2026-12-23T11:00:28Z"
       }
     },
     {
@@ -2621,10 +2647,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 21956,
+        "views": 21961,
         "likes": 278,
         "comments": 32,
-        "as_of": "2026-12-23T09:59:59Z"
+        "as_of": "2026-12-23T11:00:28Z"
       }
     },
     {
@@ -2686,7 +2712,7 @@
         "views": 9917,
         "likes": 164,
         "comments": 24,
-        "as_of": "2026-12-23T09:59:59Z"
+        "as_of": "2026-12-23T11:00:28Z"
       }
     },
     {
@@ -2737,10 +2763,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 8338,
+        "views": 8353,
         "likes": 79,
         "comments": 25,
-        "as_of": "2026-12-23T09:59:59Z"
+        "as_of": "2026-12-23T11:00:27Z"
       }
     },
     {
@@ -2806,10 +2832,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1838651,
-        "likes": 23403,
+        "views": 1839112,
+        "likes": 23407,
         "comments": 983,
-        "as_of": "2026-12-23T09:59:58Z"
+        "as_of": "2026-12-23T11:00:26Z"
       }
     },
     {
@@ -2871,10 +2897,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 687,
+        "views": 685,
         "likes": 3,
         "comments": 1,
-        "as_of": "2026-12-23T10:04:10Z"
+        "as_of": "2026-12-23T11:00:50Z"
       }
     },
     {
@@ -2943,7 +2969,7 @@
         "views": 510,
         "likes": 5,
         "comments": 1,
-        "as_of": "2026-12-23T10:04:10Z"
+        "as_of": "2026-12-23T11:00:50Z"
       }
     },
     {
@@ -3005,10 +3031,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 224945,
-        "likes": 2796,
+        "views": 225056,
+        "likes": 2795,
         "comments": 423,
-        "as_of": "2026-12-23T09:59:58Z"
+        "as_of": "2026-12-23T11:00:27Z"
       }
     },
     {
@@ -3071,7 +3097,7 @@
         "views": 7707,
         "likes": 107,
         "comments": 12,
-        "as_of": "2026-12-23T09:59:59Z"
+        "as_of": "2026-12-23T11:00:28Z"
       }
     },
     {
@@ -3134,7 +3160,7 @@
         "views": 975,
         "likes": 11,
         "comments": 4,
-        "as_of": "2026-12-23T10:04:10Z"
+        "as_of": "2026-12-23T11:00:50Z"
       }
     },
     {
@@ -3203,7 +3229,7 @@
         "views": 468,
         "likes": 0,
         "comments": 0,
-        "as_of": "2026-12-23T10:04:10Z"
+        "as_of": "2026-12-23T11:00:50Z"
       }
     },
     {
@@ -3264,7 +3290,7 @@
         "views": 7343,
         "likes": 84,
         "comments": 6,
-        "as_of": "2026-12-23T10:04:10Z"
+        "as_of": "2026-12-23T11:00:50Z"
       }
     },
     {
@@ -3333,7 +3359,7 @@
         "views": 9944,
         "likes": 62,
         "comments": 22,
-        "as_of": "2026-12-23T09:59:59Z"
+        "as_of": "2026-12-23T11:00:27Z"
       }
     },
     {
@@ -3393,7 +3419,7 @@
         "views": 611,
         "likes": 7,
         "comments": 1,
-        "as_of": "2026-12-23T10:04:10Z"
+        "as_of": "2026-12-23T11:00:50Z"
       }
     },
     {
@@ -3462,7 +3488,7 @@
         "views": 373,
         "likes": 1,
         "comments": 1,
-        "as_of": "2026-12-23T10:04:10Z"
+        "as_of": "2026-12-23T11:00:50Z"
       }
     },
     {
@@ -3526,10 +3552,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 7414,
+        "views": 7415,
         "likes": 108,
         "comments": 10,
-        "as_of": "2026-12-23T09:59:59Z"
+        "as_of": "2026-12-23T11:00:28Z"
       }
     },
     {
@@ -3588,10 +3614,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 551246,
-        "likes": 9062,
+        "views": 551716,
+        "likes": 9069,
         "comments": 1106,
-        "as_of": "2026-12-23T09:59:58Z"
+        "as_of": "2026-12-23T11:00:27Z"
       }
     },
     {
@@ -3652,7 +3678,7 @@
         "views": 624,
         "likes": 4,
         "comments": 1,
-        "as_of": "2026-12-23T10:04:10Z"
+        "as_of": "2026-12-23T11:00:50Z"
       }
     },
     {
@@ -3714,7 +3740,7 @@
         "views": 535,
         "likes": 7,
         "comments": 1,
-        "as_of": "2026-12-23T10:04:10Z"
+        "as_of": "2026-12-23T11:00:50Z"
       }
     },
     {
@@ -3776,7 +3802,7 @@
         "views": 431,
         "likes": 2,
         "comments": 1,
-        "as_of": "2026-12-23T10:04:10Z"
+        "as_of": "2026-12-23T11:00:50Z"
       }
     },
     {
@@ -3835,10 +3861,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 727,
+        "views": 726,
         "likes": 6,
         "comments": 0,
-        "as_of": "2026-12-23T10:04:10Z"
+        "as_of": "2026-12-23T11:00:50Z"
       }
     },
     {
@@ -3901,7 +3927,7 @@
         "views": 2650,
         "likes": 25,
         "comments": 6,
-        "as_of": "2026-12-23T10:04:10Z"
+        "as_of": "2026-12-23T11:00:50Z"
       }
     },
     {
@@ -3957,10 +3983,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 14582,
+        "views": 14594,
         "likes": 154,
         "comments": 13,
-        "as_of": "2026-12-23T09:59:59Z"
+        "as_of": "2026-12-23T11:00:28Z"
       }
     },
     {
@@ -4022,7 +4048,7 @@
         "views": 1113,
         "likes": 10,
         "comments": 2,
-        "as_of": "2026-12-23T10:04:10Z"
+        "as_of": "2026-12-23T11:00:50Z"
       }
     },
     {
@@ -4080,10 +4106,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 2588019,
-        "likes": 32857,
+        "views": 2588597,
+        "likes": 32859,
         "comments": 1531,
-        "as_of": "2026-12-23T09:59:58Z"
+        "as_of": "2026-12-23T11:00:26Z"
       }
     },
     {
@@ -4139,7 +4165,7 @@
         "views": 23162,
         "likes": 366,
         "comments": 44,
-        "as_of": "2026-12-23T09:59:59Z"
+        "as_of": "2026-12-23T11:00:28Z"
       }
     },
     {
@@ -4205,10 +4231,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 20860,
+        "views": 20879,
         "likes": 306,
         "comments": 27,
-        "as_of": "2026-12-23T09:59:59Z"
+        "as_of": "2026-12-23T11:00:27Z"
       }
     },
     {
@@ -4270,7 +4296,7 @@
         "views": 4200,
         "likes": 47,
         "comments": 4,
-        "as_of": "2026-12-23T09:59:59Z"
+        "as_of": "2026-12-23T11:00:28Z"
       }
     },
     {
@@ -4331,10 +4357,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 552037,
-        "likes": 8514,
+        "views": 552278,
+        "likes": 8515,
         "comments": 1685,
-        "as_of": "2026-12-23T09:59:58Z"
+        "as_of": "2026-12-23T11:00:27Z"
       }
     },
     {
@@ -4389,10 +4415,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 24768,
+        "views": 24775,
         "likes": 378,
         "comments": 44,
-        "as_of": "2026-12-23T09:59:59Z"
+        "as_of": "2026-12-23T11:00:28Z"
       }
     },
     {
@@ -4455,7 +4481,7 @@
         "views": 7852,
         "likes": 176,
         "comments": 19,
-        "as_of": "2026-12-23T09:59:59Z"
+        "as_of": "2026-12-23T11:00:28Z"
       }
     },
     {
@@ -4522,7 +4548,7 @@
         "views": 7704,
         "likes": 106,
         "comments": 21,
-        "as_of": "2026-12-23T09:59:59Z"
+        "as_of": "2026-12-23T11:00:28Z"
       }
     },
     {
@@ -4587,10 +4613,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 293635,
-        "likes": 4423,
+        "views": 293679,
+        "likes": 4425,
         "comments": 589,
-        "as_of": "2026-12-23T09:59:58Z"
+        "as_of": "2026-12-23T11:00:27Z"
       }
     },
     {
@@ -4650,10 +4676,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 2534,
+        "views": 2536,
         "likes": 29,
         "comments": 4,
-        "as_of": "2026-12-23T10:04:10Z"
+        "as_of": "2026-12-23T11:00:50Z"
       }
     },
     {
@@ -4716,7 +4742,7 @@
         "views": 3254,
         "likes": 59,
         "comments": 3,
-        "as_of": "2026-12-23T10:04:10Z"
+        "as_of": "2026-12-23T11:00:50Z"
       }
     },
     {
@@ -4775,10 +4801,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 39995,
+        "views": 40003,
         "likes": 516,
         "comments": 32,
-        "as_of": "2026-12-23T10:04:10Z"
+        "as_of": "2026-12-23T11:00:50Z"
       }
     },
     {
@@ -4841,10 +4867,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 24654,
-        "likes": 322,
+        "views": 24682,
+        "likes": 323,
         "comments": 59,
-        "as_of": "2026-12-23T09:59:59Z"
+        "as_of": "2026-12-23T11:00:27Z"
       }
     },
     {
@@ -4901,10 +4927,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1707722,
-        "likes": 16950,
+        "views": 1707944,
+        "likes": 16953,
         "comments": 618,
-        "as_of": "2026-12-23T09:59:58Z"
+        "as_of": "2026-12-23T11:00:26Z"
       }
     },
     {
@@ -4961,10 +4987,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 46420,
+        "views": 46434,
         "likes": 693,
         "comments": 89,
-        "as_of": "2026-12-23T09:59:59Z"
+        "as_of": "2026-12-23T11:00:28Z"
       }
     },
     {
@@ -5018,10 +5044,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 65061,
+        "views": 65087,
         "likes": 1079,
         "comments": 79,
-        "as_of": "2026-12-23T09:59:59Z"
+        "as_of": "2026-12-23T11:00:28Z"
       }
     },
     {
@@ -5078,10 +5104,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 44922,
+        "views": 44991,
         "likes": 391,
         "comments": 13,
-        "as_of": "2026-12-23T10:00:00Z"
+        "as_of": "2026-12-23T11:00:28Z"
       }
     },
     {
@@ -5142,7 +5168,7 @@
         "views": 228649,
         "likes": 2946,
         "comments": 503,
-        "as_of": "2026-12-23T09:59:58Z"
+        "as_of": "2026-12-23T11:00:27Z"
       }
     },
     {
@@ -5197,10 +5223,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 19030,
+        "views": 19035,
         "likes": 222,
         "comments": 25,
-        "as_of": "2026-12-23T09:59:59Z"
+        "as_of": "2026-12-23T11:00:27Z"
       }
     },
     {
@@ -5256,10 +5282,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1375487,
+        "views": 1375648,
         "likes": 15509,
         "comments": 897,
-        "as_of": "2026-12-23T09:59:58Z"
+        "as_of": "2026-12-23T11:00:26Z"
       }
     },
     {
@@ -5316,10 +5342,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 17785,
+        "views": 17780,
         "likes": 183,
         "comments": 7,
-        "as_of": "2026-12-23T10:00:00Z"
+        "as_of": "2026-12-23T11:00:28Z"
       }
     },
     {
@@ -5375,10 +5401,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 91218,
+        "views": 91268,
         "likes": 1586,
         "comments": 74,
-        "as_of": "2026-12-23T09:59:59Z"
+        "as_of": "2026-12-23T11:00:28Z"
       }
     },
     {
@@ -5441,10 +5467,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 26109,
+        "views": 26111,
         "likes": 313,
         "comments": 57,
-        "as_of": "2026-12-23T09:59:59Z"
+        "as_of": "2026-12-23T11:00:27Z"
       }
     },
     {
@@ -5510,10 +5536,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 1245972,
-        "likes": 17000,
+        "views": 1246063,
+        "likes": 17001,
         "comments": 1014,
-        "as_of": "2026-12-23T09:59:58Z"
+        "as_of": "2026-12-23T11:00:26Z"
       }
     },
     {
@@ -5571,10 +5597,10 @@
         "coverage": null
       },
       "stats": {
-        "views": 146365,
+        "views": 146362,
         "likes": 2314,
         "comments": 395,
-        "as_of": "2026-12-23T09:59:59Z"
+        "as_of": "2026-12-23T11:00:27Z"
       }
     },
     {
@@ -5634,7 +5660,7 @@
         "views": 143242,
         "likes": 1432,
         "comments": 305,
-        "as_of": "2026-12-23T09:59:59Z"
+        "as_of": "2026-12-23T11:00:27Z"
       }
     }
   ],
