@@ -3,15 +3,15 @@
   "days": [
     {
       "date": "2026-12-23",
-      "headline": "New developer tools connect multiple coding agents, share memory across AI assistants, and integrate cloud platforms.",
+      "headline": "New platforms and control planes emerge for managing AI coding agents securely at enterprise scale.",
       "bullets": [
-        "Switch Rooms connects multiple coding agents into shared rooms with persistent context, enabling handoffs between tools like Claude Code and Google Antigravity.",
-        "Kody is an open-source platform built on Cloudflare that lets you share memory, scripts, credentials, and apps across any AI coding agent.",
-        "Pantheon built P1, an AI-native web composition platform, on Cloudflare using Durable Objects for real-time collaboration between humans and AI agents.",
-        "Oracle Cloud Infrastructure customers can buy and use Cloudflare products using existing cloud credits with zero egress fees between OCI and Cloudflare."
+        "Switch Rooms unifies AI coding agents like Claude Code and Google Antigravity into shared rooms with persistent context.",
+        "Kody offers a Cloudflare-backed platform for AI agents to securely run code, manage credentials, and share automations.",
+        "Oracle Cloud Infrastructure users can now buy Cloudflare security products via the OCI console using existing credits with zero egress fees.",
+        "Pantheon P1 uses Cloudflare tools to build a real-time, agent-native web composition platform with visual diffing and governance."
       ],
-      "video_count": 5,
-      "created_at": "2026-12-23T13:00:31Z"
+      "video_count": 7,
+      "created_at": "2026-12-23T18:20:27Z"
     },
     {
       "date": "2026-12-22",
