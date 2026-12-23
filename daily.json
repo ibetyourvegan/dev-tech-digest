@@ -2,6 +2,17 @@
   "schema_version": 1,
   "days": [
     {
+      "date": "2026-12-23",
+      "headline": "Cloudflare integration updates from Uber, Oracle Cloud Infrastructure, and Pantheon.",
+      "bullets": [
+        "Uber engineering leaders discussed scaling their mobile-first platform using Cloudflare for edge routing, WAF, log analytics, and DDoS protection alongside Kubernetes and Kafka.",
+        "Oracle Cloud Infrastructure customers can now buy Cloudflare products using existing cloud credits with zero egress fees between OCI object storage and Cloudflare.",
+        "Pantheon built P1, an AI-native web composition platform, on Cloudflare using Durable Objects for real-time collaboration between humans and AI agents with Next.js, Postgres, Zappy, and Claude."
+      ],
+      "video_count": 3,
+      "created_at": "2026-12-23T02:00:28Z"
+    },
+    {
       "date": "2026-12-22",
       "headline": "Cloudflare tools and Anthropic models lead software development updates.",
       "bullets": [
