@@ -3,16 +3,15 @@
   "days": [
     {
       "date": "2026-12-23",
-      "headline": "New platforms and control planes emerge for securing, sharing, and running AI coding agents.",
+      "headline": "Enterprise developers explore new security, edge infrastructure, and AI coding agent tools.",
       "bullets": [
-        "Enterprises adopting AI coding agents must build a control plane using zero-trust primitives across tools like GitHub Copilot, GitHub, ServiceNow, SAP, Opus 5.5, and Claude.",
-        "Switch Rooms is an open-source tool unifying AI coding agents like Claude Code and Google Antigravity in shared rooms with persistent context.",
-        "Kody provides a Cloudflare-backed platform for AI agents to securely run code, manage credentials, and share automations across tools like Cursor, ChatGPT, Claude Code, VS Code, Zed, and Stripe.",
-        "Command Code is a coding agent harness for open models like DeepSeek, Opus, Cloudflare Workers, Durable Objects, Claude, and Hermes that fixes tool-call errors via a repair loop.",
-        "AI agents create a secondary metadata stream of execution traces that must be scoped, short-lived, and revocable to protect privacy."
+        "Command Code introduces a coding agent harness for open models that fixes tool-call errors using a repair loop.",
+        "Switch Rooms unifies AI coding agents like Claude Code and Google Antigravity in shared rooms with persistent context.",
+        "Oracle Cloud Infrastructure users can purchase Cloudflare edge security and networking products directly through the OCI console.",
+        "Pantheon P1 uses Cloudflare Durable Objects, Workflows, and Workers AI to build a real-time web composition platform."
       ],
-      "video_count": 9,
-      "created_at": "2026-12-23T19:20:23Z"
+      "video_count": 10,
+      "created_at": "2026-12-23T21:20:25Z"
     },
     {
       "date": "2026-12-22",
