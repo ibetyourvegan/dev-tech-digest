@@ -3,15 +3,16 @@
   "days": [
     {
       "date": "2026-12-24",
-      "headline": "Dev Tech Digest: Cloudflare powers AI agents and scaling for eBay, Apate, and Uber.",
+      "headline": "Enterprises scale infrastructure on Cloudflare while AI coding agents shift development bottlenecks.",
       "bullets": [
-        "eBay built Project Starlord on Cloudflare to run autonomous AI security agents, scaling threat data collection 5x and accelerating venue ranking.",
-        "Apate cut infrastructure costs over 50% by moving its anti-fraud AI agent fleet from AWS containers to Cloudflare Workers and Durable Objects.",
-        "Uber scaled hybrid cloud traffic to over a million requests per second using Cloudflare Load Balancing weighted round robin and custom rules.",
-        "AI coding agents now shift the software development bottleneck from writing code to pull request reviews, CI/CD scalability, and production observability."
+        "AI coding agents shift primary software development bottlenecks from writing code to pull request reviews, CI/CD scalability, and production observability.",
+        "eBay built Project Starlord on Cloudflare to run AI security agents, scaling threat data collection 5x and accelerating venue ranking.",
+        "Apate cut infrastructure costs over 50% by moving anti-fraud AI agents from AWS containers to Cloudflare Workers and Durable Objects.",
+        "Uber scaled hybrid cloud edge traffic to over 2 million requests per second using Cloudflare weighted round-robin and load balancing rules.",
+        "Free AI coding setups can be built using OpenCode zero-cost models, local MLX or Ollama runners in PandaCode, and token-saving tools."
       ],
-      "video_count": 4,
-      "created_at": "2026-12-24T08:20:24Z"
+      "video_count": 5,
+      "created_at": "2026-12-24T09:20:23Z"
     },
     {
       "date": "2026-12-23",
