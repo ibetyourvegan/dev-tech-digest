@@ -3,15 +3,16 @@
   "days": [
     {
       "date": "2026-12-24",
-      "headline": "Cloudflare powers enterprise AI architectures alongside NVIDIA's Dory 2.0 release",
+      "headline": "Cloudflare advances AI platform capabilities while NVIDIA releases the Dory 2.0 looped transformer model.",
       "bullets": [
-        "OpenAI, eBay, and Apate use Cloudflare platform services and Durable Objects to host agent apps, accelerate security, and cut infrastructure costs.",
-        "NVIDIA released Dory 2.0, a 4 billion parameter open-weights looped transformer allowing per-request loop count settings.",
-        "Cloudflare Zero Trust, Cloudflare OS, and Workers help organizations secure internal data access and counter enterprise shadow AI.",
-        "AI coding agents shift bottlenecks toward pull request reviews and CI/CD, while free developer setups can be run with OpenCode and PandaCode."
+        "OpenAI, eBay, Uber, and Apate utilize Cloudflare infrastructure to host agent-generated applications, balance edge traffic, and lower costs.",
+        "NVIDIA released Dory 2.0, a 4 billion parameter open-weights looped transformer allowing users to set loop counts per request.",
+        "AI coding agents shift primary software development bottlenecks from writing code to pull request reviews, CI/CD scalability, and production observability.",
+        "Cloudflare OS, Zero Trust, and Workers help enterprises secure AI applications, discover shadow AI, and control scoped MCP servers.",
+        "Free AI coding workflows can be set up using OpenCode's zero-cost models, PandaCode local runners, and token-saving tools."
       ],
-      "video_count": 10,
-      "created_at": "2026-12-24T20:50:28Z"
+      "video_count": 12,
+      "created_at": "2026-12-24T21:50:26Z"
     },
     {
       "date": "2026-12-23",
