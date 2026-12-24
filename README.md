@@ -3,6 +3,13 @@
 **Live page:** https://ibetyourvegan.github.io/dev-tech-digest/  
 **Repo:** https://github.com/ibetyourvegan/dev-tech-digest
 
+- **It runs without me.** From 14 to 24 December 2026 it ran about 260 times. One run failed, and
+  the next one caught up an hour later.
+- **How I know when it's wrong.** The status button on the live page shows the last check and what
+  broke.
+- **What a run costs.** $0. The hourly job stops before the free limit does, and when one model runs
+  out, the next of four takes over.
+
 ## Overview
 
 Dev Tech Digest is one page that collects new videos from 10 developer YouTube channels and shows
@@ -26,7 +33,7 @@ The six core requirements were built first. The extras came after, each for a re
 | Sort by views, likes, comments or "rising" | I wanted to order videos by their numbers, not only by date. |
 | Key moments play inside the page | I wanted to see the important moment without opening the video. |
 | "For you": a short profile and an AI briefing | I wanted the AI to know who I am and tell me: this video fits you, watch these minutes. |
-| ADHD-friendly mode (experimental) | I have ADHD. I built it for people like me: up to five videos, one at a time, each with a large cover. |
+| ADHD-friendly mode (experimental) | A long list is easy to get lost in. This shows up to five videos, one at a time, each with a large cover. |
 | Daily brief | It is one cheap text call over summaries the app already has. |
 | Its own design, light and dark | The first page was correct but generic. I wanted it to have its own style. |
 
@@ -116,7 +123,7 @@ Everything runs on free tiers, and there is no server to keep alive.
 | Frontend | Plain HTML, CSS and JavaScript | The page only shows three JSON files. |
 | Backend | A Python pipeline on GitHub Actions | It is a batch job, not a server. |
 | Storage | JSON files on a git branch | No database to host. |
-| Scheduling | A Cloudflare Worker starts the hourly run | GitHub's own schedule has not fired once in this repo's first day so far. |
+| Scheduling | A Cloudflare Worker starts the hourly run | GitHub's own schedule skips most hours: it started 36 runs in the first ten days. |
 | LLM | Gemini free tier, four models, newest first | I wanted the newest model first. Four models also mean four free quotas. |
 | Hosting | GitHub Pages and the Cloudflare free plan | Free tiers only, as the brief asks. |
 
@@ -292,7 +299,7 @@ is wrong. It opens a box with every notice and every channel.
 | **The first live paste came back "busy".** The fast model was busy, and the second model needed 92 seconds for a 2 minute video. The time-out was 60 seconds. | The time-out is now 120 seconds (commit `7504e2d`). | "The AI service is busy or took too long, so please try again later." |
 | **A pasted summary was ready in 16 seconds, but the page showed it at 58.** Cloudflare KV reads stay in a short cache. | Nothing yet. The page keeps asking until the result is there. | "Preparing summary" and a clock. |
 | **YouTube API quota.** Not hit yet, but handled and tested. The same happens when the key is rejected. | The rest of the run uses the public channel feeds. | "Using backup feeds" on the status button. |
-| **GitHub's own schedule has not fired once** in this new repo's first day so far. | A Cloudflare Worker starts the hourly run. Its first try failed with 403: the token could list runs but could not start one. | After three hours without a run: "Updates stalled". |
+| **GitHub's own schedule skips most hours.** It did not fire at all for the first 22 hours, and started 36 runs in the first ten days. | A Cloudflare Worker starts the hourly run. Its first try failed with 403: the token could list runs but could not start one. | After three hours without a run: "Updates stalled". |
 | **The briefing could not be reached from a phone in Türkiye.** Connections to `*.pages.dev` were reset, while the service itself was healthy. | It moved to a Worker at `workers.dev` the same evening. | Where it is still blocked: "The briefing service is unavailable." The rest of the page works. |
 | **An audit showed that a reader's profile could dictate the briefing's headline word for word.** | The model only chooses videos now. The server writes the headline and checks every sentence the model writes. | A headline written by the server. |
 | **A live test found a reason that described a different video** than the one next to it (1 of 23). | The server compares each reason with its video and replaces a wrong one. | A plain sentence written by the server. |
