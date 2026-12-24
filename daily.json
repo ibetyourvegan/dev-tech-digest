@@ -3,16 +3,16 @@
   "days": [
     {
       "date": "2026-12-24",
-      "headline": "Cloudflare advances AI platform capabilities while NVIDIA releases the Dory 2.0 looped transformer model.",
+      "headline": "Cloudflare powers new enterprise AI agent deployments, infrastructure migrations, and edge scaling architectures.",
       "bullets": [
-        "OpenAI, eBay, Uber, and Apate utilize Cloudflare infrastructure to host agent-generated applications, balance edge traffic, and lower costs.",
-        "NVIDIA released Dory 2.0, a 4 billion parameter open-weights looped transformer allowing users to set loop counts per request.",
-        "AI coding agents shift primary software development bottlenecks from writing code to pull request reviews, CI/CD scalability, and production observability.",
-        "Cloudflare OS, Zero Trust, and Workers help enterprises secure AI applications, discover shadow AI, and control scoped MCP servers.",
-        "Free AI coding workflows can be set up using OpenCode's zero-cost models, PandaCode local runners, and token-saving tools."
+        "OpenAI, eBay, and Apate use Cloudflare Workers and Durable Objects to host agent-built apps, run security agents, and cut infrastructure costs.",
+        "Mintlify and Uber leveraged Cloudflare to scale edge traffic past two million requests per second and achieve 100% documentation cache hit rates.",
+        "Cloudflare OS and Zero Trust help enterprises and universities discover shadow AI, govern internal data access, and secure vibe-coded applications.",
+        "NVIDIA released Dory 2.0, an open-weights 4-billion-parameter looped transformer that lets developers set per-request loop counts.",
+        "Free AI coding setups leverage OpenCode and PandaCode, while coding agents shift development bottlenecks toward CI/CD, reviews, and observability."
       ],
-      "video_count": 12,
-      "created_at": "2026-12-24T21:50:26Z"
+      "video_count": 13,
+      "created_at": "2026-12-24T22:50:24Z"
     },
     {
       "date": "2026-12-23",
