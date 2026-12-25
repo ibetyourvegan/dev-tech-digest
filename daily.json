@@ -3,16 +3,15 @@
   "days": [
     {
       "date": "2026-12-24",
-      "headline": "Cloudflare powers new enterprise AI agent deployments, infrastructure migrations, and edge scaling architectures.",
+      "headline": "Developers adopt Cloudflare edge tooling for AI infrastructure, security agents, and app scaling.",
       "bullets": [
-        "OpenAI, eBay, and Apate use Cloudflare Workers and Durable Objects to host agent-built apps, run security agents, and cut infrastructure costs.",
-        "Mintlify and Uber leveraged Cloudflare to scale edge traffic past two million requests per second and achieve 100% documentation cache hit rates.",
-        "Cloudflare OS and Zero Trust help enterprises and universities discover shadow AI, govern internal data access, and secure vibe-coded applications.",
-        "NVIDIA released Dory 2.0, an open-weights 4-billion-parameter looped transformer that lets developers set per-request loop counts.",
-        "Free AI coding setups leverage OpenCode and PandaCode, while coding agents shift development bottlenecks toward CI/CD, reviews, and observability."
+        "OpenAI, Apate, Mintlify, and eBay migrated workloads to Cloudflare Workers and Durable Objects for AI agents and performance.",
+        "Free AI coding setups use OpenCode and PandaCode, while AI agents shift bottlenecks to PR reviews, CI/CD, and observability.",
+        "Enterprise AI deployment uses Cloudflare OS, Zero Trust, and Turnstile to govern internal access, detect shadow AI, and secure apps.",
+        "NVIDIA released the Dory 2.0 open-weights looped transformer, while Uber scaled edge traffic to over two million requests per second."
       ],
-      "video_count": 13,
-      "created_at": "2026-12-24T22:50:24Z"
+      "video_count": 14,
+      "created_at": "2026-12-25T00:00:28Z"
     },
     {
       "date": "2026-12-23",
