@@ -3,14 +3,14 @@
   "days": [
     {
       "date": "2026-12-25",
-      "headline": "AI coding agents shift toolchain requirements while Estonia mitigates nation-state DDoS attacks.",
+      "headline": "AI coding agents drive demand for fast verification toolchains and autonomous cloud workflows",
       "bullets": [
-        "AI coding agents require toolchains optimized for fast verification, deterministic testing, structured output, and semantic codebase APIs.",
-        "Boris Cherny's Claude Code workflow leverages cloud sessions, subagents, auto mode, and self-verification over manual terminal interactions.",
-        "Estonia’s CERT-EE stopped nation-state DDoS attacks across 800+ public hosts by centralizing Cloudflare WAF rules and JA4 TLS fingerprints."
+        "AI coding agents and legacy rebuilds need fast verification toolchains like Vite, Vitest, Oxlint, and Oxfmt, plus observability, structured output, and feature flags.",
+        "Running Claude Code in cloud sessions with auto mode, verification skills, and architectural constraints in repository docs streamlines autonomous development.",
+        "Estonia's CERT-EE mitigated nation-state DDoS attacks across 800+ public sector hosts by centralizing Cloudflare WAF rules and blocking JA4 TLS fingerprints."
       ],
-      "video_count": 3,
-      "created_at": "2026-12-25T10:10:26Z"
+      "video_count": 4,
+      "created_at": "2026-12-25T17:40:28Z"
     },
     {
       "date": "2026-12-24",
