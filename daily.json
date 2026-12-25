@@ -3,15 +3,15 @@
   "days": [
     {
       "date": "2026-12-25",
-      "headline": "AI coding agents require faster verification toolchains, cloud workflows, and Cloudflare platform tooling.",
+      "headline": "Optimizing developer toolchains and workflows for autonomous AI coding agents and verification",
       "bullets": [
-        "AI coding agents require fast verification toolchains like Vite, Vitest, and Oxlint, deterministic testing, observability, and feature flags to safely deploy codebases.",
-        "Run Claude Code in cloud sessions with auto mode, enforced verification skills, and repository architectural constraints to streamline autonomous development.",
-        "Cloudflare Skills, Cloudflare MCP with Code Mode, and the cf CLI help AI agents select platform primitives and guide architectures.",
-        "Estonia's CERT-EE mitigated nation-state DDoS attacks across 800+ public sector hosts using centralized Cloudflare WAF rules and JA4 TLS fingerprints."
+        "AI coding agents require toolchains optimized for fast verification, deterministic testing, production observability, and feature flags to deploy safely at scale.",
+        "Autonomous development can be streamlined using Claude Code in cloud sessions, verification skills, auto mode, and repository-stored architectural constraints.",
+        "Cloudflare Skills, Cloudflare MCP Code Mode, and the cf CLI enable AI agents to select platform primitives and guide architectures.",
+        "Cloudflare detailed its Anycast architecture upgrades, while Estonia’s CERT-EE used Cloudflare WAF rules and JA4 TLS fingerprints to mitigate DDoS attacks."
       ],
-      "video_count": 5,
-      "created_at": "2026-12-25T18:50:30Z"
+      "video_count": 6,
+      "created_at": "2026-12-25T19:50:44Z"
     },
     {
       "date": "2026-12-24",
