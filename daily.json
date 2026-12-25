@@ -3,14 +3,14 @@
   "days": [
     {
       "date": "2026-12-25",
-      "headline": "Estonia mitigates DDoS attacks using Cloudflare while AI coding agents require optimized developer toolchains.",
+      "headline": "AI coding agents shift toolchain requirements while Estonia mitigates nation-state DDoS attacks.",
       "bullets": [
-        "Estonia’s CERT-EE mitigated rising nation-state DDoS attacks across 800+ public sector hosts by centralizing WAF rules on Cloudflare and blocking attacks via JA4 TLS fingerprints using Terraform and Telegram.",
-        "AI coding agents require developer toolchains optimized for fast verification, deterministic testing, structured output, and semantic codebase APIs rather than human ergonomics using Vite, Vitest, Rolldown, Oxc, Oxlint, Oxfmt, VoidZero, Cloudflare, Webpack, Playwright, and Void.",
-        "Development updates highlight both robust infrastructure security measures with Cloudflare and specialized toolchain requirements for AI coding agents to improve verification and testing speed."
+        "AI coding agents require toolchains optimized for fast verification, deterministic testing, structured output, and semantic codebase APIs.",
+        "Boris Cherny's Claude Code workflow leverages cloud sessions, subagents, auto mode, and self-verification over manual terminal interactions.",
+        "Estonia’s CERT-EE stopped nation-state DDoS attacks across 800+ public hosts by centralizing Cloudflare WAF rules and JA4 TLS fingerprints."
       ],
-      "video_count": 2,
-      "created_at": "2026-12-25T08:10:24Z"
+      "video_count": 3,
+      "created_at": "2026-12-25T10:10:26Z"
     },
     {
       "date": "2026-12-24",
