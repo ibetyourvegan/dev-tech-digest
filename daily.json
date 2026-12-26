@@ -3,16 +3,15 @@
   "days": [
     {
       "date": "2026-12-25",
-      "headline": "Optimizing toolchains for AI coding agents and managing multi-cloud network infrastructure.",
+      "headline": "Toolchains adapt for AI coding agents as Cloudflare updates edge routing, maintenance, and security.",
       "bullets": [
-        "Developer toolchains for AI coding agents require fast verification, deterministic testing, structured outputs, feature flags, and production observability.",
-        "Streamline autonomous development by running Claude Code in cloud sessions, enforcing verification skills, and storing architectural constraints in repository documentation.",
-        "Use Cloudflare Skills, Cloudflare MCP with Code Mode, and the cf CLI to enable AI agents to select platform primitives.",
-        "Estonia's CERT-EE mitigated DDoS attacks using Cloudflare WAF and JA4 fingerprints, while Cloudflare simplified internal app protection using DNS.",
-        "Multi-cloud failover faces limitations as client caching, open connections, and TTL enforcement frequently prevent instant DNS-based failover."
+        "Deploying AI coding agents requires toolchains optimized for fast verification, deterministic testing, structured outputs, feature flags, and repository-documented architectural constraints.",
+        "Cloudflare Skills, Cloudflare MCP with Code Mode, and the cf CLI enable AI agents to select platform primitives and guide system architectures.",
+        "Cloudflare is adopting ephemeral randomized IPs, standardizing /20 BGP Anycast prefixes using Unimog, and automating predictive edge maintenance.",
+        "Client caching hinders instant multi-cloud DNS failover, while teams use Cloudflare routing, centralized WAFs, and JA4 fingerprints to mitigate attacks."
       ],
-      "video_count": 8,
-      "created_at": "2026-12-25T20:50:24Z"
+      "video_count": 10,
+      "created_at": "2026-12-26T00:00:25Z"
     },
     {
       "date": "2026-12-24",
