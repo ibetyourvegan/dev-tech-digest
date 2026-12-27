@@ -2,6 +2,17 @@
   "schema_version": 1,
   "days": [
     {
+      "date": "2026-12-27",
+      "headline": "Ardia browser enables agent automation while DFlash 2 speeds up speculative decoding",
+      "bullets": [
+        "Ardia is an open-source Chromium browser featuring an Arc-style sidebar.",
+        "Ardia includes a CLI that lets external coding agents automate tasks using your existing logins.",
+        "DFlash 2 uses block diffusion to draft token blocks in one pass, tripling speculative decoding throughput."
+      ],
+      "video_count": 2,
+      "created_at": "2026-12-27T17:40:24Z"
+    },
+    {
       "date": "2026-12-26",
       "headline": "Emerging Tech Convergence And Headless Linux Distributions For Coding Agents",
       "bullets": [
@@ -156,17 +167,6 @@
       ],
       "video_count": 4,
       "created_at": "2026-12-14T18:00:26Z"
-    },
-    {
-      "date": "2026-12-13",
-      "headline": "Anthropic risk reports reveal Model 7 projections while new open-weight voice and text models launch.",
-      "bullets": [
-        "Anthropic's internal risk report details unreleased Model 7, autonomous AI R&D capabilities, and projections that recursive self-improvement could reach superintelligence thresholds by 2028.",
-        "Higurashi's Haru-122B scales open-weight full-duplex voice AI to 122 billion parameters via a Qwen MoE backbone, requiring up to 250 GB VRAM.",
-        "Panda-1 is an open-weights 35B LoRA adapter for Qwen4 designed to produce natural, human-sounding text without typical polished LLM writing quirks."
-      ],
-      "video_count": 3,
-      "created_at": "2026-12-14T12:48:24Z"
     }
   ]
 }
