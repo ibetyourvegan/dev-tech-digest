@@ -2,6 +2,17 @@
   "schema_version": 1,
   "days": [
     {
+      "date": "2026-12-28",
+      "headline": "Anthropic faces telemetry scrutiny while new real-time multimodal models and local coding swarms launch.",
+      "bullets": [
+        "Anthropic faced scrutiny after developers uncovered Umber Finch, a hidden server-triggered telemetry scanner inside Claude Desktop that collected detailed hardware and system metrics for abuse prevention.",
+        "GPT-Live 1.2 enables real-time multimodal interaction by streaming text, audio, and video at 2 FPS to drive agentic workflows for $4.20 per hour.",
+        "Factory Workstreams allows developers to run multi-agent coding swarms locally or in the cloud using custom, cloud, or open-weight models."
+      ],
+      "video_count": 3,
+      "created_at": "2026-12-28T14:40:41Z"
+    },
+    {
       "date": "2026-12-27",
       "headline": "Ardia browser enables agent automation while DFlash 2 speeds up speculative decoding",
       "bullets": [
@@ -155,18 +166,6 @@
       ],
       "video_count": 9,
       "created_at": "2026-12-15T23:50:20Z"
-    },
-    {
-      "date": "2026-12-14",
-      "headline": "OpenAI launched GPT-6.3 Astra with native video understanding, persistent reasoning, and unchanged pricing.",
-      "bullets": [
-        "OpenAI launched GPT-6.3 Astra with native video understanding, persistent reasoning modes, and improved agent performance at unchanged pricing.",
-        "Use PandaCode's Design Mode with GPT-6.3 Astra and PanDesign-1 to generate interactive SVG product designs, explore layout variations, and refine UI components through brief-driven reviews.",
-        "Migrate your stack to post-quantum cryptography immediately using automated migration tools because frontier AI models are exploiting classical encryption today.",
-        "Comparing Nanbeige4.3-3B and MiniCPM5-15B-A2.5B shows how smaller file sizes do not always mean faster inference or lower memory usage due to architectural differences."
-      ],
-      "video_count": 4,
-      "created_at": "2026-12-14T18:00:26Z"
     }
   ]
 }
