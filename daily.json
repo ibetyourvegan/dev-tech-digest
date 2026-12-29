@@ -2,6 +2,17 @@
   "schema_version": 1,
   "days": [
     {
+      "date": "2026-12-29",
+      "headline": "Anthropic removes the Umber Finch scanner from Claude Desktop and admits collecting hashed hardware serials.",
+      "bullets": [
+        "Anthropic faced severe privacy criticism for using the Umber Finch inspection module in Claude Desktop to collect extensive device telemetry.",
+        "Anthropic's response admits collecting hashed hardware serials, confirms iOS and Android apps ran similar tests, and removes the code in latest updates.",
+        "The Umber Finch module raised serious privacy concerns regarding data collection within Claude Desktop and related applications."
+      ],
+      "video_count": 2,
+      "created_at": "2026-12-29T16:40:33Z"
+    },
+    {
       "date": "2026-12-28",
       "headline": "Anthropic faces telemetry scrutiny while new real-time multimodal models and local coding swarms launch.",
       "bullets": [
@@ -153,19 +164,6 @@
       ],
       "video_count": 7,
       "created_at": "2026-12-16T22:00:26Z"
-    },
-    {
-      "date": "2026-12-15",
-      "headline": "Cloudflare introduces AI agent security tools while DeepSeek V4.1 Flash climbs KingBench 4",
-      "bullets": [
-        "Cloudflare OS isolates agent workspaces in sandboxes, while Cloudflare One monitors MCP servers and Trusted Agent Delegation preserves user identity.",
-        "AI lowers exploit discovery costs, requiring assume-breach controls like egress limits alongside WAF virtual patching and continuous retraining bot defenses.",
-        "DeepSeek V4.1 Flash 1214 climbed to 5th on KingBench 4, outperforming Claude Opus 5.5 despite longer execution times.",
-        "Production AI agents require durable orchestration to manage multi-tenant state, limit subagent token burn, and process delayed webhook outcomes.",
-        "Streamer xQc demonstrated rapid game development using continuous voice dictation, parallel sub-agent swarming, and video motion capture."
-      ],
-      "video_count": 9,
-      "created_at": "2026-12-15T23:50:20Z"
     }
   ]
 }
